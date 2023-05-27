@@ -1,0 +1,126 @@
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\DMC System.dll.config
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\DMC System.dll
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\DMC System.pdb
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\roslyn\csc.exe
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\roslyn\csc.exe.config
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\roslyn\csc.rsp
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\roslyn\csi.exe
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\roslyn\csi.exe.config
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\roslyn\csi.rsp
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\roslyn\Microsoft.CodeAnalysis.dll
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\roslyn\Microsoft.CSharp.Core.targets
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\roslyn\Microsoft.Managed.Core.targets
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\roslyn\Microsoft.VisualBasic.Core.targets
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\roslyn\System.Buffers.dll
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\roslyn\System.Collections.Immutable.dll
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\roslyn\System.Memory.dll
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\roslyn\System.Numerics.Vectors.dll
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\roslyn\System.Reflection.Metadata.dll
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\roslyn\System.Runtime.CompilerServices.Unsafe.dll
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\roslyn\System.Text.Encoding.CodePages.dll
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\roslyn\System.Threading.Tasks.Extensions.dll
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\roslyn\vbc.exe
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\roslyn\vbc.exe.config
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\roslyn\vbc.rsp
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\roslyn\VBCSCompiler.exe
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\roslyn\VBCSCompiler.exe.config
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\iCore.Apps.dll
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\iCore.Gld.dll
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\iCore.HrS.dll
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\iCore.Wrm.dll
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\iCore.DB.dll
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\Newtonsoft.Json.dll
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\iCore.Gld.pdb
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\iCore.HrS.pdb
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\iCore.Wrm.pdb
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\obj\Debug\DMC System.csproj.AssemblyReference.cache
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\obj\Debug\DMC System.csproj.CoreCompileInputs.cache
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\obj\Debug\DMC System.csproj.CopyComplete
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\obj\Debug\DMC System.dll
+D:\APP DMC\APP DMC\APP DMC\DMC System(16.10.2022)\DMC System\DMC System\obj\Debug\DMC System.pdb
+C:\Dev\DMC System\DMC System\bin\DMC System.dll.config
+C:\Dev\DMC System\DMC System\bin\DMC System.dll
+C:\Dev\DMC System\DMC System\bin\DMC System.pdb
+C:\Dev\DMC System\DMC System\bin\roslyn\csc.exe
+C:\Dev\DMC System\DMC System\bin\roslyn\csc.exe.config
+C:\Dev\DMC System\DMC System\bin\roslyn\csc.rsp
+C:\Dev\DMC System\DMC System\bin\roslyn\csi.exe
+C:\Dev\DMC System\DMC System\bin\roslyn\csi.exe.config
+C:\Dev\DMC System\DMC System\bin\roslyn\csi.rsp
+C:\Dev\DMC System\DMC System\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+C:\Dev\DMC System\DMC System\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+C:\Dev\DMC System\DMC System\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+C:\Dev\DMC System\DMC System\bin\roslyn\Microsoft.CodeAnalysis.dll
+C:\Dev\DMC System\DMC System\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+C:\Dev\DMC System\DMC System\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+C:\Dev\DMC System\DMC System\bin\roslyn\Microsoft.CSharp.Core.targets
+C:\Dev\DMC System\DMC System\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+C:\Dev\DMC System\DMC System\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+C:\Dev\DMC System\DMC System\bin\roslyn\Microsoft.Managed.Core.targets
+C:\Dev\DMC System\DMC System\bin\roslyn\Microsoft.VisualBasic.Core.targets
+C:\Dev\DMC System\DMC System\bin\roslyn\System.Buffers.dll
+C:\Dev\DMC System\DMC System\bin\roslyn\System.Collections.Immutable.dll
+C:\Dev\DMC System\DMC System\bin\roslyn\System.Memory.dll
+C:\Dev\DMC System\DMC System\bin\roslyn\System.Numerics.Vectors.dll
+C:\Dev\DMC System\DMC System\bin\roslyn\System.Reflection.Metadata.dll
+C:\Dev\DMC System\DMC System\bin\roslyn\System.Runtime.CompilerServices.Unsafe.dll
+C:\Dev\DMC System\DMC System\bin\roslyn\System.Text.Encoding.CodePages.dll
+C:\Dev\DMC System\DMC System\bin\roslyn\System.Threading.Tasks.Extensions.dll
+C:\Dev\DMC System\DMC System\bin\roslyn\vbc.exe
+C:\Dev\DMC System\DMC System\bin\roslyn\vbc.exe.config
+C:\Dev\DMC System\DMC System\bin\roslyn\vbc.rsp
+C:\Dev\DMC System\DMC System\bin\roslyn\VBCSCompiler.exe
+C:\Dev\DMC System\DMC System\bin\roslyn\VBCSCompiler.exe.config
+C:\Dev\DMC System\DMC System\bin\iCore.Gld.dll
+C:\Dev\DMC System\DMC System\bin\iCore.HrT.dll
+C:\Dev\DMC System\DMC System\bin\iCore.Wrm.dll
+C:\Dev\DMC System\DMC System\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+C:\Dev\DMC System\DMC System\bin\iCore.DB.dll
+C:\Dev\DMC System\DMC System\bin\Newtonsoft.Json.dll
+C:\Dev\DMC System\DMC System\bin\iCore.Gld.pdb
+C:\Dev\DMC System\DMC System\bin\iCore.HrT.pdb
+C:\Dev\DMC System\DMC System\bin\iCore.Wrm.pdb
+C:\Dev\DMC System\DMC System\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
+C:\Dev\DMC System\DMC System\obj\Debug\DMC System.csproj.AssemblyReference.cache
+C:\Dev\DMC System\DMC System\obj\Debug\DMC System.csproj.CoreCompileInputs.cache
+C:\Dev\DMC System\DMC System\obj\Debug\DMC System.csproj.CopyComplete
+C:\Dev\DMC System\DMC System\obj\Debug\DMC System.dll
+C:\Dev\DMC System\DMC System\obj\Debug\DMC System.pdb
+C:\Dev\DMC System\DMC System\bin\iCore.ETA.dll
+C:\Dev\DMC System\DMC System\bin\RestSharp.dll
+C:\Dev\DMC System\DMC System\bin\Pkcs11Interop.dll
+C:\Dev\DMC System\DMC System\bin\BouncyCastle.Crypto.dll
+C:\Dev\DMC System\DMC System\bin\System.Threading.Tasks.Extensions.dll
+C:\Dev\DMC System\DMC System\bin\Microsoft.Bcl.AsyncInterfaces.dll
+C:\Dev\DMC System\DMC System\bin\System.Text.Json.dll
+C:\Dev\DMC System\DMC System\bin\System.Memory.dll
+C:\Dev\DMC System\DMC System\bin\System.ValueTuple.dll
+C:\Dev\DMC System\DMC System\bin\System.Text.Encodings.Web.dll
+C:\Dev\DMC System\DMC System\bin\System.Numerics.Vectors.dll
+C:\Dev\DMC System\DMC System\bin\System.Buffers.dll
+C:\Dev\DMC System\DMC System\bin\iCore.ETA.pdb
+C:\Dev\DMC System\DMC System\bin\iCore.ETA.dll.config
+C:\Dev\DMC System\DMC System\bin\RestSharp.xml
+C:\Dev\DMC System\DMC System\bin\Newtonsoft.Json.xml
+C:\Dev\DMC System\DMC System\bin\Pkcs11Interop.xml
+C:\Dev\DMC System\DMC System\bin\System.Threading.Tasks.Extensions.xml
+C:\Dev\DMC System\DMC System\bin\Microsoft.Bcl.AsyncInterfaces.xml
+C:\Dev\DMC System\DMC System\bin\System.Text.Json.xml
+C:\Dev\DMC System\DMC System\bin\System.Memory.xml
+C:\Dev\DMC System\DMC System\bin\System.ValueTuple.xml
+C:\Dev\DMC System\DMC System\bin\System.Text.Encodings.Web.xml
+C:\Dev\DMC System\DMC System\bin\System.Numerics.Vectors.xml
+C:\Dev\DMC System\DMC System\bin\System.Buffers.xml
+C:\Dev\DMC System\DMC System\bin\iCore.HR.HrO.dll
+C:\Dev\DMC System\DMC System\bin\iCore.HR.HrO.pdb
+C:\Dev\DMC System\DMC System\bin\iCore.Store.dll
+C:\Dev\DMC System\DMC System\bin\iCore.Store.pdb

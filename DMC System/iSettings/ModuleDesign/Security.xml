@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<Settings>
+  <Authorization>
+    <Allow></Allow>
+    <Deny></Deny>
+  </Authorization>
+  <MasterPage Name="ampleadmin">
+    <Header>
+      <head>
+        <Authorization>
+          <Allow></Allow>
+          <Deny></Deny>
+        </Authorization>
+        <Default>~/iResources/File/Security/security-head.html</Default>
+        <en-us>~/iResources/File/Security/security-head-en-us.html</en-us>
+        <ar-eg>~/iResources/File/Security/security-head-ar-eg.html</ar-eg>
+        <fr-fr>~/iResources/File/Security/security-head-fr-fr.html</fr-fr>
+      </head>
+    </Header>
+    <!--<TopBody>
+      <Preloader>
+      <Authorization>
+        <Allow></Allow>
+        <Deny></Deny>
+      </Authorization>
+      <Default>~/iResources/File/Preloader.html</Default>
+      <en-us>~/iResources/File/Preloader.html</en-us>
+      <ar-eg>~/iResources/File/Preloader.html</ar-eg>
+    </Preloader>
+    </TopBody>-->
+    <!--<BottomBody>
+      --><!--Nodate--><!--
+    </BottomBody>-->
+    <Footer>
+      <Footer>
+        <Authorization>
+          <Allow></Allow>
+          <Deny></Deny>
+        </Authorization>
+        <Default>~/iResources/File/Security/security-Footer.html</Default>
+      </Footer>
+    </Footer>
+  </MasterPage>
+</Settings>

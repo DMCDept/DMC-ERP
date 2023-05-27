@@ -1,0 +1,194 @@
+﻿<div class="page-breadcrumb">
+    <div class="row">
+        <div class="col-lg-3 col-md-4 col-xs-12 align-self-center row">
+            <h5 class="font-medium text-uppercase mb-0 mt-2 ml-3"> Treasury</h5>
+        </div>
+        <div class="col-lg-9 col-md-8 col-xs-12 align-self-center">
+            <nav aria-label="breadcrumb" class="mt-2 float-md-right float-left">
+                <ol class="breadcrumb mb-0 justify-content-end p-0">
+                    <li class="breadcrumb-item"><a href="/GLD-Entries">GLD</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Treasury</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+<!-- ============================================================== -->
+<!-- Container fluid  -->
+<!-- ============================================================== -->
+<div class="page-content container-fluid">
+    <!-- ============================================================== -->
+    <!-- Social Cards  -->
+    <!-- ============================================================== -->
+    <div class="row">
+        <div id="divprogressselectAccountTreasury" class="col-md-4">
+            <select id="selectAccountTreasury" onchange="Account_DetailTreasury_Qry(); OnChange_Accounts();" class="select2 form-control custom-select" style="width: 100%; height:36px;">
+                <option>Select</option>
+            </select>
+
+        </div>
+        <div class="col-md-5">
+
+            <div class="input-group">
+                <label id="labelOpeningValue" class="form-control">Opening Value</label>
+                <label id="labelDebitValue" class="form-control">Debit Value</label>
+                <label id="labelCreditValue" class="form-control">Credit Value</label>
+                <label id="labelClosingValue" class="form-control">Closing Value</label>
+            </div>
+
+        </div>
+        <div class="col-md-3">
+            <label id="labelIUID" class="form-control">IUID</label>
+        </div>
+
+    </div>
+
+    <div class="row">
+        <div id="divselectAccountDebit" class="col-md-4">
+            <select id="selectAccount_DetailTreasury" class="select2 form-control custom-select" style="width: 100%; line-height:50px;" onchange="CheckMandatoryFields(this.value , '')">
+                <option>Select</option>
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <input id="inputTreasuryValue" style="text-align:center;" type="number" class="form-control" value="0" onchange="CheckMandatoryFields('', this.value)">
+        </div>
+
+        <div class="col-md-2">
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="inlineTreasuryOptions" id="RadioTreasury" value="C">
+                <label class="form-check-label" for="RadioTreasury">Out</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="inlineTreasuryOptions" checked="checked" id="RadioTreasury" value="D">
+                <label class="form-check-label" for="RadioTreasury">In</label>
+            </div>
+        </div>
+
+        <div class="col-md-2">
+            <label id="labelDiff" class="form-control">Diff</label>
+        </div>
+
+        <div class="col-md-2">
+            <button id="saveTreasury" type="button" onclick="OnClick_Add()" class="btn waves-effect waves-light btn-lg btn-info" disabled>Save</button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card text">
+                <select id="selectCurrency" class="select2 form-control custom-select" style="width: 100%; line-height:50px;"></select>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <input id="inputExchangeValue" style="text-align:center;" type="number" class="form-control" value="1">
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-6">
+            <textarea id="textareaDescriptionEntry" class="form-control" rows="3" placeholder="Entry Description..."></textarea>
+        </div>
+        <div class="col-sm-6">
+            <textarea id="textareaDescriptionTreasury" class="form-control" rows="3" placeholder="Detail Description"></textarea>
+        </div>
+    </div>
+    <div class="row mt-3" id="divdetailTreasury">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <div id="divEntries_detail_Treasury" class="table-responsive">
+                        <table class="table">
+                            <thead class="bg-danger text-white">
+                                <tr>
+                                    <th>#</th>
+                                    <th>iUID</th>
+                                    <th>Name</th>
+                                    <th>Value</th>
+                                    <th>Description</th>
+                                    <th>Command</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbodyEntries_detail_Treasury" class="border border-danger"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-5">
+            <label class="mr-sm-2" for="selectAnalyticals">Analyticals</label>
+            <select id="selectAnalyticals" class="select2 form-control custom-select" style="width: 100%; line-height:50px;"></select>
+        </div>
+        <div class="col-sm-5">
+            <label class="mr-sm-2" for="selectAnalyticalUnits">AnalyticalUnits</label>
+            <select id="selectAnalyticalUnits" class="select2 form-control custom-select" style="width: 100%; line-height:50px;"></select>
+        </div>
+        <div class="col-sm-2">
+            <button id="saveEntryAnalytical" type="button" onclick="Entries_Analytical_Save()" class="btn waves-effect waves-light btn-lg btn-info">Save</button>
+        </div>
+
+        <div class="col-lg-12 mt-3">
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead class="bg-danger text-white">
+                                <tr>
+                                    <th>#</th>
+                                    <th>AnalyticalQID_Name</th>
+                                    <th>AUnitQID_Name</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbodyEntriesAnalytical" class="border border-danger"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="pull-right col-md-3">
+                <div class="card-body">
+                    <button type="button" onclick="Transactions_Finish();" class="btn btn-rounded btn-block btn-success">FINSH</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--Authorization Error-->
+    <div class="modal fade" id="AuthorizationModal" role="dialog" aria-labelledby="AuthorizationModalLabel1" data-backdrop="static" data-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-warning text-white">
+                    <h4 class="modal-title" id="myModalLabel">Authorization Error!</h4>
+                </div>
+                <div class="modal-body">
+                    <h5>Sorry, You are not allowed to view Treasury!</h5>
+                    <a class="btn btn-dark waves-effect waves-light" href="/Center">Return</a>
+                </div>
+            </div>
+            <!-- /.modal-content -->
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================== -->
+<!-- End Container fluid  -->
+<!-- ============================================================== -->
+<!-- ============================================================== -->
+<!-- footer -->
+<!-- ============================================================== -->
+<footer class="footer text-center">
+    All Rights Reserved by DMC. Designed and Developed by
+    <a href="http://i-semicolon.com">i-semicolon.com</a>.
+</footer>
+<!-- ============================================================== -->
+<!-- End footer -->
+<!-- ============================================================== -->

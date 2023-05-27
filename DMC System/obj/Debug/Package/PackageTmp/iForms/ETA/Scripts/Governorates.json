@@ -1,0 +1,137 @@
+[
+  {
+    "code": "Cairo Governorate",
+    "Arabic_Name": "القاهرة",
+    "English_Name": "Cairo"
+  },
+  {
+    "code": "Alexandria Governorate",
+    "Arabic_Name": "الإسكندرية",
+    "English_Name": "Alexandria"
+  },
+  {
+    "code": "Aswan Governorate",
+    "Arabic_Name": "أسوان",
+    "English_Name": "Aswan"
+  },
+  {
+    "code": "Asyut Governorate",
+    "Arabic_Name": "أسيوط",
+    "English_Name": "Asyut"
+  },
+  {
+    "code": "Beheira Governorate",
+    "Arabic_Name": "البحيرة",
+    "English_Name": "Beheira"
+  },
+  {
+    "code": "Beni Suef Governorate",
+    "Arabic_Name": "بني سويف",
+    "English_Name": "Beni Suef"
+  },
+  {
+    "code": "Dakahlia Governorate",
+    "Arabic_Name": "الدقهلية",
+    "English_Name": "Dakahlia"
+  },
+  {
+    "code": "Damietta Governorate",
+    "Arabic_Name": "دمياط",
+    "English_Name": "Damietta"
+  },
+  {
+    "code": "Faiyum Governorate",
+    "Arabic_Name": "الفيوم",
+    "English_Name": "Faiyum"
+  },
+  {
+    "code": "Gharbia Governorate",
+    "Arabic_Name": "غاربيا",
+    "English_Name": "Gharbia"
+  },
+  {
+    "code": "Giza Governorate",
+    "Arabic_Name": "الجيزة",
+    "English_Name": "Giza"
+  },
+  {
+    "code": "Ismailia Governorate",
+    "Arabic_Name": "الإسماعيلية",
+    "English_Name": "Ismailia"
+  },
+  {
+    "code": "Kafr El Sheikh Governorate",
+    "Arabic_Name": "كفر الشيخ",
+    "English_Name": "Kafr El Sheikh"
+  },
+  {
+    "code": "Luxor Governorate",
+    "Arabic_Name": "الأقصر",
+    "English_Name": "Luxor"
+  },
+  {
+    "code": "Matruh Governorate",
+    "Arabic_Name": "مطروح",
+    "English_Name": "Matruh"
+  },
+  {
+    "code": "Minya Governorate",
+    "Arabic_Name": "المنيا",
+    "English_Name": "Minya"
+  },
+  {
+    "code": "Monufia Governorate",
+    "Arabic_Name": "المنوفية",
+    "English_Name": "Monufia"
+  },
+  {
+    "code": "New Valley Governorate",
+    "Arabic_Name": "الوادي الجديد",
+    "English_Name": "New Valley"
+  },
+  {
+    "code": "North Sinai Governorate",
+    "Arabic_Name": "شمال سيناء",
+    "English_Name": "North Sinai"
+  },
+  {
+    "code": "Port Said Governorate",
+    "Arabic_Name": "بورسعيد",
+    "English_Name": "Port Said"
+  },
+  {
+    "code": "Qalyubia Governorate",
+    "Arabic_Name": "القليوبية",
+    "English_Name": "Qalyubia"
+  },
+  {
+    "code": "Qena Governorate",
+    "Arabic_Name": "قنا",
+    "English_Name": "Qena"
+  },
+  {
+    "code": "Red Sea Governorate",
+    "Arabic_Name": "البحر الاحمر",
+    "English_Name": "Red Sea"
+  },
+  {
+    "code": "Sharqia Governorate",
+    "Arabic_Name": "الشرقية",
+    "English_Name": " Sharqia"
+  },
+  {
+    "code": "Sohag Governorate",
+    "Arabic_Name": "سوهاج",
+    "English_Name": "Sohag"
+  },
+  {
+    "code": "South Sinai Governorate",
+    "Arabic_Name": "جنوب سيناء",
+    "English_Name": "South Sinai"
+  },
+  {
+    "code": "Suez Governorate",
+    "Arabic_Name": "السويس",
+    "English_Name": "Suez"
+  }
+]
