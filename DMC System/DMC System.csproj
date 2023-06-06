@@ -45,106 +45,111 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="iCore.Account">
-      <HintPath>..\..\..\Projects\iCore.Account\iCore.Account\bin\Debug\iCore.Account.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Account.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Apps">
-      <HintPath>..\..\DAL\iCore.Apps.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Apps.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Arc">
-      <HintPath>..\..\DAL\iCore.Arc\iCore.Arc\bin\Debug\iCore.Arc.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Arc.dll</HintPath>
     </Reference>
-    <Reference Include="iCore.Bas, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\iCore.Bas\iCore.Bas\iCore.Bas\bin\Debug\iCore.Bas.dll</HintPath>
+    <Reference Include="iCore.Bas">
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Bas.dll</HintPath>
     </Reference>
-    <Reference Include="iCore.Cnt, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\iCore.Cnt\iCore.Cnt\bin\Debug\iCore.Cnt.dll</HintPath>
+    <Reference Include="iCore.Cnt">
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Cnt.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Crd">
-      <HintPath>..\..\iCore.Crd\iCore.Crd\bin\Debug\iCore.Crd.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Crd.dll</HintPath>
+    </Reference>
+    <Reference Include="iCore.DB">
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.DB.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Encryption">
-      <HintPath>..\..\..\Projects\iCore.Encryption\iCore.Encryption\bin\Debug\iCore.Encryption.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Encryption.dll</HintPath>
     </Reference>
-    <Reference Include="iCore.ETA, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\DAL\iCore.ETA\iCore.ETA\bin\Debug\iCore.ETA.dll</HintPath>
+    <Reference Include="iCore.ETA">
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.ETA.dll</HintPath>
     </Reference>
-    <Reference Include="iCore.Gld, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\DAL\iCore.Gld\iCore.Gld\bin\Debug\iCore.Gld.dll</HintPath>
+    <Reference Include="iCore.Gld">
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Gld.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Gld.LG">
-      <HintPath>..\..\iCore.Gld.LG\iCore.Gld.LG\bin\Debug\iCore.Gld.LG.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Gld.LG.dll</HintPath>
     </Reference>
-    <Reference Include="iCore.HR.Att, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\iCore.HR.Att\iCore.HR.Att\bin\Debug\iCore.HR.Att.dll</HintPath>
+    <Reference Include="iCore.HR.Att">
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.HR.Att.dll</HintPath>
     </Reference>
     <Reference Include="iCore.HR.HrO">
-      <HintPath>..\..\DAL\iCore.HR.HrO\iCore.HR.HrO\bin\Debug\iCore.HR.HrO.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.HR.HrO.dll</HintPath>
     </Reference>
-    <Reference Include="iCore.HR.Sal, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\iCore.HR.Sal\iCore.HR.Sal\bin\Debug\iCore.HR.Sal.dll</HintPath>
+    <Reference Include="iCore.HR.Sal">
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.HR.Sal.dll</HintPath>
     </Reference>
-    <Reference Include="iCore.HrE, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\iCore.HrE\iCore.HrE\iCore.HrE\bin\Debug\iCore.HrE.dll</HintPath>
+    <Reference Include="iCore.HrE">
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.HrE.dll</HintPath>
     </Reference>
-    <Reference Include="iCore.HrP, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\iCore.HrP\bin\Debug\iCore.HrP.dll</HintPath>
+    <Reference Include="iCore.HrP">
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.HrP.dll</HintPath>
     </Reference>
     <Reference Include="iCore.HrS">
-      <HintPath>..\..\..\DAL\iCore.HrS\bin\Debug\iCore.HrS.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.HrS.dll</HintPath>
     </Reference>
-    <Reference Include="iCore.HrT, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\DAL\iCore.HrT\bin\Debug\iCore.HrT.dll</HintPath>
+    <Reference Include="iCore.HrT">
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.HrT.dll</HintPath>
     </Reference>
-    <Reference Include="iCore.iHrP, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\iCore.iHrP\iCore.iHrP\bin\Debug\iCore.iHrP.dll</HintPath>
+    <Reference Include="iCore.iHrP">
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.iHrP.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Sal">
-      <HintPath>..\..\iCore.Sal\iCore.Sal\bin\Debug\iCore.Sal.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Sal.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Set">
-      <HintPath>..\..\iCore.Set\iCore.Set\bin\Debug\iCore.Set.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Set.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Settings">
-      <HintPath>..\..\..\Projects\iCore.Settings\iCore.Settings\bin\Debug\iCore.Settings.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Settings.dll</HintPath>
     </Reference>
-    <Reference Include="iCore.Store, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\DAL\iCore.Store\bin\Debug\iCore.Store.dll</HintPath>
+    <Reference Include="iCore.Store">
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Store.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Sys">
-      <HintPath>..\..\iCore.Sys\iCore.Sys\bin\Debug\iCore.Sys.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Sys.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Tax">
-      <HintPath>..\..\iCore.Tax\iCore.Tax\bin\Debug\iCore.Tax.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Tax.dll</HintPath>
     </Reference>
-    <Reference Include="iCore.Trg, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\iCore.Trg\iCore.Gld\bin\Debug\iCore.Trg.dll</HintPath>
+    <Reference Include="iCore.Trg">
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Trg.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Web">
-      <HintPath>..\..\..\Projects\iCore.Web\iCore.Web\bin\Debug\iCore.Web.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Web.dll</HintPath>
     </Reference>
-    <Reference Include="iCore.Wrm, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\DAL\iCore.Wrm\iCore.Wrm\bin\Debug\iCore.Wrm.dll</HintPath>
+    <Reference Include="iCore.Wrm">
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Wrm.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=3.6.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.3.6.0\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Pkcs11Interop">
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\Pkcs11Interop.dll</HintPath>
+    </Reference>
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.ServiceModel" />
     <Reference Include="System.ServiceModel.Web" />
+    <Reference Include="System.Text.Encodings.Web, Version=6.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\System.Text.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
     <Reference Include="System.Web.DynamicData" />
     <Reference Include="System.Web.Entity" />
     <Reference Include="System.Web.ApplicationServices" />
@@ -669,6 +674,84 @@
     <Content Include="iForms\GLD-Entries\TrialBalance - Copy\Design\page-header-fr-fr.html" />
     <Content Include="iForms\GLD-Entries\TrialBalance - Copy\Design\page-header.html" />
     <Content Include="iForms\GLD-Entries\TrialBalance - Copy\Settings.xml" />
+    <Content Include="iForms\GLD\Account_Categories\Design\global.html" />
+    <Content Include="iForms\GLD\Account_Categories\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\GLD\Account_Categories\Design\page-body-en-us.html" />
+    <Content Include="iForms\GLD\Account_Categories\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\GLD\Account_Categories\Design\page-body.html" />
+    <Content Include="iForms\GLD\Account_Categories\Design\page-footer.html" />
+    <Content Include="iForms\GLD\Account_Categories\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\GLD\Account_Categories\Design\page-header-en-us.html" />
+    <Content Include="iForms\GLD\Account_Categories\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\GLD\Account_Categories\Design\page-header.html" />
+    <Content Include="iForms\GLD\Account_Categories\Settings.xml" />
+    <Content Include="iForms\GLD\Account_Classes\Design\global.html" />
+    <Content Include="iForms\GLD\Account_Classes\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\GLD\Account_Classes\Design\page-body-en-us.html" />
+    <Content Include="iForms\GLD\Account_Classes\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\GLD\Account_Classes\Design\page-body.html" />
+    <Content Include="iForms\GLD\Account_Classes\Design\page-footer.html" />
+    <Content Include="iForms\GLD\Account_Classes\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\GLD\Account_Classes\Design\page-header-en-us.html" />
+    <Content Include="iForms\GLD\Account_Classes\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\GLD\Account_Classes\Design\page-header.html" />
+    <Content Include="iForms\GLD\Account_Classes\Settings.xml" />
+    <Content Include="iForms\GLD\Analytical\Design\global.html" />
+    <Content Include="iForms\GLD\Analytical\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\GLD\Analytical\Design\page-body-en-us.html" />
+    <Content Include="iForms\GLD\Analytical\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\GLD\Analytical\Design\page-body.html" />
+    <Content Include="iForms\GLD\Analytical\Design\page-footer.html" />
+    <Content Include="iForms\GLD\Analytical\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\GLD\Analytical\Design\page-header-en-us.html" />
+    <Content Include="iForms\GLD\Analytical\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\GLD\Analytical\Design\page-header.html" />
+    <Content Include="iForms\GLD\Analytical\Settings.xml" />
+    <Content Include="iForms\GLD\Charts\Design\global.html" />
+    <Content Include="iForms\GLD\Charts\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\GLD\Charts\Design\page-body-en-us.html" />
+    <Content Include="iForms\GLD\Charts\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\GLD\Charts\Design\page-body.html" />
+    <Content Include="iForms\GLD\Charts\Design\page-footer.html" />
+    <Content Include="iForms\GLD\Charts\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\GLD\Charts\Design\page-header-en-us.html" />
+    <Content Include="iForms\GLD\Charts\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\GLD\Charts\Design\page-header.html" />
+    <Content Include="iForms\GLD\Charts\Settings.xml" />
+    <Content Include="iForms\GLD\Entry_Categories\Design\global.html" />
+    <Content Include="iForms\GLD\Entry_Categories\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\GLD\Entry_Categories\Design\page-body-en-us.html" />
+    <Content Include="iForms\GLD\Entry_Categories\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\GLD\Entry_Categories\Design\page-body.html" />
+    <Content Include="iForms\GLD\Entry_Categories\Design\page-footer.html" />
+    <Content Include="iForms\GLD\Entry_Categories\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\GLD\Entry_Categories\Design\page-header-en-us.html" />
+    <Content Include="iForms\GLD\Entry_Categories\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\GLD\Entry_Categories\Design\page-header.html" />
+    <Content Include="iForms\GLD\Entry_Categories\Settings.xml" />
+    <Content Include="iForms\GLD\Entry_Classes\Design\global.html" />
+    <Content Include="iForms\GLD\Entry_Classes\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\GLD\Entry_Classes\Design\page-body-en-us.html" />
+    <Content Include="iForms\GLD\Entry_Classes\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\GLD\Entry_Classes\Design\page-body.html" />
+    <Content Include="iForms\GLD\Entry_Classes\Design\page-footer.html" />
+    <Content Include="iForms\GLD\Entry_Classes\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\GLD\Entry_Classes\Design\page-header-en-us.html" />
+    <Content Include="iForms\GLD\Entry_Classes\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\GLD\Entry_Classes\Design\page-header.html" />
+    <Content Include="iForms\GLD\Entry_Classes\Settings.xml" />
+    <Content Include="iForms\GLD\Scripts\Account_Categories.js" />
+    <Content Include="iForms\GLD\Scripts\Account_CategoriesSelectCommands.js" />
+    <Content Include="iForms\GLD\Scripts\Account_Classes.js" />
+    <Content Include="iForms\GLD\Scripts\Account_ClassesSelectCommands.js" />
+    <Content Include="iForms\GLD\Scripts\Analytics-Units.js" />
+    <Content Include="iForms\GLD\Scripts\Analytics.js" />
+    <Content Include="iForms\GLD\Scripts\Charts.js" />
+    <Content Include="iForms\GLD\Scripts\Entry_Categories.js" />
+    <Content Include="iForms\GLD\Scripts\Entry_CategoriesSelectCommands .js" />
+    <Content Include="iForms\GLD\Scripts\Entry_Classes.js" />
+    <Content Include="iForms\GLD\Scripts\Entry_ClassesSelectCommands.js" />
+    <Content Include="iForms\GLD\Settings.xml" />
     <Content Include="iForms\WRM\MOH-Report\Design\global.html" />
     <Content Include="iForms\WRM\MOH-Report\Design\page-body-ar-eg.html" />
     <Content Include="iForms\WRM\MOH-Report\Design\page-body-en-us.html" />
@@ -7521,6 +7604,7 @@
     <Content Include="iSettings\ModuleDesign\Administration.xml" />
     <Content Include="iSettings\ModuleDesign\Basics.xml" />
     <Content Include="iSettings\ModuleDesign\ETA.xml" />
+    <Content Include="iSettings\ModuleDesign\GLD.xml" />
     <Content Include="iSettings\ModuleDesign\HrO.xml" />
     <Content Include="iSettings\ModuleDesign\iStore.xml" />
     <Content Include="iSettings\ModuleDesign\GLD-FT.xml" />
@@ -9055,6 +9139,7 @@
     </None>
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="bin\" />
     <Folder Include="iForms\Archive\Files\" />
     <Folder Include="iForms\GLD-FT\Banking_statment\Files\" />
   </ItemGroup>

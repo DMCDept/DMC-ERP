@@ -75,7 +75,7 @@ namespace DMC_System.iServices.Core.Gld
 
             #region Paramater
             System.Guid? ChartQID = null;
-            if(Data[0].Length != 0)
+            if (Data[0].Length != 0)
                 ChartQID = new Guid(Data[0]);
 
             System.Guid? iQID = null;
@@ -85,7 +85,7 @@ namespace DMC_System.iServices.Core.Gld
             System.Guid? iAccountQID = null;
             if (Data[4].Length != 0)
                 iAccountQID = new Guid(Data[4]);
-            
+
             System.Data.DataRow iAcc;
 
             if (HttpContext.Current.Session["iAcc"] == null)
@@ -101,17 +101,17 @@ namespace DMC_System.iServices.Core.Gld
             #endregion
 
             iCore.GLD.iGld_Entry_Classes Entry_Classes = new iCore.GLD.iGld_Entry_Classes(Hallmark);
-            
+
             string iMessageText = "";
             System.Data.DataTable dataTable = null;
 
             try
             {
                 dataTable = Entry_Classes.GetOrigin(
-                    ChartQID, 
-                    iQID, 
+                    ChartQID,
+                    iQID,
                     iAccountQID);
-                    iMessageText = "Number of effected rows is " + dataTable.Rows.Count.ToString();
+                iMessageText = "Number of effected rows is " + dataTable.Rows.Count.ToString();
             }
             catch (Exception e)
             {
@@ -157,10 +157,9 @@ namespace DMC_System.iServices.Core.Gld
                 case "ChartQID": resultEntryClasses = true; break;
                 case "iQID": resultEntryClasses = true; break;
                 case "iUID": resultEntryClasses = true; break;
-                case "ClassName_EN": resultEntryClasses = true; break;
-                case "ParentClassID": resultEntryClasses = true; break;
-                case "ClassDescription_AR": resultEntryClasses = true; break;
-                case "ClassDescription_EN": resultEntryClasses = true; break;
+                case "Name": resultEntryClasses = true; break;
+                case "ParentClassQID": resultEntryClasses = true; break;
+                case "Description": resultEntryClasses = true; break;
                 case "iLevel": resultEntryClasses = true; break;
                 case "iSub": resultEntryClasses = true; break;
                 case "iPath": resultEntryClasses = true; break;
@@ -174,9 +173,8 @@ namespace DMC_System.iServices.Core.Gld
                 case "iModifySystem": resultEntryClasses = true; break;
                 case "iModifyDevice": resultEntryClasses = true; break;
                 case "iLangiUID": resultEntryClasses = true; break;
-                case "iLangClassName_EN": resultEntryClasses = true; break;
-                case "iLangClassDescription_AR": resultEntryClasses = true; break;
-                case "iLangClassDescription_EN": resultEntryClasses = true; break;
+                case "iLangClassName": resultEntryClasses = true; break;
+                case "iLangClassDescription": resultEntryClasses = true; break;
                 case "iLangiPath": resultEntryClasses = true; break;
                 case "ChartQID_Name": resultEntryClasses = true; break;
                 case "iLangChartQID_Name": resultEntryClasses = true; break;
@@ -446,15 +444,45 @@ namespace DMC_System.iServices.Core.Gld
 
                 rows.Add(row);
             }
+            #region TotalRecordsNo
+            int TotalRecordsNo = Entry_Classes.iGld_Entry_Classes_Fn_Count(null, null);
+            int? RecordsNo = iAffectedRowsNo;
+            var iAccountName = iAcc["Name"];
+            #endregion
 
+            #region RecordsNo
+            int? ResultOfRecords = 0;
+            Entry_Classes.iGld_Entry_Classes_Sp_Qry_Count
+            (ref iAffectedRowsNo,
+            iSession,
+            iLang,
+            ref iProcess,
+            ChartQID,
+            iQID,
+            iAccountQID,
+            iUser,
+            ref iMessage,
+            ref iMessageText,
+            Where,
+            Keyword,
+            ref ResultOfRecords);
+            #endregion
 
-
-            result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\",\n";
-            result += "\"iData\":";
+            result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\"";
+            result += ",\"TotalRecordsNo\":";
+            result += TotalRecordsNo.ToString();
+            result += ",\"RecordsNo\":";
+            result += RecordsNo.ToString();
+            result += ",\"ResultOfRecords\":";
+            result += ResultOfRecords.ToString();
+            result += ",\n\"iAccountName\":\"";
+            result += iAccountName.ToString() + "\"";
+            result += ",\n\"iData\":";
             result += Js.Serialize(rows);
             result += "\n}";
 
             return result;
+
         }
 
         [WebMethod(EnableSession = true)]
@@ -630,63 +658,52 @@ namespace DMC_System.iServices.Core.Gld
                 ChartQID = new Guid(Data[0]);
 
             System.Guid? iQID = null;
-            if (Data[3].Length != 0)
-                iQID = new Guid(Data[3]);
+            if (Data[1].Length != 0)
+                iQID = new Guid(Data[1]);
 
             System.String iUID = null;
-            if (Data[3].Length != 0)
-                iUID = Data[3];
+            if (Data[2].Length != 0)
+                iUID = Data[2];
 
-            System.String ClassName_EN = null;
+            System.String ClassName = null;
             if (Data[3].Length != 0)
-                ClassName_EN = Data[3];
+                ClassName = Data[3];
 
-            System.Int32? ParentClassID = null;
-            if (Data[3].Length != 0)
-                ParentClassID =Convert.ToInt32(Data[3]);
+            System.String ClassDescription = null;
+            if (Data[4].Length != 0)
+                ClassDescription = Data[4];
 
-            System.String ClassDescription_AR = null;
-            if (Data[3].Length != 0)
-                ClassDescription_AR = Data[3];
-
-            System.String ClassDescription_EN = null;
-            if (Data[3].Length != 0)
-                ClassDescription_EN = Data[3];
-
-            System.Int32? iSub = null;
-            if (Data[3].Length != 0)
-                iSub = Convert.ToInt32(Data[3]);
+            System.Guid? ParentClassQID = null;
+            if (Data[5].Length != 0)
+                ParentClassQID = new Guid(Data[5]);
 
             System.Int32? iLevel = null;
-            if (Data[3].Length != 0)
-                iLevel = Convert.ToInt32(Data[3]);
+            if (Data[6].Length != 0)
+                iLevel = Convert.ToInt32(Data[6]);
+
+            System.Int32? iSub = null;
+            if (Data[7].Length != 0)
+                iSub = Convert.ToInt32(Data[7]);
 
             System.String iPath = null;
-            if (Data[3].Length != 0)
-                iPath = Data[3];
+            if (Data[8].Length != 0)
+                iPath = Data[8];
+
 
             System.Guid? iAccountQID = null;
 
-            System.String iEntry = null;
-            if (Data[3].Length != 0)
-                iEntry = Data[3];
+            System.String iEntry = HttpContext.Current.User.Identity.Name;
 
-            System.DateTime? iEntryTime = null;
-            if (Data[3].Length != 0)
-                iEntryTime = Convert.ToDateTime(Data[3]);
+            System.DateTime? iEntryTime = DateTime.Now;
 
-            System.String iEntrySystem = null;
-            if (Data[3].Length != 0)
-                iEntrySystem = Data[3];
+            System.String iEntrySystem = "DMS-iHrt-week-plans";
 
-            System.String iEntryDevice = null;
-            if (Data[3].Length != 0)
-                iEntryDevice = Data[3];
+            System.String iEntryDevice = HttpContext.Current.Request.ServerVariables["REMOTE_HOST"];
 
             System.String iUser = UserName;
+
             System.Int32? iMessage = null;
             System.String iMessageText = null;
-
             System.Data.DataRow iAcc;
 
             if (HttpContext.Current.Session["iAcc"] == null)
@@ -706,27 +723,26 @@ namespace DMC_System.iServices.Core.Gld
             try
             {
                 Entry_Classes.iGld_Entry_Classes_Sp_Ins(
-             iSession,
-             iLang,
-             ref iProcess,
-             ChartQID,
-             ref iQID,
-             iUID,
-             ClassName_EN,
-             ParentClassID,
-             ClassDescription_AR,
-             ClassDescription_EN,
-             iLevel,
-             iSub,
-             iPath,
-             iAccountQID,
-             iEntry,
-             iEntryTime,
-             iEntrySystem,
-             iEntryDevice,
-             iUser,
-            ref iMessage,
-            ref iMessageText);
+                    iSession,
+                    iLang,
+                    ref iProcess,
+                    ChartQID,
+                    ref iQID,
+                    iUID,
+                    ClassName,
+                    ParentClassQID,
+                    ClassDescription,
+                    iLevel,
+                    iSub,
+                    iPath,
+                   iAccountQID,
+                   iEntry,
+                   iEntryTime,
+                   iEntrySystem,
+                   iEntryDevice,
+                   iUser,
+                   ref iMessage,
+                   ref iMessageText);
                 iMessageText = "Number of effected rows is " + Entry_Classes.Rows.Count.ToString();
             }
             catch (Exception e)
@@ -738,7 +754,7 @@ namespace DMC_System.iServices.Core.Gld
 
             result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\",\n";
             result += "\"iData\":";
-           // result += Get_iGld_Entry_Auditing_Qry(ChartQID);
+            result += Get_iGld_Entry_Classes_Qry(ChartQID, iQID);
             result += "\n}";
 
             return result;
@@ -788,82 +804,64 @@ namespace DMC_System.iServices.Core.Gld
 
             #region Paramater
             System.Guid? iSession = null;
+
             System.String iLang = this.LanguageCode;
+
             System.Int32? iProcess = null;
+
+
 
             System.Guid? ChartQID = null;
             if (Data[0].Length != 0)
                 ChartQID = new Guid(Data[0]);
 
-            System.Guid? ChartQIDOld = null;
-            if (Data[0].Length != 0)
-                ChartQIDOld = new Guid(Data[0]);
-
             System.Guid? iQID = null;
-            if (Data[3].Length != 0)
-                iQID = new Guid(Data[3]);
-
-            System.Guid? iQIDOld = null;
-            if (Data[3].Length != 0)
-                iQIDOld = new Guid(Data[3]);
+            if (Data[1].Length != 0)
+                iQID = new Guid(Data[1]);
 
             System.String iUID = null;
+            if (Data[2].Length != 0)
+                iUID = Data[2];
+
+            System.String ClassName = null;
             if (Data[3].Length != 0)
-                iUID = Data[3];
+                ClassName = Data[3];
 
-            System.String ClassName_EN = null;
-            if (Data[3].Length != 0)
-                ClassName_EN = Data[3];
+            System.String ClassDescription = null;
+            if (Data[4].Length != 0)
+                ClassDescription = Data[4];
 
-           
-
-            System.Int32? ParentClassID = null;
-            if (Data[3].Length != 0)
-                ParentClassID = Convert.ToInt32(Data[3]);
-
-            System.String ClassDescription_AR = null;
-            if (Data[3].Length != 0)
-                ClassDescription_AR = Data[3];
-
-            System.String ClassDescription_EN = null;
-            if (Data[3].Length != 0)
-                ClassDescription_EN = Data[3];
-
+            System.Guid? ClassQID = null;
+            if (Data[5].Length != 0)
+                ClassQID = new Guid(Data[5]);
 
             System.Int32? iLevel = null;
-            if (Data[3].Length != 0)
-                iLevel = Convert.ToInt32(Data[3]);
+            if (Data[6].Length != 0)
+                iLevel = Convert.ToInt32(Data[6]);
 
             System.Int32? iSub = null;
-            if (Data[3].Length != 0)
-                iSub = Convert.ToInt32(Data[3]);
+            if (Data[7].Length != 0)
+                iSub = Convert.ToInt32(Data[7]);
 
             System.String iPath = null;
-            if (Data[3].Length != 0)
-                iPath = Data[3];
+            if (Data[8].Length != 0)
+                iPath = Data[8];
+
 
             System.Guid? iAccountQID = null;
 
-            System.String iModify = null;
-            if (Data[3].Length != 0)
-                iModify = Data[3];
+            System.String iEntry = HttpContext.Current.User.Identity.Name;
 
-            System.DateTime? iModifyTime = null;
-            if (Data[3].Length != 0)
-                iModifyTime = Convert.ToDateTime(Data[3]);
+            System.DateTime? iEntryTime = DateTime.Now;
 
-            System.String iModifySystem = null;
-            if (Data[3].Length != 0)
-                iModifySystem = Data[3];
+            System.String iEntrySystem = "DMS-iHrt-week-plans";
 
-            System.String iModifyDevice = null;
-            if (Data[3].Length != 0)
-                iModifyDevice = Data[3];
+            System.String iEntryDevice = HttpContext.Current.Request.ServerVariables["REMOTE_HOST"];
 
             System.String iUser = UserName;
+
             System.Int32? iMessage = null;
             System.String iMessageText = null;
-
             System.Data.DataRow iAcc;
 
 
@@ -888,25 +886,24 @@ namespace DMC_System.iServices.Core.Gld
              iLang,
              ref iProcess,
              ChartQID,
-             ChartQIDOld,
+             ChartQID,
              iQID,
-             iQIDOld,
+             iQID,
              iUID,
-             ClassName_EN,
-             ParentClassID,
-             ClassDescription_AR,
-             ClassDescription_EN,
+             ClassName,
+             ClassQID,
+             ClassDescription,
              iLevel,
              iSub,
              iPath,
              iAccountQID,
-             iModify,
-             iModifyTime,
-             iModifySystem,
-             iModifyDevice,
+             iEntry,
+             iEntryTime,
+             iEntrySystem,
+             iEntryDevice,
              iUser,
-            ref iMessage,
-            ref iMessageText);
+             ref iMessage,
+             ref iMessageText);
                 iMessageText = "Number of effected rows is " + Entry_Classes.Rows.Count.ToString();
             }
             catch (Exception e)
@@ -919,7 +916,6 @@ namespace DMC_System.iServices.Core.Gld
             JavaScriptSerializer Js = new JavaScriptSerializer();
             List<Dictionary<string, string>> rows = new List<Dictionary<string, string>>();
             Dictionary<string, string> row;
-
 
             foreach (System.Data.DataRow dr in Entry_Classes.Rows)
             {
@@ -989,29 +985,30 @@ namespace DMC_System.iServices.Core.Gld
 
             #region Paramater
 
+
             System.Guid? iSession = null;
             System.String iLang = this.LanguageCode;
             System.Int32? iProcess = null;
 
             System.Guid? ChartQID = null;
-            if (Data[3].Length != 0)
-                ChartQID = new Guid(Data[3]);
+            if (Data[0].Length != 0)
+                ChartQID = new Guid(Data[0]);
 
             System.Guid? iQID = null;
-            if (Data[3].Length != 0)
-                iQID = new Guid(Data[3]);
+            if (Data[1].Length != 0)
+                iQID = new Guid(Data[1]);
 
             System.String iUser = null;
             System.Int32? iMessage = null;
             System.String iMessageText = null;
 
             System.Boolean? iDeleteRelatedData = null;
-            if (Data[4].Length != 0)
-                iDeleteRelatedData = Convert.ToBoolean(Data[4]);
+            if (Data[2].Length != 0)
+                iDeleteRelatedData = Convert.ToBoolean(Data[2]);
 
             System.Int32? iReference = null;
-            if (Data[5].Length != 0)
-                iReference = Convert.ToInt32(Data[5]);
+            if (Data[3].Length != 0)
+                iReference = Convert.ToInt32(Data[3]);
 
             System.Data.DataRow iAcc;
 
@@ -1079,7 +1076,7 @@ namespace DMC_System.iServices.Core.Gld
         }
 
 
-        string Get_iGld_Entry_Classes_Qry(System.Guid? ChartQID, System.Guid? AccountQID, System.Guid? TargetAccountQID)
+        string Get_iGld_Entry_Classes_Qry(System.Guid? ChartQID, System.Guid? iQID)
         {
             string result = "";
 
@@ -1092,7 +1089,7 @@ namespace DMC_System.iServices.Core.Gld
             System.String iLang = this.LanguageCode;
             System.Int32? iProcess = null;
             //System.Guid? ChartQID = null;
-            System.Guid? iQID = null;
+            //System.Guid? iQID = null;
             System.Guid? iAccountQID = null;
             System.String iUser = HttpContext.Current.User.Identity.Name;
             System.Int32? iMessage = null;

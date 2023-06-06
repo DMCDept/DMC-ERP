@@ -116,11 +116,11 @@ namespace DMC_System.iServices.Core.Gld
             try
             {
                 dataTable = Entry_Analytical.GetOrigin(
-                    ChartQID, 
-                    EntryQID, 
-                    AnalyticalQID, 
+                    ChartQID,
+                    EntryQID,
+                    AnalyticalQID,
                     AUnitQID);
-                    iMessageText = "Number of effected rows is " + dataTable.Rows.Count.ToString();
+                iMessageText = "Number of effected rows is " + dataTable.Rows.Count.ToString();
             }
             catch (Exception e)
             {
@@ -274,11 +274,11 @@ namespace DMC_System.iServices.Core.Gld
 
             try
             {
-                 Entry_Analytical.GetView(
-                    ChartQID,
-                    EntryQID,
-                    AnalyticalQID,
-                    AUnitQID);
+                Entry_Analytical.GetView(
+                   ChartQID,
+                   EntryQID,
+                   AnalyticalQID,
+                   AUnitQID);
                 iMessageText = "Number of effected rows is " + Entry_Analytical.Rows.Count.ToString();
             }
             catch (Exception e)
@@ -384,7 +384,7 @@ namespace DMC_System.iServices.Core.Gld
             System.String iUser = UserName;
             System.Int32? iMessage = null;
             System.String iMessageText = null;
-           
+
 
             System.String Top = null;
             if (Data[4] != null && Data[4].Length != 0)
@@ -678,7 +678,7 @@ namespace DMC_System.iServices.Core.Gld
             System.Guid? AccountantQID = null;
             if (Data[4].Length != 0)
                 AccountantQID = new Guid(Data[4]);
-          
+
 
             System.Guid? iAccountQID = null;
 
@@ -836,7 +836,7 @@ namespace DMC_System.iServices.Core.Gld
             System.Guid? AccountantQID = null;
             if (Data[3].Length != 0)
                 AccountantQID = new Guid(Data[3]);
-            
+
 
             System.Guid? iAccountQID = null;
 
@@ -987,16 +987,16 @@ namespace DMC_System.iServices.Core.Gld
             System.Int32? iProcess = null;
 
             System.Guid? ChartQID = null;
-            if (Data[3].Length != 0)
-                ChartQID = new Guid(Data[3]);
+            if (Data[0].Length != 0)
+                ChartQID = new Guid(Data[0]);
 
             System.Guid? EntryQID = null;
-            if (Data[3].Length != 0)
-                EntryQID = new Guid(Data[3]);
+            if (Data[1].Length != 0)
+                EntryQID = new Guid(Data[1]);
 
             System.Guid? AnalyticalQID = null;
-            if (Data[3].Length != 0)
-                AnalyticalQID = new Guid(Data[3]);
+            if (Data[2].Length != 0)
+                AnalyticalQID = new Guid(Data[2]);
 
             System.Guid? AUnitQ = null;
             if (Data[3].Length != 0)
@@ -1140,7 +1140,7 @@ namespace DMC_System.iServices.Core.Gld
             foreach (System.Data.DataRow dr in Entry_Analytical.Rows)
             {
                 row = new Dictionary<string, string>();
-                
+
                 foreach (System.Data.DataColumn dc in Entry_Analytical.Columns)
                 {
                     row.Add(dc.ColumnName, dr[dc.ColumnName].ToString());

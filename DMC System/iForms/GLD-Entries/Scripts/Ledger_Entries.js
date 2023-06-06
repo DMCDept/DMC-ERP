@@ -3,6 +3,7 @@
         InitEntries();
     }
 );
+
 function InitEntries() {
 
     var url = "/iServices/Utilities/Encryption.asmx/GetCredential";
@@ -130,6 +131,7 @@ function Entries_Qry() {
             }
         });
 }
+
 function ShowEntries(result) {
     var rows = jQuery.parseJSON(result);
 
@@ -142,7 +144,14 @@ function ShowEntries(result) {
         return;
     }
     
-
+    var headtext = "Account: <strong>" + jQuery('#selectAccountLedger').find(':selected').text() +
+        '</strong> <br/>' +
+        "Currency: " + jQuery('#selectCurancyLedger').find(':selected').text() +
+        '<br/>' +
+        "From Date: " + jQuery('#inputDatefromLedger').val() + '<br/>' +
+        "To Date: " + jQuery('#inputDateToLedger').val() + '<br/>' +
+        "Printed By: " + jQuery('#lbliContactName').text(); + '<br/>';
+    
     var row = rows.iData;
     $('#file_export').dataTable({
         destroy: true,
@@ -157,16 +166,14 @@ function ShowEntries(result) {
                 render: function (data, type, row) {
                     let EntryQID = row.EntryQID;
                     let ChartQID = row.ChartQID;
-                    return `<a class="text-info"  data-toggle="modal" data-target=".bs-showDetail-modal-lg" name="${ChartQID},${EntryQID}" onclick="Entries_Detail_Qry(this.name);">${data}</a>` ;
+                    return `<a class="text-info"  data-toggle="modal" data-target=".bs-showDetail-modal-lg" name="${ChartQID},${EntryQID}" onclick="Entries_Detail_Qry(this.name);">${data}</a>`;
                 }
             },
             { 'data': 'Date' },
             { 'data': 'DebitValue' },
             { 'data': 'CreditValue' },
-            { 'data': 'Balance' },
-            { 'data': 'LocalBalance'},
-            { 'data': 'BalanceImpact' },
-            { 'data': 'LocalBalanceImpact' }, 
+            { 'data': 'DebitBalance' },
+            { 'data': 'CreditBalance' },
             { 'data': 'Description' },
             //EntryQID_SystemDescription
 
@@ -174,30 +181,64 @@ function ShowEntries(result) {
         drawCallback: function () {
             var api = this.api();
             $(api.column(2).footer()).attr('name', "Total").html(
-                api.column(2).data().sum().toLocaleString()
+                api.column(2).data().sum().toFixed(2)
             );
             $(api.column(3).footer()).attr('name', "Total").html(
-                api.column(3).data().sum().toLocaleString()
+                api.column(3).data().sum().toFixed(2)
             );
             $(api.column(4).footer()).html(
-                api.column(4).data().sum().toLocaleString()
+                GetDebitValue(api.column(2).data().sum(), api.column(3).data().sum())
             );
             $(api.column(5).footer()).html(
-                api.column(5).data().sum().toLocaleString()
+                GetCreditValue(api.column(2).data().sum(), api.column(3).data().sum())
             );
         },
         dom: 'Bfrtip',
         buttons: [
-            //'copy', 'csv', 'excel', {
-            //    'extend': 'pdfHtml5'
-            //}, 'print', 'pageLength'
+            {
+                extend: 'print',
+                messageTop: function () {
+                    return headtext;
 
-            { extend: 'copy', footer: true },
-            { extend: 'excel', footer: true },
-            { extend: 'csv', footer: true },
-            { extend: 'pdf', footer: true,},
-            { extend: 'print', footer: true },
-            { extend: 'pageLength', footer: true }
+                }
+            },
+            {
+                extend: 'pdfHtml5',
+                title: function () {
+                    return "Ledger Reports\n";
+                },
+                orientation: 'landscape',
+                pageSize: 'A4',
+                charset: "utf-8",
+                messageTop: GetHeadText()
+              
+            },
+            {
+                extend: 'excel',
+                messageTop: function () {
+                    return GetHeadText()
+
+                }
+            },
+            {
+                extend: 'copy',
+                messageTop: function () {
+                    return GetHeadText()
+
+                }
+            },
+            {
+                extend: 'csv',
+                messageTop: function () {
+                    return headtext;
+
+                }
+            },
+            {
+                extend: 'pageLength'
+            }
+
+
         ],
         select: {
             style: 'single'
@@ -205,6 +246,41 @@ function ShowEntries(result) {
     });
 
 }
+
+
+function GetHeadText() {
+    var headtext = "Account:" + jQuery('#selectAccountLedger').find(':selected').text() +
+        
+        "'\n'Currency: " + jQuery('#selectCurancyLedger').find(':selected').text() +
+        
+        "'\n'From Date: " + jQuery('#inputDatefromLedger').val() + 
+        "'\n'To Date: " + jQuery('#inputDateToLedger').val() +
+        "'\n'Printed By: " + jQuery('#lbliContactName').text() + "\n"; 
+    return headtext;
+}
+
+function GetDebitValue(DebitValue, CreditValue)
+{
+    let result;
+
+    result = DebitValue - CreditValue;
+    if (result > 0)
+        return result.toFixed(2);
+    else
+        return 0.0;
+}
+
+function GetCreditValue(DebitValue, CreditValue) {
+    let result;
+
+    result = DebitValue - CreditValue;
+    if (result < 0)
+        return result.toFixed(2) * -1;
+    else
+        return 0.0;
+}
+
+
 
 /////////////selects///////////////
 function Account_Qry() {
@@ -272,6 +348,8 @@ function Account_Qry() {
         });
 
 }
+
+
 function ShowAccount(result) {
 
     var rows = jQuery.parseJSON(result);
@@ -346,6 +424,7 @@ function Currencies_Qry() {
         });
 
 }
+
 function ShowCurrencies(result) {
 
     var rows = jQuery.parseJSON(result);
@@ -370,6 +449,7 @@ function ShowCurrencies(result) {
 
     }
 }
+
 function Accountnts_Check_Qry() {
     jQuery('#divMessage').remove();
     jQuery('#divShowProgress').remove();
@@ -418,6 +498,7 @@ function Accountnts_Check_Qry() {
         });
 
 }
+
 function GetAccountants(result) {
     var rows = JSON.parse(result);
 
@@ -456,6 +537,7 @@ function ChangeChartOnChange(ChartQID) {
     Account_Qry();
     //Entries_Detail_Qry();
 }
+
 function initChartCommands() {
     jQuery('#divMessage').remove();
     jQuery('#divShowProgress').remove();
@@ -499,6 +581,7 @@ function initChartCommands() {
             }
         });
 }
+
 function initCharts(result) {
     var rows = JSON.parse(result);
     var msg = rows.iMessage;
@@ -576,6 +659,8 @@ function initCurrentChart() {
             }
         });
 }
+
+
 function getChart(result) {
     var rows = JSON.parse(result);
     var msg = rows.iMessage;
@@ -648,6 +733,7 @@ function Accountnts_Qry() {
         });
 
 }
+
 function ShowAccountants(result) {
 
     var rows = jQuery.parseJSON(result);
@@ -734,6 +820,7 @@ function Entries_Detail_Qry(argu) {
             }
         });
 }
+
 function ShowEntriesDetail(result) {
     var rows = jQuery.parseJSON(result);
 

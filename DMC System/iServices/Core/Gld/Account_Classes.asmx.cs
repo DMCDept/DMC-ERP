@@ -74,7 +74,7 @@ namespace DMC_System.iServices.Core.Gld
             languages.ReadCookies(out this.LanguageCode, out this.LanguageDirection);
             #region Paramater
             System.Guid? ChartQID = null;
-            if(Data[0].Length != 0)
+            if (Data[0].Length != 0)
                 ChartQID = new Guid(Data[0]);
 
             System.Guid? iQID = null;
@@ -84,7 +84,7 @@ namespace DMC_System.iServices.Core.Gld
             System.Guid? iAccountQID = null;
             if (Data[2].Length != 0)
                 iAccountQID = new Guid(Data[2]);
-            
+
             System.Data.DataRow iAcc;
 
             if (HttpContext.Current.Session["iAcc"] == null)
@@ -100,17 +100,17 @@ namespace DMC_System.iServices.Core.Gld
             #endregion
 
             iCore.GLD.iGld_Account_Classes account_Classes = new iCore.GLD.iGld_Account_Classes(Hallmark);
-            
+
             string iMessageText = "";
             System.Data.DataTable dataTable = null;
 
             try
             {
                 dataTable = account_Classes.GetOrigin(
-                    ChartQID, 
-                    iQID, 
+                    ChartQID,
+                    iQID,
                     iAccountQID);
-                    iMessageText = "Number of effected rows is " + dataTable.Rows.Count.ToString();
+                iMessageText = "Number of effected rows is " + dataTable.Rows.Count.ToString();
             }
             catch (Exception e)
             {
@@ -347,8 +347,8 @@ namespace DMC_System.iServices.Core.Gld
 
 
             System.Guid? iQID = null;
-            if (Data[3].Length != 0)
-                iQID = new Guid(Data[3]);
+            if (Data[1].Length != 0)
+                iQID = new Guid(Data[1]);
 
             System.Guid? iAccountQID = null;
             System.String iUser = UserName;
@@ -436,8 +436,40 @@ namespace DMC_System.iServices.Core.Gld
 
 
 
-            result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\",\n";
-            result += "\"iData\":";
+            #region TotalRecordsNo
+            int TotalRecordsNo = account_Classes.iGld_Account_Classes_Fn_Count(null, null);
+            int? RecordsNo = iAffectedRowsNo;
+            var iAccountName = iAcc["Name"];
+            #endregion
+
+            #region RecordsNo
+            int? ResultOfRecords = 0;
+            account_Classes.iGld_Account_Classes_Sp_Qry_Count
+            (ref iAffectedRowsNo,
+            iSession,
+            iLang,
+            ref iProcess,
+            ChartQID,
+            iQID,
+            iAccountQID,
+            iUser,
+            ref iMessage,
+            ref iMessageText,
+            Where,
+            Keyword,
+            ref ResultOfRecords);
+            #endregion
+
+            result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\"";
+            result += ",\"TotalRecordsNo\":";
+            result += TotalRecordsNo.ToString();
+            result += ",\"RecordsNo\":";
+            result += RecordsNo.ToString();
+            result += ",\"ResultOfRecords\":";
+            result += ResultOfRecords.ToString();
+            result += ",\n\"iAccountName\":\"";
+            result += iAccountName.ToString() + "\"";
+            result += ",\n\"iData\":";
             result += Js.Serialize(rows);
             result += "\n}";
 
@@ -609,66 +641,55 @@ namespace DMC_System.iServices.Core.Gld
             System.Int32? iProcess = null;
 
 
+
             System.Guid? ChartQID = null;
-            if (Data[3].Length != 0)
-                ChartQID = new Guid(Data[3]);
+            if (Data[0].Length != 0)
+                ChartQID = new Guid(Data[0]);
 
             System.Guid? iQID = null;
-            if (Data[7].Length != 0)
-                iQID = new Guid(Data[7]);
+            if (Data[1].Length != 0)
+                iQID = new Guid(Data[1]);
 
             System.String iUID = null;
-            if (Data[7].Length != 0)
-                iUID = Data[7];
+            if (Data[2].Length != 0)
+                iUID = Data[2];
 
             System.String Name = null;
-            if (Data[7].Length != 0)
-                Name = Data[7];
+            if (Data[3].Length != 0)
+                Name = Data[3];
 
             System.String Description = null;
-            if (Data[7].Length != 0)
-                Description = Data[7];
+            if (Data[4].Length != 0)
+                Description = Data[4];
 
             System.Guid? ClassQID = null;
-            if (Data[7].Length != 0)
-                ClassQID = new Guid(Data[7]);
+            if (Data[5].Length != 0)
+                ClassQID = new Guid(Data[5]);
 
             System.Int32? iLevel = null;
-            if (Data[9].Length != 0)
-                iLevel = Convert.ToInt32(Data[9]);
+            if (Data[6].Length != 0)
+                iLevel = Convert.ToInt32(Data[6]);
 
             System.Int32? iSub = null;
-            if (Data[9].Length != 0)
-                iSub = Convert.ToInt32(Data[9]);
+            if (Data[7].Length != 0)
+                iSub = Convert.ToInt32(Data[7]);
 
             System.String iPath = null;
-            if (Data[7].Length != 0)
-                iPath = Data[7];
+            if (Data[8].Length != 0)
+                iPath = Data[8];
 
 
             System.Guid? iAccountQID = null;
 
-            System.String iEntry = null;
-            if (Data[10].Length != 0)
-                iEntry = Data[10];
+            System.String iEntry = HttpContext.Current.User.Identity.Name;
 
-            System.DateTime? iEntryTime = null;
-            if (Data[11].Length != 0)
-                iEntryTime = Convert.ToDateTime(Data[12]);
+            System.DateTime? iEntryTime = DateTime.Now;
 
-            System.String iEntrySystem = null;
-            if (Data[13].Length != 0)
-                iEntrySystem = Data[13];
+            System.String iEntrySystem = "DMS-iHrt-week-plans";
 
+            System.String iEntryDevice = HttpContext.Current.Request.ServerVariables["REMOTE_HOST"];
 
-            System.String iEntryDevice = null;
-            if (Data[14].Length != 0)
-                iEntryDevice = Data[14];
-
-
-            System.String iUser = null;
-            if (Data[15].Length != 0)
-                iUser = Data[15];
+            System.String iUser = UserName;
 
             System.Int32? iMessage = null;
             System.String iMessageText = null;
@@ -780,78 +801,56 @@ namespace DMC_System.iServices.Core.Gld
 
 
             System.Guid? ChartQID = null;
-            if (Data[3].Length != 0)
-                ChartQID = new Guid(Data[3]);
-
-
-            System.Guid? ChartQIDOld = null;
-            if (Data[3].Length != 0)
-                ChartQIDOld = new Guid(Data[3]);
+            if (Data[0].Length != 0)
+                ChartQID = new Guid(Data[0]);
 
             System.Guid? iQID = null;
-            if (Data[3].Length != 0)
-                iQID = new Guid(Data[3]);
-
-            System.Guid? iQIDOld = null;
-            if (Data[3].Length != 0)
-                iQIDOld = new Guid(Data[3]);
+            if (Data[1].Length != 0)
+                iQID = new Guid(Data[1]);
 
             System.String iUID = null;
-            if (Data[3].Length != 0)
-                iUID = Data[3];
+            if (Data[2].Length != 0)
+                iUID = Data[2];
 
             System.String Name = null;
             if (Data[3].Length != 0)
                 Name = Data[3];
 
             System.String Description = null;
-            if (Data[3].Length != 0)
-                Description = Data[3];
+            if (Data[4].Length != 0)
+                Description = Data[4];
 
             System.Guid? ClassQID = null;
-            if (Data[3].Length != 0)
-                ClassQID = new Guid(Data[3]);
+            if (Data[5].Length != 0)
+                ClassQID = new Guid(Data[5]);
 
             System.Int32? iLevel = null;
-            if (Data[9].Length != 0)
-                iLevel = Convert.ToInt32(Data[9]);
+            if (Data[6].Length != 0)
+                iLevel = Convert.ToInt32(Data[6]);
 
             System.Int32? iSub = null;
-            if (Data[9].Length != 0)
-                iSub = Convert.ToInt32(Data[9]);
+            if (Data[7].Length != 0)
+                iSub = Convert.ToInt32(Data[7]);
 
             System.String iPath = null;
-            if (Data[3].Length != 0)
-                iPath = Data[3];
+            if (Data[8].Length != 0)
+                iPath = Data[8];
+
 
             System.Guid? iAccountQID = null;
 
-            System.String iModify = null;
-            if (Data[9].Length != 0)
-                iModify = Data[9];
+            System.String iEntry = HttpContext.Current.User.Identity.Name;
 
-            System.DateTime? iModifyTime = null;
-            if (Data[9].Length != 0)
-                iModifyTime = Convert.ToDateTime(Data[9]);
+            System.DateTime? iEntryTime = DateTime.Now;
 
+            System.String iEntrySystem = "DMS-iHrt-week-plans";
 
-            System.String iModifySystem = null;
-            if (Data[9].Length != 0)
-                iModifySystem = Data[9];
+            System.String iEntryDevice = HttpContext.Current.Request.ServerVariables["REMOTE_HOST"];
 
-            System.String iModifyDevice = null;
-            if (Data[9].Length != 0)
-                iModifyDevice = Data[9];
-
-            System.String iUser = null;
-            if (Data[9].Length != 0)
-                iUser = Data[9];
+            System.String iUser = UserName;
 
             System.Int32? iMessage = null;
-
-
             System.String iMessageText = null;
-
             System.Data.DataRow iAcc;
 
 
@@ -876,9 +875,9 @@ namespace DMC_System.iServices.Core.Gld
                    iLang,
                    ref iProcess,
                    ChartQID,
-                   ChartQIDOld,
+                   ChartQID,
                    iQID,
-                   iQIDOld,
+                   iQID,
                    iUID,
                    Name,
                    Description,
@@ -887,10 +886,10 @@ namespace DMC_System.iServices.Core.Gld
                    iSub,
                    iPath,
                    iAccountQID,
-                   iModify,
-                   iModifyTime,
-                   iModifySystem,
-                   iModifyDevice,
+                   iEntry,
+                   iEntryTime,
+                   iEntrySystem,
+                   iEntryDevice,
                    iUser,
                    ref iMessage,
                    ref iMessageText);
@@ -981,24 +980,24 @@ namespace DMC_System.iServices.Core.Gld
             System.Int32? iProcess = null;
 
             System.Guid? ChartQID = null;
-            if (Data[3].Length != 0)
-                ChartQID = new Guid(Data[3]);
+            if (Data[0].Length != 0)
+                ChartQID = new Guid(Data[0]);
 
             System.Guid? iQID = null;
-            if (Data[3].Length != 0)
-                iQID = new Guid(Data[3]);
+            if (Data[1].Length != 0)
+                iQID = new Guid(Data[1]);
 
             System.String iUser = null;
             System.Int32? iMessage = null;
             System.String iMessageText = null;
 
             System.Boolean? iDeleteRelatedData = null;
-            if (Data[4].Length != 0)
-                iDeleteRelatedData = Convert.ToBoolean(Data[4]);
+            if (Data[2].Length != 0)
+                iDeleteRelatedData = Convert.ToBoolean(Data[2]);
 
             System.Int32? iReference = null;
-            if (Data[5].Length != 0)
-                iReference = Convert.ToInt32(Data[5]);
+            if (Data[3].Length != 0)
+                iReference = Convert.ToInt32(Data[3]);
 
             System.Data.DataRow iAcc;
 

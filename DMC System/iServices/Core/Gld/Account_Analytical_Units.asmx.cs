@@ -179,6 +179,9 @@ namespace DMC_System.iServices.Core.Gld
                 case "iModifyTime": result = true; break;
                 case "iModifySystem": result = true; break;
                 case "iModifyDevice": result = true; break;
+                case "AnalyticalQID_Name": result = true; break;
+                case "AUnitQID_Name": result = true; break;
+
                 default: result = false; break;
             }
             return result;
@@ -383,22 +386,22 @@ namespace DMC_System.iServices.Core.Gld
             System.String iMessageText = null;
 
             System.String Top = null;
-            if (Data[2].Length != 0)
-                Top = Data[2];
+            if (Data[4].Length != 0)
+                Top = Data[4];
 
             System.String Where = null;
-            if (Data[3].Length != 0)
-                Where = Data[3];
+            if (Data[5].Length != 0)
+                Where = Data[5];
 
 
             System.String Keyword = null;
-            if (Data[4].Length != 0)
-                Keyword = Data[4];
+            if (Data[6].Length != 0)
+                Keyword = Data[6];
 
 
             System.String Order = null;
-            if (Data[5].Length != 0)
-                Order = Data[5];
+            if (Data[7].Length != 0)
+                Order = Data[7];
 
             System.Data.DataRow iAcc;
             if (HttpContext.Current.Session["iAcc"] == null)
@@ -652,56 +655,56 @@ namespace DMC_System.iServices.Core.Gld
 
 
             System.Guid? ChartQID = null;
-            if (Data[3].Length != 0)
-                ChartQID = new Guid(Data[3]);
+            if (Data[0].Length != 0)
+                ChartQID = new Guid(Data[0]);
 
             System.Guid? AccountQID = null;
-            if (Data[7].Length != 0)
-                AccountQID = new Guid(Data[7]);
+            if (Data[1].Length != 0)
+                AccountQID = new Guid(Data[1]);
 
             System.Guid? AnalyticalQID = null;
-            if (Data[7].Length != 0)
-                AnalyticalQID = new Guid(Data[7]);
+            if (Data[2].Length != 0)
+                AnalyticalQID = new Guid(Data[2]);
 
             System.Guid? AUnitQID = null;
-            if (Data[7].Length != 0)
-                AUnitQID = new Guid(Data[7]);
+            if (Data[3].Length != 0)
+                AUnitQID = new Guid(Data[3]);
 
             System.Byte? ValPct = null;
-            if (Data[9].Length != 0)
-                ValPct = Convert.ToByte(Data[9]);
+            if (Data[4].Length != 0)
+                ValPct = Convert.ToByte(Data[4]);
 
             System.Decimal? Value = null;
             if (Data[5].Length != 0)
                 Value = Convert.ToDecimal(Data[5]);
 
             System.String Note = null;
-            if (Data[10].Length != 0)
-                Note = Data[10];
+            if (Data[6].Length != 0)
+                Note = Data[6];
 
             System.Guid? iAccountQID = null;
 
             System.String iEntry = null;
-            if (Data[10].Length != 0)
-                iEntry = Data[10];
+            if (Data[7].Length != 0)
+                iEntry = Data[7];
 
             System.DateTime? iEntryTime = null;
-            if (Data[11].Length != 0)
-                iEntryTime = Convert.ToDateTime(Data[12]);
+            if (Data[8].Length != 0)
+                iEntryTime = Convert.ToDateTime(Data[8]);
 
             System.String iEntrySystem = null;
-            if (Data[13].Length != 0)
-                iEntrySystem = Data[13];
-           
+            if (Data[9].Length != 0)
+                iEntrySystem = Data[9];
+
 
             System.String iEntryDevice = null;
-            if (Data[14].Length != 0)
-                iEntryDevice = Data[14];
+            if (Data[10].Length != 0)
+                iEntryDevice = Data[10];
 
 
             System.String iUser = null;
-            if (Data[15].Length != 0)
-                iUser = Data[15];
+            if (Data[11].Length != 0)
+                iUser = Data[11];
 
             System.Int32? iMessage = null;
             System.String iMessageText = null;
@@ -844,7 +847,7 @@ namespace DMC_System.iServices.Core.Gld
             if (Data[5].Length != 0)
                 AUnitQIDOld = new Guid(Data[3]);
 
-           
+
 
             System.Byte? ValPct = null;
             if (Data[9].Length != 0)
@@ -882,10 +885,10 @@ namespace DMC_System.iServices.Core.Gld
                 iUser = Data[9];
 
             System.Int32? iMessage = null;
-            
+
 
             System.String iMessageText = null;
-            
+
             System.Data.DataRow iAcc;
 
 
@@ -1010,7 +1013,7 @@ namespace DMC_System.iServices.Core.Gld
             languages.ReadCookies(out this.LanguageCode, out this.LanguageDirection);
 
             #region Paramater
-            
+
 
             System.Guid? ChartQID = null;
             if (Data[0].Length != 0)
@@ -1094,7 +1097,7 @@ namespace DMC_System.iServices.Core.Gld
             string result = "";
 
             languages.ReadCookies(out this.LanguageCode, out this.LanguageDirection);
-        
+
 
             #region Paramater
             System.Int32 iAffectedRowsNo = 0;

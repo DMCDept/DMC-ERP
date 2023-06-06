@@ -255,6 +255,8 @@ namespace DMC_System.iServices.Core.Gld
                 case "iLangAnalyticalQID_Name": result = true; break;
                 case "AUnitQID_Name": result = true; break;
                 case "iLangAUnitQID_Name": result = true; break;
+                case "AccountantQID_Name": result = true; break;
+
                 default: result = false; break;
             }
             return result;
@@ -553,6 +555,9 @@ namespace DMC_System.iServices.Core.Gld
             iAccountQID = (Guid)iAcc["iQID"];
             #endregion
 
+            if (Keyword != null && !Keyword.Contains("%"))
+                Keyword += "%";
+
             iCore.GLD.iGld_Accounts accounts = new iCore.GLD.iGld_Accounts(Hallmark);
 
             try
@@ -611,15 +616,14 @@ namespace DMC_System.iServices.Core.Gld
                 rows.Add(row);
             }
 
-            #region NoOfRecordGrid
-            int NoOfRecord = accounts.iGld_Accounts_Fn_Count(ChartQID, iQID);
-            int? NoOfRecordGrid = rows.Count();
-            //NoOfRecordGrid = rows.Count();
+            #region TotalRecordsNo
+            int TotalRecordsNo = accounts.iGld_Accounts_Fn_Count(null, null);
+            int? RecordsNo = iAffectedRowsNo;
             var iAccountName = iAcc["Name"];
             #endregion
 
-            #region ResultNoOfRecord
-            int? ResultNoOfRecord = 0;
+            #region RecordsNo
+            int? ResultOfRecords = 0;
             accounts.iGld_Accounts_Sp_Qry_Count
             (ref iAffectedRowsNo,
             iSession,
@@ -642,17 +646,17 @@ namespace DMC_System.iServices.Core.Gld
             ref iMessageText,
             Where,
             Keyword,
-            ref ResultNoOfRecord);
+            ref ResultOfRecords);
             #endregion
 
 
             result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\"";
-            result += ",\n\"NoOfRecord\":\"";
-            result += NoOfRecord.ToString() + "\"";
-            result += ",\n\"ResultNoOfRecord\":\"";
-            result += ResultNoOfRecord.ToString() + "\"";
-            result += ",\n\"NoOfRecordGrid\":\"";
-            result += NoOfRecordGrid.ToString() + "\"";
+            result += ",\"TotalRecordsNo\":";
+            result += TotalRecordsNo.ToString();
+            result += ",\"RecordsNo\":";
+            result += RecordsNo.ToString();
+            result += ",\"ResultOfRecords\":";
+            result += ResultOfRecords.ToString();
             result += ",\n\"iAccountName\":\"";
             result += iAccountName.ToString() + "\"";
             result += ",\n\"iData\":";
@@ -1028,7 +1032,7 @@ namespace DMC_System.iServices.Core.Gld
             if (Data[11].Length != 0)
                 Keyword = Data[11];
 
-                     
+
 
             System.Data.DataRow iAcc;
             if (HttpContext.Current.Session["iAcc"] == null)
@@ -1136,20 +1140,20 @@ namespace DMC_System.iServices.Core.Gld
             #endregion
 
             result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\"";
-                result += ",\n\"NoOfRecord\":\"";
-                result += NoOfRecord.ToString() + "\"";
-                result += ",\n\"ResultNoOfRecord\":\"";
-                result += ResultNoOfRecord.ToString() + "\"";
-                result += ",\n\"NoOfRecordGrid\":\"";
-                result += NoOfRecordGrid.ToString() + "\"";
-                result += ",\n\"iAccountName\":\"";
-                result += iAccountName.ToString() + "\"";
-                result += ",\n\"iData\":";
-                result += Js.Serialize(rows);
-                result += "\n}";
+            result += ",\n\"NoOfRecord\":\"";
+            result += NoOfRecord.ToString() + "\"";
+            result += ",\n\"ResultNoOfRecord\":\"";
+            result += ResultNoOfRecord.ToString() + "\"";
+            result += ",\n\"NoOfRecordGrid\":\"";
+            result += NoOfRecordGrid.ToString() + "\"";
+            result += ",\n\"iAccountName\":\"";
+            result += iAccountName.ToString() + "\"";
+            result += ",\n\"iData\":";
+            result += Js.Serialize(rows);
+            result += "\n}";
 
-                return result;
-            }
+            return result;
+        }
 
         [WebMethod(EnableSession = true)]
         [WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]
@@ -1893,7 +1897,7 @@ namespace DMC_System.iServices.Core.Gld
             iAccountQID = (Guid)iAcc["iQID"];
             #endregion
 
-            if(ParentAccountQID == null)
+            if (ParentAccountQID == null)
                 Where = "[iLevel] = '1' AND [ParentAccountQID] IS NULL";
 
             Order = "Order By [iUID] ASC";
@@ -1944,8 +1948,8 @@ namespace DMC_System.iServices.Core.Gld
                 iSub = (Int32)dr["iSub"];
 
                 result += "{";
-                result += "\"text\": \" <div class = 'row'>"; 
-                result += " <div class = 'col-md-9'>" + Name + " - (" + iUID + ")";                
+                result += "\"text\": \" <div class = 'row'>";
+                result += " <div class = 'col-md-9'>" + Name + " - (" + iUID + ")";
                 result += "</div>";
                 result += " <div class = 'col-md-3'>";
                 result += "   <button type='button' data-toggle='modal' data-target='#exampleModal' name='" + ChartQID + ";" + iQID + "' onclick='Accounts_Qry_form(this.name)' class='btn waves-effect waves-light btn-rounded btn-sm btn-info'> <i class='fas fa-search'></i> </button>";
@@ -2009,7 +2013,7 @@ namespace DMC_System.iServices.Core.Gld
 
                 #region Paramater
                 System.Int32 iAffectedRowsNo = 0;
-                
+
                 //System.Guid? ParentAccountQID = null;
                 System.Guid? AccountantQID = null;
                 System.Guid? CurrencyQID = null;
@@ -2025,7 +2029,7 @@ namespace DMC_System.iServices.Core.Gld
                 System.String Order = null;
 
                 //System.Int32? iLevel = null;
-                
+
                 iAcc = (System.Data.DataRow)HttpContext.Current.Session["iAcc"];
                 iAccountQID = (Guid)iAcc["iQID"];
                 #endregion
@@ -2087,8 +2091,8 @@ namespace DMC_System.iServices.Core.Gld
                 iQID = (Guid)dr["iQID"];
                 iSub = (Int32)dr["iSub"];
                 Guid? PAccountQID = null;
-                
-                if(dr["ParentAccountQID"] != DBNull.Value)
+
+                if (dr["ParentAccountQID"] != DBNull.Value)
                     PAccountQID = (Guid?)dr["ParentAccountQID"];
 
                 if (ParentAccountQID != PAccountQID)
@@ -2098,7 +2102,7 @@ namespace DMC_System.iServices.Core.Gld
                 if (!IsFirst)
                     result += ",";
 
-                
+
 
                 result += "{";
                 result += "\"text\": \" <div class = 'row'>";
