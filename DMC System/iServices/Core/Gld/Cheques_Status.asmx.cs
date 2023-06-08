@@ -533,9 +533,9 @@ namespace DMC_System.iServices.Core.Gld
                     if (dc.ColumnName.Contains("Date"))
                     {
                         iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
-                        datastring = formatDataType.GetDateTimeValue(data);
+                        datastring = formatDataType.GetDateValue(data);
                     }
-                    if (dc.ColumnName == "Value" || dc.ColumnName == "LocalValue")
+                    else if (dc.ColumnName == "Value" || dc.ColumnName == "LocalValue")
                     {
                         iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
                         datastring = formatDataType.GetDecimalValue(data, Dec);
@@ -1250,13 +1250,12 @@ namespace DMC_System.iServices.Core.Gld
                     string datastring = "";
                     if (dc.ColumnName == "Decimal")
                         Dec = System.Convert.ToByte(data);
-
-                    if (dc.ColumnName.Contains("Date"))
+                    else if (dc.ColumnName.Contains("Date"))
                     {
                         iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
-                        datastring = formatDataType.GetDateTimeValue(data);
+                        datastring = formatDataType.GetDateValue(data);
                     }
-                    if (dc.ColumnName == "Value" || dc.ColumnName == "LocalValue")
+                    else if (dc.ColumnName == "Value" || dc.ColumnName == "LocalValue")
                     {
                         iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
                         datastring = formatDataType.GetDecimalValue(data, Dec);
@@ -2222,7 +2221,7 @@ namespace DMC_System.iServices.Core.Gld
                     if (dc.ColumnName.Contains("Date"))
                     {
                         iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
-                        datastring = formatDataType.GetDateTimeValue(data);
+                        datastring = formatDataType.GetDateValue(data);
                     }
                     if (dc.ColumnName == "Value" || dc.ColumnName == "LocalValue")
                     {

@@ -239,6 +239,9 @@ namespace DMC_System.iServices.Core.Gld
                 case "Description": result = true; break;
                 case "SystemDescription": result = true; break;
                 case "SourceDetailID": result = true; break;
+                case "ReferenceID": result = true; break;
+
+                   
                 //case "iAccountQID": result = true; break;
                 //case "iEntry": result = true; break;
                 //case "iEntryTime": result = true; break;
@@ -2384,7 +2387,7 @@ namespace DMC_System.iServices.Core.Gld
                     else if (dc.ColumnName == "Date")
                     {
                         iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
-                        datastring = formatDataType.GetDateTimeValue(data);
+                        datastring = formatDataType.GetDateValue(data);
                     }
                     else
                         datastring = data.ToString();

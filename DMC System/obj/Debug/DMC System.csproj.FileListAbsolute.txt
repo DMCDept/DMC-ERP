@@ -124,3 +124,79 @@ C:\Dev\DMC System\DMC System\bin\iCore.HR.HrO.dll
 C:\Dev\DMC System\DMC System\bin\iCore.HR.HrO.pdb
 C:\Dev\DMC System\DMC System\bin\iCore.Store.dll
 C:\Dev\DMC System\DMC System\bin\iCore.Store.pdb
+G:\Development\DMC\Dmc%20System\DMC System\bin\DMC System.dll.config
+G:\Development\DMC\Dmc%20System\DMC System\bin\DMC System.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\DMC System.pdb
+G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\csc.exe
+G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\csc.exe.config
+G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\csc.rsp
+G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\csi.exe
+G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\csi.exe.config
+G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\csi.rsp
+G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.CodeAnalysis.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.CSharp.Core.targets
+G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.Managed.Core.targets
+G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.VisualBasic.Core.targets
+G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\System.Buffers.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\System.Collections.Immutable.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\System.Memory.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\System.Numerics.Vectors.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\System.Reflection.Metadata.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\System.Runtime.CompilerServices.Unsafe.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\System.Text.Encoding.CodePages.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\System.Threading.Tasks.Extensions.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\vbc.exe
+G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\vbc.exe.config
+G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\vbc.rsp
+G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\VBCSCompiler.exe
+G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\VBCSCompiler.exe.config
+G:\Development\DMC\Dmc%20System\DMC System\bin\iCore.Account.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\iCore.Apps.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\iCore.Arc.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\iCore.Bas.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\iCore.Cnt.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\iCore.Crd.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\iCore.DB.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\iCore.Encryption.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\iCore.ETA.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\iCore.Gld.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\iCore.Gld.LG.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\iCore.HR.Att.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\iCore.HR.HrO.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\iCore.HR.Sal.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\iCore.HrE.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\iCore.HrP.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\iCore.HrS.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\iCore.HrT.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\iCore.iHrP.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\iCore.Sal.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\iCore.Set.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\iCore.Settings.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\iCore.Store.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\iCore.Sys.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\iCore.Tax.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\iCore.Trg.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\iCore.Web.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\iCore.Wrm.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\Pkcs11Interop.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\System.Text.Encodings.Web.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\System.Text.Json.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\System.Threading.Tasks.Extensions.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\Newtonsoft.Json.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\System.ValueTuple.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\System.Numerics.Vectors.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\Microsoft.Bcl.AsyncInterfaces.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\System.Buffers.dll
+G:\Development\DMC\Dmc%20System\DMC System\obj\Debug\DMC System.csproj.AssemblyReference.cache
+G:\Development\DMC\Dmc%20System\DMC System\obj\Debug\DMC System.csproj.CoreCompileInputs.cache
+G:\Development\DMC\Dmc%20System\DMC System\obj\Debug\DMC System.csproj.CopyComplete
+G:\Development\DMC\Dmc%20System\DMC System\obj\Debug\DMC System.dll
+G:\Development\DMC\Dmc%20System\DMC System\obj\Debug\DMC System.pdb

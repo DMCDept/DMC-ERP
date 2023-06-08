@@ -18,7 +18,20 @@
         </div>
     </div>
 </div>
-
+<div class="modal fade" id="ChartsModal" role="dialog" aria-labelledby="AuthorizationModalLabel1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="scrollable modal-content ps-container ps-theme-default ps-active-y" style="height: 500px;overflow-y: scroll;">
+            <div class="modal-header bg-info text-white">
+                <h4 class="modal-title" id="myModalLabel">Select Chart!</h4>
+            </div>
+            <div class="modal-body">
+                <div id="chartOptions" class="row justify-content-center">
+                </div>
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+</div>
 <!-- ============================================================== -->
 <!-- Container fluid  -->
 <!-- ============================================================== -->
@@ -26,412 +39,89 @@
     <!-- ============================================================== -->
     <!-- Social Cards  -->
     <!-- ============================================================== -->
-
-    <div class="row">
-        <div class="col-md-6">
-            <div class="card">
-                <div class="card-body">
+    <div id="divEntries" class="card">
+        <div class="card-header">
+            <div class="row align-items-end">
+                <div class="col-md-4">
                     <div class="button-group">
-                        <a href="#" id="atotalnumberTableAccounts" class="btn waves-effect waves-light btn-primary" style="width:32%;">###</a>
-                        <a href="#" id="atotalnumbersearchAccounts" class="btn waves-effect waves-light btn-secondary" style="width:32%;">###</a>
-                        <span id="spantotalnumberGridAccounts" class="btn waves-effect waves-light btn-success" style="width:32%;">###</span>
+                        <a href="#" id="btnTotalRecordsNo" class="btn waves-effect waves-light btn-primary" style="width:32%;">
+                            <div class="spinner-border text-white spinner-border-sm" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                        </a>
+                        <span id="btnRecordsNo" class="btn waves-effect waves-light btn-success" style="width:32%;">
+                            <div class="spinner-border text-white spinner-border-sm" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                        </span>
+
+                        <a href="#" id="btnResultOfRecords" class="btn waves-effect waves-light btn-secondary" style="width:32%;">
+                            <div class="spinner-border text-white spinner-border-sm" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                        </a>
                     </div>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="card text">
-                <div class="card-body">
+                <div class="col-md-4">
+                    <div class="input-group">
+                        <input id="inputKeyword" class="typeahead form-control" type="text" placeholder="keywords">
+                        <button id="inputKeywordsearch" type="button" class="btn waves-effect waves-light btn-primary" onclick="Accounts_Qry('')" style="width:15%;"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+                <div class="col-md-4">
                     <div class="input-group">
                         <input id="inputTop" style="width:50%; text-align:center;" type="number" class="form-control" value="100">
                         <button type="button" onclick="ClearAllfeilds()" class="btn waves-effect waves-light btn-info" data-toggle="modal" data-target="#exampleModal" data-whatever="@fat">+</button>
-                        <button id="buttonrefresh" type="button" class="btn waves-effect waves-light btn-info" onclick="Accounts_Qry()"><i class="icon-refresh"></i></button>
-                    </div>
-                    <div class="modal bs-example-modal-lg" id="exampleModal" role="dialog" aria-labelledby="myLargeModalLabel">
-                        <div class="modal-dialog modal-xl">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <ul class="nav nav-tabs nav-tabs-classic" id="TabsAccounts" role="tablist">
-                                        <li class="nav-item"><a class="nav-link active" href="#Basics" data-toggle="tab" role="tab" aria-selected="true">Basics</a></li>
-                                        <li class="nav-item"><a class="nav-link" href="#Analyticals" data-toggle="tab" role="tab" aria-selected="false">Analyticals</a></li>
-                                        <li class="nav-item"><a class="nav-link" href="#classification" data-toggle="tab" role="tab" aria-selected="false">Classification</a></li>
-                                        <li class="nav-item"><a class="nav-link" href="#tracking" data-toggle="tab" role="tab" aria-selected="false">Tracking</a></li>
-                                    </ul>
-                                    <label id="labelTotalCredit" class="form-control" style="width:auto">####</label>
-                                    <label id="labelTotalDebit" class="form-control" style="width:auto">####</label>
-                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                                </div>
-                                <div class="modal-body">
-                                    <div class="tab-content tabcontent-border">
-                                        <div class="tab-pane in active" id="Basics" role="tabpanel">
-                                            <div class="col-lg-12">
-                                                <div class="card">
-                                                    <div class="card-body">
-                                                        <div class="row">
-                                                            <div class="col-sm-2">
-                                                                <label class="mr-sm-2" for="inputID">ID</label>
-                                                                <input id="inputID" class="form-control" />
-                                                            </div>
-                                                            <div class="col-sm-2">
-                                                                <label class="mr-sm-2" for="inputIUID">IUID</label>
-                                                                <input id="inputIUID" class="form-control" />
-                                                            </div>
-                                                            <div class="col-sm-2">
-                                                                <label class="mr-sm-2" for="inputName">Name</label>
-                                                                <input id="inputName" class="form-control" />
-                                                            </div>
-                                                            <div class="col-sm-3">
-                                                                <label class="mr-sm-2" for="selectImpact">impact</label>
-                                                                <select id="selectImpact" class="select2 form-control custom-select" style="width: 100%; line-height:50px;">
-                                                                    <option value="D">D</option>
-                                                                    <option value="C">C</option>
-                                                                </select>
-                                                            </div>
-                                                            <div class="col-sm-3">
-                                                                <h4 class="card-title"> Is Active</h4>
-                                                                <div class="form-check form-check-inline">
-                                                                    <input class="form-check-input" type="radio" name="inlineRadioOptions" id="RadioIsActive" value="true">
-                                                                    <label class="form-check-label" for="RadioIsActive">True</label>
-                                                                </div>
-                                                                <div class="form-check form-check-inline">
-                                                                    <input class="form-check-input" type="radio" name="inlineRadioOptions" id="RadioIsActive" value="false">
-                                                                    <label class="form-check-label" for="RadioIsActive">false</label>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="row">
-                                                            <div class="col-sm-4">
-                                                                <label class="mr-sm-2" for="selectAccountnt">Accountnt</label>
-                                                                <div class="input-group">
-                                                                    <select id="selectAccountnt" class="select2 form-control custom-select" style="width: 100%; line-height:50px;">
-                                                                        <!--<option>Select</option>
-                                                                    <option value="AK">Alaska</option>
-                                                                    <option value="HI">Hawaii</option>-->
-                                                                    </select>
-                                                                </div>
-                                                            </div>
-                                                            <div id="divselectparentAccount" class="col-sm-4">
-                                                                <label class="mr-sm-2" for="selectparentAccount">Parent Account</label>
-                                                                <select id="selectparentAccount" class="select2 form-control custom-select" style="width: 100%; line-height:50px;">
-                                                                    <!--<option>Select</option>
-                                                                <option value="AK">Alaska</option>
-                                                                <option value="HI">Hawaii</option>-->
-                                                                </select>
-                                                            </div>
-                                                            <div id="divselectCloseingAccount" class="col-sm-4">
-                                                                <label class="mr-sm-2" for="selectCloseingAccount">Closeing Account</label>
-                                                                <select id="selectCloseingAccount" class="select2 form-control custom-select" style="width: 100%; line-height:50px;">
-                                                                    <!--<option>Select</option>
-                                                                <option value="AK">Alaska</option>
-                                                                <option value="HI">Hawaii</option>-->
-                                                                </select>
-                                                            </div>
-                                                        </div>
-                                                        <div class="row">
-                                                            <div class="col-sm-12">
-                                                                <form class="mt-3">
-                                                                    <div class="form-group">
-                                                                        <label class="mr-sm-2" for="textareaDescription">Description</label>
-                                                                        <textarea id="textareaDescription" class="form-control" rows="3" placeholder="Text Here..."></textarea>
-                                                                    </div>
-                                                                </form>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="tab-pane" id="Analyticals" role="tabpanel">
-                                            <div class="col-md-12">
-                                                <div class="card">
-                                                    <div class="card-body">
-                                                        <div class="row">
-                                                            <div class="col-sm-6">
-                                                                <div class="card text">
-                                                                    <label class="mr-sm-2" for="selectAnalyticals">Analyticals</label>
-                                                                    <select id="selectAnalyticals" class="select2 form-control custom-select" style="width: 100%; line-height:50px;">
-                                                                    </select>
-                                                                </div>
-                                                            </div>
-                                                            <div class="col-sm-6">
-                                                                <div class="card text">
-                                                                    <label class="mr-sm-2" for="selectAnalyticalUnits">AnalyticalUnits</label>
-                                                                    <select id="selectAnalyticalUnits" class="select2 form-control custom-select" style="width: 100%; line-height:50px;">
-                                                                    </select>
-                                                                </div>
-                                                            </div>
-
-                                                        </div>
-                                                        <div class="row">
-                                                            <div class="col-lg-12">
-                                                                <div class="card">
-                                                                    <div class="card-body">
-                                                                        <div class="table-responsive">
-                                                                            <table class="table">
-                                                                                <thead class="bg-danger text-white">
-                                                                                    <tr>
-                                                                                        <th>#</th>
-                                                                                        <th>First Name</th>
-                                                                                        <th>Last Name</th>
-                                                                                        <th>Username</th>
-                                                                                    </tr>
-                                                                                </thead>
-                                                                                <tbody class="border border-danger">
-                                                                                    <tr>
-                                                                                        <td>1</td>
-                                                                                        <td>Nigam</td>
-                                                                                        <td>Eichmann</td>
-                                                                                        <td>@Sonu</td>
-                                                                                    </tr>
-                                                                                </tbody>
-                                                                            </table>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="tab-pane" id="classification" role="tabpanel">
-                                            <div class="col-md-12">
-                                                <div class="card">
-                                                    <div class="card-body">
-                                                        <div class="row">
-                                                            <div class="col-sm-3">
-                                                                <label class="mr-sm-2" for="selectBankAccount">Bank Account</label>
-                                                                <select id="selectBankAccount" class="select2 form-control custom-select" style="width: 100%; line-height:50px;">
-                                                                    <!--<option>Select</option>
-                                                                <option value="AK">Alaska</option>
-                                                                <option value="HI">Hawaii</option>-->
-                                                                </select>
-                                                            </div>
-                                                            <div class="col-sm-3">
-                                                                <label class="mr-sm-2" for="selectCurrency">Currency</label>
-                                                                <select id="selectCurrency" class="select2 form-control custom-select" style="width: 100%; line-height:50px;">
-                                                                    <!--<option>Select</option>
-                                                                <option value="AK">Alaska</option>
-                                                                <option value="HI">Hawaii</option>-->
-                                                                </select>
-                                                            </div>
-                                                            <div class="col-sm-3">
-                                                                <label class="mr-sm-2" for="selectClass">Class</label>
-                                                                <select id="selectClass" class="select2 form-control custom-select" style="width: 100%; line-height:50px;">
-                                                                    <!--<option>Select</option>
-                                                                <option value="AK">Alaska</option>
-                                                                <option value="HI">Hawaii</option>-->
-                                                                </select>
-                                                            </div>
-                                                            <div class="col-sm-3">
-                                                                <label class="mr-sm-2" for="selectCategory">Category</label>
-                                                                <select id="selectCategory" class="select2 form-control custom-select" style="width: 100%; line-height:50px;">
-                                                                    <!--<option>Select</option>
-                                                                <option value="AK">Alaska</option>
-                                                                <option value="HI">Hawaii</option>-->
-                                                                </select>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="tab-pane" id="tracking" role="tabpanel">
-                                            <div class="col-md-12">
-                                                <div class="card">
-                                                    <div class="card-body">
-                                                        <div class="row">
-                                                            <div class="col-sm-4">
-                                                                <label class="mr-sm-2" for="labelQID">QID</label>
-                                                                <label id="labelQID" class="form-control">QID</label>
-                                                            </div>
-
-                                                            <div class="col-sm-4">
-                                                                <label class="mr-sm-2" for="labelChart">Chart</label>
-                                                                <label id="labelChart" class="form-control">Chart QID</label>
-                                                            </div>
-                                                            <div class="col-sm-4">
-                                                                <label class="mr-sm-2" for="labelAccountant">Accountant</label>
-                                                                <label id="labelAccountant" class="form-control">Accountant QID</label>
-                                                            </div>
-                                                        </div>
-                                                        <div class="row">
-
-
-                                                            <div class="col-sm-4">
-                                                                <label class="mr-sm-2" for="labelCurrency">Currency</label>
-                                                                <label id="labelCurrency" class="form-control">Currency QID</label>
-                                                            </div>
-                                                            <div class="col-sm-4">
-                                                                <label class="mr-sm-2" for="labelAnalytical">Analytical</label>
-                                                                <label id="labelAnalytical" class="form-control">Analytical QID</label>
-                                                            </div>
-                                                            <div class="col-sm-4">
-                                                                <label class="mr-sm-2" for="labelAUnit">AUnit</label>
-                                                                <label id="labelAUnit" class="form-control">AUnit QID</label>
-                                                            </div>
-                                                        </div>
-                                                        <div class="row">
-                                                            <div class="col-sm-3">
-                                                                <label class="mr-sm-2" for="labelCategory">labelBank</label>
-                                                                <label id="labelBank" class="form-control">Bank Account</label>
-                                                            </div>
-                                                            <div class="col-sm-3">
-                                                                <label class="mr-sm-2" for="labelCategory">Category</label>
-                                                                <label id="labelCategory" class="form-control">Category QID</label>
-                                                            </div>
-                                                            <div class="col-sm-3">
-                                                                <label class="mr-sm-2" for="labelClass">Class</label>
-                                                                <label id="labelClass" class="form-control">Class QID</label>
-                                                            </div>
-                                                            <div class="col-sm-3">
-                                                                <label class="mr-sm-2" for="labelClosingAccount">Closing</label>
-                                                                <label id="labelClosingAccount" class="form-control">Closing QID</label>
-                                                            </div>
-
-                                                        </div>
-                                                        <div class="row">
-                                                            <div class="col-sm-3">
-                                                                <label class="mr-sm-2" for="labeliEntry">iEntry</label>
-                                                                <label id="labeliEntry" class="form-control">iEntry</label>
-                                                            </div>
-                                                            <div class="col-sm-3">
-                                                                <label class="mr-sm-2" for="labeliEntryTime">Time</label>
-                                                                <label id="labeliEntryTime" class="form-control">iEntry Time</label>
-                                                            </div>
-                                                            <div class="col-sm-3">
-                                                                <label class="mr-sm-2" for="labeliEntrySystem">System</label>
-                                                                <label id="labeliEntrySystem" class="form-control">iEntry System</label>
-                                                            </div>
-                                                            <div class="col-sm-3">
-                                                                <label class="mr-sm-2" for="labeliEntryDevice">Device</label>
-                                                                <label id="labeliEntryDevice" class="form-control">iEntry Device</label>
-                                                            </div>
-                                                        </div>
-                                                        <div class="row">
-                                                            <div class="col-sm-3">
-                                                                <label class="mr-sm-2" for="labeliModify">iModify</label>
-                                                                <label id="labeliModify" class="form-control">iModify</label>
-                                                            </div>
-                                                            <div class="col-sm-3">
-                                                                <label class="mr-sm-2" for="labeliModifyTime">Time</label>
-                                                                <label id="labeliModifyTime" class="form-control">iModify Time</label>
-                                                            </div>
-                                                            <div class="col-sm-3">
-                                                                <label class="mr-sm-2" for="labeliModifySystem">System</label>
-                                                                <label id="labeliModifySystem" class="form-control">iModify System</label>
-                                                            </div>
-                                                            <div class="col-sm-3">
-                                                                <label class="mr-sm-2" for="labeliModifyDevice">Device</label>
-                                                                <label id="labeliModifyDevice" class="form-control">iModify Device</label>
-                                                            </div>
-                                                        </div>
-
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="modal-footer">
-                                    <button type="button" class="btn-sm btn-default" data-dismiss="modal">Close</button>
-                                    <button type="button" id="buttonDeleteForm" class="btn-sm btn-danger">Delete</button>
-                                    <button type="button" onclick="ClearAllfeilds()" class="btn waves-effect waves-light btn-sm btn-secondary">New</button>
-                                    <button type="button" id="buttonSaveandNewForm" class="btn-sm btn-info">Save And New</button>
-                                    <button type="button" id="buttonSaveForm" onclick="Accounts_Save()" class="btn-sm btn-primary">Save</button>
-
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-        
-
-
-    </div>
-    <div class="row">
-
-
-        <!--<div class="col-md-4">
-        <div class="card text">
-            <div class="card-body">
-                <select id="aChartsModal" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="Accounts_QryChartQID(this.value);">
-                    <option value="">Select Chart</option>
-                    <option value="Load">Load</option>
-                </select>
-                <div id="loadChart" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
-                    <span class="sr-only">Loading...</span>
-                </div>
-            </div>
-        </div>
-    </div>-->
-        <!--Charts-->
-        <div class="modal fade" id="ChartsModal" role="dialog" aria-labelledby="AuthorizationModalLabel1">
-            <div class="modal-dialog modal-dialog-centered">
-                <div class="scrollable modal-content ps-container ps-theme-default ps-active-y" style="height: 500px;overflow-y: scroll;">
-                    <div class="modal-header bg-info text-white">
-                        <h4 class="modal-title" id="myModalLabel">Select Chart!</h4>
-                    </div>
-                    <div class="modal-body">
-                        <div id="chartOptions" class="row justify-content-center">
-                        </div>
+                        <button id="buttonrefresh" type="button" class="btn waves-effect waves-light btn-info" onclick="Accounts_Qry('')"><i class="icon-refresh"></i></button>
                     </div>
                 </div>
-                <!-- /.modal-content -->
-            </div>
-        </div>
-        <!---->
-        <div class="col-md-6">
-            <div class="card text-center">
-                <div class="card-body">
-                    <div id="the-basics">
-                        <div class="input-group">
-                            <input id="inputKeyword" class="typeahead form-control" type="text" placeholder="keywords">
-                            <button id="inputKeywordsearch" type="button" class="btn waves-effect waves-light btn-primary" onclick="Accounts_Qry()" style="width:15%;"><i class="fas fa-search"></i></button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="card text">
-                <div class="card-body">
-                    <select id="selectAccountntsoption" class="select2 form-control custom-select" style="width: 100%; height:36px;">
-                        <!-- <option>Select Accountnt</option>
-                    <option value="AK">Alaska</option>
-                    <option value="HI">Hawaii</option>-->
-                    </select>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-      
-        <div class="col-md-12">
-            <div class="card">
-
-                <div class="card-body">
-                    <div>Analyticals:</div>
-                    <div class="input-group">
-                        <select id="selectAnalyticalsFilter" class="select2 form-control custom-select" style="width: 50%; line-height:50px;">
+                <div class="col-md-4">
+                    <div class="form-group ">
+                        <label for="selectAccountantQID">Accountant</label>
+                        <select id="selectAccountantQID" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="selectAccountantCommands(this.value);">
+                            <option value="">Select Accountant</option>
+                            <option value="load">Load...</option>
+                            <optgroup id="optgroupAccountantQIDoption" label="Accountant List">
+                            </optgroup>
                         </select>
-
-                        <!-- <div>Select Analyticals Unit:</div>-->
-                        <select id="selectAnalyticalsUnitFilter" class="select2 form-control custom-select" style="width: 50%; line-height:50px;">
+                        <div id="loadAccountantQID" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                            <span class="sr-only">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group ">
+                        <label for="selectAnalyticalQID">Analytical</label>
+                        <select id="selectAnalyticalQID" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="selectAnalyticalCommands(this.value);">
+                            <option value="">Select Analytical</option>
+                            <option value="load">Load...</option>
+                            <optgroup id="optgroupAnalyticalQIDoption" label="Analytical List">
+                            </optgroup>
                         </select>
+                        <div id="loadAnalyticalQID" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                            <span class="sr-only">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group ">
+                        <label for="selectAnalyticalUnitQID">AnalyticalUnit</label>
+                        <select id="selectAnalyticalUnitQID" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="selectAnalyticalUnitCommands(this.value);">
+                            <option value="">Select AnalyticalUnit</option>
+                            <option value="load">Load...</option>
+                            <optgroup id="optgroupAnalyticalUnitQIDoption" label="AnalyticalUnit List">
+                            </optgroup>
+                        </select>
+                        <div id="loadAnalyticalUnitQID" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                            <span class="sr-only">Loading...</span>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-
-    <div class="row">
-        <div class="col-12">
-            <div class="material-card card">
-                <div class="card-body">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-12">
                     <h4 id="h4AccountName" class="card-title">Account Name</h4>
                     <div class="input-group">
                         <h6 id="h6AccountantName" class="card-subtitle">
@@ -455,7 +145,6 @@
                             <thead>
                                 <tr>
                                     <th>#</th>
-                                    <th>ID</th>
                                     <th>IUID</th>
                                     <th>Name</th>
                                     <th>Impact</th>
@@ -463,42 +152,338 @@
                                     <th>Command</th>
                                 </tr>
                             </thead>
-                            <tfoot>
-                                <tr>
-                                    <th>#</th>
-                                    <th>ID</th>
-                                    <th>IUID</th>
-                                    <th>Name</th>
-                                    <th>Impact</th>
-                                    <th>IsActive</th>
-                                    <th>Command</th>
-                                </tr>
-                            </tfoot>
                         </table>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
-<!-- ============================================================== -->
-<!-- End Container fluid  -->
-<!-- ============================================================== -->
-<!-- ============================================================== -->
-<!-- footer -->
-<!-- ============================================================== -->
-<footer class="footer text-center">
-    All Rights Reserved by DMC. Designed and Developed by
-    <a href="http://i-semicolon.com">i-semicolon.com</a>.
-</footer>
-<!-- ============================================================== -->
-<!-- End footer -->
-<!-- ============================================================== -->
+
+
+    <div class="modal bs-example-modal-lg" id="exampleModal" role="dialog" aria-labelledby="myLargeModalLabel">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <ul class="nav nav-tabs nav-tabs-classic" id="TabsAccounts" role="tablist">
+                        <li class="nav-item"><a class="nav-link active" href="#Basics" data-toggle="tab" role="tab" aria-selected="true">Basics</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#Analyticals" data-toggle="tab" role="tab" aria-selected="false">Analyticals</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#classification" data-toggle="tab" role="tab" aria-selected="false">Classification</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#tracking" data-toggle="tab" role="tab" aria-selected="false">Tracking</a></li>
+                    </ul>
+                    <label id="labelTotalCredit" class="form-control" style="width:auto">####</label>
+                    <label id="labelTotalDebit" class="form-control" style="width:auto">####</label>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                </div>
+                <div class="modal-body">
+                    <div class="tab-content tabcontent-border">
+                        <div class="tab-pane in active" id="Basics" role="tabpanel">
+                            <div class="col-lg-12">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-sm-2">
+                                                <label class="mr-sm-2" for="inputIUID">IUID</label>
+                                                <input id="inputIUID" class="form-control" />
+                                            </div>
+                            
+                                            <div class="col-sm-3">
+                                                <label class="mr-sm-2" for="selectImpact">impact</label>
+                                                <select id="selectImpact" class="select2 form-control custom-select" style="width: 100%; line-height:50px;">
+                                                    <option value="D" selected>Debit</option>
+                                                    <option value="C">Credit</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <h4 class="card-title"> Is Active</h4>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="inlineRadioOptions" id="RadioIsActiveTrue" value="true">
+                                                    <label class="form-check-label" for="RadioIsActiveTrue">True</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="inlineRadioOptions" id="RadioIsActive" value="false">
+                                                    <label class="form-check-label" for="RadioIsActive">false</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <label class="mr-sm-2" for="inputName">Name</label>
+                                                <input id="inputName" class="form-control" />
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <div class="form-group ">
+                                                    <label for="selectAccountantInsertTapQID">Accountant</label>
+                                                    <select id="selectAccountantInsertTapQID" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="selectAccountantInsertTapCommands(this.value);">
+                                                        <option value="">Select Accountant</option>
+                                                        <option value="load">Load...</option>
+                                                        <optgroup id="optgroupAccountantInsertTapQIDoption" label="Accountant List">
+                                                        </optgroup>
+                                                    </select>
+                                                    <div id="loadAccountantInsertTapQID" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                        <span class="sr-only">Loading...</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group ">
+                                                    <label for="selectParentAccountQID">ParentAccount</label>
+                                                    <select id="selectParentAccountQID" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="selectParentAccountCommands(this.value);">
+                                                        <option value="">Select ParentAccount</option>
+                                                        <option value="load">Load...</option>
+                                                        <optgroup id="optgroupParentAccountQIDoption" label="ParentAccount List">
+                                                        </optgroup>
+                                                    </select>
+                                                    <div id="loadParentAccountQID" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                        <span class="sr-only">Loading...</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group ">
+                                                    <label for="selectClosingAccountQID">ClosingAccount</label>
+                                                    <select id="selectClosingAccountQID" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="selectClosingAccountCommands(this.value);">
+                                                        <option value="">Select ClosingAccount</option>
+                                                        <option value="load">Load...</option>
+                                                        <optgroup id="optgroupClosingAccountQIDoption" label="ClosingAccount List">
+                                                        </optgroup>
+                                                    </select>
+                                                    <div id="loadClosingAccountQID" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                        <span class="sr-only">Loading...</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <label class="mr-sm-2" for="inputDescription">Description</label>
+                                                <input id="inputDescription" class="form-control" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="Analyticals" role="tabpanel">
+                            <div class="col-md-12">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <div class="form-group ">
+                                                    <label for="selectAnalyticalAnalyticalsTapQID">Analyticals</label>
+                                                    <select id="selectAnalyticalAnalyticalsTapQID" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="selectAnalyticalAnalyticalsTapCommands(this.value);">
+                                                        <option value="">Select Analyticals</option>
+                                                        <option value="load">Load...</option>
+                                                        <optgroup id="optgroupAnalyticalAnalyticalsTapQIDoption" label="Analytical List">
+                                                        </optgroup>
+                                                    </select>
+                                                    <div id="loadAnalyticalAnalyticalsTapQID" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                        <span class="sr-only">Loading...</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group ">
+                                                    <label for="selectAnalyticalUnitAnalyticalsTapQID">Analitical Unit</label>
+                                                    <select id="selectAnalyticalUnitAnalyticalsTapQID" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="selectAnalyticalUnitAnalyticalsTapCommands(this.value);">
+                                                        <option value="">Select AnaliticalUnit</option>
+                                                        <option value="load">Load...</option>
+                                                        <optgroup id="optgroupAnalyticalUnitAnalyticalsTapQIDoption" label="Accountant List">
+                                                        </optgroup>
+                                                    </select>
+                                                    <div id="loadAnalyticalUnitAnalyticalsTapQID" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                        <span class="sr-only">Loading...</span>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <button id="saveEntryAnalytical" type="button" onclick="Account_Analytical_Save()" class="btn waves-effect btn btn-sm btn-info">Save</button>
+                                            </div>
+
+                                        </div>
+                                        <div class="row  pl-2 pr-2">
+                                            <div class="col-lg-12">
+                                                <div class="table-responsive">
+                                                    <table class="table table-hover table-bordered table-striped">
+                                                        <thead>
+                                                            <tr>
+                                                                <th width="50">#</th>
+                                                                <th>Analytical Name</th>
+                                                                <th>A Unit Name</th>
+                                                                <th width="200" class="text-center">Delete</th>
+
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody id="tbodyAccountAnalytical" class="border border-danger"></tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="classification" role="tabpanel">
+                            <div class="col-md-12">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <div class="form-group ">
+                                                    <label for="selectCurrencyQID">Currency</label>
+                                                    <select id="selectCurrencyQID" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="selectCurrencyCommands(this.value);">
+                                                        <option value="">Select Currency</option>
+                                                        <option value="load">Load...</option>
+                                                        <optgroup id="optgroupCurrencyQIDoption" label="Currency List">
+                                                        </optgroup>
+                                                    </select>
+                                                    <div id="loadCurrencyQID" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                        <span class="sr-only">Loading...</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="col-md-4">
+                                                <div class="form-group ">
+                                                    <label for="selectCategoryQID">Category</label>
+                                                    <select id="selectCategoryQID" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="selectCategoryCommands(this.value);">
+                                                        <option value="">Select Category</option>
+                                                        <option value="load">Load...</option>
+                                                        <optgroup id="optgroupCategoryQIDoption" label="Category List">
+                                                        </optgroup>
+                                                    </select>
+                                                    <div id="loadCategoryQID" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                        <span class="sr-only">Loading...</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group ">
+                                                    <label for="selectClassQID">Class</label>
+                                                    <select id="selectClassQID" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="selectClassCommands(this.value);">
+                                                        <option value="">Select Class</option>
+                                                        <option value="load">Load...</option>
+                                                        <optgroup id="optgroupClassQIDoption" label="Class List">
+                                                        </optgroup>
+                                                    </select>
+                                                    <div id="loadClassQID" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                        <span class="sr-only">Loading...</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="tracking" role="tabpanel">
+                            <div class="col-md-12">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-sm-4">
+                                                <label class="mr-sm-2" for="labelQID">QID</label>
+                                                <label id="labelQID" class="form-control">QID</label>
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label class="mr-sm-2" for="labelChart">Chart</label>
+                                                <label id="labelChart" class="form-control">Chart QID</label>
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <label class="mr-sm-2" for="labelAccountant">Accountant</label>
+                                                <label id="labelAccountant" class="form-control">Accountant QID</label>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+
+
+                                            <div class="col-sm-4">
+                                                <label class="mr-sm-2" for="labelCurrency">Currency</label>
+                                                <label id="labelCurrency" class="form-control">Currency QID</label>
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <label class="mr-sm-2" for="labelAnalytical">Analytical</label>
+                                                <label id="labelAnalytical" class="form-control">Analytical QID</label>
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <label class="mr-sm-2" for="labelAUnit">AUnit</label>
+                                                <label id="labelAUnit" class="form-control">AUnit QID</label>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-3">
+                                                <label class="mr-sm-2" for="labelCategory">labelBank</label>
+                                                <label id="labelBank" class="form-control">Bank Account</label>
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <label class="mr-sm-2" for="labelCategory">Category</label>
+                                                <label id="labelCategory" class="form-control">Category QID</label>
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <label class="mr-sm-2" for="labelClass">Class</label>
+                                                <label id="labelClass" class="form-control">Class QID</label>
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <label class="mr-sm-2" for="labelClosingAccount">Closing</label>
+                                                <label id="labelClosingAccount" class="form-control">Closing QID</label>
+                                            </div>
+
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-3">
+                                                <label class="mr-sm-2" for="labeliEntry">iEntry</label>
+                                                <label id="labeliEntry" class="form-control">iEntry</label>
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <label class="mr-sm-2" for="labeliEntryTime">Time</label>
+                                                <label id="labeliEntryTime" class="form-control">iEntry Time</label>
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <label class="mr-sm-2" for="labeliEntrySystem">System</label>
+                                                <label id="labeliEntrySystem" class="form-control">iEntry System</label>
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <label class="mr-sm-2" for="labeliEntryDevice">Device</label>
+                                                <label id="labeliEntryDevice" class="form-control">iEntry Device</label>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-3">
+                                                <label class="mr-sm-2" for="labeliModify">iModify</label>
+                                                <label id="labeliModify" class="form-control">iModify</label>
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <label class="mr-sm-2" for="labeliModifyTime">Time</label>
+                                                <label id="labeliModifyTime" class="form-control">iModify Time</label>
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <label class="mr-sm-2" for="labeliModifySystem">System</label>
+                                                <label id="labeliModifySystem" class="form-control">iModify System</label>
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <label class="mr-sm-2" for="labeliModifyDevice">Device</label>
+                                                <label id="labeliModifyDevice" class="form-control">iModify Device</label>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-sm btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" id="buttonDeleteForm" class="btn-sm btn-danger">Delete</button>
+                    <button type="button" onclick="ClearAllfeilds()" class="btn waves-effect waves-light btn-sm btn-secondary">New</button>
+                    <button type="button" id="buttonSaveForm" onclick="Accounts_Save()" class="btn-sm btn-primary" data-dismiss="modal">Save</button>
+
+                </div>
+            </div>
+        </div>
     </div>
-<!-- ============================================================== -->
-<!-- End Page wrapper  -->
-<!-- ============================================================== -->
 </div>
-<!-- ============================================================== -->
-<!-- End Wrapper -->
-<!-- ============================================================== -->

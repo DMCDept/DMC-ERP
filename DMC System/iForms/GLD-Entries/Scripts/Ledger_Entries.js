@@ -73,12 +73,6 @@ function Entries_Qry() {
         argument.push('');
     else
         argument.push(CurrencyQID);
-
-    
-
-
-    
-
     argument.push('');//AnalyticalQID
     argument.push('');//AUnitQID
     argument.push('');//BankAccountQID
@@ -101,7 +95,6 @@ function Entries_Qry() {
     var datastr = JSON.stringify(data);
 
     let includeClosedTransactions = $("#checkboxClosedTransactions").is(':checked');
-
     var srv = "";
     if (!includeClosedTransactions) {
         srv = "/iServices/Core/Gld/Entry_Details.asmx/iGld_Ledger_Entries_Sp_Qry";
@@ -123,7 +116,8 @@ function Entries_Qry() {
             success: function (response) {
                 $("#EntryLoad").addClass(["d-none"]);
                 ShowEntries(response.d);
-               jQuery('#divShowProgress').remove();
+                jQuery('#divShowProgress').remove();
+               
             },
             error: function (response, status, err) {
                 AlertDissmissalText(err, "Danger", "#divEntries", "before");
@@ -174,7 +168,11 @@ function ShowEntries(result) {
             { 'data': 'CreditValue' },
             { 'data': 'DebitBalance' },
             { 'data': 'CreditBalance' },
-            { 'data': 'Description' },
+            { 'data': 'ReferenceID', 'visible': $('#checkboxShowReference').prop('checked') },
+            { 'data': 'Description', 'visible': $('#checkboxShowDescription').prop('checked') },
+            { 'data': 'SystemDescription', 'visible': $('#checkboxShowSystemDescription').prop('checked') },
+
+
             //EntryQID_SystemDescription
 
         ],
@@ -197,24 +195,16 @@ function ShowEntries(result) {
         buttons: [
             {
                 extend: 'print',
+                title: jQuery('#selectAccountLedger').find(':selected').text(),
                 messageTop: function () {
                     return headtext;
 
                 }
             },
-            {
-                extend: 'pdfHtml5',
-                title: function () {
-                    return "Ledger Reports\n";
-                },
-                orientation: 'landscape',
-                pageSize: 'A4',
-                charset: "utf-8",
-                messageTop: GetHeadText()
-              
-            },
+           
             {
                 extend: 'excel',
+                title: jQuery('#selectAccountLedger').find(':selected').text(),
                 messageTop: function () {
                     return GetHeadText()
 
@@ -222,6 +212,7 @@ function ShowEntries(result) {
             },
             {
                 extend: 'copy',
+                title: jQuery('#selectAccountLedger').find(':selected').text(),
                 messageTop: function () {
                     return GetHeadText()
 
@@ -229,6 +220,7 @@ function ShowEntries(result) {
             },
             {
                 extend: 'csv',
+                title: jQuery('#selectAccountLedger').find(':selected').text(),
                 messageTop: function () {
                     return headtext;
 
@@ -863,4 +855,34 @@ function ShowEntriesDetail(result) {
 
     jQuery('#tbodyEntries_detail').html(htmlrow);
 
+}
+
+function ShowReferenceColumn() {
+    return;
+    let check = $('#checkboxShowReference').prop('checked');
+
+    if (!check) {
+        $("#thReference").hide();
+    }
+    else { $("#thReference").toggle(); }
+}
+
+function ShowSystemDescriptionColumn() {
+    return;
+    let check = $('#checkboxShowSystemDescription').prop('checked');
+
+    if (!check) {
+        $("#thSystemDescription").hide();
+    }
+    else { $("#thSystemDescription").toggle(); }
+}
+
+function ShowDescriptionColumn() {
+    return;
+    let check = $('#checkboxShowDescription').prop('checked');
+
+    if (!check) {
+        $("#thDescription").hide();
+    }
+    else { $("#thDescription").toggle(); }
 }

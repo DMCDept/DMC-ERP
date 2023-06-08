@@ -88,10 +88,7 @@
                 <div class="col-md-4 pt-3">
                     <div class="input-group">
                         <label class="pr-3">Account: </label>
-                        <select id="FilterByAccount" class="select2 form-control custom-select" style="width: 80%; line-height:36px;" onchange="filterAccountsCommands(); initAccountQID(this.value);">
-                            <option value="">Select Account</option>
-                            <option id="optionLoadAccountFilter" value="Load">Load</option>
-                        </select>
+                        <select id="FilterByAccount" class="select2 form-control custom-select" style="width: 80%; line-height:36px;" onchange="Entries_Qry();"></select>
                         <div id="loadAccountFilter" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
                             <span class="sr-only">Loading...</span>
                         </div>
@@ -198,6 +195,7 @@
                     <!-- /.modal-content -->
                 </div>
             </div>
+            
             <div class="modal bs-message-modal-message fade" role="dialog" aria-labelledby="mySmallModalLabel" aria-hidden="true" style="display: none;">
                 <div class="modal-dialog modal-sm modal-dialog-centered">
                     <div class="modal-content">
@@ -377,6 +375,8 @@
                                                             <th width="50">#</th>
                                                             <th>Analytical Name</th>
                                                             <th>A Unit Name</th>
+                                                            <th width="200" class="text-center">Delete</th>
+
                                                         </tr>
                                                     </thead>
                                                     <tbody id="tbodyEntriesAnalytical" class="border border-danger"></tbody>
@@ -512,68 +512,72 @@
                                     </div>
                                 </div>
                                 <div class="tab-pane" id="Entries_Detail" role="tabpanel">
-                                    <div class="row p-3">
-                                        <div id="divselectAccountDebit" class="col-md-6 mb-2">
-                                            <div class="text">
-                                                <label class="mr-sm-2" for="selectAccountDebit">Debit Account</label>
-                                                <select id="selectAccountDebit" class="select2 form-control custom-select" style="width: 70%; line-height:50px;"></select>
-                                            </div>
-                                        </div>
-                                        <div id="divselectAccountCredit" class="col-md-6 mb-2">
-                                            <div class="text">
-                                                <label class="mr-sm-2" for="selectAccountCredit">Credit Account</label>
-                                                <select id="selectAccountCredit" class="select2 form-control custom-select" style="width: 70%; line-height:50px;"></select>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6 mb-2">
+                                    <div id="divDetailsForm" class="row gutter m-2 p-2">
+                                        <div class="col-12 col-md-6 mb-2 p-2 border border-dark-subtle">
                                             <div class="row">
-                                                <div class="col-md-12 mb-2">
+                                                <div class="col-12 mb-2">
+                                                    <div id="divselectAccountDebit" class="text">
+                                                        <label class="mr-sm-2" for="selectAccountDebit">Debit Account</label>
+                                                        <select id="selectAccountDebit" class="select2 form-control custom-select" style="width: 74%; line-height: 50px; "></select>
+                                                        <button type="button" class="btn waves-effect waves-light btn-sm btn-outline-primary" onclick="clearDebitAccount()">Clear</button>
+                                                    </div>
+                                                </div>
+                                                <div class="col-12 mb-2">
                                                     <div class="text">
                                                         <label class="mr-sm-2" for="selectDebitAnalyticals">Debit Analyticals</label>
-                                                        <select id="selectDebitAnalyticals" class="select2 form-control custom-select" style="width:75%; line-height:50px;"></select>
+                                                        <select id="selectDebitAnalyticals" class="select2 form-control custom-select" style="width: 79.5%; line-height: 50px;"></select>
                                                     </div>
                                                 </div>
-                                                <div class="col-md-12 mb-2">
+                                                <div class="col-12 mb-2">
                                                     <div class="text">
                                                         <label class="mr-sm-2" for="selectDebitAnalyticalUnits">Debit Units</label>
-                                                        <select id="selectDebitAnalyticalUnits" class="select2 form-control custom-select" style="width: 70%; line-height:50px;"></select>
+                                                        <select id="selectDebitAnalyticalUnits" class="select2 form-control custom-select" style="width: 85.3%; line-height: 50px;"></select>
                                                     </div>
+                                                    <span id="spanReuiredDAU" class="badge badge-pill badge-danger d-none">Debit Units Is Required</span>
+                                                </div>
+                                                <div id="divselectCurrencyDebit" class="col-12 col-md-6">
+                                                    <div class="text">
+                                                        <select id="selectCurrencyDebit" class="select2 form-control custom-select" style="width: 100%; line-height:50px;"></select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-12 col-md-6">
+                                                    <input id="inputExchangeValueDebit" style="text-align:center;" type="number" class="form-control" value="1">
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="col-md-6 mb-2">
+                                        <div class="col-12 col-md-6 mb-2 p-2 border border-dark-subtle">
                                             <div class="row">
-                                                <div class="col-md-12 mb-2">
+                                                <div class="col-12 mb-2">
+                                                    <div id="divselectAccountCredit" class="text">
+                                                        <label class="mr-sm-2" for="selectAccountCredit">Credit Account</label>
+                                                        <select id="selectAccountCredit" class="select2 form-control custom-select" style="width: 74%; line-height: 50px;"></select>
+                                                        <button type="button" class="btn waves-effect waves-light btn-sm btn-outline-primary" onclick="clearCreditAccount()">Clear</button>
+                                                    </div>
+                                                </div>
+                                                <div class="col-12 mb-2">
                                                     <div class="text">
                                                         <label class="mr-sm-2" for="selectCreditAnalyticals">Credit Analyticals</label>
-                                                        <select id="selectCreditAnalyticals" class="select2 form-control custom-select" style="width:75%; line-height:50px;"></select>
+                                                        <select id="selectCreditAnalyticals" class="select2 form-control custom-select" style="width: 79%; line-height: 50px;"></select>
                                                     </div>
                                                 </div>
-                                                <div class="col-md-12 mb-2">
+                                                <div class="col-12 mb-2">
                                                     <div class="text">
                                                         <label class="mr-sm-2" for="selectCreditAnalyticalUnits">Credit Units</label>
-                                                        <select id="selectCreditAnalyticalUnits" class="select2 form-control custom-select" style="width: 70%; line-height:50px;"></select>
+                                                        <select id="selectCreditAnalyticalUnits" class="select2 form-control custom-select" style="width: 84.5%; line-height: 50px;"></select>
                                                     </div>
+                                                    <span id="spanReuiredCAU" class="badge badge-pill badge-danger d-none">Credit Units Is Required</span>
+                                                </div>
+                                                <div id="divselectCurrencyCredit" class="col-12 col-md-6">
+                                                    <div class="card text">
+                                                        <select id="selectCurrencyCredit" class="select2 form-control custom-select" style="width: 100%; line-height:50px;"></select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-12 col-md-6">
+                                                    <input id="inputExchangeValueCredit" style="text-align:center;" type="number" class="form-control" value="1">
                                                 </div>
                                             </div>
                                         </div>
-                                        <div id="divselectCurrencyDebit" class="col-sm-3">
-                                            <div class="card text">
-                                                <select id="selectCurrencyDebit" class="select2 form-control custom-select" style="width: 100%; line-height:50px;"></select>
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-3">
-                                            <input id="inputExchangeValueDebit" style="text-align:center;" type="number" class="form-control" value="1">
-                                        </div>
-                                        <div id="divselectCurrencyCredit" class="col-sm-3">
-                                            <div class="card text">
-                                                <select id="selectCurrencyCredit" class="select2 form-control custom-select" style="width: 100%; line-height:50px;"></select>
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-3">
-                                            <input id="inputExchangeValueCredit" style="text-align:center;" type="number" class="form-control" value="1">
-                                        </div>
-                                        <div class="col-sm-3">
+                                        <div class="col-12 col-md-3">
                                             <div class="input-group mb-3">
                                                 <div class="input-group-prepend">
                                                     <span class="input-group-text">Entry Value</span>
@@ -581,22 +585,21 @@
                                                 <input id="inputEntriesDetailValue" type="number" class="form-control text-center" value="0">
                                             </div>
                                         </div>
-                                        <div class="col-sm-6">
+                                        <div class="col-12 col-md-6">
                                             <textarea id="textareaDescriptionDetail" class="form-control" rows="3" placeholder="Description..."></textarea>
                                         </div>
-                                        <div class="col-sm-3">
+                                        <div class="col-12 col-md-3">
                                             <button id="savedetail" type="button" onclick="Entries_Detail_Save()" style="position:absolute; top:30px;" class="btn btn-sm btn-info">Save</button>
                                         </div>
                                     </div>
-                                    <div class="row pl-2 pr-2">
-                                        <div class="col-lg-12">
+                                    <div class="row pt-2 px-2">
+                                        <div class="col-12">
                                             <table class="table table-hover table-bordered table-striped">
                                                 <thead>
                                                     <tr class="text-center align-middle">
                                                         <th width="50">#</th>
                                                         <th>Account</th>
-                                                        <!--<th width="110">Value</th>
-                                                        <th width="110">Local Value</th>-->
+                                                        <th>Analyticals</th>
                                                         <th width="110">D Value/L D Value</th>
                                                         <th width="110">C Value/L C Value</th>
                                                         <th width="110">Currency/Rate Value</th>
@@ -664,7 +667,7 @@
 <!-- footer -->
 <!-- ============================================================== -->
 <footer class="footer text-center">
-    All Rights Reserved by DMC. Designed and Developed by
+    All Rights Reserved by i-semicolon.com Designed and Developed by
     <a href="http://i-semicolon.com">i-semicolon.com</a>.
 </footer>
 <!-- ============================================================== -->

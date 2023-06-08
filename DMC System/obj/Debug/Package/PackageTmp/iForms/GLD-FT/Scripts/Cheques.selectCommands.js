@@ -367,9 +367,9 @@ function selectCycleCommands() {
 
     var argument = [];
     argument.push('');//iQID
-    let AccountantQID = $('#inputhiddenAccountant').val();
+    //let AccountantQID = $('#inputhiddenAccountant').val();
 
-    argument.push(AccountantQID); //AccountantQID
+    argument.push(''); //AccountantQID
     argument.push('');//Top
     argument.push('');//Where
     argument.push('');//Keyword
@@ -450,8 +450,8 @@ function initStatusCommands(CycleQID, iQID) {
     var argument = [];
     argument.push(CycleQID); //CycleQID
     argument.push(''); //StatusID
-    let AccountantQID = $('#inputhiddenAccountant').val();
-    argument.push(AccountantQID); //AccountantQID
+    //let AccountantQID = $('#inputhiddenAccountant').val();
+    argument.push(''); //AccountantQID
     argument.push('');//Top
     if (iQID !== '' && iQID !== null && iQID !== "undefined" && iQID !== undefined)
         argument.push('StatusID NOT IN (SELECT SID FROM [iGld].[Cheques_Status] WHERE ChequeQID = \'' + iQID + '\')');//Where
@@ -590,11 +590,12 @@ function initCheckStatus(result) {
     if (CycleQID != "477D0E95-0902-45CA-B221-FC4332C4E621" && StatusID != "3") {
         $("#selectGranteeBankSTATUS").prop("disabled", false);
         $("#selectGranteeBankSTATUS").html('');
+        selectGranteeBankCommands();
     }
     else {
         $("#selectGranteeBankSTATUS").prop("disabled", true);
         $("#selectGranteeBankSTATUS").html('');
-        selectGranteeBankCommands();
+        //selectGranteeBankCommands();
 
     }
        
@@ -603,12 +604,12 @@ function initCheckStatus(result) {
     if (CycleQID != "8978A155-3883-4105-AB43-99897AB76B5F" && StatusID != "1") {
         $("#selectGranteeBankSTATUS").prop("disabled", false);
         $("#selectGranteeBankSTATUS").html('');
-
+        selectGranteeBankCommands();
     }
     else {
         $("#selectGranteeBankSTATUS").prop("disabled", true);
         $("#selectGranteeBankSTATUS").html('');
-         selectGranteeBankCommands();
+         //selectGranteeBankCommands();
     }
 
     if (HasValue === '' || HasValue === true) {

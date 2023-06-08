@@ -434,7 +434,7 @@ namespace DMC_System.iServices.Core.Gld
                     if (dc.ColumnName.Contains("Date"))
                     {
                         iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
-                        datastring = formatDataType.GetDateTimeValue(data);
+                        datastring = formatDataType.GetDateValue(data);
                     }
                     if (dc.ColumnName == "Value" || dc.ColumnName == "LocalValue")
                     {
@@ -959,7 +959,7 @@ namespace DMC_System.iServices.Core.Gld
                     if (dc.ColumnName.Contains("Date"))
                     {
                         iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
-                        datastring = formatDataType.GetDateTimeValue(data);
+                        datastring = formatDataType.GetDateValue(data);
                     }
                     if (dc.ColumnName == "Value" || dc.ColumnName == "LocalValue")
                     {

@@ -538,9 +538,9 @@ namespace DMC_System.iServices.Core.Gld
                     if (dc.ColumnName.Contains("Date"))
                     {
                         iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
-                        datastring = formatDataType.GetDateTimeValue(data);
+                        datastring = formatDataType.GetDateValue(data);
                     }
-                    if (dc.ColumnName.Contains("Value"))
+                    else if (dc.ColumnName.Contains("Value"))
                     {
                         //System.Convert.ToDecimal(dc).ToString("N3");
                         //((Decimal)dc).ToString("N3");
@@ -896,7 +896,7 @@ namespace DMC_System.iServices.Core.Gld
                     if (dc.ColumnName.Contains("Date"))
                     {
                         iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
-                        datastring = formatDataType.GetDateTimeValue(data);
+                        datastring = formatDataType.GetDateValue(data);
                     }
                     if (dc.ColumnName.Contains("Value"))
                     {
@@ -1933,7 +1933,7 @@ namespace DMC_System.iServices.Core.Gld
                     if (dc.ColumnName.Contains("Date"))
                     {
                         iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
-                        datastring = formatDataType.GetDateTimeValue(data);
+                        datastring = formatDataType.GetDateValue(data);
                     }
                     if (dc.ColumnName == "Value" || dc.ColumnName == "LocalValue")
                     {
