@@ -272,9 +272,9 @@ namespace DMC_System.iServices.Core.Gld
                 //case "iLangEntryQID_SystemDescription": result = true; break;
                 case "CurrencyQID_Name": result = true; break;
                 //case "iLangCurrencyQID_Name": result = true; break;
-                //case "AnalyticalQID_Name": result = true; break;
+                case "AnalyticalQID_Name": result = true; break;
                 //case "iLangAnalyticalQID_Name": result = true; break;
-                //case "AUnitQID_Name": result = true; break;
+                case "AUnitQID_Name": result = true; break;
                 //case "iLangAUnitQID_Name": result = true; break;
                 //case "iAccountQID_Name": result = true; break;
                 //case "iLangiAccountQID_Name": result = true; break;
