@@ -1,6 +1,4 @@
-﻿
-
-jQuery(window).ready(
+﻿jQuery(window).ready(
     function () {
         InitEntries();
 
@@ -34,14 +32,14 @@ function initCurrentChart() {
     argument.push(''); //iQID
     argument.push(''); //CurrencyQID
     argument.push('Top 1');//Top
-    argument.push('IsActive = 1');//Where
+    argument.push('');//Where
     argument.push('');//Keyword
     argument.push('ORDER BY [iUID] ASC');//Order
 
 
-    let data = { Credential: arr, Data: argument };
-    let datastr = JSON.stringify(data);
-    let srv = "/iServices/Core/Gld/Charts.asmx/iGld_Charts_Sp_Qry";
+    var data = { Credential: arr, Data: argument };
+    var datastr = JSON.stringify(data);
+    var srv = "/iServices/Core/Gld/Charts.asmx/iGld_Charts_Sp_Qry";
     $.ajax(
         {
             type: "POST",
@@ -54,13 +52,15 @@ function initCurrentChart() {
             success: function (response) {
                 getChart(response.d);
                 Account_Qry();
+                //Accountants_Check_Qry();
                 $("#loadCharts").addClass(["d-none"]);
             },
             error: function (response, status, err) {
-                AlertDissmissalText(err, "Danger", "#divPreloader", "after");
+                AlertDissmissalText(err, "Danger", "#divEntries", "before");
             }
         });
 }
+
 function getChart(result) {
     var rows = JSON.parse(result);
     var msg = rows.iMessage;
@@ -68,7 +68,7 @@ function getChart(result) {
 
 
     if (cls !== "Success") {
-        AlertDissmissalText(msg, cls, "#divPreloader", "before");
+        AlertDissmissalText(msg, cls, "#divEntries", "before");
         return;
     }
 
@@ -78,9 +78,88 @@ function getChart(result) {
         let iQID = row["iQID"];
         let iUID = row["iUID"];
         let ChartName = row["Name"];
+
+        jQuery('#aChartsModal').text(ChartName);
         $('#inputhiddenChartQID').val(iQID);
+        UpdateChart(ChartName, iQID);
     }
 }
+
+function initChartCommands() {
+    jQuery('#divMessage').remove();
+    jQuery('#divShowProgress').remove();
+
+    var cred;
+
+    cred = jQuery('#inputhiddenCredential').val();
+    cred = JSON.parse(cred);
+    var arr = [];
+    arr.push(cred.h);
+    arr.push(cred.m);
+    arr.push(cred.u);
+
+    var argument = [];
+    argument.push(''); //iQID
+    argument.push(''); //CurrencyQID
+    argument.push('');//Top
+    argument.push('');//Where
+    argument.push('');//Keyword
+    argument.push('ORDER BY [iUID] ASC');//Order
+
+
+    var data = { Credential: arr, Data: argument };
+    var datastr = JSON.stringify(data);
+    var srv = "/iServices/Core/Gld/Charts.asmx/iGld_Charts_Sp_Qry";
+    $.ajax(
+        {
+            type: "POST",
+            url: srv,
+            data: datastr,
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            //async: "true",
+            //cache: "false",
+            success: function (response) {
+                initCharts(response.d);
+                $("#loadCharts").addClass(["d-none"]);
+            },
+            error: function (response, status, err) {
+                AlertDissmissalText(err, "Danger", "#divEntries", "before");
+            }
+        });
+}
+
+function initCharts(result) {
+    var rows = JSON.parse(result);
+    var msg = rows.iMessage;
+    var cls = rows.iClass;
+
+
+    if (cls !== "Success") {
+        AlertDissmissalText(msg, cls, "#divEntries", "before");
+        return;
+    }
+
+
+    let chartData = '';
+
+    if (rows.iData.length === 0) {
+        chartData += '<p> No Data To Provide</p>\n';
+    }
+
+    for (z = 0; z < rows.iData.length; ++z) {
+        let row = rows.iData[z];
+        let iQID = row["iQID"];
+        let iUID = row["iUID"];
+        let ChartName = row["Name"];
+        let chartUpd = "UpdateChart('" + ChartName + "', this.name);";
+        chartData += '<div class="col-md-6 p-2">\n';
+        chartData += '<button type="button" name="' + iQID + '" class="btn waves-effect waves-light btn-block btn-outline-dark" data-dismiss="modal" aria-hidden="true" onclick="' + chartUpd + '">' + ChartName + '</button>\n';
+        chartData += '</div>\n';
+    }
+    jQuery('#chartOptions').append(chartData);
+}
+
 
 /////////////Event///////////////
 function OnChange_Accounts() {
@@ -98,6 +177,14 @@ function OnClick_Add() {
 
     if (value <= 0) {
         alert('Cann\'t insert zero value.');
+        return;
+    }
+
+    let includeAnalytical = $("#checkboxApplyAnalyticalEntry").is(':checked');
+    let AnalyticalQID = $('#selectAnalyticals').val();
+    let AnalyticalUnlitsQID = $('#selectAnalyticalUnits').val();
+    if (includeAnalytical && !faltyValue(AnalyticalQID) && faltyValue(AnalyticalUnlitsQID)) {
+        AlertDissmissalText("Analytical Unlits Is Required ", "Warning", "#divSaveAnalytical", "after");
         return;
     }
 
@@ -153,6 +240,7 @@ function Accountnts_Check_Qry() {
             //cache: "false",
             success: function (response) {
                 GetAccountnts(response.d);
+
                 initCurrentChart();
             },
             error: function (response, status, err) {
@@ -263,6 +351,7 @@ function RegisterTransactionsCheck_Qry() {
             //cache: "false",
             success: function (response) {
                 ShowRegisterTransactionsCheck(response.d);
+                ShowRegisterTransactions(response.d);
                 Currencies_Qry();
                 Entries_Qry();
                 Fiscal_Year_Period_TrialBalance_Qry();
@@ -499,17 +588,24 @@ function Entries_Analytical_Save() {
     arr.push(Entrycred.u);
     var argument = [];
 
+    let AnalyticalQID = $('#selectAnalyticals  option:selected').val();//AnalyticalQID
+    let AUnitQID = $('#selectAnalyticalUnits  option:selected').val();//AUnitQID
+    if (!faltyValue(AnalyticalQID) && faltyValue(AUnitQID)) {
+        AlertDissmissalText("Analytical Unlits Is Required ", "Warning", "#divSaveAnalytical", "after");
+        return;
+    }
+
+
+
     argument.push(ChartQID);////ChartQID
     argument.push(iQID);////EntryQID
 
-    let AnalyticalQID = $('#selectAnalyticals  option:selected').val();//AnalyticalQID
     if (AnalyticalQID === null || AnalyticalQID === "undefined" || AnalyticalQID === 'Select')
         argument.push('');
     else
         argument.push(AnalyticalQID);// AnalyticalQID
 
 
-    let AUnitQID = $('#selectAnalyticalUnits  option:selected').val();//AUnitQID
     if (AUnitQID === null || AUnitQID === "undefined" || AUnitQID === 'Select')
         argument.push('');
     else
@@ -617,12 +713,29 @@ function ShowRegisterTransactions(result) {
     }
 
     var row = rows.iData[0];
+    var rowDetails = rows.iDataDetails[0];
 
     let ChartQID = row.ChartQID;
     let iQID = row.iQID;
     let iUID = row.iUID;
+    let iAccountQID = row.iAccountQID;
+    let Date = row.iEntryTime;
+
+
     var IsFinished = row.IsFinished;
-    jQuery('#labelIUID').html(iUID);
+
+
+    $('#fileUploadContianer').html('');
+    let path = window.location.href.split('/');
+    let _Module = path[path.lengeth - 2] + '-' + path[path.length - 1];
+    let cred = jQuery('#inputhiddenCredential').val().replaceAll('"', "|");
+
+    let uploadIfame = `<iframe src="/iComponents/File_Upload?parmams=ReferenceID:|${iUID}|,ReferenceModule:|${_Module}|,SourceQID1:|${ChartQID}|,SourceQID2:|${iQID}|,SourceQID3:null,SourceSID:null,SourceID:null,iAccountQID:|${iAccountQID}|&cred=${cred}&ReferenceDate=${Date}"
+                            width="100%" height="750px"
+                        ></iframe>`;
+    $('#fileUploadContianer').append(uploadIfame);
+
+    jQuery('#labelIUID').val(iUID);
     $('#inputhiddenTreasuryiQID').val('' + ChartQID + ';' + iQID + ';' + iUID + '');
 }
 function ShowRegisterTransactionsCheck(result) {
@@ -647,7 +760,7 @@ function ShowRegisterTransactionsCheck(result) {
         let iQID = row.iQID;
         let iUID = row.iUID;
         var IsFinished = row.IsFinished;
-        jQuery('#labelIUID').html(iUID);
+        jQuery('#labelIUID').val(iUID);
         $('#inputhiddenTreasuryiQID').val('' + ChartQID + ';' + iQID + ';' + iUID + '');
     }
 }
@@ -708,10 +821,10 @@ function ShowFiscal_Year_Period_TrialBalance(result) {
     var cls = rows.iClass;
 
     if (rows.iData.length === 0) {
-        $('#labelOpeningValue').html('0.0');
-        $('#labelDebitValue').html('0.0');
-        $('#labelCreditValue').html('0.0');
-        $('#labelClosingValue').html('0.0');
+        $('#labelOpeningValue').val('0.0');
+        $('#labelDebitValue').val('0.0');
+        $('#labelCreditValue').val('0.0');
+        $('#labelClosingValue').val('0.0');
         return;
     };
 
@@ -793,10 +906,10 @@ function ShowFiscal_Year_Period_TrialBalance(result) {
     var LocalClosingCredit = row.LocalClosingCredit;
     var LocalOpeningDebit = row.LocalOpeningDebit;
     var LocalOpeningCredit = row.LocalOpeningCredit;
-    $('#labelOpeningValue').html(OpeningValue);
-    $('#labelDebitValue').html(DebitValue);
-    $('#labelCreditValue').html(CreditValue);
-    $('#labelClosingValue').html(ClosingValue);
+    $('#labelOpeningValue').val(OpeningValue);
+    $('#labelDebitValue').val(DebitValue);
+    $('#labelCreditValue').val(CreditValue);
+    $('#labelClosingValue').val(ClosingValue);
 
 
 }
@@ -829,7 +942,8 @@ function GetAccountnts(result) {
 
     
     //Account_DetailTreasury_Qry();
-    
+    initChartCommands();
+    initCurrentChart();
 }
 
 function ShowEntries(result) {
@@ -884,7 +998,7 @@ function ShowCurrencies(result) {
         return;
     }
     $('#selectCurrency').html('');
-    $('#selectCurrency').append('<option>Select</option>');
+    $('#selectCurrency').append('<option value="">Select</option>');
     for (i = 0; i < rows.iData.length; ++i) {
 
         var row = rows.iData[i];
@@ -1092,8 +1206,17 @@ function Entries_Detail_Ins() {
     let ExchangeValue = $('#inputExchangeValue').val();
     argument.push(ExchangeValue);//ExchangeValue
 
-    argument.push('');//AnalyticalQID
-    argument.push('');//AUnitQID
+    let includeAnalytical = $("#checkboxApplyAnalyticalEntry").is(':checked');
+    let AnalyticalQID = '';
+    let AUnitQID = '';
+
+    if (includeAnalytical) {
+        AnalyticalQID = $('#selectAnalyticals  option:selected').val();
+        AUnitQID = $('#selectAnalyticalUnits  option:selected').val();
+    }
+
+    argument.push(AnalyticalQID);//AnalyticalQID
+    argument.push(AUnitQID);//AUnitQID
     argument.push('');//BankAccountQID
     argument.push('');//Balance
     let BalanceImpact = $('input[name="inlineTreasuryOptions"]:checked').val();
@@ -1536,6 +1659,10 @@ function ShowAccount(result) {
     }
     $('#selectAccountTreasury').html('');
     $('#selectAccountTreasury').append('<option value="">Select</option>');
+
+    if (rows.iData.length === 0) {
+        $('#AccountsModal').modal('show');
+    }
     for (i = 0; i < rows.iData.length; ++i) {
 
         var row = rows.iData[i];
@@ -1546,7 +1673,6 @@ function ShowAccount(result) {
 
         $('#selectAccountTreasury').append(op);
     }
-
 
 }
 
@@ -1563,7 +1689,7 @@ function ShowAccount_DetailTreasury(result) {
         return;
     }
     $('#selectAccount_DetailTreasury').html('');
-    $('#selectAccount_DetailTreasury').append('<option>Select</option>');
+    $('#selectAccount_DetailTreasury').append('<option value="">Select</option>');
     for (i = 0; i < rows.iData.length; ++i) {
 
         var row = rows.iData[i];
@@ -1597,7 +1723,8 @@ function Analyticals_Qry() {
 
     var argument = [];
 
-    argument.push('');//ChartQID
+    let ChartQID = $('#inputhiddenChartQID').val();
+    argument.push(ChartQID);//ChartQID
     argument.push('');//iQID
     argument.push('');//Top
     argument.push('IsActive = 1');//Where
@@ -1638,7 +1765,7 @@ function ShowAnalyticals(result) {
         return;
     }
     $('#selectAnalyticals').html('');
-    $('#selectAnalyticals').append('<option>Select</option>');
+    $('#selectAnalyticals').append('<option value="">Select</option>');
     for (i = 0; i < rows.iData.length; ++i) {
 
         var row = rows.iData[i];
@@ -1666,7 +1793,8 @@ function Analytical_Units_Qry(AnalyticalQID) {
 
     var argument = [];
 
-    argument.push('');//ChartQID
+    let ChartQID = $('#inputhiddenChartQID').val();
+    argument.push(ChartQID);//ChartQID
     if (AnalyticalQID === null || AnalyticalQID === "undefined" || AnalyticalQID === "Select")
         argument.push('');//AnalyticalQID
     else
@@ -1713,7 +1841,7 @@ function ShowAnalyticalUnits(result) {
         return;
     }
     $('#selectAnalyticalUnits').html('');
-    $('#selectAnalyticalUnits').append('<option>Select</option>');
+    $('#selectAnalyticalUnits').append('<option value="">Select</option>');
     for (i = 0; i < rows.iData.length; ++i) {
 
         var row = rows.iData[i];
@@ -1724,6 +1852,16 @@ function ShowAnalyticalUnits(result) {
         $('#selectAnalyticalUnits').append(optionAnalyticalUnits);
 
     }
+}
+
+//Update Chart
+function UpdateChart(ChartName, iQID) {
+    jQuery('#aChartsModal').text(ChartName);
+    $('#inputhiddenChartQID').val(iQID);
+    Account_Qry();
+    Account_DetailTreasury_Qry();
+    Analyticals_Qry();
+    ClearAllfeilds();
 }
 
 //Check Mandatory Fields
@@ -1771,6 +1909,7 @@ function ClearAllfeilds() {
     jQuery('#tbodyEntries_detail_Treasury').html('');
     jQuery('#tbodyEntriesAnalytical').html('');
     $('input[name=inlineTreasuryOptions][value=D]').attr('checked', true); 
+    $('#checkboxApplyAnalyticalEntry').attr('checked', false); 
 
     
     jQuery('#inputExchangeValue').val('1');

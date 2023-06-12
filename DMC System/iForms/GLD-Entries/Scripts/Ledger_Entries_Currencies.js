@@ -174,8 +174,14 @@ function ShowEntries(result) {
             {
                 'data': 'Balance',
                 render: function (data, type, row) {
-                    return row.Balance + " " + row.Impact;
+                    return row.Balance + " " + row.BalanceImpact;
 
+                }
+            },
+            {
+                'data': 'ExchangeValue',
+                render: function (data, type, row) {
+                    return row.ExchangeValue;
                 }
             },
             {
@@ -188,7 +194,7 @@ function ShowEntries(result) {
             {
                 'data': 'LocalBalance',
                 render: function (data, type, row) {
-                    return row.LocalBalance + " " + row.Impact;
+                    return row.LocalBalance + " " + row.LocalBalanceImpact;
                 }
             },
             { 'data': 'ReferenceID', 'visible': $('#checkboxShowReference').prop('checked') },

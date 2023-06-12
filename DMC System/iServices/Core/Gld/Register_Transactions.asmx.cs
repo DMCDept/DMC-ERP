@@ -196,7 +196,10 @@ namespace DMC_System.iServices.Core.Gld
             result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\",\n";
             result += "\"iData\":";
             result += Js.Serialize(rows);
+            result += ",\"iDataDetails\":";
+            result += Get_iGld_Register_Transactions_Qry(ChartQID, iQID);
             result += "\n}";
+
             return result;
         }
 
@@ -456,7 +459,7 @@ namespace DMC_System.iServices.Core.Gld
             if (Data[5] != null && Data[5].Length != 0)
                 IsFinished = Convert.ToBoolean(Data[5]);
 
-           
+
             System.Guid? iAccountQID = null;
 
             System.String iUser = UserName;
@@ -491,7 +494,7 @@ namespace DMC_System.iServices.Core.Gld
              iLang,
              ref iProcess,
              ChartQID,
-             iQID,iUID,
+             iQID, iUID,
              AccountantQID,
              Impact,
              IsFinished,
@@ -998,7 +1001,9 @@ namespace DMC_System.iServices.Core.Gld
             string result = "";
 
             languages.ReadCookies(out this.LanguageCode, out this.LanguageDirection);
-           
+
+            if (iQID == null || ChartQID == null)
+                return "[]";
 
             #region Paramater
             System.Int32 iAffectedRowsNo = 0;
@@ -1049,11 +1054,14 @@ namespace DMC_System.iServices.Core.Gld
 
                 foreach (System.Data.DataColumn dc in Register_Transactions.Columns)
                 {
+                    if (!Accept(dc.ColumnName))
+                        continue;
                     row.Add(dc.ColumnName, dr[dc.ColumnName].ToString());
                 }
 
                 rows.Add(row);
             }
+
             result += Js.Serialize(rows);
             return result;
         }

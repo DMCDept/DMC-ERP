@@ -1,163 +1,229 @@
-﻿<div class="page-breadcrumb">
+﻿<input type="hidden" id="inputhiddenChartQID" name="inputhiddenChartQID" value="" />
+<div class="page-breadcrumb">
     <div class="row">
-        <div class="col-lg-3 col-md-4 col-xs-12 align-self-center row">
-            <h5 class="font-medium text-uppercase mb-0 mt-2 ml-3"> Treasury</h5>
-        </div>
-        <div class="col-lg-9 col-md-8 col-xs-12 align-self-center">
-            <nav aria-label="breadcrumb" class="mt-2 float-md-right float-left">
-                <ol class="breadcrumb mb-0 justify-content-end p-0">
-                    <li class="breadcrumb-item"><a href="/GLD-Entries">GLD</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">Treasury</li>
-                </ol>
-            </nav>
+        <div class="col-12 col-md-11 align-self-center pt-2 row">
+            <div class="col-auto">
+                <a id="aChartsModal" class="btn btn-outline-info text-info" data-toggle="modal" data-target="#ChartsModal">
+                    <div id="loadCharts" class="spinner-border text-info spinner-border-sm" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div> Select Chart
+                </a>
+                <nav aria-label="breadcrumb" class="mt-2 pl-2 float-md-right float-left">
+                    <ol class="breadcrumb mb-0 justify-content-end p-0">
+                        <li class="breadcrumb-item"><a href="/GLD-Entries">GLD</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Treasury</li>
+                    </ol>
+                </nav>
+            </div>
+
+            <div class="col-12 col-md-2 input-group mb-3">
+                <div class="input-group-prepend">
+                    <span class="input-group-text">Opening Value</span>
+                </div>
+                <input id="labelOpeningValue" type="text" class="form-control text-center" disabled placeholder="" aria-label="" aria-describedby="basic-addon1">
+            </div>
+
+            <div class="col-12 col-md-2 input-group mb-3">
+                <div class="input-group-prepend">
+                    <span class="input-group-text">Debit Value</span>
+                </div>
+                <input id="labelDebitValue" type="text" class="form-control text-center" disabled placeholder="" aria-label="" aria-describedby="basic-addon1">
+            </div>
+
+            <div class="col-12 col-md-2 input-group mb-3">
+                <div class="input-group-prepend">
+                    <span class="input-group-text">Credit Value</span>
+                </div>
+                <input id="labelCreditValue" type="text" class="form-control text-center" disabled placeholder="" aria-label="" aria-describedby="basic-addon1">
+            </div>
+
+            <div class="col-12 col-md-2 input-group mb-3">
+                <div class="input-group-prepend">
+                    <span class="input-group-text">Closing Value</span>
+                </div>
+                <input id="labelClosingValue" type="text" class="form-control text-center" disabled placeholder="" aria-label="" aria-describedby="basic-addon1">
+            </div>
+
+            <div class="col-12 col-md-3 input-group mb-3">
+                <div class="input-group-prepend">
+                    <span class="input-group-text">IUID</span>
+                </div>
+                <input id="labelIUID" type="text" class="form-control text-center" disabled placeholder="" aria-label="" aria-describedby="basic-addon1">
+            </div>
+
         </div>
     </div>
 </div>
 
-
+<div class="modal fade" id="ChartsModal" role="dialog" aria-labelledby="AuthorizationModalLabel1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="scrollable modal-content ps-container ps-theme-default ps-active-y" style="height: 500px;overflow-y: scroll;">
+            <div class="modal-header bg-info text-white">
+                <h4 class="modal-title" id="myModalLabel">Select Chart!</h4>
+            </div>
+            <div class="modal-body">
+                <div id="chartOptions" class="row justify-content-center">
+                </div>
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+</div>
 <!-- ============================================================== -->
 <!-- Container fluid  -->
 <!-- ============================================================== -->
 <div class="page-content container-fluid">
-    <!-- ============================================================== -->
-    <!-- Social Cards  -->
-    <!-- ============================================================== -->
-    <div class="row">
-        <div id="divprogressselectAccountTreasury" class="col-md-4">
-            <select id="selectAccountTreasury" onchange="Account_DetailTreasury_Qry(); OnChange_Accounts();" class="select2 form-control custom-select" style="width: 100%; height:36px;">
-                <option>Select</option>
-            </select>
+    <div class="card">
+        <div class="card-body">
+            <ul id="addDefModal-tabs" class="nav nav-tabs customtab" role="tablist">
+                <li class="nav-item"> <a class="nav-link active" data-toggle="tab" href="#basictab" role="tab"><span class="hidden-xs-down">Basics</span></a> </li>
+                <li class="nav-item"><a class="nav-link" href="#attachmentstab" data-toggle="tab" role="tab" aria-selected="false">Attachments</a></li>
+            </ul>
+        </div>
+        <div class="card-body">
+            <div class="tab-content tabcontent-border">
+                <div class="tab-pane p-4 active" id="basictab" role="tabpanel">
 
-        </div>
-        <div class="col-md-5">
+                    <div class="row p-3">
+                        <div class="col-12 col-md-3">
+                            <div id="divprogressselectAccountTreasury" class="input-group mb-3">
+                                <select id="selectAccountTreasury" class="select2 form-control custom-select" style="width: 100%; line-height:50px;" onchange="Account_DetailTreasury_Qry(); OnChange_Accounts();">
+                                    <option value="">Select</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <div id="divselectAccountDebit" class="input-group mb-3">
+                                <label class="pr-3">Detail Account: </label>
+                                <select id="selectAccount_DetailTreasury" class="select2 form-control custom-select" style="width: 65%; line-height:50px;" onchange="CheckMandatoryFields(this.value , '')">
+                                    <option value="">Select</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <div class="input-group mb-3">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text">Value</span>
+                                </div>
+                                <input id="inputTreasuryValue" type="number" class="form-control text-center" value="0" onchange="CheckMandatoryFields('', this.value)">
+                            </div>
+                        </div>
 
-            <div class="input-group">
-                <label id="labelOpeningValue" class="form-control">Opening Value</label>
-                <label id="labelDebitValue" class="form-control">Debit Value</label>
-                <label id="labelCreditValue" class="form-control">Credit Value</label>
-                <label id="labelClosingValue" class="form-control">Closing Value</label>
-            </div>
+                        <div class="col-12 col-md-3">
+                            <div class="input-group mb-3">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text">Diff</span>
+                                </div>
+                                <input id="labelDiff" type="number" class="form-control text-center" value="0" disabled>
+                            </div>
+                        </div>
 
-        </div>
-        <div class="col-md-3">
-            <label id="labelIUID" class="form-control">IUID</label>
-        </div>
+                        <div class="col-12 col-md-3">
+                            <div class="input-group mb-3">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="inlineTreasuryOptions" id="RadioTreasury" value="C">
+                                    <label class="form-check-label" for="RadioTreasury">Out</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="inlineTreasuryOptions" checked="checked" id="RadioTreasury" value="D">
+                                    <label class="form-check-label" for="RadioTreasury">In</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <div class="input-group mb-3">
+                                <label class="pr-3">Currency: </label>
+                                <select id="selectCurrency" class="select2 form-control custom-select" style="width: 80%; line-height:50px;"></select>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text">Exchange Value</span>
+                                </div>
+                                <input id="inputExchangeValue" style="text-align:center;" type="number" class="form-control" value="1">
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <textarea id="textareaDescriptionEntry" class="form-control" rows="3" placeholder="Entry Description..."></textarea>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <textarea id="textareaDescriptionTreasury" class="form-control" rows="3" placeholder="Detail Description"></textarea>
+                        </div>
 
-    </div>
+                        <div class="col-md-2">
+                            <button id="saveTreasury" type="button" onclick="OnClick_Add()" class="btn btn-info" disabled>Save</button>
+                        </div>
+                    </div>
+                    <div id="divdetailTreasury" class="panel my-3 px-3">
+                        <div id="divEntries_detail_Treasury" class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th width="50">#</th>
+                                        <th width="300">iUID</th>
+                                        <th>Name</th>
+                                        <th width="200">Value</th>
+                                        <th>Description</th>
+                                        <th width="200">Command</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodyEntries_detail_Treasury"></tbody>
+                            </table>
+                        </div>
+                    </div>
 
-    <div class="row">
-        <div id="divselectAccountDebit" class="col-md-4">
-            <select id="selectAccount_DetailTreasury" class="select2 form-control custom-select" style="width: 100%; line-height:50px;" onchange="CheckMandatoryFields(this.value , '')">
-                <option>Select</option>
-            </select>
-        </div>
-
-        <div class="col-md-2">
-            <input id="inputTreasuryValue" style="text-align:center;" type="number" class="form-control" value="0" onchange="CheckMandatoryFields('', this.value)">
-        </div>
-
-        <div class="col-md-2">
-            <div class="form-check form-check-inline">
-                <input class="form-check-input" type="radio" name="inlineTreasuryOptions" id="RadioTreasury" value="C">
-                <label class="form-check-label" for="RadioTreasury">Out</label>
-            </div>
-            <div class="form-check form-check-inline">
-                <input class="form-check-input" type="radio" name="inlineTreasuryOptions" checked="checked" id="RadioTreasury" value="D">
-                <label class="form-check-label" for="RadioTreasury">In</label>
-            </div>
-        </div>
-
-        <div class="col-md-2">
-            <label id="labelDiff" class="form-control">Diff</label>
-        </div>
-
-        <div class="col-md-2">
-            <button id="saveTreasury" type="button" onclick="OnClick_Add()" class="btn waves-effect waves-light btn-lg btn-info" disabled>Save</button>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-4">
-            <div class="card text">
-                <select id="selectCurrency" class="select2 form-control custom-select" style="width: 100%; line-height:50px;"></select>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <input id="inputExchangeValue" style="text-align:center;" type="number" class="form-control" value="1">
-        </div>
-    </div>
-
-    <div class="row">
-        <div class="col-sm-6">
-            <textarea id="textareaDescriptionEntry" class="form-control" rows="3" placeholder="Entry Description..."></textarea>
-        </div>
-        <div class="col-sm-6">
-            <textarea id="textareaDescriptionTreasury" class="form-control" rows="3" placeholder="Detail Description"></textarea>
-        </div>
-    </div>
-    <div class="row mt-3" id="divdetailTreasury">
-        <div class="col-lg-12">
-            <div class="card">
-                <div class="card-body">
-                    <div id="divEntries_detail_Treasury" class="table-responsive">
-                        <table class="table">
-                            <thead class="bg-danger text-white">
-                                <tr>
-                                    <th>#</th>
-                                    <th>iUID</th>
-                                    <th>Name</th>
-                                    <th>Value</th>
-                                    <th>Description</th>
-                                    <th>Command</th>
-                                </tr>
-                            </thead>
-                            <tbody id="tbodyEntries_detail_Treasury" class="border border-danger"></tbody>
-                        </table>
+                    <div class="row">
+                        <div class="col-12 col-md-4">
+                            <div class="input-group mb-3">
+                                <label class="mr-sm-2" for="selectAnalyticals">Analyticals</label>
+                                <select id="selectAnalyticals" class="select2 form-control custom-select" style="width: 85%; line-height:50px;"></select>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <div class="input-group mb-3">
+                                <label class="mr-sm-2" for="selectAnalyticalUnits">Analytical Units</label>
+                                <select id="selectAnalyticalUnits" class="select2 form-control custom-select" style="width: 80%; line-height:50px;"></select>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <div id="divSaveAnalytical" class="input-group">
+                                <div class="input-group-prepend">
+                                    <button id="saveEntryAnalytical" class="btn btn-info" type="button" onclick="Entries_Analytical_Save()">Save</button>
+                                </div>
+                                <div class="input-group-apppend">
+                                    <span class="input-group-text">Apply Analytical To Entry</span>
+                                </div>
+                                <div class="input-group-append">
+                                    <div class="input-group-text">
+                                        <input id="checkboxApplyAnalyticalEntry" type="checkbox" aria-label="Apply Analytical To Entry">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel pt-3">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Analytical Name</th>
+                                        <th>Unit Name</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodyEntriesAnalytical" class="border border-danger"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="pull-right col-md-3">
+                        <div class="card-body">
+                            <button type="button" onclick="Transactions_Finish();" class="btn btn-block btn-success">FINSH</button>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="row">
-        <div class="col-sm-5">
-            <label class="mr-sm-2" for="selectAnalyticals">Analyticals</label>
-            <select id="selectAnalyticals" class="select2 form-control custom-select" style="width: 100%; line-height:50px;"></select>
-        </div>
-        <div class="col-sm-5">
-            <label class="mr-sm-2" for="selectAnalyticalUnits">AnalyticalUnits</label>
-            <select id="selectAnalyticalUnits" class="select2 form-control custom-select" style="width: 100%; line-height:50px;"></select>
-        </div>
-        <div class="col-sm-2">
-            <button id="saveEntryAnalytical" type="button" onclick="Entries_Analytical_Save()" class="btn waves-effect waves-light btn-lg btn-info">Save</button>
-        </div>
-
-        <div class="col-lg-12 mt-3">
-            <div class="card">
-                <div class="card-body">
-                    <div class="table-responsive">
-                        <table class="table">
-                            <thead class="bg-danger text-white">
-                                <tr>
-                                    <th>#</th>
-                                    <th>AnalyticalQID_Name</th>
-                                    <th>AUnitQID_Name</th>
-                                </tr>
-                            </thead>
-                            <tbody id="tbodyEntriesAnalytical" class="border border-danger"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-
-
-    <div class="row">
-        <div class="col-md-12">
-            <div class="pull-right col-md-3">
-                <div class="card-body">
-                    <button type="button" onclick="Transactions_Finish();" class="btn btn-rounded btn-block btn-success">FINSH</button>
+                <div class="tab-pane p-4" id="attachmentstab" role="tabpanel">
+                    <div id="fileUploadContianer"></div>
                 </div>
             </div>
         </div>
@@ -166,11 +232,27 @@
     <div class="modal fade" id="AuthorizationModal" role="dialog" aria-labelledby="AuthorizationModalLabel1" data-backdrop="static" data-keyboard="false">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
-                <div class="modal-header bg-warning text-white">
+                <div class="modal-header bg-danger text-white">
                     <h4 class="modal-title" id="myModalLabel">Authorization Error!</h4>
                 </div>
                 <div class="modal-body">
                     <h5>Sorry, You are not allowed to view Treasury!</h5>
+                    <a class="btn btn-dark waves-effect waves-light" href="/Center">Return</a>
+                </div>
+            </div>
+            <!-- /.modal-content -->
+        </div>
+    </div>
+
+    <!--Authorization Error-->
+    <div class="modal fade" id="AccountsModal" role="dialog" aria-labelledby="AuthorizationModalLabel1" data-backdrop="static" data-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-warning text-white">
+                    <h4 class="modal-title" id="myModalLabel">Authorization Warning!</h4>
+                </div>
+                <div class="modal-body">
+                    <h5>Sorry, You are not assigned to any accounts, please ask admin to assign you to one!</h5>
                     <a class="btn btn-dark waves-effect waves-light" href="/Center">Return</a>
                 </div>
             </div>
@@ -186,7 +268,7 @@
 <!-- footer -->
 <!-- ============================================================== -->
 <footer class="footer text-center">
-    All Rights Reserved by DMC. Designed and Developed by
+    All Rights Reserved by i-semicolon.com Designed and Developed by
     <a href="http://i-semicolon.com">i-semicolon.com</a>.
 </footer>
 <!-- ============================================================== -->
