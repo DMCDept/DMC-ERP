@@ -59,6 +59,7 @@ namespace DMC_System.iServices.Core.Gld
                 case "iLangChartQID_Name": result = true; break;
                 case "iAccountQID_Name": result = true; break;
                 case "iLangiAccountQID_Name": result = true; break;
+                case "EntryUID": result = true; break;
                 default: result = false; break;
             }
             return result;

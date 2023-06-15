@@ -169,9 +169,9 @@ function OnChange_Accounts() {
 }
 
 function OnClick_Add() {
-    let valueDiff = parseFloat($('#labelDiff').text());
+    let valueDiff = parseFloat($('#labelDiff').val());
     let value = parseFloat($('#inputTreasuryValue').val());
-    let ClosingValue = $('#labelClosingValue').text();
+    let ClosingValue = $('#labelClosingValue').val();
     let valueplus = valueDiff + value;
     let inout = $("input[name='inlineTreasuryOptions']:checked").val();
 
@@ -431,6 +431,16 @@ function Entries_Detail_Qry() {
             }
         });
 }
+
+function Entries_Print() {
+    let EntryQID = $('#inputhiddenTreasuryEntryQID').val();
+    let ChartQID = $('#inputhiddenChartQID').val();
+    let url = '/GLD-Entries/Entry_Print/' + ChartQID + '/' + EntryQID;
+     window.open(url, '_blank');
+}
+
+
+
 function Entries_Qry() {
     jQuery('#divMessage').remove();
     jQuery('#divShowProgress').remove();
@@ -501,9 +511,9 @@ function Entries_Qry() {
 }
 function Transactions_Finish() {
 
-    let valueDiff = parseFloat($('#labelDiff').text());
+    let valueDiff = parseFloat($('#labelDiff').val());
     let value = parseFloat($('#inputTreasuryValue').val());
-    let ClosingValue = $('#labelClosingValue').text();
+    let ClosingValue = $('#labelClosingValue').val();
     let valueplus = valueDiff + value;
     let inout = $("input[name='inlineTreasuryOptions']:checked").val();
 
@@ -718,8 +728,10 @@ function ShowRegisterTransactions(result) {
     let ChartQID = row.ChartQID;
     let iQID = row.iQID;
     let iUID = row.iUID;
+
     let iAccountQID = row.iAccountQID;
     let Date = row.iEntryTime;
+    let EntryUID = row.EntryUID
 
 
     var IsFinished = row.IsFinished;
@@ -736,6 +748,7 @@ function ShowRegisterTransactions(result) {
     $('#fileUploadContianer').append(uploadIfame);
 
     jQuery('#labelIUID').val(iUID);
+    jQuery('#labelEIUID').val(EntryUID);
     $('#inputhiddenTreasuryiQID').val('' + ChartQID + ';' + iQID + ';' + iUID + '');
 }
 function ShowRegisterTransactionsCheck(result) {
@@ -759,8 +772,11 @@ function ShowRegisterTransactionsCheck(result) {
         let ChartQID = row.ChartQID;
         let iQID = row.iQID;
         let iUID = row.iUID;
+        let EntryUID=row.EntryUID
         var IsFinished = row.IsFinished;
         jQuery('#labelIUID').val(iUID);
+        jQuery('#labelEIUID').val(EntryUID);
+
         $('#inputhiddenTreasuryiQID').val('' + ChartQID + ';' + iQID + ';' + iUID + '');
     }
 }
@@ -773,7 +789,7 @@ function ShowEntriesDetail(result) {
     var cls = rows.iClass;
 
     if (cls !== "Success") {
-        AlertDissmissalText(msg, cls, "#divPreloader", "after");
+        AlertDissmissalText(msg, cls, "#divEntries", "before");
         return;
     }
 
@@ -782,37 +798,95 @@ function ShowEntriesDetail(result) {
     for (i = 0; i < rows.iData.length; ++i) {
 
         var row = rows.iData[i];
-        let ChartQID = row["ChartQID"];
+        var ChartQID = row["ChartQID"];
         var EntryQID = row["EntryQID"];
         var DetailID = row["DetailID"];
         var Value = row["Value"];
         var Impact = row["Impact"];
+        var LocalValue = row["LocalValue"];
         var Description = row["Description"];
         var AccountQID_Name = row["AccountQID_Name"];
         var AccountQID_iUID = row["AccountQID_iUID"];
         var DebitValue = row["DebitValue"];
         var CraidetValue = row["CraidetValue"];
 
+        var DebitLocalValue = row["DebitLocalValue"];
+        var CraidetLocalValue = row["CraidetLocalValue"];
+        var CurrencyQID_Name = row["CurrencyQID_Name"];
+        var ExchangeValue = row["ExchangeValue"];
+        var AnalyticalQID_Name = row["AnalyticalQID_Name"];
+        var AUnitQID_Name = row["AUnitQID_Name"];
+        let checkAccountantQID = $('#inputhiddenAccountantsQID').val();
+        let IsConfirmedD = jQuery('#labelisConfirm').html();
+        let ByAccountantQID = jQuery('#labelByAccountant').html();
+        let AccountantQID = jQuery('#labelAccountant').html();
 
-            htmlrow += '<tr id="trEntrieDetail_' + DetailID + '">';
-            htmlrow += '<td>' + (i + 1) + '</td>';
-            htmlrow += '<td>' + AccountQID_iUID + '</td>';
-            htmlrow += '<td>' + AccountQID_Name + '</td>';
-            htmlrow += '<td>' + Value + '</td>';
-            htmlrow += '<td>' + Description + '</td>';
-            htmlrow += '<td>' + ('<button type="button" name="' + ChartQID + ';' + EntryQID + ';' + DetailID + '" onclick="DeletEntrieDetail(this.name)" class="btn btn-danger btn-sm waves-effect waves-light btn-circle m-2" ><i class="ti-trash"></i></button>') + '</td>';
-            htmlrow += '</tr>';
+        htmlrow += '<tr id="trEntrieDetail_' + DetailID + '">';
+        htmlrow += '<td>' + (i + 1) + '</td>';
+        htmlrow += '<td>' +
+            `<div class="row">
+                       <div class="col-12">
+                           <span>${AccountQID_iUID}</span>
+                       </div>
+                        <div class="col-12">
+                             <span>${AccountQID_Name}</span>
+                        </div>
+                        <div class="col-12">
+                             <span>${Description}</span>
+                        </div>
+                    </div>` +
+            '</td>';
+        htmlrow += '<td>' +
+            `<div class="row">
+                       <div class="col-12">
+                           <span>Analytical: ${AnalyticalQID_Name}</span>
+                       </div>
+                        <div class="col-12">
+                             <span>Analytical Unit: ${AUnitQID_Name}</span>
+                        </div>
+                    </div>` +
+            '</td>';
+        //htmlrow += '<td>' + Value + '</td>';
+        //htmlrow += '<td>' + LocalValue + '</td>';
+        htmlrow += '<td>' +
+            `<div class="row">
+                       <div class="col-12">
+                           <span>${DebitValue}</span>
+                       </div>
+                        <div class="col-12">
+                             <span>${DebitLocalValue}</span>
+                        </div>
+                    </div>` +
+            '</td>';
+        htmlrow += '<td>' +
+            `<div class="row">
+                       <div class="col-12">
+                           <span>${CraidetValue}</span>
+                       </div>
+                        <div class="col-12">
+                             <span>${CraidetLocalValue}</span>
+                        </div>
+                    </div>` +
+            '</td>';
+        htmlrow += '<td>' + CurrencyQID_Name + '/' + ExchangeValue + '</td>';
+        htmlrow += '<td>' + ('<button type="button" name="' + ChartQID + ';' + EntryQID + ';' + DetailID + '" onclick="DeletEntrieDetail(this.name)" class="btn btn-danger btn-sm waves-effect waves-light btn-circle m-2" ><i class="ti-trash"></i></button>') + '</td>';
 
+
+        //htmlrow += '<td>' + ExchangeValue + '</td>';
+
+
+
+        if (IsConfirmedD === "False" && (checkAccountantQID === ByAccountantQID || checkAccountantQID === AccountantQID)) {
+            htmlrow += '<td><button type="button" name="' + ChartQID + ';' + EntryQID + ';' + DetailID + '" onclick="DeletEntrieDetail(this.name)" class="btn btn-danger btn-sm waves-effect waves-light btn-circle m-2" ><i class="ti-trash"></i></button></td>';
+        }
+        else {
+            htmlrow += '<td></td>';
+        }
+        htmlrow += '</tr>';
 
     }
-    
+
     jQuery('#tbodyEntries_detail_Treasury').html(htmlrow);
-
-    //jQuery('#atotalnumberTable').html(NumberOfTable);
-    //jQuery('#atotalnumbersearch').html(NumberOfsearch); +
-
-    // jQuery('#spantotalnumberGrid').html(NumberOfGrid);
-    //jQuery('#h4AccountName').html(AccountName);
 
 }
 function ShowFiscal_Year_Period_TrialBalance(result) {
@@ -906,10 +980,10 @@ function ShowFiscal_Year_Period_TrialBalance(result) {
     var LocalClosingCredit = row.LocalClosingCredit;
     var LocalOpeningDebit = row.LocalOpeningDebit;
     var LocalOpeningCredit = row.LocalOpeningCredit;
-    $('#labelOpeningValue').val(OpeningValue);
+    $('#labelOpeningValue').val(OpeningValue + " " + OpeningImpact);
     $('#labelDebitValue').val(DebitValue);
     $('#labelCreditValue').val(CreditValue);
-    $('#labelClosingValue').val(ClosingValue);
+    $('#labelClosingValue').val(ClosingValue + " " + ClosingImpact);
 
 
 }
@@ -954,9 +1028,11 @@ function ShowEntries(result) {
         AlertDissmissalText(msg, cls, "#divPreloader", "after");
         return;
     }
-    var row = rows.iData[0];
-    var ValueDiff = row.ValueDiff;
-    $('#labelDiff').html(ValueDiff);
+    for (i = 0; i < rows.iData.length; ++i) {
+        var row = rows.iData[i];
+        let ValueDiff = row.ValueDiff;
+        jQuery('#labelDiff').val(ValueDiff);
+    }
 }
 function ShowEntriesAnalytical(result) {
     var rows = jQuery.parseJSON(result);
@@ -972,13 +1048,23 @@ function ShowEntriesAnalytical(result) {
     for (i = 0; i < rows.iData.length; ++i) {
 
         var row = rows.iData[i];
+        var ChartQID = row["ChartQID"];
+        var EntryQID = row["EntryQID"];
+        var AnalyticalQID = row["AnalyticalQID"];
+        var AUnitQID = row["AUnitQID"];
+        //var Date = row["Date"];
         var AnalyticalName = row["AnalyticalQID_Name"];
         var AUnitName = row["AUnitQID_Name"];
 
-        htmlrow += '<tr>';
+        htmlrow += '<tr style="color:#9933ff" id="trEntryAnalyticalTR_' + EntryQID + '">';
         htmlrow += '<td>' + (i + 1) + '</td>';
         htmlrow += '<td>' + AnalyticalName + '</td>';
         htmlrow += '<td>' + AUnitName + '</td>';
+        htmlrow += '<td class="text-center">';
+        //table row Controls
+        htmlrow += '<button type="button" name="' + AnalyticalQID + ';' + AUnitQID + '" onclick="DeletEntrieAnalyticalTR(this.name)" class="btn btn-danger btn-sm waves-effect waves-light btn-circle m-2" ><i class="ti-trash"></i></button>';
+        //end table row
+        htmlrow += '</td>';
         htmlrow += '</tr>';
 
     }
@@ -986,6 +1072,61 @@ function ShowEntriesAnalytical(result) {
     jQuery('#tbodyEntriesAnalytical').html(htmlrow);
 
 }
+
+function DeletEntrieAnalyticalTR(Deleteargument) {
+    jQuery('#divMessage').remove();
+    jQuery('#divShowProgress').remove();
+    var Entrycred;
+
+    Entrycred = jQuery('#inputhiddenCredential').val();
+
+    Entrycred = JSON.parse(Entrycred);
+    var arr = [];
+    arr.push(Entrycred.h);
+    arr.push(Entrycred.m);
+    arr.push(Entrycred.u);
+
+
+    var argu = Deleteargument.split(';');
+    //alert('ChartQID = ' + argu[0] + ', iQID = ' + argu[1]);
+
+    var ChartQID = $('#inputhiddenChartQID').val();
+    var EntryQID = $('#inputhiddenTreasuryEntryQID').val();
+    var argument = [];
+    argument.push(ChartQID);//ChartQID
+    argument.push(EntryQID);//iQID
+    argument.push(argu[0]);//AnalyticalQID
+    argument.push(argu[1]);//AUnitQID
+    argument.push('');//iDeleteRelatedData
+    argument.push('');//iReference
+
+    var data = { Credential: arr, Data: argument };
+    var datastr = JSON.stringify(data);
+    var srv = "/iServices/Core/Gld/Entry_Analytical.asmx/iGld_Entry_Analytical_Del";
+
+    $.ajax(
+        {
+            type: "POST",
+            url: srv,
+            data: datastr,
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            //async: "true",
+            //cache: "false",
+            success: function (response) {
+                //checkDeleteEntrie(response.d);
+                $('#resultLbl').text(' success: 1 Row was Deleted');
+                $('#trEntryAnalyticalTR_' + EntryQID).remove();
+                Entry_Analytical_Qry();
+            },
+            error: function (response, status, err) {
+                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntries", "before");
+            }
+        });
+
+}
+
+
 function ShowCurrencies(result) {
 
     var rows = jQuery.parseJSON(result);
@@ -1951,3 +2092,5 @@ function InitEntries() {
         });
 
 }
+
+

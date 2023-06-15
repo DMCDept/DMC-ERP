@@ -16,28 +16,30 @@
                 </nav>
             </div>
 
-            <div class="col-12 col-md-2 input-group mb-3">
+            <div class="col-12 col-md-3 input-group mb-3">
                 <div class="input-group-prepend">
                     <span class="input-group-text">Opening Value</span>
                 </div>
                 <input id="labelOpeningValue" type="text" class="form-control text-center" disabled placeholder="" aria-label="" aria-describedby="basic-addon1">
             </div>
 
-            <div class="col-12 col-md-2 input-group mb-3">
+            <div class="col-12 col-md-3 input-group mb-3">
                 <div class="input-group-prepend">
                     <span class="input-group-text">Debit Value</span>
                 </div>
                 <input id="labelDebitValue" type="text" class="form-control text-center" disabled placeholder="" aria-label="" aria-describedby="basic-addon1">
             </div>
 
-            <div class="col-12 col-md-2 input-group mb-3">
+            <div class="col-12 col-md-3 input-group mb-3">
                 <div class="input-group-prepend">
                     <span class="input-group-text">Credit Value</span>
                 </div>
                 <input id="labelCreditValue" type="text" class="form-control text-center" disabled placeholder="" aria-label="" aria-describedby="basic-addon1">
             </div>
+        </div>
+        <div class="row">
 
-            <div class="col-12 col-md-2 input-group mb-3">
+            <div class="col-12 col-md-3 input-group mb-3">
                 <div class="input-group-prepend">
                     <span class="input-group-text">Closing Value</span>
                 </div>
@@ -50,7 +52,33 @@
                 </div>
                 <input id="labelIUID" type="text" class="form-control text-center" disabled placeholder="" aria-label="" aria-describedby="basic-addon1">
             </div>
+            <div class="col-12 col-md-3 input-group mb-3">
+                <div class="input-group-prepend">
+                    <span class="input-group-text">EntryUID</span>
+                </div>
+                <input type="button" id="labelEIUID" placeholder="" aria-label="" aria-describedby="basic-addon1" onclick="Entries_Print()">
+            </div>
+            <div class="col-12 col-md-3">
+                <div class="input-group mb-3">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text">Diff</span>
+                    </div>
+                    <input id="labelDiff" type="number" class="form-control text-center" value="0" disabled>
+                </div>
+            </div>
 
+
+        </div>
+
+    </div>
+    <div class="row">
+        <div class="col-12 col-md-3">
+            <div id="divprogressselectAccountTreasury" class="input-group mb-3">
+                <label class="pr-3">Account Treasury: </label>
+                <select id="selectAccountTreasury" class="select2 form-control custom-select" style="width: 100%; line-height:50px;" onchange="Account_DetailTreasury_Qry(); OnChange_Accounts();">
+                    <option value="">Select</option>
+                </select>
+            </div>
         </div>
     </div>
 </div>
@@ -83,16 +111,9 @@
         <div class="card-body">
             <div class="tab-content tabcontent-border">
                 <div class="tab-pane p-4 active" id="basictab" role="tabpanel">
-
                     <div class="row p-3">
-                        <div class="col-12 col-md-3">
-                            <div id="divprogressselectAccountTreasury" class="input-group mb-3">
-                                <select id="selectAccountTreasury" class="select2 form-control custom-select" style="width: 100%; line-height:50px;" onchange="Account_DetailTreasury_Qry(); OnChange_Accounts();">
-                                    <option value="">Select</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="col-12 col-md-3">
+
+                        <div class="col-12 col-md-4">
                             <div id="divselectAccountDebit" class="input-group mb-3">
                                 <label class="pr-3">Detail Account: </label>
                                 <select id="selectAccount_DetailTreasury" class="select2 form-control custom-select" style="width: 65%; line-height:50px;" onchange="CheckMandatoryFields(this.value , '')">
@@ -100,7 +121,7 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-12 col-md-3">
+                        <div class="col-12 col-md-4">
                             <div class="input-group mb-3">
                                 <div class="input-group-prepend">
                                     <span class="input-group-text">Value</span>
@@ -109,16 +130,12 @@
                             </div>
                         </div>
 
-                        <div class="col-12 col-md-3">
-                            <div class="input-group mb-3">
-                                <div class="input-group-prepend">
-                                    <span class="input-group-text">Diff</span>
-                                </div>
-                                <input id="labelDiff" type="number" class="form-control text-center" value="0" disabled>
-                            </div>
-                        </div>
+                        
+                    </div>
+                    <div class="row p-3">
 
-                        <div class="col-12 col-md-3">
+
+                        <div class="col-12 col-md-4">
                             <div class="input-group mb-3">
                                 <div class="form-check form-check-inline">
                                     <input class="form-check-input" type="radio" name="inlineTreasuryOptions" id="RadioTreasury" value="C">
@@ -130,13 +147,13 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-12 col-md-3">
+                        <div class="col-12 col-md-4">
                             <div class="input-group mb-3">
                                 <label class="pr-3">Currency: </label>
-                                <select id="selectCurrency" class="select2 form-control custom-select" style="width: 80%; line-height:50px;"></select>
+                                <select id="selectCurrency" class="select2 form-control custom-select" style="width: 65%; line-height:50px;"></select>
                             </div>
                         </div>
-                        <div class="col-12 col-md-3">
+                        <div class="col-12 col-md-4">
                             <div class="input-group">
                                 <div class="input-group-prepend">
                                     <span class="input-group-text">Exchange Value</span>
@@ -144,6 +161,7 @@
                                 <input id="inputExchangeValue" style="text-align:center;" type="number" class="form-control" value="1">
                             </div>
                         </div>
+
                         <div class="col-12 col-md-4">
                             <textarea id="textareaDescriptionEntry" class="form-control" rows="3" placeholder="Entry Description..."></textarea>
                         </div>
@@ -159,13 +177,14 @@
                         <div id="divEntries_detail_Treasury" class="table-responsive">
                             <table class="table">
                                 <thead>
-                                    <tr>
+                                    <tr class="text-center align-middle">
                                         <th width="50">#</th>
-                                        <th width="300">iUID</th>
-                                        <th>Name</th>
-                                        <th width="200">Value</th>
-                                        <th>Description</th>
-                                        <th width="200">Command</th>
+                                        <th>Account</th>
+                                        <th>Analyticals</th>
+                                        <th width="110">D Value/L D Value</th>
+                                        <th width="110">C Value/L C Value</th>
+                                        <th width="110">Currency/Rate Value</th>
+                                        <th width="50">Command</th>
                                     </tr>
                                 </thead>
                                 <tbody id="tbodyEntries_detail_Treasury"></tbody>
@@ -210,6 +229,7 @@
                                         <th>#</th>
                                         <th>Analytical Name</th>
                                         <th>Unit Name</th>
+                                        <th width="200" class="text-center">Delete</th>
                                     </tr>
                                 </thead>
                                 <tbody id="tbodyEntriesAnalytical" class="border border-danger"></tbody>
