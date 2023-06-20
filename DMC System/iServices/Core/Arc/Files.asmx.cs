@@ -1037,12 +1037,8 @@ namespace DMC_System.iServices.Core.Arc
             System.String iMessageText = null;
 
             System.Boolean? iDeleteRelatedData = null;
-            if (Data[1].Length != 0)
-                iDeleteRelatedData = Convert.ToBoolean(Data[1]);
 
             System.Int32? iReference = null;
-            if (Data[2].Length != 0)
-                iReference = Convert.ToInt32(Data[2]);
 
             System.Data.DataRow iAcc;
 
@@ -1080,10 +1076,10 @@ namespace DMC_System.iServices.Core.Arc
                 return result;
             }
 
-            iCore.Sys.iSys_TableLocalizations TableLocalizations = new iCore.Sys.iSys_TableLocalizations(Hallmark);
+            //iCore.Sys.iSys_TableLocalizations TableLocalizations = new iCore.Sys.iSys_TableLocalizations(Hallmark);
 
-            TableLocalizations.iSys_TableLocalizations_Sp_Delete(iSession, null, ref iProcess, null, "[iArc].[Files]", iQID, null, null, null, null,
-                                                                              null, ref iMessage, ref iMessageText);
+            //TableLocalizations.iSys_TableLocalizations_Sp_Delete(iSession, null, ref iProcess, null, "[iArc].[Files]", iQID, null, null, null, null,
+            //                                                                  null, ref iMessage, ref iMessageText);
 
 
 
