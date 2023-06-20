@@ -1,7 +1,6 @@
 ﻿jQuery(window).ready(
     function () {
         initMainStyle();
-
         CheckEmployee();
     }
 );

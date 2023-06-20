@@ -2059,8 +2059,6 @@ function ClearAllfeilds() {
     jQuery('#textareaDescriptionEntry').val('');
     jQuery('#tbodyEntries_detail_Treasury').html('');
     jQuery('#tbodyEntriesAnalytical').html('');
-    jQuery('#fileUploadContianer').html('');
-
     $('input[name=inlineTreasuryOptions][value=D]').attr('checked', true); 
     $('#checkboxApplyAnalyticalEntry').attr('checked', false); 
 
