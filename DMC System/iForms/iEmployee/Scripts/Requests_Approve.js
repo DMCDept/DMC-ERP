@@ -278,8 +278,10 @@ function ShowRequests(result) {
         if (Datepart !== "")
             rowdetails += '<td class="align-middle text-center" id ="' + Step + "-" + iQID + '-ValueField">' + Value + " ( " + Datepart + " )" + '</td>';
         else
-            rowdetails += '<td class="align-middle text-center" id ="' + Ste + "-" + iQID + '-ValueField">' + Value + '</td>';
+            rowdetails += '<td class="align-middle text-center" id ="' + Step + "-" + iQID + '-ValueField">' + Value + '</td>';
         rowdetails += '<td class="align-middle" id ="' + Step + "-" + iQID + '-EndField">' + End + '</td>';
+        rowdetails += '<td class="align-middle" id ="' + Step + "-" + iQID + '-CauseNotesField">' + CauseNotes + '</td>';
+
 
         rowdetails += '<td class="text-center">';
         //table row Controls

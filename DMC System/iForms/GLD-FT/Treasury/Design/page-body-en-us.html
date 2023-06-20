@@ -39,26 +39,20 @@
         </div>
         <div class="row">
 
-            <div class="col-12 col-md-3 input-group mb-3">
+            <div class="col-12 col-md-4 input-group mb-3">
                 <div class="input-group-prepend">
                     <span class="input-group-text">Closing Value</span>
                 </div>
                 <input id="labelClosingValue" type="text" class="form-control text-center" disabled placeholder="" aria-label="" aria-describedby="basic-addon1">
             </div>
 
-            <div class="col-12 col-md-3 input-group mb-3">
+            <div class="col-12 col-md-4 input-group mb-3">
                 <div class="input-group-prepend">
                     <span class="input-group-text">IUID</span>
                 </div>
                 <input id="labelIUID" type="text" class="form-control text-center" disabled placeholder="" aria-label="" aria-describedby="basic-addon1">
             </div>
-            <div class="col-12 col-md-3 input-group mb-3">
-                <div class="input-group-prepend">
-                    <span class="input-group-text">EntryUID</span>
-                </div>
-                <input type="button" id="labelEIUID" placeholder="" aria-label="" aria-describedby="basic-addon1" onclick="Entries_Print()">
-            </div>
-            <div class="col-12 col-md-3">
+            <div class="col-12 col-md-4">
                 <div class="input-group mb-3">
                     <div class="input-group-prepend">
                         <span class="input-group-text">Diff</span>
@@ -80,6 +74,16 @@
                 </select>
             </div>
         </div>
+        <div class="col-12 col-md-3 input-group mb-3">
+            <div class="input-group-prepend">
+                <span class="input-group-text">EntryUID</span>
+            </div>
+            <input type="button" id="labelEIUID" placeholder="" aria-label="" aria-describedby="basic-addon1" onclick="Entries_Print()">
+        </div>
+        <div class="col-12 col-md-3">
+            <button id="Refresh" type="button" onclick="FinishCheck_Qry()" class="btn btn-info">New</button>
+        </div>
+
     </div>
 </div>
 
@@ -138,11 +142,11 @@
                         <div class="col-12 col-md-4">
                             <div class="input-group mb-3">
                                 <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="inlineTreasuryOptions" id="RadioTreasury" value="C">
+                                    <input class="form-check-input" type="radio" name="inlineTreasuryOptions" id="RadioTreasury" value="C"onclick="RegisterTransactions_Update(); FinishCheck_Qry();">
                                     <label class="form-check-label" for="RadioTreasury">Out</label>
                                 </div>
                                 <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="inlineTreasuryOptions" checked="checked" id="RadioTreasury" value="D">
+                                    <input class="form-check-input" type="radio" name="inlineTreasuryOptions" checked="checked" id="RadioTreasury" value="D"onclick="RegisterTransactions_Update(); FinishCheck_Qry();">
                                     <label class="form-check-label" for="RadioTreasury">In</label>
                                 </div>
                             </div>
@@ -238,7 +242,7 @@
                     </div>
                     <div class="pull-right col-md-3">
                         <div class="card-body">
-                            <button type="button" onclick="Transactions_Finish();" class="btn btn-block btn-success">FINSH</button>
+                            <button id="finishbutton" type="button" onclick="Transactions_Finish();" class="btn btn-block btn-success" disabled>FINSH</button>
                         </div>
                     </div>
                 </div>

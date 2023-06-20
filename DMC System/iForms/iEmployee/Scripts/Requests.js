@@ -1,7 +1,6 @@
 ﻿jQuery(window).ready(
     function () {
         initMainStyle();
-
         CheckEmployee();
     }
 );
@@ -730,6 +729,7 @@ function ShowRequests(result) {
         let Approved = row["Approved"];
         let FirstApproved = row["FirstApproved"];
         let SecondApproved = row["SecondApproved"];
+        let ActivityQID_Name = row["ActivityQID_Name"];
 
         if (isTruth(Admin)) {
             rowdetails += '<tr class="align-content-center"  style="background-color:aquamarine" id="' + iQID + '-tr">';
@@ -741,6 +741,7 @@ function ShowRequests(result) {
 
         }
         rowdetails += '<td class="align-middle" id ="' + iQID + '-iUIDField">' + iUID + '</td>';
+        rowdetails += '<td class="align-middle" id ="' + iQID + '-iUIDField">' + ActivityQID_Name + '</td>';
         rowdetails += '<td class="align-middle" id ="' + iQID + '-NameField">' + Date + '</td>';
         rowdetails += '<td class="align-middle" id ="' + iQID + '-NameField">' + Datepart + '</td>';
         rowdetails += '<td class="align-middle" id ="' + iQID + '-NameField">' + Start + '</td>';

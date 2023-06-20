@@ -309,6 +309,7 @@ function Fiscal_Year_Period_TrialBalance_Qry() {
             }
         });
 }
+
 function RegisterTransactionsCheck_Qry() {
 
     jQuery('#divMessage').remove();
@@ -329,10 +330,13 @@ function RegisterTransactionsCheck_Qry() {
     let ChartQID = $('#inputhiddenChartQID').val();
     argument.push(ChartQID);//ChartQID
     argument.push('');//iQID
-
+    
     let AccountQID = $('#selectAccountTreasury  option:selected').val();//AccountQID
-    if (AccountQID === null || AccountQID === "undefined" || AccountQID === 'Select')
-        argument.push('');
+
+    if (faltyValue(AccountQID) || AccountQID === 'Select') {
+        ClearAllfeilds();
+        return;
+    }
     else
         argument.push(AccountQID);
 
@@ -565,10 +569,12 @@ function Transactions_Finish() {
                 //cache: "false",
                 success: function (response)
                 {
-                    ClearAllfeilds();
+                    
                     $('#inputhiddenTreasuryiQID').val($('#inputhiddenChartQID').val());
-                    RegisterTransactionsCheck_Qry();
                     window.open('/GLD-FT/Receipt_in_out/' + ChartQID + '/' + iQID, '_blank');
+                    FinishCheck_Qry();
+                    ClearAllfeilds();
+                    jQuery('#labelEIUID').val('');
                 },
                 error: function (response, status, err) {
                     AlertDissmissalText(err.responseJSON.Message, "Danger", "#divPreloader", "after");
@@ -911,75 +917,75 @@ function ShowFiscal_Year_Period_TrialBalance(result) {
 
 
     let ChartQID = row.ChartQID;
-    var YearQID = row.YearQID;
-    var PeriodQID = row.PeriodQID;
-    var DetailID = row.DetailID;
-    var FromDate = row.FromDate;
-    var ToDate = row.ToDate;
-    var AccountQID = row.AccountQID;
-    var CurrencyQID = row.CurrencyQID;
-    var AnalyticalQID = row.AnalyticalQID;
-    var AUnitQID = row.AUnitQID;
-    var BankAccountQID = row.BankAccountQID;
-    var OpeningImpact = row.OpeningImpact;
-    var OpeningValue = row.OpeningValue;
-    var OpeningLocalValue = row.OpeningLocalValue;
-    var OpeningExchange = row.OpeningExchange;
-    var OpeningExchangeValue = row.OpeningExchangeValue;
-    var DebitValue = row.DebitValue;
-    var DebitLocalValue = row.DebitLocalValue;
-    var AvgDebitExchangeValue = row.AvgDebitExchangeValue;
-    var CreditValue = row.CreditValue;
-    var CreditLocalValue = row.CreditLocalValue;
-    var AvgCreditExchangeValue = row.AvgCreditExchangeValue;
-    var ClosingImpact = row.ClosingImpact;
-    var ClosingValue = row.ClosingValue;
-    var ClosingLocalImpact = row.ClosingLocalImpact;
-    var ClosingLocalValue = row.ClosingLocalValue;
-    var IsClosed = row.IsClosed;
-    var IsActivated = row.IsActivated;
-    var iAccountQID = row.iAccountQID;
-    var iEntry = row.iEntry;
-    var iEntryTime = row.iEntryTime;
-    var iEntrySystem = row.iEntrySystem;
-    var iEntryDevice = row.iEntryDevice;
-    var iModify = row.iModify;
-    var iModifyTime = row.iModifyTime;
-    var iModifySystem = row.iModifySystem;
-    var iModifyDevice = row.iModifyDevice;
-    var iLangOpeningImpact = row.iLangOpeningImpact;
-    var iLangClosingImpact = row.iLangClosingImpact;
-    //var iLangClosingImpact = row.iLangClosingImpact;
-    var iLangClosingLocalImpact = row.iLangClosingLocalImpact;
-    var AccountQID_iPath = row.AccountQID_iPath;
-    var AccountQID_iUID = row.AccountQID_iUID;
-    var AccountQID_Name = row.AccountQID_Name;
-    var iLangAccountQID_Name = row.iLangAccountQID_Name;
-    var CurrencyQID_iUID = row.CurrencyQID_iUID;
-    var CurrencyQID_Name = row.CurrencyQID_Name;
-    var iLangCurrencyQID_Name = row.iLangCurrencyQID_Name;
-    var AnalyticalQID_Name = row.AnalyticalQID_Name;
-    var AnalyticalQID_iUID = row.AnalyticalQID_iUID;
-    var iLangAnalyticalQID_Name = row.iLangAnalyticalQID_Name;
-    var AUnitQID_iUID = row.AUnitQID_iUID;
-    var AUnitQID_Name = row.AUnitQID_Name;
-    var iLangAUnitQID_Name = row.iLangAUnitQID_Name;
-    var BankAccountQID_Description = row.BankAccountQID_Description;
-    var iLangBankAccountQID_Description = row.iLangBankAccountQID_Description;
-    var iAccountQID_Name = row.iAccountQID_Name;
-    var iLangiAccountQID_Name = row.iLangiAccountQID_Name;
-    var YearQID_Name = row.YearQID_Name;
-    var iLangYearQID_Name = row.iLangYearQID_Name;
-    var PeriodQID_Name = row.PeriodQID_Name;
-    var iLangPeriodQID_Name = row.iLangPeriodQID_Name;
-    var ClosingDebit = row.ClosingDebit;
-    var ClosingCredit = row.ClosingCredit;
-    var OpeningDebit = row.OpeningDebit;
-    var OpeningCredit = row.OpeningCredit;
-    var LocalClosingDebit = row.LocalClosingDebit;
-    var LocalClosingCredit = row.LocalClosingCredit;
-    var LocalOpeningDebit = row.LocalOpeningDebit;
-    var LocalOpeningCredit = row.LocalOpeningCredit;
+    let YearQID = row.YearQID;
+    let PeriodQID = row.PeriodQID;
+    let DetailID = row.DetailID;
+    let FromDate = row.FromDate;
+    let ToDate = row.ToDate;
+    let AccountQID = row.AccountQID;
+    let CurrencyQID = row.CurrencyQID;
+    let AnalyticalQID = row.AnalyticalQID;
+    let AUnitQID = row.AUnitQID;
+    let BankAccountQID = row.BankAccountQID;
+    let OpeningImpact = row.OpeningImpact;
+    let OpeningValue = row.OpeningValue;
+    let OpeningLocalValue = row.OpeningLocalValue;
+    let OpeningExchange = row.OpeningExchange;
+    let OpeningExchangeValue = row.OpeningExchangeValue;
+    let DebitValue = row.DebitValue;
+    let DebitLocalValue = row.DebitLocalValue;
+    let AvgDebitExchangeValue = row.AvgDebitExchangeValue;
+    let CreditValue = row.CreditValue;
+    let CreditLocalValue = row.CreditLocalValue;
+    let AvgCreditExchangeValue = row.AvgCreditExchangeValue;
+    let ClosingImpact = row.ClosingImpact;
+    let ClosingValue = row.ClosingValue;
+    let ClosingLocalImpact = row.ClosingLocalImpact;
+    let ClosingLocalValue = row.ClosingLocalValue;
+    let IsClosed = row.IsClosed;
+    let IsActivated = row.IsActivated;
+    let iAccountQID = row.iAccountQID;
+    let iEntry = row.iEntry;
+    let iEntryTime = row.iEntryTime;
+    let iEntrySystem = row.iEntrySystem;
+    let iEntryDevice = row.iEntryDevice;
+    let iModify = row.iModify;
+    let iModifyTime = row.iModifyTime;
+    let iModifySystem = row.iModifySystem;
+    let iModifyDevice = row.iModifyDevice;
+    let iLangOpeningImpact = row.iLangOpeningImpact;
+    let iLangClosingImpact = row.iLangClosingImpact;
+    //let iLangClosingImpact = row.iLangClosingImpact;
+    let iLangClosingLocalImpact = row.iLangClosingLocalImpact;
+    let AccountQID_iPath = row.AccountQID_iPath;
+    let AccountQID_iUID = row.AccountQID_iUID;
+    let AccountQID_Name = row.AccountQID_Name;
+    let iLangAccountQID_Name = row.iLangAccountQID_Name;
+    let CurrencyQID_iUID = row.CurrencyQID_iUID;
+    let CurrencyQID_Name = row.CurrencyQID_Name;
+    let iLangCurrencyQID_Name = row.iLangCurrencyQID_Name;
+    let AnalyticalQID_Name = row.AnalyticalQID_Name;
+    let AnalyticalQID_iUID = row.AnalyticalQID_iUID;
+    let iLangAnalyticalQID_Name = row.iLangAnalyticalQID_Name;
+    let AUnitQID_iUID = row.AUnitQID_iUID;
+    let AUnitQID_Name = row.AUnitQID_Name;
+    let iLangAUnitQID_Name = row.iLangAUnitQID_Name;
+    let BankAccountQID_Description = row.BankAccountQID_Description;
+    let iLangBankAccountQID_Description = row.iLangBankAccountQID_Description;
+    let iAccountQID_Name = row.iAccountQID_Name;
+    let iLangiAccountQID_Name = row.iLangiAccountQID_Name;
+    let YearQID_Name = row.YearQID_Name;
+    let iLangYearQID_Name = row.iLangYearQID_Name;
+    let PeriodQID_Name = row.PeriodQID_Name;
+    let iLangPeriodQID_Name = row.iLangPeriodQID_Name;
+    let ClosingDebit = row.ClosingDebit;
+    let ClosingCredit = row.ClosingCredit;
+    let OpeningDebit = row.OpeningDebit;
+    let OpeningCredit = row.OpeningCredit;
+    let LocalClosingDebit = row.LocalClosingDebit;
+    let LocalClosingCredit = row.LocalClosingCredit;
+    let LocalOpeningDebit = row.LocalOpeningDebit;
+    let LocalOpeningCredit = row.LocalOpeningCredit;
     $('#labelOpeningValue').val(OpeningValue + " " + OpeningImpact);
     $('#labelDebitValue').val(DebitValue);
     $('#labelCreditValue').val(CreditValue);
@@ -2014,20 +2020,24 @@ function CheckMandatoryFields(Treasury, TreasuryValue) {
     else
         TreasuryValue = parseFloat(TreasuryValue);
 
-    if (Treasury === '')
+    if (Treasury === '') { 
         Treasury = $('#selectAccount_DetailTreasury  option:selected').val();
-
-    if (Treasury !== '' && TreasuryValue !== 0)
+    }
+    if (Treasury !== '' && TreasuryValue !== 0) { 
         $("#saveTreasury").removeAttr("disabled");
-
-    if (Treasury !== '' && TreasuryValue !== 0)
+        $("#finishbutton").removeAttr("disabled");
+    }
+    if (Treasury !== '' && TreasuryValue !== 0) { 
         $("#saveTreasury").removeAttr("disabled");
-
-    if (Treasury === '' || TreasuryValue === 0)
+        $("#finishbutton").removeAttr("disabled");
+    }
+    if (Treasury === '' || TreasuryValue === 0) { 
+        $("#saveTreasury").attr("disabled", "true");
+    }
+    if (Treasury === '' || TreasuryValue === 0) { 
         $("#saveTreasury").attr("disabled", "true");
 
-    if (Treasury === '' || TreasuryValue === 0)
-        $("#saveTreasury").attr("disabled", "true");
+    }
 }
 
 ////////Clear///////////
@@ -2054,6 +2064,7 @@ function ClearAllfeilds() {
 
     
     jQuery('#inputExchangeValue').val('1');
+
 }
 
 function ClearSave() {
@@ -2064,6 +2075,7 @@ function ClearSave() {
     $("#saveTreasury").attr("disabled", "true");
     $("#textareaDescriptionTreasury").val('');
     $('#textareaDescriptionEntry').val('');
+
 
     
 }
@@ -2094,3 +2106,61 @@ function InitEntries() {
 }
 
 
+
+function FinishCheck_Qry() {
+
+    jQuery('#divMessage').remove();
+    jQuery('#divShowProgress').remove();
+
+    var Entrycred;
+
+    Entrycred = jQuery('#inputhiddenCredential').val();
+
+    Entrycred = JSON.parse(Entrycred);
+    var arr = [];
+    arr.push(Entrycred.h);
+    arr.push(Entrycred.m);
+    arr.push(Entrycred.u);
+
+
+    var argument = [];
+    let ChartQID = $('#inputhiddenChartQID').val();
+    argument.push(ChartQID);//ChartQID
+    argument.push('');//iQID
+
+    let AccountQID = $('#selectAccountTreasury  option:selected').val();//AccountQID
+
+    if (faltyValue(AccountQID) || AccountQID === 'Select') {
+        ClearAllfeilds();
+        return;
+    }
+    else
+        argument.push(AccountQID);
+
+    let data = { Credential: arr, Data: argument };
+    let datastr = JSON.stringify(data);
+    let srv = "/iServices/Core/Gld/Register_Transactions.asmx/Check";
+    ShowProgressSmall("#selectAccountTreasury");
+    $.ajax(
+        {
+            type: "POST",
+            url: srv,
+            data: datastr,
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            //async: "true",
+            //cache: "false",
+            success: function (response) {
+                ShowRegisterTransactionsCheck(response.d);
+                ShowRegisterTransactions(response.d);
+                Fiscal_Year_Period_TrialBalance_Qry();
+                ClearAllfeilds();
+                jQuery('#divShowProgress').remove();
+            },
+            error: function (response, status, err) {
+                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divPreloader", "after");
+                jQuery('#divShowProgress').remove();
+            }
+        });
+
+}

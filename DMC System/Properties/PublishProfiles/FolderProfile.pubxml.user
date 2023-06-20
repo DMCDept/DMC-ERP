@@ -6,7 +6,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <_PublishTargetUrl>G:\Development\DMC\Publish\DMC-Test</_PublishTargetUrl>
-    <History>True|2023-06-06T18:14:12.9473483Z;True|2023-01-05T06:41:18.8460877+02:00;True|2022-12-10T11:04:18.3115117+02:00;True|2022-12-06T11:13:03.4225111+02:00;True|2022-11-30T14:37:11.7406679+02:00;True|2022-11-19T21:36:00.9791749+02:00;True|2022-11-08T10:29:32.8824127+02:00;True|2022-10-26T15:54:34.5741467+02:00;True|2022-10-25T12:38:46.0438564+02:00;True|2022-10-19T14:58:49.0853349+02:00;True|2022-10-12T17:38:22.2713372+02:00;True|2022-10-04T21:58:08.7817011+02:00;True|2022-09-25T13:00:14.0174312+02:00;True|2022-09-23T19:09:04.3724665+02:00;True|2021-09-08T14:44:07.2679351+02:00;</History>
+    <History>True|2023-06-15T18:14:14.8917464Z;True|2023-06-06T20:14:12.9473483+02:00;True|2023-01-05T06:41:18.8460877+02:00;True|2022-12-10T11:04:18.3115117+02:00;True|2022-12-06T11:13:03.4225111+02:00;True|2022-11-30T14:37:11.7406679+02:00;True|2022-11-19T21:36:00.9791749+02:00;True|2022-11-08T10:29:32.8824127+02:00;True|2022-10-26T15:54:34.5741467+02:00;True|2022-10-25T12:38:46.0438564+02:00;True|2022-10-19T14:58:49.0853349+02:00;True|2022-10-12T17:38:22.2713372+02:00;True|2022-10-04T21:58:08.7817011+02:00;True|2022-09-25T13:00:14.0174312+02:00;True|2022-09-23T19:09:04.3724665+02:00;True|2021-09-08T14:44:07.2679351+02:00;</History>
     <LastFailureDetails />
   </PropertyGroup>
   <ItemGroup>
@@ -29,10 +29,10 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>12/08/2020 20:05:32</publishTime>
     </File>
     <File Include="bin/DMC System.dll">
-      <publishTime>06/10/2023 17:34:11</publishTime>
+      <publishTime>06/19/2023 16:45:56</publishTime>
     </File>
     <File Include="bin/DMC System.pdb">
-      <publishTime>06/10/2023 17:34:11</publishTime>
+      <publishTime>06/19/2023 16:45:56</publishTime>
     </File>
     <File Include="bin/iCore.Acc.dll">
       <publishTime>09/28/2020 17:44:40</publishTime>
@@ -104,7 +104,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>11/30/2022 20:40:14</publishTime>
     </File>
     <File Include="bin/iCore.Gld.dll">
-      <publishTime>05/17/2023 04:42:52</publishTime>
+      <publishTime>06/12/2023 18:35:53</publishTime>
     </File>
     <File Include="bin/iCore.Gld.LG.dll">
       <publishTime>06/04/2023 20:02:07</publishTime>
@@ -2777,7 +2777,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>06/10/2023 16:41:23</publishTime>
     </File>
     <File Include="iForms/GLD-Entries/Ledger_Entries_Currencies/Design/page-body-en-us.html">
-      <publishTime>06/10/2023 16:51:09</publishTime>
+      <publishTime>06/12/2023 12:44:02</publishTime>
     </File>
     <File Include="iForms/GLD-Entries/Ledger_Entries_Currencies/Design/page-body-fr-fr.html">
       <publishTime>06/10/2023 16:41:23</publishTime>
@@ -2867,7 +2867,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>06/07/2023 18:31:42</publishTime>
     </File>
     <File Include="iForms/GLD-Entries/Scripts/Ledger_Entries_Currencies.js">
-      <publishTime>06/10/2023 17:11:51</publishTime>
+      <publishTime>06/12/2023 12:43:23</publishTime>
     </File>
     <File Include="iForms/GLD-Entries/Scripts/Ledger_Entries_Daily.js">
       <publishTime>06/04/2023 19:43:49</publishTime>
@@ -3278,7 +3278,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>06/04/2023 19:43:50</publishTime>
     </File>
     <File Include="iForms/GLD-FT/Scripts/Treasury.js">
-      <publishTime>06/04/2023 19:43:50</publishTime>
+      <publishTime>06/19/2023 16:36:32</publishTime>
     </File>
     <File Include="iForms/GLD-FT/Settings.xml">
       <publishTime>06/04/2023 19:43:50</publishTime>
@@ -3293,7 +3293,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>06/04/2023 19:43:50</publishTime>
     </File>
     <File Include="iForms/GLD-FT/Treasury/Design/page-body-en-us.html">
-      <publishTime>06/04/2023 19:43:50</publishTime>
+      <publishTime>06/19/2023 16:33:23</publishTime>
     </File>
     <File Include="iForms/GLD-FT/Treasury/Design/page-body-fr-fr.html">
       <publishTime>06/04/2023 19:43:50</publishTime>
@@ -5372,7 +5372,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>06/04/2023 19:43:50</publishTime>
     </File>
     <File Include="iForms/iEmployee/Requests/Design/page-body-en-us.html">
-      <publishTime>06/04/2023 19:43:50</publishTime>
+      <publishTime>06/18/2023 15:34:15</publishTime>
     </File>
     <File Include="iForms/iEmployee/Requests/Design/page-body-fr-fr.html">
       <publishTime>06/04/2023 19:43:50</publishTime>
@@ -5405,7 +5405,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>06/04/2023 19:43:50</publishTime>
     </File>
     <File Include="iForms/iEmployee/Requests_Approve/Design/page-body-en-us.html">
-      <publishTime>06/04/2023 19:43:50</publishTime>
+      <publishTime>06/18/2023 12:24:07</publishTime>
     </File>
     <File Include="iForms/iEmployee/Requests_Approve/Design/page-body-fr-fr.html">
       <publishTime>06/04/2023 19:43:50</publishTime>
@@ -5441,10 +5441,10 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>06/04/2023 19:43:50</publishTime>
     </File>
     <File Include="iForms/iEmployee/Scripts/Requests.js">
-      <publishTime>06/04/2023 19:43:50</publishTime>
+      <publishTime>06/18/2023 15:33:54</publishTime>
     </File>
     <File Include="iForms/iEmployee/Scripts/Requests_Approve.js">
-      <publishTime>06/04/2023 19:43:50</publishTime>
+      <publishTime>06/18/2023 12:24:07</publishTime>
     </File>
     <File Include="iForms/iEmployee/Scripts/Transaction_Approvals.js">
       <publishTime>06/04/2023 19:43:50</publishTime>
@@ -36398,7 +36398,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>06/04/2023 19:43:55</publishTime>
     </File>
     <File Include="iSettings/Databases.xml">
-      <publishTime>06/10/2023 11:25:01</publishTime>
+      <publishTime>06/12/2023 12:55:32</publishTime>
     </File>
     <File Include="iSettings/Defaults.xml">
       <publishTime>06/04/2023 19:43:55</publishTime>
@@ -36518,7 +36518,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>01/12/2019 10:21:31</publishTime>
     </File>
     <File Include="Web.config">
-      <publishTime>06/06/2023 20:13:25</publishTime>
+      <publishTime>06/15/2023 20:13:17</publishTime>
     </File>
   </ItemGroup>
 </Project>
