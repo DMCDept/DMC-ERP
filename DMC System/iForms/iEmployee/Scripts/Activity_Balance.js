@@ -307,7 +307,8 @@ function Emp_Act_Bal_main() {
     arr.push(cred.u);
 
     var argument = [];
-    argument.push('');//EmployeeQID
+    let EmployeeQID = $('#inputhiddenEmployee').val();
+    argument.push(EmployeeQID);//,
     argument.push('');//ActivityQID
     argument.push('');//ElementQID
     argument.push('');//SID 
@@ -327,7 +328,8 @@ function Emp_Act_Bal_main() {
     //argument.push('');//PeriodQID
     let Top = "Top " + jQuery('#inputTop').val();
     argument.push(Top);//Top
-    argument.push('');//Where   
+    let where = "";
+    argument.push(where);//Where
     let Keyword = "%" + jQuery('#inputSearch').val() + "%";
     argument.push(Keyword);//Keyword
     argument.push('Order By [FromDate] Desc');//Order
@@ -793,7 +795,6 @@ function InitEmployee_Activity_Balance() {
             success: function (response) {
                 jQuery('#inputhiddenCredential').val(response.d);
                 jQuery('#Employee_Activity_BalanceLoad').removeClass(["d-none"]);
-                Emp_Act_Bal_main();
                 SelectYearCommands();
             },
             error: function (response, status, err) {
