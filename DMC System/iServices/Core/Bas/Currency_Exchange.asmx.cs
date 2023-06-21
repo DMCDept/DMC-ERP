@@ -484,7 +484,19 @@ namespace DMC_System.iServices.Core.Bas
                 {
                     if (!Accept(dc.ColumnName))
                         continue;
-                    row.Add(dc.ColumnName, dr[dc.ColumnName].ToString());
+
+                    object data = dr[dc.ColumnName];
+                    string datastring = "";
+
+                    if (dc.ColumnName.Contains("Date"))
+                    {
+                        iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
+                        datastring = formatDataType.GetDateValue(data);
+                    }
+                    else
+                        datastring = data.ToString();
+
+                    row.Add(dc.ColumnName, datastring);
                 }
 
                 rows.Add(row);
