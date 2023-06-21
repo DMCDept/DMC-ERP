@@ -9,10 +9,10 @@
     <!-- Tell the browser to be responsive to screen width -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Freedom cannot be bestowed, it must be achieved.">
-    <meta name="author" content="Delta Medical Ceneter">
+    <meta name="author" content="Semi ERP">
     <!-- Favicon icon -->
     <link rel="icon" type="image/png" sizes="16x16" href="/iResources/assets/images/favicon.png">
-    <title>Delta Medical Center</title>
+    <title>Perfect Survey - Semi ERP</title>
     <link rel="canonical" href="https://www.wrappixel.com/templates/ampleadmin/" />
     <!-- chartist CSS -->
     <link href="/iResources/assets/libs/chartist/dist/chartist.min.css" rel="stylesheet">
@@ -101,7 +101,7 @@
                             <tr>
                                 <th width="250">File Name</th>
                                 <th>Upload Date</th>
-                                <!--<th width="200">Actions</th>-->
+                                <th width="200">Actions</th>
                             </tr>
                         </thead>
                         <tbody id="tbodyFiles"><!--tbodyFiles--></tbody>
@@ -129,6 +129,24 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="delFileModal" role="dialog" aria-labelledby="delDefModalLabel1">
+            <input type="hidden" id="inputhiddenFileID" name="inputhiddenFileID" value="" />
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="myModalLabel">Delete File</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                    </div>
+                    <div class="modal-body">
+                        <h5>Are you sure you want to delete this File?</h5>
+                        <a class="btn btn-danger waves-effect waves-light" data-dismiss="modal" aria-hidden="true" onclick="File_Delete();">Yes</a>
+                        <button type="button" class="btn btn-success waves-effect waves-light" data-dismiss="modal" aria-hidden="true">No</button>
+                    </div>
+                </div>
+                <!-- /.modal-content -->
             </div>
         </div>
     </div>

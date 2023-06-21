@@ -29,10 +29,10 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>12/08/2020 20:05:32</publishTime>
     </File>
     <File Include="bin/DMC System.dll">
-      <publishTime>06/20/2023 15:03:25</publishTime>
+      <publishTime>06/20/2023 23:19:11</publishTime>
     </File>
     <File Include="bin/DMC System.pdb">
-      <publishTime>06/20/2023 15:03:25</publishTime>
+      <publishTime>06/20/2023 23:19:11</publishTime>
     </File>
     <File Include="bin/iCore.Acc.dll">
       <publishTime>09/28/2020 17:44:40</publishTime>
@@ -470,7 +470,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>06/04/2023 19:43:49</publishTime>
     </File>
     <File Include="iComponents/File_Upload/index.html">
-      <publishTime>06/04/2023 19:43:49</publishTime>
+      <publishTime>06/20/2023 23:15:18</publishTime>
     </File>
     <File Include="iForms/Admin/Design/footer.html">
       <publishTime>06/04/2023 19:43:49</publishTime>
@@ -35645,7 +35645,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>06/04/2023 19:43:54</publishTime>
     </File>
     <File Include="iScripts/file-archive.js">
-      <publishTime>06/04/2023 19:43:54</publishTime>
+      <publishTime>06/20/2023 23:15:18</publishTime>
     </File>
     <File Include="iScripts/Global-Script.js">
       <publishTime>06/04/2023 19:43:54</publishTime>

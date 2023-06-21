@@ -604,14 +604,14 @@ function Entries_Update() {
 function Entries_Detail_Save() {
     let IQID = $('#labelQID').text();//AccountQID
     if (faltyValue(IQID)) {
-        AlertDissmissalText("Please Insert Entry first.", "Warning", "#savedetail", "before");
+        alert("Please Insert Entry first.", "Warning", "#savedetail", "before");
         $('#selectAccountDebit').focusin();
         return;
     }
 
     let ValueGG = $('#inputEntriesDetailValue').val();
     if (ValueGG === '0' || ValueGG === 0) {
-        AlertDissmissalText("can not insert value = 0.", "Warning", "#inputEntriesDetailValue", "before");
+        alert("can not insert value = 0.", "Warning", "#inputEntriesDetailValue", "before");
         $('#inputEntriesDetailValue').focus();
         return;
     }
@@ -621,7 +621,7 @@ function Entries_Detail_Save() {
         let AnalyticalQID = $('#selectDebitAnalyticals').val();
         let AnalyticalUnlitsQID = $('#selectDebitAnalyticalUnits').val();
         if (!faltyValue(AnalyticalQID) && faltyValue(AnalyticalUnlitsQID)) {
-            lertDissmissalText("Debit Analytical Unlits Is Required ", "Warning", "#divDetailsForm", "before");
+            alert("Debit Analytical Unlits Is Required ", "Warning", "#divDetailsForm", "before");
             return;
         }
         Entries_Detail_Debit_Ins();
@@ -632,7 +632,7 @@ function Entries_Detail_Save() {
         let AnalyticalQID = $('#selectCreditAnalyticals').val();
         let AnalyticalUnlitsQID = $('#selectCreditAnalyticalUnits').val();
         if (!faltyValue(AnalyticalQID) && faltyValue(AnalyticalUnlitsQID)) {
-            lertDissmissalText("Credit Analytical Unlits Is Required ", "#divDetailsForm", "before");
+            AlertDissmissalText("Credit Analytical Unlits Is Required ", "#divDetailsForm", "before");
             return;
         }
         Entries_Detail_Credit_Ins();
@@ -749,7 +749,7 @@ function Entries_Analytical_Save() {
     let IQID = $('#labelQID').text()//AccountQID
     if (faltyValue(IQID === null)) {
         //alert('pleass Insert Entries first :D');
-        AlertDissmissalText("pleass Insert Entries first.", "Warning", "#saveEntryAnalytical", "before");
+        alert("pleass Insert Entries first.", "Warning", "#saveEntryAnalytical", "before");
         //$('#selectAccountDebit').focusin();
         return;
     }
@@ -1964,18 +1964,18 @@ function Entries_Confirm() {
     arr.push(Entrycred.u);
     let valueCredit = $('#labelTotalCredit').text();
     let valueDebit = $('#labelTotalDebit').text();
-    if (valueCredit === 0 && valueDebit === 0) {
+    if (valueCredit === '0.00' || valueDebit === '0.00') {
 
         //alert("Can not Confirm value = 0");
-        AlertDissmissalText("Can not Confirm value = 0.", "Warning", "#divEntries", "before");
-        $('#closeform').click();
+        alert("Can not Confirm value = 0.", "Warning", "#divEntries", "before");
+        //$('#closeform').click();
         return;
     }
     if (valueCredit !== valueDebit) {
 
         //alert("Can not Confirm value = 0");
-        AlertDissmissalText("Can not Confirm value unbalanced.", "Warning", "#divEntries", "before");
-        $('#closeform').trigger("click");
+        alert("Can not Confirm value unbalanced.", "Warning", "#divEntries", "before");
+        //$('#closeform').trigger("click");
         return;
     }
 
@@ -2047,14 +2047,14 @@ function Entries_Confirm_Grid(confirmargument) {
     var TotalDebit = argu[2];
     var TotalCredit = argu[3];
     var ValueDiff = argu[4];
-    if (TotalDebit === 0 && TotalCredit === 0) {
+    if (TotalDebit === '0.00' || TotalCredit === '0.00') {
         //alert("Can not Confirm value = 0");
-        AlertDissmissalText("Can not Confirm value = 0.", "Warning", "#divEntries", "before");
+        alert("Can not Confirm value = 0.", "Warning", "#divEntries", "before");
         return;
     }
     if (ValueDiff > 0 || ValueDiff < 0) {
         //alert("Can not Confirm value = 0");
-        AlertDissmissalText("Can not Confirm value unbalanced.", "Warning", "#divEntries", "before");
+        alert("Can not Confirm value unbalanced.", "Warning", "#divEntries", "before");
         return;
     }
     else {
@@ -2262,7 +2262,7 @@ function ShowEntries(result) {
                 htmlrow += '<td>';
                 htmlrow += '<button type="button" data-toggle="modal" data-target="#exampleModal" class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name="' + ChartQID + ';' + iQID + '"onclick="Entries_Qry_form(' + "''" + ', this.name)" ><i class="ti-pencil-alt"></i></button>';
                 htmlrow += '<button type="button" name="' + ChartQID + ';' + iQID + '" onclick="Entries_Qry_form(' + "'DeleteCick'" + ', this.name);" data-target="#delDefModal" class="btn btn-danger btn-sm waves-effect waves-light btn-circle m-2" data-toggle="modal" data-whatever="@mdo" ><i class="ti-trash"></i></button>';
-                htmlrow += '<button type="button" name="' + ChartQID + ';' + iQID + ';' + TotalDebit + ';' + TotalCredit + ';' + ValueDiff + '"  onclick="Entries_Confirm_Grid(this.name)" class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name=" style="top:5px; border-radius:5px"><i class="fas fa-check"></i></button>';
+                htmlrow += '<button type="button" name="' + ChartQID + ';' + iQID + ';' + TotalDebit + ';' + TotalCredit + ';' + ValueDiff + '"  onclick="Entries_Confirm_Grid(this.name)"  class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name=" style="top:5px; border-radius:5px"><i class="fas fa-check"></i></button>';
                 htmlrow += '<a href="/GLD-Entries/Entry_Print/' + ChartQID + '/' + iQID + '" target="_blank" class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2"><i class="icon-printer"></i></a>';
                 htmlrow += '</td>';
             }
