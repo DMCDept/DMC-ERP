@@ -274,7 +274,7 @@ namespace DMC_System.iServices.Core.HrO
             #endregion
 
             iCore.HR.HrO.iHrO_Object_Employees iHrO_Object_Employees = new iCore.HR.HrO.iHrO_Object_Employees(Hallmark);
-            
+
             string iMessageText = "";
             System.Data.DataTable dataTable = null;
 
@@ -385,7 +385,7 @@ namespace DMC_System.iServices.Core.HrO
             System.Int16? SID = null;
             if (Data[2].Length != 0)
                 SID = Convert.ToInt16(Data[2]);
-                    
+
             System.Guid? CurrencyQID = null;
             if (Data[3].Length != 0)
                 CurrencyQID = new Guid(Data[3]);
@@ -470,7 +470,7 @@ namespace DMC_System.iServices.Core.HrO
             try
             {
                 #region iHrO_Object_Employees_Fn_Count  
-                TotalRecordsNo = iHrO_Object_Employees.iHrO_Object_Employees_Fn_Count(ObjectQID,EmployeeQID,SID);
+                TotalRecordsNo = iHrO_Object_Employees.iHrO_Object_Employees_Fn_Count(ObjectQID, EmployeeQID, SID);
                 #endregion
             }
             catch (Exception e)
@@ -716,7 +716,7 @@ namespace DMC_System.iServices.Core.HrO
 
             result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\",\n";
             result += "\"iData\":";
-            result += Get_iHrO_Object_Employees_Qry(ObjectQID,EmployeeQID,SID);
+            result += Get_iHrO_Object_Employees_Qry(ObjectQID, EmployeeQID, SID);
             result += "\n}";
             return result;
         }
@@ -1217,7 +1217,7 @@ namespace DMC_System.iServices.Core.HrO
             iAccountQID = (Guid)iAcc["iQID"];
             #endregion
             iCore.HR.HrO.iHrO_Object_Employees iHrO_Object_Employees = new iCore.HR.HrO.iHrO_Object_Employees(Hallmark);
-            
+
             try
             {
                 iHrO_Object_Employees.iHrO_Object_Employees_Sp_Qry_Count(

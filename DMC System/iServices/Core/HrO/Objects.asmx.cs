@@ -687,11 +687,11 @@ namespace DMC_System.iServices.Core.HrO
             if (Data[7].Length != 0)
                 SerialNumber = Data[7];
 
-            
+
             System.String ChassisNumber = null;
             if (Data[8].Length != 0)
                 ChassisNumber = Data[8];
-            
+
             System.Int16? Quantity = null;
             if (Data[9].Length != 0)
                 Quantity = Convert.ToInt16(Data[9]);
@@ -992,7 +992,7 @@ namespace DMC_System.iServices.Core.HrO
             if (Data[8].Length != 0)
                 SerialNumber = Data[8];
 
-            
+
 
             System.String ChassisNumber = null;
             if (Data[9].Length != 0)
@@ -1022,7 +1022,7 @@ namespace DMC_System.iServices.Core.HrO
             System.Guid? LocationQID = null;
             if (Data[15].Length != 0)
                 LocationQID = new Guid(Data[15]);
-            
+
             System.Guid? DepartmentQID = null;
             if (Data[16].Length != 0)
                 DepartmentQID = new Guid(Data[16]);
@@ -1545,7 +1545,7 @@ namespace DMC_System.iServices.Core.HrO
             if (!validateClient.IsValidated())
             {
                 //result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + ClientHallmark + "\"}";
-                return ;
+                return;
             }
 
 
@@ -1554,13 +1554,13 @@ namespace DMC_System.iServices.Core.HrO
                 if (!validateClient.IsUserValidated())
                 {
                     //result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
-                    return ;
+                    return;
                 }
             }
             catch (Exception e)
             {
                 //result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
-                return ;
+                return;
             }
             #endregion
 
@@ -1574,7 +1574,7 @@ namespace DMC_System.iServices.Core.HrO
             string fname;
 
             // Checking for Internet Explorer  
-            if (HttpContext.Current.Request.Browser.Browser.ToUpper() == "IE" || 
+            if (HttpContext.Current.Request.Browser.Browser.ToUpper() == "IE" ||
                 HttpContext.Current.Request.Browser.Browser.ToUpper() == "INTERNETEXPLORER")
             {
                 string[] testfiles = file.FileName.Split(new char[] { '\\' });
@@ -1585,7 +1585,7 @@ namespace DMC_System.iServices.Core.HrO
                 fname = file.FileName;
             }
 
-           
+
             // Get the complete folder path and store the file inside it.
             System.IO.FileInfo info = new System.IO.FileInfo(fname);
             string filename = "/iForms/HrO/Objects/Images/" + ObjectQID.ToString().Trim() + info.Extension;

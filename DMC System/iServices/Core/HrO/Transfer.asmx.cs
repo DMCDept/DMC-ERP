@@ -522,7 +522,7 @@ namespace DMC_System.iServices.Core.HrO
             try
             {
                 #region iHrO_Transfer_Fn_Count  
-                TotalRecordsNo = iHrO_Transfer.iHrO_Transfer_Fn_Count(ObjectQID,SID);
+                TotalRecordsNo = iHrO_Transfer.iHrO_Transfer_Fn_Count(ObjectQID, SID);
                 #endregion
             }
             catch (Exception e)
@@ -774,7 +774,7 @@ namespace DMC_System.iServices.Core.HrO
 
             result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\",\n";
             result += "\"iData\":";
-            result += Get_iHrO_Transfer_Qry(ObjectQID,SID);
+            result += Get_iHrO_Transfer_Qry(ObjectQID, SID);
             result += "\n}";
             return result;
         }
@@ -1039,7 +1039,7 @@ namespace DMC_System.iServices.Core.HrO
 
             result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\",\n";
             result += "\"iData\":";
-            result += Get_iHrO_Transfer_Qry(ObjectQID,SID);
+            result += Get_iHrO_Transfer_Qry(ObjectQID, SID);
             result += "\n}";
             return result;
 

@@ -486,7 +486,7 @@ function ViewObjects(result) {
     let ReferenceModule = path[path.length - 2] + '-' + path[path.length - 1];
     let cred = jQuery('#inputhiddenCredential').val().replaceAll('"', "|");
 
-    let uploadIfame = `<iframe src="/iComponents/File_Upload?parmams=ReferenceID:|${iUID}|,ReferenceModule:|${ReferenceModule}|,SourceQID1:|${iQID}|,SourceQID2:null,SourceQID3:null,SourceSID:null,SourceID:null,iAccountQID:|${iAccountQID}|&cred=${cred}&ReferenceDate=${BuyDate}"
+    let uploadIfame = `<iframe class="embed-responsive-item" src="/iComponents/File_Upload?parmams=ReferenceID:|${iUID}|,ReferenceModule:|${ReferenceModule}|,SourceQID1:|${iQID}|,SourceQID2:null,SourceQID3:null,SourceSID:null,SourceID:null,iAccountQID:|${iAccountQID}|&cred=${cred}&ReferenceDate=${BuyDate}"
                             width="100%" height="750px"
                         ></iframe>`;
     $('#fileUploadContianer').append(uploadIfame);
