@@ -1511,7 +1511,7 @@ namespace DMC_System.iServices.Core.Gld
              iUser,
              ref iMessage,
               ref iMessageText);
-                //iMessageText = "Number of effected rows is " + entries.Rows.Count.ToString();
+                iMessageText = "Number of effected rows is " + entries.Rows.Count.ToString();
             }
             catch (Exception e)
             {

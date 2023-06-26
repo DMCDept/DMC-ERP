@@ -1,0 +1,32 @@
+﻿<script src="/iForms/Contact/Scripts/Definition.js"></script>
+<script src="/iForms/Contact/Scripts/Def.selectCommands.js"></script>
+
+<!--<script>
+    // Date Picker
+    jQuery('.mydatepicker, #datepicker, .input-group.date').datepicker();
+    //jQuery('.input-group.date').datepicker({ toggleActive: false});
+
+    jQuery('#datepicker-autoclose').datepicker({
+
+        autoclose: true,
+        todayHighlight: true
+    });
+    jQuery('#date-range').datepicker({
+        toggleActive: false
+    });
+    jQuery('#datepicker-inline').datepicker({
+        todayHighlight: true
+    });
+</script>-->
+
+
+
+
+<script>
+    $('.bs-addDef-modal-lg').on('show.bs.modal', function (e) {
+        $('#addDefModal-tabs li:first-child a').tab('show');
+    })
+    $('.bs-addDef-modal-lg').on('hidden.bs.modal', function (e) {
+        //clearForm();
+    })
+</script>

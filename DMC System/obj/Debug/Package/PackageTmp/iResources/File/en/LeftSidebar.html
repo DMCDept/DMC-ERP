@@ -1,0 +1,1096 @@
+﻿<!-- ============================================================== -->
+<!-- Left Sidebar - style you can find in sidebar.scss  -->
+<!-- ============================================================== -->
+<aside class="left-sidebar">
+    <!-- Sidebar scroll-->
+    <div class="scroll-sidebar">
+        <!-- Sidebar navigation-->
+        <nav class="sidebar-nav">
+            <ul id="sidebarnav">
+                <li class="sidebar-item">
+                    <a class="sidebar-link has-arrow waves-effect waves-dark profile-dd" href="javascript:void(0)" aria-expanded="false">
+                        <img src="/iResources/assets/images/users/1.jpg" class="rounded-circle ml-2" width="30">
+                        <span class="hide-menu" id="lblCurrentUser2"></span>
+                    </a>
+
+                    <ul aria-expanded="false" class="collapse  first-level">
+                        <li class="sidebar-item">
+                            <a href="/iEmployee/Activity" class="sidebar-link">
+                                <i class="ti-user"></i>
+                                <span class="hide-menu">Activity</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="/iEmployee/Activity_Balance" class="sidebar-link">
+                                <i class="ti-user"></i>
+                                <span class="hide-menu">Activity_Balance</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="/iEmployee/Elements" class="sidebar-link">
+                                <i class="ti-user"></i>
+                                <span class="hide-menu">Elements</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="/iEmployee/PayrollSlips" class="sidebar-link">
+                                <i class="ti-user"></i>
+                                <span class="hide-menu">Payroll Slips</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="/iEmployee/Requests" class="sidebar-link">
+                                <i class="ti-user"></i>
+                                <span class="hide-menu">Requests</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="/iEmployee/Requests_Approve" class="sidebar-link">
+                                <i class="ti-user"></i>
+                                <span class="hide-menu">Requests Approve</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="/iEmployee/Transaction_Approvals" class="sidebar-link">
+                                <i class="mdi mdi-apps"></i>
+                                <span class="hide-menu"> Transaction Approvals</span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <div class="devider"></div>
+                <li class="sidebar-item">
+                    <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                        <i class="mdi mdi-folder-multiple-outline"></i>
+                        <span class="hide-menu">General Ledger</span>
+                    </a>
+                    <ul aria-expanded="false" class="collapse first-level">
+
+                        <li class="sidebar-item">
+                            <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                                <i class="mdi mdi-file-document-box"></i>
+                                <span class="hide-menu">Entries</span>
+                            </a>
+                            <ul aria-expanded="false" class="collapse first-level">
+                                <li class="sidebar-item">
+                                    <a href="/GLD-Entries/Entries" class="sidebar-link">
+                                        <i class="mdi mdi-folder-plus"></i>
+                                        <span class="hide-menu"> Entries</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/GLD-Entries/Ledger_Entries" class="sidebar-link">
+                                        <i class="mdi mdi-book-open"></i>
+                                        <span class="hide-menu">Ledger Entries</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/GLD-Entries/Ledger_Entries_Currencies" class="sidebar-link">
+                                        <i class="mdi mdi-book-open"></i>
+                                        <span class="hide-menu">Ledger Entries Currencies</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/GLD-Entries/Ledger_Entries_Daily" class="sidebar-link">
+                                        <i class="mdi mdi-book-open"></i>
+                                        <span class="hide-menu">Ledger Treasury Daily</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/GLD-Entries/LedgerBalance" class="sidebar-link">
+                                        <i class="mdi mdi-scale-balance"></i>
+                                        <span class="hide-menu"> General Ledger</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/GLD-Entries/Trial_Balance_Entries" class="sidebar-link">
+                                        <i class="mdi mdi-scale-balance"></i>
+                                        <span class="hide-menu"> Trial Balance Entries</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/GLD-Entries/TrialBalance" class="sidebar-link">
+                                        <i class="mdi mdi-book-multiple"></i>
+                                        <span class="hide-menu"> Trial Balance</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/WRM/Transactions_Extra_Costs" class="sidebar-link">
+                                        <i class="mdi mdi-scale-balance"></i>
+                                        <span class="hide-menu">Extra Costs</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                                <i class="mdi mdi-file-document-box"></i>
+                                <span class="hide-menu">Financial Tools</span>
+                            </a>
+                            <ul aria-expanded="false" class="collapse first-level">
+                                <li class="sidebar-item">
+                                    <a href="/GLD-FT/Cheques" class="sidebar-link">
+                                        <i class="mdi mdi-cash-multiple"></i>
+                                        <span class="hide-menu"> Cheques</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/GLD-FT/Letters_Of_Guarantee" class="sidebar-link">
+                                        <i class="mdi mdi-cash-multiple"></i>
+                                        <span class="hide-menu"> Letters Of Guarantee</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/GLD-FT/CurrencyExchange" class="sidebar-link">
+                                        <i class="mdi mdi-cash-multiple"></i>
+                                        <span class="hide-menu"> Currency Exchange</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/GLD-FT/Treasury" class="sidebar-link">
+                                        <i class="mdi mdi-diamond"></i>
+                                        <span class="hide-menu"> Treasury</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/GLD-FT/Banking_statment" class="sidebar-link">
+                                        <i class="mdi mdi-folder-plus"></i>
+                                        <span class="hide-menu">Upload bank statment</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                                <i class="mdi mdi-cash-100"></i>
+                                <span class="hide-menu">ETA</span>
+                            </a>
+                            <ul aria-expanded="false" class="collapse first-level">
+                                <li class="sidebar-item">
+                                    <a href="/ETA/Document-Submissions" class="sidebar-link">
+                                        <i class="mdi mdi-archive"></i>
+                                        <span class="hide-menu"> Document Submissions</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/ETA/Receivers" class="sidebar-link">
+                                        <i class="mdi mdi-archive"></i>
+                                        <span class="hide-menu"> Receivers</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/ETA/Items" class="sidebar-link">
+                                        <i class="mdi mdi-archive"></i>
+                                        <span class="hide-menu"> Items</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                                <i class="mdi mdi-apps"></i>
+                                <span class="hide-menu">Definitions</span>
+                            </a>
+                            <ul aria-expanded="false" class="collapse first-level">
+                                <li class="sidebar-item">
+                                    <a href="/GLD-Entries/Accounts" class="sidebar-link">
+                                        <i class="mdi mdi-animation"></i>
+                                        <span class="hide-menu">Accounts</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/GLD/Analytical" class="sidebar-link">
+                                        <i class="mdi mdi-animation"></i>
+                                        <span class="hide-menu">Analytical Units</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/GLD/Account_Categories" class="sidebar-link">
+                                        <i class="mdi mdi-animation"></i>
+                                        <span class="hide-menu">Account Categories</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/GLD/Account_Classes" class="sidebar-link">
+                                        <i class="mdi mdi-animation"></i>
+                                        <span class="hide-menu">Account Classes</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/GLD/Charts" class="sidebar-link">
+                                        <i class="mdi mdi-animation"></i>
+                                        <span class="hide-menu">Charts</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/GLD/Entry_Categories" class="sidebar-link">
+                                        <i class="mdi mdi-animation"></i>
+                                        <span class="hide-menu">Entry Categories</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/GLD/Entry_Classes" class="sidebar-link">
+                                        <i class="mdi mdi-animation"></i>
+                                        <span class="hide-menu">Entry Classes</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li class="sidebar-item">
+                    <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                        <i class="mdi mdi-home-modern"></i>
+                        <span class="hide-menu">Warehouse Management</span>
+                    </a>
+                    <ul aria-expanded="false" class="collapse first-level">
+                        <li class="sidebar-item">
+                            <a href="/WRM/Transactions_WithoutBarcode" class="sidebar-link">
+                                <i class="mdi mdi-arrow-compress"></i>
+                                <span class="hide-menu"> Transactions </span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a href="/WRM/LocalBalances" class="sidebar-link">
+                                <i class="mdi mdi-scale-balance"></i>
+                                <span class="hide-menu"> Local Balances</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="/WRM/LocalBalances_Date" class="sidebar-link">
+                                <i class="mdi mdi-scale-balance"></i>
+                                <span class="hide-menu"> Local Balances By Date</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="/WRM/ItemCard" class="sidebar-link">
+                                <i class="mdi mdi-application"></i>
+                                <span class="hide-menu"> Item Card</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="/WRM/Product_Life_Path" class="sidebar-link">
+                                <i class="mdi mdi-application"></i>
+                                <span class="hide-menu"> Product Life Path</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="/WRM/BarCode" class="sidebar-link">
+                                <i class="mdi mdi-application"></i>
+                                <span class="hide-menu"> Bar Code</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="/WRM/MOH-Report" class="sidebar-link">
+                                <i class="mdi mdi-scale-balance"></i>
+                                <span class="hide-menu">MOH Report</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                                <i class="mdi mdi-file-document-box"></i>
+                                <span class="hide-menu">Definitions</span>
+                            </a>
+                            <ul aria-expanded="false" class="collapse first-level">
+                                <li class="sidebar-item">
+                                    <a href="/WRM-Def/Warehouses" class="sidebar-link">
+                                        <i class="mdi mdi-cart-plus"></i>
+                                        <span class="hide-menu"> Warehouses </span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/WRM-Def/Batches" class="sidebar-link">
+                                        <i class="mdi mdi-cart-plus"></i>
+                                        <span class="hide-menu"> Batches </span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/WRM-Def/Extensions" class="sidebar-link">
+                                        <i class="mdi mdi-file-tree"></i>
+                                        <span class="hide-menu"> Extensions</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/WRM-Def/Keepers" class="sidebar-link">
+                                        <i class="mdi mdi-account-settings"></i>
+                                        <span class="hide-menu"> Keepers</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/WRM-Def/Packages" class="sidebar-link">
+                                        <i class="mdi mdi-gift"></i>
+                                        <span class="hide-menu"> Packages </span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/WRM-Def/Products" class="sidebar-link">
+                                        <i class="mdi mdi-cart-plus"></i>
+                                        <span class="hide-menu"> Products </span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/WRM-Def/Seasons" class="sidebar-link">
+                                        <i class="mdi mdi-calendar-blank"></i>
+                                        <span class="hide-menu"> Seasons </span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/WRM-Def/Units_Of_Measure" class="sidebar-link">
+                                        <i class="mdi mdi-weight-kilogram"></i>
+                                        <span class="hide-menu"> Units Of Measure </span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                                <i class="mdi mdi-file-document-box"></i>
+                                <span class="hide-menu">Product Definitions</span>
+                            </a>
+                            <ul aria-expanded="false" class="collapse first-level">
+                                <li class="sidebar-item">
+                                    <a href="/WRM-Product-Def/Product_Brands" class="sidebar-link">
+                                        <i class="mdi mdi-apps"></i>
+                                        <span class="hide-menu"> Product Brands</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/WRM-Product-Def/Product_Categories" class="sidebar-link">
+                                        <i class="mdi mdi-apps"></i>
+                                        <span class="hide-menu"> Product Categories</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/WRM-Product-Def/Product_Classes" class="sidebar-link">
+                                        <i class="mdi mdi-apps"></i>
+                                        <span class="hide-menu"> Product Classes</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/WRM-Product-Def/Product_Copies" class="sidebar-link">
+                                        <i class="mdi mdi-folder-multiple"></i>
+                                        <span class="hide-menu"> Product Copies</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/WRM-Product-Def/Product_Degrees" class="sidebar-link">
+                                        <i class="mdi mdi-diamond"></i>
+                                        <span class="hide-menu"> Product Degrees</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/WRM-Product-Def/Product_Extension_Values" class="sidebar-link">
+                                        <i class="mdi mdi-chart-bar"></i>
+                                        <span class="hide-menu"> Product Extension Values</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/WRM-Product-Def/Product_Families" class="sidebar-link">
+                                        <i class="mdi mdi-domain"></i>
+                                        <span class="hide-menu"> Product Families</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/WRM-Product-Def/Product_Materials" class="sidebar-link">
+                                        <i class="mdi mdi-flask-empty"></i>
+                                        <span class="hide-menu"> Product Materials</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/WRM-Product-Def/Product_Packages" class="sidebar-link">
+                                        <i class="mdi mdi-wallet-giftcard"></i>
+                                        <span class="hide-menu"> Product Packages</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/WRM-Product-Def/Product_Types" class="sidebar-link">
+                                        <i class="mdi mdi-apps"></i>
+                                        <span class="hide-menu"> Product Types</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/WRM-Product-Def/Product_Units_Of_Measure" class="sidebar-link">
+                                        <i class="mdi mdi-weight"></i>
+                                        <span class="hide-menu"> Product Units Of Measure</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                                <i class="mdi mdi-file-document-box"></i>
+                                <span class="hide-menu">Transaction Definitions</span>
+                            </a>
+                            <ul aria-expanded="false" class="collapse first-level">
+                                <li class="sidebar-item">
+                                    <a href="/WRM-Transaction-Def/TransactionTypes" class="sidebar-link">
+                                        <i class="mdi mdi-apps"></i>
+                                        <span class="hide-menu"> Transaction Types</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/WRM-Transaction-Def/TransactionImpact" class="sidebar-link">
+                                        <i class="mdi mdi-chart-bar"></i>
+                                        <span class="hide-menu"> Transaction Impact</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                                <i class="mdi mdi-file-document-box"></i>
+                                <span class="hide-menu">Warehouse Definitions</span>
+                            </a>
+                            <ul aria-expanded="false" class="collapse first-level">
+                                <li class="sidebar-item">
+                                    <a href="/WRM-Warehouses-Def/Warehouse_Categories" class="sidebar-link">
+                                        <i class="mdi mdi-apps"></i>
+                                        <span class="hide-menu"> Warehouse Categories</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/WRM-Warehouses-Def/Warehouse_Classes" class="sidebar-link">
+                                        <i class="mdi mdi-chart-bar"></i>
+                                        <span class="hide-menu"> Warehouse Classes</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/WRM-Warehouses-Def/Warehouse_Degrees" class="sidebar-link">
+                                        <i class="mdi mdi-chart-bar"></i>
+                                        <span class="hide-menu"> Warehouse Degrees</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/WRM-Warehouses-Def/Warehouse_Keepers" class="sidebar-link">
+                                        <i class="mdi mdi-account"></i>
+                                        <span class="hide-menu"> Warehouse Keepers</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/WRM-Warehouses-Def/Warehouse_Types" class="sidebar-link">
+                                        <i class="mdi mdi-apps"></i>
+                                        <span class="hide-menu"> Warehouse Types</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/WRM-Warehouses-Def/Warehouse_Years" class="sidebar-link">
+                                        <i class="mdi mdi-calendar"></i>
+                                        <span class="hide-menu"> Warehouse Years</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/WRM-Warehouses-Def/Warehouse_Year_Periods" class="sidebar-link">
+                                        <i class="mdi mdi-calendar"></i>
+                                        <span class="hide-menu"> Warehouse Year Periods</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li class="sidebar-item">
+                    <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                        <i class="mdi mdi-diamond"></i>
+                        <span class="hide-menu">Sales</span>
+                    </a>
+                    <ul aria-expanded="false" class="collapse  first-level">
+                        <li class="sidebar-item">
+                            <a href="/iStore/Transactions" class="sidebar-link">
+                                <i class="mdi mdi-layers"></i>
+                                <span class="hide-menu"> Transactions</span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <div class="devider"></div>
+                <li class="sidebar-item">
+                    <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                        <i class="mdi mdi-account-multiple-outline"></i>
+                        <span class="hide-menu">HR</span>
+                    </a>
+                    <ul aria-expanded="false" class="collapse first-level">
+                        <li class="sidebar-item">
+                            <a href="/HR/Employees" class="sidebar-link">
+                                <i class="mdi mdi-human-male-female"></i>
+                                <span class="hide-menu"> Employees </span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                                <i class="mdi mdi-file-document-box"></i>
+                                <span class="hide-menu">Employee Definitions</span>
+                            </a>
+                            <ul aria-expanded="false" class="collapse first-level">
+                                <li class="sidebar-item">
+                                    <a href="/HR/Categories" class="sidebar-link">
+                                        <i class="mdi mdi-account-multiple-plus"></i>
+                                        <span class="hide-menu">Categories</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/HR/Classes" class="sidebar-link">
+                                        <i class="mdi mdi-account-multiple-outline"></i>
+                                        <span class="hide-menu">Classes</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/HR/Courses" class="sidebar-link">
+                                        <i class="mdi mdi-book-variant"></i>
+                                        <span class="hide-menu">Courses</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/HR/Course_Categories" class="sidebar-link">
+                                        <i class="mdi mdi-rss-box"></i>
+                                        <span class="hide-menu">Course Categories</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/HR/Departments" class="sidebar-link">
+                                        <i class="mdi mdi-rss-box"></i>
+                                        <span class="hide-menu">Departments</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/HR/Divisions" class="sidebar-link">
+                                        <i class="mdi mdi-rss-box"></i>
+                                        <span class="hide-menu">Divisions</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/HR/Groups" class="sidebar-link">
+                                        <i class="mdi mdi-quality-high"></i>
+                                        <span class="hide-menu">Groups</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/HR/Jobs" class="sidebar-link">
+                                        <i class="mdi mdi-run-fast"></i>
+                                        <span class="hide-menu">Jobs</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/HR/Locations" class="sidebar-link">
+                                        <i class="mdi mdi-home-map-marker"></i>
+                                        <span class="hide-menu">Locations</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/HR/Qualifications" class="sidebar-link">
+                                        <i class="mdi mdi-rss-box"></i>
+                                        <span class="hide-menu">Qualifications</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/HR/Sections" class="sidebar-link">
+                                        <i class="mdi mdi-sitemap"></i>
+                                        <span class="hide-menu">Sections</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/HR/Sectors" class="sidebar-link">
+                                        <i class="mdi mdi-sitemap"></i>
+                                        <span class="hide-menu">Sectors</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/HR/Skills" class="sidebar-link">
+                                        <i class="mdi mdi-run-fast"></i>
+                                        <span class="hide-menu">Skills</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/HR/Skill_Types" class="sidebar-link">
+                                        <i class="mdi mdi-sitemap"></i>
+                                        <span class="hide-menu">Skill Types</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                                <i class="mdi mdi-file-document-box"></i>
+                                <span class="hide-menu">Payrolls</span>
+                            </a>
+                            <ul aria-expanded="false" class="collapse first-level">
+                                <li class="sidebar-item">
+                                    <a href="/Hr-Sal/Elements" class="sidebar-link">
+                                        <i class="mdi mdi-calendar-multiple"></i>
+                                        <span class="hide-menu">Elements</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/Hr-Sal/Element_Types" class="sidebar-link">
+                                        <i class="mdi mdi-calendar-multiple"></i>
+                                        <span class="hide-menu">Element Types</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/Hr-Sal/Employee_Elements" class="sidebar-link">
+                                        <i class="mdi mdi-calendar-multiple"></i>
+                                        <span class="hide-menu">Employee Elements</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/Hr-Sal/Packages" class="sidebar-link">
+                                        <i class="mdi mdi-calendar-multiple"></i>
+                                        <span class="hide-menu">Packages</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/Hr-Sal/Payroll_Slip_Employees_Calc" class="sidebar-link">
+                                        <i class="mdi mdi-calendar-multiple"></i>
+                                        <span class="hide-menu">Payroll Slip Employees Calc</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/Hr-Sal/Payroll_Slips" class="sidebar-link">
+                                        <i class="mdi mdi-calendar-multiple"></i>
+                                        <span class="hide-menu">Payroll Slips</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/Hr-Sal/PayRoll_Slips_Reference" class="sidebar-link">
+                                        <i class="mdi mdi-calendar-multiple"></i>
+                                        <span class="hide-menu">PayRoll Slips Reference</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/Hr-Sal/Payrolls" class="sidebar-link">
+                                        <i class="mdi mdi-calendar-multiple"></i>
+                                        <span class="hide-menu">Payrolls</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/HR/Years" class="sidebar-link">
+                                        <i class="mdi mdi-calendar-multiple"></i>
+                                        <span class="hide-menu">Years</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                                <i class="mdi mdi-file-document-box"></i>
+                                <span class="hide-menu">Attendance Management</span>
+                            </a>
+                            <ul aria-expanded="false" class="collapse first-level">
+                                <li class="sidebar-item">
+                                    <a href="/HR/Activities" class="sidebar-link">
+                                        <i class="mdi mdi-calendar-multiple"></i>
+                                        <span class="hide-menu">Activities</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/HR/Activity_Request" class="sidebar-link">
+                                        <i class="mdi mdi-calendar-multiple"></i>
+                                        <span class="hide-menu">Activity Request</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/HR/Request" class="sidebar-link">
+                                        <i class="mdi mdi-calendar-multiple"></i>
+                                        <span class="hide-menu">Request</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/HR/Employee_Activities" class="sidebar-link">
+                                        <i class="mdi mdi-calendar-multiple"></i>
+                                        <span class="hide-menu">Employee Activities</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/HR/Employee_Activities_Calc" class="sidebar-link">
+                                        <i class="mdi mdi-calendar-multiple"></i>
+                                        <span class="hide-menu">Employee Activities Calc</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/HR/Employee_Activity_Balance" class="sidebar-link">
+                                        <i class="mdi mdi-calendar-multiple"></i>
+                                        <span class="hide-menu">Employee Activity Balance</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/HR/Holiday" class="sidebar-link">
+                                        <i class="mdi mdi-calendar-multiple"></i>
+                                        <span class="hide-menu">Holiday</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/HR/Shift" class="sidebar-link">
+                                        <i class="mdi mdi-calendar-multiple"></i>
+                                        <span class="hide-menu">Shifts</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/HR/Week_Plans" class="sidebar-link">
+                                        <i class="mdi mdi-calendar-multiple"></i>
+                                        <span class="hide-menu">Week Plans</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/HR/Years" class="sidebar-link">
+                                        <i class="mdi mdi-calendar-multiple"></i>
+                                        <span class="hide-menu">Years</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                                <i class="mdi mdi-account-multiple-outline"></i>
+                                <span class="hide-menu">Objects</span>
+                            </a>
+                            <ul aria-expanded="false" class="collapse first-level">
+                                <li class="sidebar-item">
+                                    <a href="/HrO/Objects" class="sidebar-link">
+                                        <i class="mdi mdi-human-male-female"></i>
+                                        <span class="hide-menu">Objects</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/HrO/ObjectRecord" class="sidebar-link">
+                                        <i class="mdi mdi-human-male-female"></i>
+                                        <span class="hide-menu">Object Reports</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/HrO/Object_Groups" class="sidebar-link">
+                                        <i class="mdi mdi-human-male-female"></i>
+                                        <span class="hide-menu">Object Groups</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/HrO/Object_Categories" class="sidebar-link">
+                                        <i class="mdi mdi-human-male-female"></i>
+                                        <span class="hide-menu">Object Categories</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/HrO/Locations" class="sidebar-link">
+                                        <i class="mdi mdi-human-male-female"></i>
+                                        <span class="hide-menu">Locations</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/HrO/Departments" class="sidebar-link">
+                                        <i class="mdi mdi-human-male-female"></i>
+                                        <span class="hide-menu">Departments</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/HrO/Transfer" class="sidebar-link">
+                                        <i class="mdi mdi-human-male-female"></i>
+                                        <span class="hide-menu">Transfer</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/HrO/MultiTransfer" class="sidebar-link">
+                                        <i class="mdi mdi-human-male-female"></i>
+                                        <span class="hide-menu">Multi-Transfer</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                </li>
+                <li class="sidebar-item">
+                    <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                        <i class="mdi mdi-account-switch"></i>
+                        <span class="hide-menu">Contacts</span>
+                    </a>
+                    <ul aria-expanded="false" class="collapse first-level">
+                        <li class="sidebar-item">
+                            <a class="sidebar-link waves-effect waves-dark" href="/Contact" aria-expanded="false">
+                                <i class="mdi mdi-account-edit"></i>
+                                <span class="hide-menu">Contacts</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link waves-effect waves-dark" href="/Contact/Contact-Details" aria-expanded="false">
+                                <i class="mdi mdi-account-edit"></i>
+                                <span class="hide-menu">Contact Details</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                                <i class="mdi mdi-file-document-box"></i>
+                                <span class="hide-menu">Definitions</span>
+                            </a>
+                            <ul aria-expanded="false" class="collapse first-level">
+
+                                <li class="sidebar-item">
+                                    <a href="/Contact/Address_Types" class="sidebar-link">
+                                        <i class="mdi mdi-heart-box-outline"></i>
+                                        <span class="hide-menu">Address Types</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/Contact/Blood-Groups" class="sidebar-link">
+                                        <i class="mdi mdi-heart-box-outline"></i>
+                                        <span class="hide-menu"> Blood Groups</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/Contact/Business" class="sidebar-link">
+                                        <i class="mdi mdi-briefcase"></i>
+                                        <span class="hide-menu"> Business</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/Contact/Categories" class="sidebar-link">
+                                        <i class="mdi mdi-file-tree"></i>
+                                        <span class="hide-menu"> Categories</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/Contact/Certificates" class="sidebar-link">
+                                        <i class="mdi mdi-briefcase"></i>
+                                        <span class="hide-menu"> Certificates</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/Contact/Classifications" class="sidebar-link">
+                                        <i class="mdi mdi-file-tree"></i>
+                                        <span class="hide-menu"> Classifications</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/Contact/Contact_Types" class="sidebar-link">
+                                        <i class="mdi mdi-file-tree"></i>
+                                        <span class="hide-menu"> Contact Types</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/Contact/Divisions" class="sidebar-link">
+                                        <i class="mdi mdi-file-tree"></i>
+                                        <span class="hide-menu"> Divisions</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/Contact/Family_Ties" class="sidebar-link">
+                                        <i class="mdi mdi-account-multiple-outline"></i>
+                                        <span class="hide-menu"> Family Ties</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/Contact/Groups" class="sidebar-link">
+                                        <i class="mdi mdi-account-multiple"></i>
+                                        <span class="hide-menu"> Groups</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/Contact/Jobs" class="sidebar-link">
+                                        <i class="mdi mdi-account-card-details"></i>
+                                        <span class="hide-menu"> Jobs</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/Contact/Marital" class="sidebar-link">
+                                        <i class="mdi mdi-incognito"></i>
+                                        <span class="hide-menu"> Marital</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/Contact/Military" class="sidebar-link">
+                                        <i class="mdi mdi-contact-mail"></i>
+                                        <span class="hide-menu"> Military</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/Contact/Nationalities" class="sidebar-link">
+                                        <i class="mdi mdi-flag"></i>
+                                        <span class="hide-menu"> Nationalities</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/Contact/Religion" class="sidebar-link">
+                                        <i class="mdi mdi-book-open"></i>
+                                        <span class="hide-menu"> Religion</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/Contact/Reps" class="sidebar-link">
+                                        <i class="mdi mdi-book-variant"></i>
+                                        <span class="hide-menu"> Reps</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/Contact/Sections" class="sidebar-link">
+                                        <i class="mdi mdi-animation"></i>
+                                        <span class="hide-menu"> Sections</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/Contact/Sectors" class="sidebar-link">
+                                        <i class="mdi mdi-animation"></i>
+                                        <span class="hide-menu"> Sectors</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/Contact/Templates" class="sidebar-link">
+                                        <i class="mdi mdi-arrange-send-backward"></i>
+                                        <span class="hide-menu"> Templates</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li class="sidebar-item">
+                    <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                        <i class="mdi mdi-chart-line"></i>
+                        <span class="hide-menu">Sales Rep</span>
+                    </a>
+                    <ul aria-expanded="false" class="collapse first-level">
+                        <li class="sidebar-item">
+                            <a href="/SalesRep/Visit_Plan" class="sidebar-link">
+                                <i class="mdi mdi-arrow-compress"></i>
+                                <span class="hide-menu"> Visit Plan </span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="/SalesRep/Visits" class="sidebar-link">
+                                <i class="mdi mdi-arrow-compress"></i>
+                                <span class="hide-menu"> Visits </span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="sidebar-item">
+                    <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                        <i class="mdi mdi-heart-pulse"></i>
+                        <span class="hide-menu">Medical Sales Rep</span>
+                    </a>
+                    <ul aria-expanded="false" class="collapse first-level">
+                        <li class="sidebar-item">
+                            <a href="/BoardDashboard" class="sidebar-link">
+                                <i class="mdi mdi-briefcase"></i>
+                                <span class="hide-menu"> Board Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0);" aria-expanded="false">
+                                <i class="mdi mdi-file-check"></i>
+                                <span class="hide-menu">Appraisal</span>
+                            </a>
+                            <ul aria-expanded="false" class="collapse first-level">
+                                <li class="sidebar-item">
+                                    <a href="/SalesRepAppraisal" class="sidebar-link">
+                                        <i class="mdi mdi-priority-low"></i>
+                                        <span class="hide-menu"> Sales Rep Appraisal</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/SalesRepAppraisal/Policies" class="sidebar-link">
+                                        <i class="mdi mdi-priority-low"></i>
+                                        <span class="hide-menu"> Policies</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/SalesRepAppraisal/PolicyCustomers" class="sidebar-link">
+                                        <i class="mdi mdi-rounded-corner"></i>
+                                        <span class="hide-menu"> Policy Customers</span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="/SalesRepAppraisal/PolicyCoordinators" class="sidebar-link">
+                                        <i class="mdi mdi-rounded-corner"></i>
+                                        <span class="hide-menu"> Policy Coordinators</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="#" class="sidebar-link">
+                                <i class="mdi mdi-chart-line"></i>
+                                <span class="hide-menu"> Target Management </span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="#" class="sidebar-link">
+                                <i class="mdi mdi-account-search"></i>
+                                <span class="hide-menu"> Tracking</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="#" class="sidebar-link">
+                                <i class="mdi mdi-cash-multiple"></i>
+                                <span class="hide-menu"> Commission</span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="sidebar-item">
+                    <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                        <i class="mdi mdi-library-books"></i>
+                        <span class="hide-menu">Basics</span>
+                    </a>
+                    <ul aria-expanded="false" class="collapse first-level">
+                        <li class="sidebar-item">
+                            <a href="/Basics/Countries" class="sidebar-link">
+                                <i class="mdi mdi-map"></i>
+                                <span class="hide-menu">Countries</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="/Basics/Zones" class="sidebar-link">
+                                <i class="mdi mdi-map-marker-radius"></i>
+                                <span class="hide-menu"> Zones</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="/Basics/Currencies" class="sidebar-link">
+                                <i class="mdi mdi-cash-multiple"></i>
+                                <span class="hide-menu"> Currencies</span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <div class="devider"></div>
+                <li class="sidebar-item">
+                    <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                        <i class="mdi mdi-folder-multiple-outline"></i>
+                        <span class="hide-menu">Security</span>
+                    </a>
+                    <ul aria-expanded="false" class="collapse  first-level">
+
+                        <li class="sidebar-item">
+                            <a href="/iSecurity/Devices" class="sidebar-link">
+                                <i class="ti-user"></i>
+                                <span class="hide-menu">Devices</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="/iSecurity/Permissions" class="sidebar-link">
+                                <i class="ti-user"></i>
+                                <span class="hide-menu">Permissions</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="/iSecurity/Modules" class="sidebar-link">
+                                <i class="ti-user"></i>
+                                <span class="hide-menu">Modules</span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <div class="devider"></div>
+                <li class="sidebar-item">
+                    <a class="sidebar-link waves-effect waves-dark sidebar-link" href="/iForms/Security/Default.aspx?Module=Security" aria-expanded="false">
+                        <i class="mdi mdi-adjust text-danger"></i>
+                        <span class="hide-menu">Log Out</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <!-- End Sidebar navigation -->
+    </div>
+    <!-- End Sidebar scroll-->
+</aside>
+<!-- ============================================================== -->
+<!-- End Left Sidebar - style you can find in sidebar.scss  -->
+<!-- ============================================================== -->
