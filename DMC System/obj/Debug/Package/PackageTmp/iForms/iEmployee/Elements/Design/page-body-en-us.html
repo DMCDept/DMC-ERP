@@ -1,0 +1,136 @@
+﻿<!-- ============================================================== -->
+<!-- Bread crumb and right sidebar toggle -->
+<!-- ============================================================== -->
+<div class="page-breadcrumb">
+    <div class="row">
+        <div class="col-lg-3 col-md-4 col-xs-12 align-self-center">
+            <h5 class="font-medium text-uppercase mb-0">Elements</h5>
+        </div>
+        <div class="col-lg-9 col-md-8 col-xs-12 align-self-center">
+            <nav aria-label="breadcrumb" class="mt-2 float-md-right float-left">
+                <ol class="breadcrumb mb-0 justify-content-end p-0">
+                    <li class="breadcrumb-item active" aria-current="page"></li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+</div>
+<!-- ============================================================== -->
+<!-- Container fluid  -->
+<!-- ============================================================== -->
+<div id="divEmployeeElements" class="page-content container-fluid">
+    <!-- ============================================================== -->
+    <!-- Start Page Content -->
+    <!-- ============================================================== -->
+    <!--Filter-->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div id="divNoData" class="card-body text-center d-none">
+                        <h4>This Employee Does Not Have Data Yet!</h4>
+                    </div>
+                    <div id="EmployeeElementsLoad" class="card d-none">
+                        <div class="card-body text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                            <div class="spinner-border text-secondary" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                            <div class="spinner-border text-success" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                            <div class="spinner-border text-danger" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                            <div class="spinner-border text-warning" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                            <div class="spinner-border text-info" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" id="divElements">
+                        <div id="elementPresentlyGrid" class="col-md-5">
+                            <div class="card-body">
+                                <table id="tableElements_Presently" class="table table-hover table-bordered table-striped" data-paging="true" data-paging-size="10">
+                                    <thead>
+                                        <tr>
+                                            <th width="30">#</th>
+                                            <th width="300">Element</th>
+                                            <th class="text-center" width="200">Value</th>
+                                            <th>View History</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbodyElements_Presently"><!--tbodyElements_Presently--></tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div id="lblSelectElm" class="col-md-7 card-body text-center">Please Select Element To View History</div>
+                        <div id="divNoDetailData" class="card-body text-center d-none">
+                            <h5>This Element Does Not Have History!</h5>
+                        </div>
+                        <div id="divElementsHistory" class="col-md-7 d-none">
+                            <div class="card-body">
+                                <h3 id="lblParentElement"></h3>
+                                <div id="ElementsHistoryLoad" class="card d-none">
+                                    <div class="card-body text-center">
+                                        <div class="spinner-border text-primary" role="status">
+                                            <span class="sr-only">Loading...</span>
+                                        </div>
+                                        <div class="spinner-border text-secondary" role="status">
+                                            <span class="sr-only">Loading...</span>
+                                        </div>
+                                        <div class="spinner-border text-success" role="status">
+                                            <span class="sr-only">Loading...</span>
+                                        </div>
+                                        <div class="spinner-border text-danger" role="status">
+                                            <span class="sr-only">Loading...</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <table id="tableElements" class="table table-hover table-bordered table-striped" data-paging="true" data-paging-size="10">
+                                    <thead>
+                                        <tr>
+                                            <th width="20">#</th>
+                                            <th class="text-center" width="250">Start Date</th>
+                                            <th class="text-center" width="250">End Date</th>
+                                            <th class="text-center" width="50">Impact</th>
+                                            <th class="text-center" width="150">Value</th>
+                                            <th class="text-center" width="150">Balance</th>
+                                            <th class="text-center" width="50">Stopped</th>
+                                            <th class="text-center" width="50">Canceled</th>
+                                            <th width="500">Notes</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbodyElements"><!--tbodyElements--></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ============================================================== -->
+<!-- End Container fluid  -->
+<!-- ============================================================== -->
+<!-- This select drop JS -->
+<!--Authorization Error-->
+<div class="modal fade" id="AuthorizationModal" role="dialog" aria-labelledby="AuthorizationModalLabel1" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h4 class="modal-title" id="myModalLabel">Authorization Error!</h4>
+            </div>
+            <div class="modal-body">
+                <h5>Sorry, You are not allowed to view this Module!</h5>
+                <a class="btn btn-dark waves-effect waves-light" href="/Center">Return</a>
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+</div>
