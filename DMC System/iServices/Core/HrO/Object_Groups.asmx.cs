@@ -526,7 +526,7 @@ namespace DMC_System.iServices.Core.HrO
 
             System.Guid? iQID = null;
             if (Data[0].Length != 0)
-               iQID = new Guid(Data[0]);
+                iQID = new Guid(Data[0]);
 
             System.String iUID = null;
             if (Data[1].Length != 0)
