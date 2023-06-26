@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Languages>
+  <ar-EG Name="Arabic-EG" NaturalName="Arabic Egypt" Class="flag-icon flag-icon-eg" Icon="/iResources/dmc-images/lang/egypt.png" NativeName="العربية (مصر)" Direction="rtl"/>
+  <en-US Name="English-US" NaturalName="English United State" Class="flag-icon flag-icon-us" Icon="/iResources/dmc-images/lang/united-state.png" NativeName="English(United State)" Direction="ltr"/>
+  <fr-FR Name="Franche-FR" NaturalName="Franche France" Class="flag-icon flag-icon-fr" Icon="/iResources/dmc-images/lang/france.png" NativeName="Franche(France)" Direction="ltr"/>
+</Languages>

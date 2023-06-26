@@ -365,7 +365,7 @@ namespace DMC_System.iServices.Core.HrO
             iAccountQID = (Guid)iAcc["iQID"];
             #endregion
 
-            iCore.HR.HrO.iHrO_Object_Categories iHrO_Object_Categories = new iCore.HR.HrO.iHrO_Object_Categories(Hallmark);
+           iCore.HR.HrO.iHrO_Object_Categories iHrO_Object_Categories = new iCore.HR.HrO.iHrO_Object_Categories(Hallmark);
 
             try
             {
@@ -571,7 +571,7 @@ namespace DMC_System.iServices.Core.HrO
             iAccountQID = (Guid)iAcc["iQID"];
             #endregion
 
-            iCore.HR.HrO.iHrO_Object_Categories iHrO_Object_Categories = new iCore.HR.HrO.iHrO_Object_Categories(Hallmark);
+           iCore.HR.HrO.iHrO_Object_Categories iHrO_Object_Categories = new iCore.HR.HrO.iHrO_Object_Categories(Hallmark);
 
             try
             {
@@ -638,7 +638,7 @@ namespace DMC_System.iServices.Core.HrO
             #endregion
 
 
-            iCore.HR.HrO.iHrO_Object_Categories iHrO_Object_Categories = new iCore.HR.HrO.iHrO_Object_Categories(Hallmark);
+           iCore.HR.HrO.iHrO_Object_Categories iHrO_Object_Categories = new iCore.HR.HrO.iHrO_Object_Categories(Hallmark);
 
             try
             {
@@ -775,7 +775,7 @@ namespace DMC_System.iServices.Core.HrO
             iAccountQID = (Guid)iAcc["iQID"];
             #endregion
 
-            iCore.HR.HrO.iHrO_Object_Categories iHrO_Object_Categories = new iCore.HR.HrO.iHrO_Object_Categories(Hallmark);
+           iCore.HR.HrO.iHrO_Object_Categories iHrO_Object_Categories = new iCore.HR.HrO.iHrO_Object_Categories(Hallmark);
 
             try
             {
@@ -854,7 +854,7 @@ namespace DMC_System.iServices.Core.HrO
             #endregion
 
             languages.ReadCookies(out this.LanguageCode, out this.LanguageDirection);
-
+           
             #region Paramater
 
             System.Guid? iSession = null;
@@ -890,7 +890,7 @@ namespace DMC_System.iServices.Core.HrO
             }
             //iAccountQID = (Guid)iAcc["iQID"];
             #endregion
-
+           
             iCore.HR.HrO.iHrO_Object_Categories iHrO_Object_Categories = new iCore.HR.HrO.iHrO_Object_Categories(Hallmark);
 
             try
@@ -1019,7 +1019,7 @@ namespace DMC_System.iServices.Core.HrO
             }
             iAccountQID = (Guid)iAcc["iQID"];
             #endregion
-            iCore.HR.HrO.iHrO_Object_Categories iHrO_Object_Categories = new iCore.HR.HrO.iHrO_Object_Categories(Hallmark);
+           iCore.HR.HrO.iHrO_Object_Categories iHrO_Object_Categories = new iCore.HR.HrO.iHrO_Object_Categories(Hallmark);
             try
             {
                 iHrO_Object_Categories.iHrO_Object_Categories_Sp_Qry_Count(

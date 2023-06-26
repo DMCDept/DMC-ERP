@@ -49,8 +49,6 @@ function CurrencyExchange_Save() {
         return;
     }
     CurrencyExchange_Insert();
-    CurrencyExchange_Qry1();
-    CurrencyExchange_Qry2();
 
 }
 function CurrencyExchange_Insert() {
@@ -139,8 +137,7 @@ function CurrencyExchange_Insert() {
             //cache: "false",
             success: function (response) {
 
-                alert('value = ' + response.d + '');
-                //
+                alert('value = ' + response.d +'');
             },
             error: function (response, status, err) {
                 AlertDissmissalText(err.responseJSON.Message, "Danger", "#divPreloader", "after");
@@ -482,7 +479,6 @@ function To_Currencies_Qry() {
     var argument = [];
 
     argument.push('');//iQID
-    argument.push('');//iQID
     argument.push('');//Top
     argument.push('');//Where
     argument.push('');//Keyword
@@ -491,7 +487,7 @@ function To_Currencies_Qry() {
 
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);
-    var srv = "/iServices/Core/Bas/Currencies.asmx/iBas_Currencies_Sp_Qry";
+    var srv = "/iServices/Core/Bas/Currencies.asmx/iBas_Currencies_Qry";
 
     $.ajax(
         {
@@ -528,7 +524,6 @@ function From_Currencies_Qry() {
     var argument = [];
 
     argument.push('');//iQID
-    argument.push('');//iQID
     argument.push('');//Top
     argument.push('');//Where
     argument.push('');//Keyword
@@ -537,7 +532,7 @@ function From_Currencies_Qry() {
 
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);
-    var srv = "/iServices/Core/Bas/Currencies.asmx/iBas_Currencies_Sp_Qry";
+    var srv = "/iServices/Core/Bas/Currencies.asmx/iBas_Currencies_Qry";
 
     $.ajax(
         {

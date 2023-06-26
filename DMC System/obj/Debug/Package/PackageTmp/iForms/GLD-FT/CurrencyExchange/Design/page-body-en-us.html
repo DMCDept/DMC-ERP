@@ -1,0 +1,158 @@
+﻿<!-- ============================================================== -->
+<!-- Preloader - style you can find in spinners.css -->
+<!-- ============================================================== -->
+<div id="divPreloader" class="preloader">
+    <div class="lds-ripple">
+        <div class="lds-pos"></div>
+        <div class="lds-pos"></div>
+    </div>
+</div>
+<!-- ============================================================== -->
+<!-- Main wrapper - style you can find in pages.scss -->
+<!-- ============================================================== -->
+<div id="main-wrapper">
+
+    <!-- ============================================================== -->
+    <!-- Page wrapper  -->
+    <!-- ============================================================== -->
+    <div class="page-wrapper" style="margin-left:0px;">
+
+        <!-- ============================================================== -->
+        <!-- Container fluid  -->
+        <!-- ============================================================== -->
+        <div class="page-content container-fluid">
+            <!-- ============================================================== -->
+            <!-- Social Cards  -->
+            <!-- ============================================================== -->
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card text">
+                        <div class="card-body">
+                            <select id="selectFromCurrency" class="select2 form-control custom-select" style="width: 100%; height:36px;">
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card text">
+                        <div class="card-body">
+                            <select id="selectToCurrency" class="select2 form-control custom-select" style="width: 100%; height:36px;"> </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card text ">
+                        <div class="card-body">
+                            <div class="input-group">
+                                <label id="labelLastPrice" class="form-control" style="width: 70%; height:36px;">Last Price</label>
+                                <div class="input-group-append">
+                                    <button id="buttonrefresh" type="button" class="btn waves-effect waves-light btn-info" onclick="CurrencyExchange_LastPrice_Qry();"><i class="icon-refresh"></i></button>
+                                </div>
+                            </div>
+                            </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card ">
+                        <div class="card-body">
+                            <div class="input-group">
+                                <input id="inputDate" type="datetime" class="form-control mydatepicker" placeholder="yyyy/mm/dd">
+                                <div class="input-group-append">
+                                    <span class="input-group-text"><i class="icon-calender"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card ">
+                        <div class="card-body">
+                            <input id="inputPrice" type="number" class="form-control" value="0" placeholder="Price">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+
+                    <button id="buttonsave" type="button" onclick="CurrencyExchange_Save()" style="position:absolute; top:30px;" class="btn waves-effect waves-light btn-lg btn-info">Save</button>
+
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="material-card card">
+                        <div class="card-body">
+                            <h4 class="card-title">Exchange</h4>
+                            <div id="divCurrency_Exchange1" class="table-responsive">
+                                <table id="Currency_Exchange1" class="table table-striped border display">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Bank Buy Price</th>
+                                        </tr>
+                                    </thead>
+                                    <tfoot>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Bank Buy Price</th>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="material-card card">
+                        <div class="card-body">
+                            <h4 class="card-title">Exchange</h4>
+                            <div id="divCurrency_Exchange2" class="table-responsive">
+                                <table id="Currency_Exchange2" class="table table-striped border display">
+                                    <thead>
+                                        <tr>
+                                            <th>Currency</th>
+                                            <th>To Currency</th>
+                                            <th>Date</th>
+                                            <th>Bank Buy Price</th>
+                                        </tr>
+                                    </thead>
+                                    <tfoot>
+                                        <tr>
+                                            <th>Currency</th>
+                                            <th>To Currency</th>
+                                            <th>Date</th>
+                                            <th>Bank Buy Price</th>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <!-- ============================================================== -->
+        <!-- End Container fluid  -->
+        <!-- ============================================================== -->
+        <!-- ============================================================== -->
+        <!-- footer -->
+        <!-- ============================================================== -->
+        <footer class="footer text-center">
+            All Rights Reserved by DMC. Designed and Developed by
+            <a href="http://i-semicolon.com">i-semicolon.com</a>.
+        </footer>
+        <!-- ============================================================== -->
+        <!-- End footer -->
+        <!-- ============================================================== -->
+    </div>
+    <!-- ============================================================== -->
+    <!-- End Page wrapper  -->
+    <!-- ============================================================== -->
+</div>
+<!-- ============================================================== -->
+<!-- End Wrapper -->
+<!-- ============================================================== -->
