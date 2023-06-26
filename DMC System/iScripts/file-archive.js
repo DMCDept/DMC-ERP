@@ -178,7 +178,7 @@ function UploadAttachment(files) {
             success: function (response) {
                 alert("Attachments has been uploaded successfully.");
                 $("#uploadingLbl").addClass(["d-none"]);
-                listUploadedNewFiles(SourceQID1, SourceQID2, SourceQID3, SourceSID);
+                setTimeout(listUploadedNewFiles(SourceQID1, SourceQID2, SourceQID3, SourceSID), 3000);
             },
             failure: function (response) {
                 alert("Failed: " + response.d);
@@ -251,7 +251,7 @@ function UploadSingleAttachment(fileID) {
                 SeletedFiles.splice(fileIndex, 1);
                 jQuery(`#uploadBtn-${fileID}`).attr("disabled", "true");
                 $("#uploadingLbl").addClass(["d-none"]);
-                listUploadedNewFiles(SourceQID1, SourceQID2, SourceQID3, SourceSID);
+                setTimeout(listUploadedNewFiles(SourceQID1, SourceQID2, SourceQID3, SourceSID), 3000);
             },
             failure: function (response) {
                 alert("Failed: " + response.d);
@@ -412,7 +412,7 @@ function listUploadedNewFiles(SourceQID1, SourceQID2, SourceQID3, SourceSID) {
     argument.push('');//CategoryQID
     argument.push('');//TypeQID
     argument.push('');//Top
-    let where = `SourceQID1 = '${SourceQID1}'`;
+    let where = `SourceQID1 = '${SourceQID1}' AND [IsDeleted] = 0`;
     if (!faltyValue(SourceQID2)) {
         where += ` AND SourceQID2 = '${SourceQID2}'`;
     }
@@ -422,9 +422,8 @@ function listUploadedNewFiles(SourceQID1, SourceQID2, SourceQID3, SourceSID) {
     if (!faltyValue(SourceSID)) {
         where += ` AND SourceSID = '${SourceSID}'`;
     }
-    where += 'AND DATEDIFF(ss,UploadDateTime,GETDATE()) < 5 AND [IsDeleted] = 0';
     argument.push(where);//Where
-    argument.push('[IsDeleted]');//Keyword
+    argument.push('');//Keyword
     argument.push('Order By UploadDateTime Desc');//Order
 
     var data = { Credential: arr, Data: argument };
