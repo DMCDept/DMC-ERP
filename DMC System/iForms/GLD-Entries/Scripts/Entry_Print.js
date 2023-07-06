@@ -283,10 +283,16 @@ function ShowEntriesDetailPrint(result) {
         var Value = row["Value"];
         var Impact = row["Impact"];
         var Description = row["Description"];
+        var ExchangeValue = row["ExchangeValue"];
         var AccountQID_Name = row["AccountQID_Name"];
+        var AnalyticalQID_Name = row["AnalyticalQID_Name"];
+        var AUnitQID_Name = row["AUnitQID_Name"];
         var AccountQID_iUID = row["AccountQID_iUID"];
         var DebitValue = row["DebitValue"];
+        var DebitLocalBalance = row["DebitLocalValue"];
         var CraidetValue = row["CraidetValue"];
+        var CraidetLocalValue = row["CraidetLocalValue"];
+        var CurrencyQID_Name = row["CurrencyQID_Name"];
 
         let checkAccountantQID = $('#inputhiddenAccountentsQID').val();
         let IsConfirmedD = jQuery('#labelisConfirm').html();
@@ -296,11 +302,15 @@ function ShowEntriesDetailPrint(result) {
 
             htmlrow += '<tr>';
             htmlrow += '<td>' + (i + 1) + '</td>';
-            htmlrow += '<td>' + AccountQID_iUID + '</td>';
-            htmlrow += '<td>' + AccountQID_Name + '</td>';
-            htmlrow += '<td>' + Description + '</td>';
+        htmlrow += '<td><p>' + AccountQID_iUID + '</p><p>' + AccountQID_Name + '</p><p>' + Description + '</p></td>';
+        htmlrow += '<td><p>' + AnalyticalQID_Name + "</p><p>" + AUnitQID_Name +'</p></td>';
+            
             htmlrow += '<td>' + DebitValue + '</td>';
-            htmlrow += '<td>' + CraidetValue + '</td>';
+        htmlrow += '<td>' + CraidetValue + '</td>';
+        htmlrow += '<td id="thRateValue">' + ExchangeValue + '</td>';
+        htmlrow += '<td id="thDebitLValue">' + DebitLocalBalance + '</td>';
+        htmlrow += '<td id="thCreditLValue">' + CraidetLocalValue + '</td>';
+        htmlrow += '<td id="thCurrency">' + CurrencyQID_Name + '</td>';
             htmlrow += '</tr>';
 
     }
@@ -536,4 +546,23 @@ function InitEntriesPrint() {
             }
         });
 
+}
+
+
+function ShowfinancialColumns() {
+ 
+    let check = $('#checkboxShowFinancial').prop('checked');
+
+    if (!check) {
+        $("#tableEntryDetails").find("#thRateValue").hide();
+        $("#tableEntryDetails").find("thDebitLValue").hide();
+        $("#tableEntryDetails").find("#thCreditLValue").hide();
+        $("#tableEntryDetails").find("#thCurrency").hide();
+    }
+    else {
+        $("#tableEntryDetails").find("#thRateValue").toggle();
+        $("#tableEntryDetails").find("#thDebitLValue").toggle();
+        $("#tableEntryDetails").find("#thCreditLValue").toggle();
+        $("#tableEntryDetails").find("#thCurrency").toggle();
+    }
 }
