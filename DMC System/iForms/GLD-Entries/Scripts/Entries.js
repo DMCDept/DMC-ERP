@@ -9,6 +9,7 @@ function InitEntries() {
 
     var url = "/iServices/Utilities/Encryption.asmx/GetCredential";
     ShowProgressSmall("#divEntries");
+
     $.ajax(
         {
             type: "POST",
@@ -969,6 +970,14 @@ function ShowUbdateingrid(result) {
         }
 
         htmlrow += '</tr>';
+    }
+
+
+    function Entries_Print() {
+        let EntryQID = $('#inputhiddenTreasuryEntryQID').val();
+        let ChartQID = $('#inputhiddenChartQID').val();
+        let url = '/GLD-Entries/Entry_Print/' + ChartQID + '/' + EntryQID;
+        window.open(url, '_blank');
     }
 
     jQuery('#tableEntries tbody').prepend(htmlrow);
@@ -2096,8 +2105,8 @@ function Entries_Confirm_Grid(confirmargument) {
 //Print
 function Entries_Print() {
     let iQID = $('#labelQID').text();
-    let ChartQID = $('#inputhiddenChartQID').val();
-    let url = '/GLD-Entries/Entry_Print/' + ChartQID + '/' + iQID;
+    let ChartQID = $('#labelChart').text();
+    let url = '/GLD-FT/Receipt_in_out/' + ChartQID + '/' + iQID;
     window.open(url, '_blank');
 }
 
