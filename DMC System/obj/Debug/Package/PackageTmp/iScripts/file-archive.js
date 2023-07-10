@@ -178,7 +178,7 @@ function UploadAttachment(files) {
             success: function (response) {
                 alert("Attachments has been uploaded successfully.");
                 $("#uploadingLbl").addClass(["d-none"]);
-                listUploadedNewFiles(SourceQID1, SourceQID2, SourceQID3, SourceSID);
+                setTimeout(listUploadedNewFiles(SourceQID1, SourceQID2, SourceQID3, SourceSID), 3000);
             },
             failure: function (response) {
                 alert("Failed: " + response.d);
@@ -251,7 +251,7 @@ function UploadSingleAttachment(fileID) {
                 SeletedFiles.splice(fileIndex, 1);
                 jQuery(`#uploadBtn-${fileID}`).attr("disabled", "true");
                 $("#uploadingLbl").addClass(["d-none"]);
-                listUploadedNewFiles(SourceQID1, SourceQID2, SourceQID3, SourceSID);
+                setTimeout(listUploadedNewFiles(SourceQID1, SourceQID2, SourceQID3, SourceSID), 3000);
             },
             failure: function (response) {
                 alert("Failed: " + response.d);
@@ -285,7 +285,7 @@ function listUploadedFiles(SourceQID1, SourceQID2, SourceQID3, SourceSID) {
     argument.push('');//CategoryQID
     argument.push('');//TypeQID
     argument.push('');//Top
-    let where = `SourceQID1 = '${SourceQID1}'`;
+    let where = `SourceQID1 = '${SourceQID1}' AND [IsDeleted] = 0`;
     if (!faltyValue(SourceQID2)) {
         where += ` AND SourceQID2 = '${SourceQID2}'`;
     }
@@ -313,8 +313,8 @@ function listUploadedFiles(SourceQID1, SourceQID2, SourceQID3, SourceSID) {
             //async: "true",
             //cache: "false",
             success: function (response) {
-                $("#FilesLoad").addClass(["d-none"]);
                 ShowFiles(response.d);
+                $("#FilesLoad").addClass(["d-none"]);
             },
             error: function (response, status, err) {
                 AlertDissmissalText(err, "Danger", "#filesTable", "before");
@@ -375,9 +375,9 @@ function ShowFiles(result) {
         rowdetails += '<td class="align-middle" id ="' + iQID + '-UploadDateTimeField">' + UploadDateTime + '</td>';
         rowdetails += '<td class="align-middle" id ="' + iQID + '-ReferenceModuleField"><a href="' + VirtualPath + '" target="_blank">' + ReferenceID.replaceAll('%20', '') + ' - ' + SystemDescription + '</a></td>';
 
-        //rowdetails += '<td class="text-center">';
-        //rowdetails += '<a class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name="' + RegisterQID + '|' + TransactionQID + '" onclick="TransactionDetails_Qry(this.name); " data-toggle="modal" data-target=".bs-addDef-modal-lg"><i class="ti-eye"></i></a>';
-        //rowdetails += '</td>';
+        rowdetails += '<td class="text-center">';
+        rowdetails += '<button class="btn btn-danger btn-sm waves-effect waves-light btn-circle m-2" data-toggle="modal" name="' + iQID + '" onclick="viewFile(' + `'${iQID}'` + ');" data-target="#delFileModal" data-whatever="@mdo" type="button"><i class="ti-trash"></i></button>';
+        rowdetails += '</td>';
 
         //rownumber++;
         rowdetails += '</tr>';
@@ -412,7 +412,7 @@ function listUploadedNewFiles(SourceQID1, SourceQID2, SourceQID3, SourceSID) {
     argument.push('');//CategoryQID
     argument.push('');//TypeQID
     argument.push('');//Top
-    let where = `SourceQID1 = '${SourceQID1}'`;
+    let where = `SourceQID1 = '${SourceQID1}' AND [IsDeleted] = 0`;
     if (!faltyValue(SourceQID2)) {
         where += ` AND SourceQID2 = '${SourceQID2}'`;
     }
@@ -422,7 +422,6 @@ function listUploadedNewFiles(SourceQID1, SourceQID2, SourceQID3, SourceSID) {
     if (!faltyValue(SourceSID)) {
         where += ` AND SourceSID = '${SourceSID}'`;
     }
-    where += 'AND DATEDIFF(ss,UploadDateTime,GETDATE()) < 5';
     argument.push(where);//Where
     argument.push('');//Keyword
     argument.push('Order By UploadDateTime Desc');//Order
@@ -503,14 +502,67 @@ function ShowNewFiles(result) {
         rowdetails += '<td class="align-middle" id ="' + iQID + '-UploadDateTimeField">' + UploadDateTime + '</td>';
         rowdetails += '<td class="align-middle" id ="' + iQID + '-ReferenceModuleField"><a href="' + VirtualPath + '" target="_blank">' + ReferenceID.replaceAll('%20', '') + ' - ' + SystemDescription + '</a></td>';
 
-        //rowdetails += '<td class="text-center">';
-        //rowdetails += '<a class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name="' + RegisterQID + '|' + TransactionQID + '" onclick="TransactionDetails_Qry(this.name); " data-toggle="modal" data-target=".bs-addDef-modal-lg"><i class="ti-eye"></i></a>';
-        //rowdetails += '</td>';
+        rowdetails += '<td class="text-center">';
+        rowdetails += '<button class="btn btn-danger btn-sm waves-effect waves-light btn-circle m-2" data-toggle="modal" name="' + iQID + '" onclick="viewFile(' + `'${iQID}'` + ');" data-target="#delFileModal" data-whatever="@mdo" type="button"><i class="ti-trash"></i></button>';
+        rowdetails += '</td>';
 
         //rownumber++;
         rowdetails += '</tr>';
     }
 
     $('#tbodyFiles').prepend(rowdetails);
+
+}
+
+function viewFile(iQID) {
+    $('#inputhiddenFileID').val(iQID);
+}
+
+function File_Delete() {
+    jQuery('#divMessage').remove();
+    jQuery('#divShowProgress').remove();
+
+    var cred;
+
+    cred = jQuery('#inputhiddenCredential').val();
+
+    cred = JSON.parse(cred);
+    var arr = [];
+    arr.push(cred.h);
+    arr.push(cred.m);
+    arr.push(cred.u);
+
+    var argument = [];
+
+    let iQID = $('#inputhiddenFileID').val();
+
+    argument.push(iQID);//iQID  
+
+
+    var data = { Credential: arr, Data: argument };
+    var datastr = JSON.stringify(data);
+
+    var srv = "/iServices/Core/Arc/Files.asmx/iArc_Files_Sp_Del";
+
+
+    $.ajax(
+        {
+            type: "POST",
+            url: srv,
+            data: datastr,
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            //async: "true",
+            //cache: "false",
+            success: function (response) {
+                jQuery('#' + iQID + '-tr').remove();
+                $('#inputhiddenFileID').val('');
+                var message = JSON.parse(response.d);
+                AlertDissmissalText(message.iMessage, message.iClass, "#filesTable", "before");
+            },
+            error: function (response, status, err) {
+                AlertDissmissalText(err, "Danger", "#filesTable", "before");
+            }
+        });
 
 }
