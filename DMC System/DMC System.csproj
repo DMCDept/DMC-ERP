@@ -63,7 +63,7 @@
       <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Crd.dll</HintPath>
     </Reference>
     <Reference Include="iCore.DB">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.DB.dll</HintPath>
+      <HintPath>..\..\iCore.Gld\iCore.Gld\bin\Debug\iCore.DB.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Encryption">
       <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Encryption.dll</HintPath>
@@ -72,7 +72,7 @@
       <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.ETA.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Gld">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Gld.dll</HintPath>
+      <HintPath>..\..\iCore.Gld\iCore.Gld\bin\Debug\iCore.Gld.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Gld.LG">
       <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Gld.LG.dll</HintPath>
@@ -138,14 +138,6 @@
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.ServiceModel" />
     <Reference Include="System.ServiceModel.Web" />
-    <Reference Include="System.Text.Encodings.Web, Version=6.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\System.Text.Encodings.Web.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Text.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\System.Text.Json.dll</HintPath>
-    </Reference>
     <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\System.Threading.Tasks.Extensions.dll</HintPath>
@@ -688,6 +680,17 @@
     <Content Include="iForms\GLD-Entries\TrialBalance - Copy\Design\page-header-fr-fr.html" />
     <Content Include="iForms\GLD-Entries\TrialBalance - Copy\Design\page-header.html" />
     <Content Include="iForms\GLD-Entries\TrialBalance - Copy\Settings.xml" />
+    <Content Include="iForms\GLD\Account-Aging\Design\global.html" />
+    <Content Include="iForms\GLD\Account-Aging\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\GLD\Account-Aging\Design\page-body-en-us.html" />
+    <Content Include="iForms\GLD\Account-Aging\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\GLD\Account-Aging\Design\page-body.html" />
+    <Content Include="iForms\GLD\Account-Aging\Design\page-footer.html" />
+    <Content Include="iForms\GLD\Account-Aging\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\GLD\Account-Aging\Design\page-header-en-us.html" />
+    <Content Include="iForms\GLD\Account-Aging\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\GLD\Account-Aging\Design\page-header.html" />
+    <Content Include="iForms\GLD\Account-Aging\Settings.xml" />
     <Content Include="iForms\GLD\Account_Categories\Design\global.html" />
     <Content Include="iForms\GLD\Account_Categories\Design\page-body-ar-eg.html" />
     <Content Include="iForms\GLD\Account_Categories\Design\page-body-en-us.html" />
@@ -710,6 +713,17 @@
     <Content Include="iForms\GLD\Account_Classes\Design\page-header-fr-fr.html" />
     <Content Include="iForms\GLD\Account_Classes\Design\page-header.html" />
     <Content Include="iForms\GLD\Account_Classes\Settings.xml" />
+    <Content Include="iForms\GLD\Aging\Design\global.html" />
+    <Content Include="iForms\GLD\Aging\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\GLD\Aging\Design\page-body-en-us.html" />
+    <Content Include="iForms\GLD\Aging\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\GLD\Aging\Design\page-body.html" />
+    <Content Include="iForms\GLD\Aging\Design\page-footer.html" />
+    <Content Include="iForms\GLD\Aging\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\GLD\Aging\Design\page-header-en-us.html" />
+    <Content Include="iForms\GLD\Aging\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\GLD\Aging\Design\page-header.html" />
+    <Content Include="iForms\GLD\Aging\Settings.xml" />
     <Content Include="iForms\GLD\Analytical\Design\global.html" />
     <Content Include="iForms\GLD\Analytical\Design\page-body-ar-eg.html" />
     <Content Include="iForms\GLD\Analytical\Design\page-body-en-us.html" />
@@ -754,10 +768,13 @@
     <Content Include="iForms\GLD\Entry_Classes\Design\page-header-fr-fr.html" />
     <Content Include="iForms\GLD\Entry_Classes\Design\page-header.html" />
     <Content Include="iForms\GLD\Entry_Classes\Settings.xml" />
+    <Content Include="iForms\GLD\Scripts\Account-Aging.js" />
     <Content Include="iForms\GLD\Scripts\Account_Categories.js" />
     <Content Include="iForms\GLD\Scripts\Account_CategoriesSelectCommands.js" />
     <Content Include="iForms\GLD\Scripts\Account_Classes.js" />
     <Content Include="iForms\GLD\Scripts\Account_ClassesSelectCommands.js" />
+    <Content Include="iForms\GLD\Scripts\Aging-Accounts.js" />
+    <Content Include="iForms\GLD\Scripts\Aging.js" />
     <Content Include="iForms\GLD\Scripts\Analytics-Units.js" />
     <Content Include="iForms\GLD\Scripts\Analytics.js" />
     <Content Include="iForms\GLD\Scripts\Charts.js" />
@@ -779,6 +796,18 @@
     <Content Include="iForms\iEmployee\Activity_Balance\Settings.xml" />
     <Content Include="iForms\iEmployee\Scripts\Activity_Balance.js" />
     <Content Include="iForms\iEmployee\Scripts\Activity_Balance_Select_Command.js" />
+    <Content Include="iForms\iSecurity\Scripts\Users.js" />
+    <Content Include="iForms\iSecurity\Users\Design\global.html" />
+    <Content Include="iForms\iSecurity\Users\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\iSecurity\Users\Design\page-body-en-us.html" />
+    <Content Include="iForms\iSecurity\Users\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\iSecurity\Users\Design\page-body.html" />
+    <Content Include="iForms\iSecurity\Users\Design\page-footer.html" />
+    <Content Include="iForms\iSecurity\Users\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\iSecurity\Users\Design\page-header-en-us.html" />
+    <Content Include="iForms\iSecurity\Users\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\iSecurity\Users\Design\page-header.html" />
+    <Content Include="iForms\iSecurity\Users\Settings.xml" />
     <Content Include="iForms\WRM\MOH-Report\Design\global.html" />
     <Content Include="iForms\WRM\MOH-Report\Design\page-body-ar-eg.html" />
     <Content Include="iForms\WRM\MOH-Report\Design\page-body-en-us.html" />
@@ -7406,6 +7435,9 @@
     <Content Include="iServices\Core\Arc\Categories.asmx" />
     <Content Include="iServices\Core\Arc\Classes.asmx" />
     <Content Include="iServices\Core\Arc\Files.asmx" />
+    <Content Include="iServices\Core\Gld\Account_Aging.asmx" />
+    <Content Include="iServices\Core\Gld\Age_Profiles.asmx" />
+    <Content Include="iServices\Core\Gld\Age_Profile_Accounts.asmx" />
     <Content Include="iServices\Core\Gld\LG\attatch.asmx" />
     <Content Include="iServices\Core\Arc\File_Upload.asmx" />
     <Content Include="iServices\Core\Arc\Folders.asmx" />
@@ -7622,6 +7654,7 @@
     <Content Include="iServices\Security\Authorizations.asmx" />
     <Content Include="iServices\Security\Credential.asmx" />
     <Content Include="iServices\Security\Encryption.asmx" />
+    <Content Include="iServices\Security\Users.asmx" />
     <Content Include="iServices\Security\SignUp.asmx" />
     <Content Include="iServices\Users\iUsers.asmx" />
     <Content Include="iServices\Utilities\Encryption.asmx" />
@@ -7687,6 +7720,9 @@
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="iCode\FormatDataType.cs" />
+    <Compile Include="iCode\Membership.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="iCode\ValidateClient.cs" />
     <Compile Include="iForms\Security\Default.aspx.cs">
       <DependentUpon>Default.aspx</DependentUpon>
@@ -7709,6 +7745,18 @@
     </Compile>
     <Compile Include="iServices\Core\Arc\Files.asmx.cs">
       <DependentUpon>Files.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Gld\Account_Aging.asmx.cs">
+      <DependentUpon>Account_Aging.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Gld\Age_Profiles.asmx.cs">
+      <DependentUpon>Age_Profiles.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Gld\Age_Profile_Accounts.asmx.cs">
+      <DependentUpon>Age_Profile_Accounts.asmx</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="iServices\Core\Gld\LG\attatch.asmx.cs">
@@ -8573,6 +8621,10 @@
     </Compile>
     <Compile Include="iServices\Security\Encryption.asmx.cs">
       <DependentUpon>Encryption.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Security\Users.asmx.cs">
+      <DependentUpon>Users.asmx</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="iServices\Security\SignUp.asmx.cs">

@@ -29,10 +29,10 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>12/08/2020 20:05:32</publishTime>
     </File>
     <File Include="bin/DMC System.dll">
-      <publishTime>07/06/2023 15:21:57</publishTime>
+      <publishTime>07/10/2023 17:10:25</publishTime>
     </File>
     <File Include="bin/DMC System.pdb">
-      <publishTime>07/06/2023 15:21:57</publishTime>
+      <publishTime>07/10/2023 17:10:25</publishTime>
     </File>
     <File Include="bin/iCore.Acc.dll">
       <publishTime>09/28/2020 17:44:40</publishTime>
@@ -2645,7 +2645,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>07/05/2023 21:35:51</publishTime>
     </File>
     <File Include="iForms/GLD-Entries/Entries/Design/page-body-en-us.html">
-      <publishTime>07/05/2023 21:35:51</publishTime>
+      <publishTime>07/10/2023 16:26:01</publishTime>
     </File>
     <File Include="iForms/GLD-Entries/Entries/Design/page-body-fr-fr.html">
       <publishTime>07/05/2023 21:35:51</publishTime>
@@ -2852,7 +2852,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>08/31/2020 13:45:20</publishTime>
     </File>
     <File Include="iForms/GLD-Entries/Scripts/Entries.js">
-      <publishTime>07/05/2023 21:35:51</publishTime>
+      <publishTime>07/10/2023 16:42:18</publishTime>
     </File>
     <File Include="iForms/GLD-Entries/Scripts/Entries.selectCommands.js">
       <publishTime>07/05/2023 21:35:51</publishTime>
@@ -3128,7 +3128,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>07/05/2023 21:35:51</publishTime>
     </File>
     <File Include="iForms/GLD-FT/CurrencyExchange/Design/page-body-en-us.html">
-      <publishTime>07/05/2023 21:35:51</publishTime>
+      <publishTime>07/10/2023 15:30:11</publishTime>
     </File>
     <File Include="iForms/GLD-FT/CurrencyExchange/Design/page-body-fr-fr.html">
       <publishTime>07/05/2023 21:35:51</publishTime>
@@ -3263,7 +3263,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>07/05/2023 21:35:51</publishTime>
     </File>
     <File Include="iForms/GLD-FT/Scripts/CurrencyExchange.js">
-      <publishTime>07/05/2023 21:35:51</publishTime>
+      <publishTime>07/10/2023 15:30:19</publishTime>
     </File>
     <File Include="iForms/GLD-FT/Scripts/Letters_Of_Guarantee.js">
       <publishTime>07/05/2023 21:35:51</publishTime>
@@ -3278,7 +3278,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>07/05/2023 21:35:51</publishTime>
     </File>
     <File Include="iForms/GLD-FT/Scripts/Treasury.js">
-      <publishTime>07/05/2023 21:35:51</publishTime>
+      <publishTime>07/10/2023 16:51:00</publishTime>
     </File>
     <File Include="iForms/GLD-FT/Settings.xml">
       <publishTime>07/05/2023 21:35:51</publishTime>
@@ -3293,7 +3293,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>07/05/2023 21:35:51</publishTime>
     </File>
     <File Include="iForms/GLD-FT/Treasury/Design/page-body-en-us.html">
-      <publishTime>07/05/2023 21:35:51</publishTime>
+      <publishTime>07/10/2023 15:45:34</publishTime>
     </File>
     <File Include="iForms/GLD-FT/Treasury/Design/page-body-fr-fr.html">
       <publishTime>07/05/2023 21:35:51</publishTime>
@@ -36437,7 +36437,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>07/05/2023 21:35:57</publishTime>
     </File>
     <File Include="iSettings/Databases.xml">
-      <publishTime>07/05/2023 21:35:57</publishTime>
+      <publishTime>07/10/2023 12:56:19</publishTime>
     </File>
     <File Include="iSettings/Defaults.xml">
       <publishTime>07/05/2023 21:35:57</publishTime>
