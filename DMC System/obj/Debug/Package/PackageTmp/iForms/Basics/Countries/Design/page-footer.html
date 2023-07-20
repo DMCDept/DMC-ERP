@@ -1,0 +1,10 @@
+﻿<script src="/iForms/Basics/Scripts/Countries.js"></script>
+
+<script>
+    $('.bs-addDef-modal-lg').on('show.bs.modal', function (e) {
+        $('#addDefModal-tabs li:first-child a').tab('show');
+    })
+    $('.bs-addDef-modal-lg').on('hidden.bs.modal', function (e) {
+        clearForm();
+    })
+</script>

@@ -1,0 +1,767 @@
+﻿<input type="hidden" id="inputhiddenReps" name="inputhiddenReps" value="" />
+<input type="hidden" id="inputhiddenRep" name="inputhiddenRep" value="" />
+<input type="hidden" id="inputhiddenLangs" name="inputhiddenLangs" value="" />
+<input type="hidden" id="inputhiddenContact" name="inputhiddenContact" value="" />
+
+
+<!-- ============================================================== -->
+<!-- Bread crumb and right sidebar toggle -->
+<!-- ============================================================== -->
+<div class="page-breadcrumb">
+    <div class="row">
+        <div class="col-lg-3 col-md-4 col-xs-12 align-self-center">
+            <h5 class="font-medium text-uppercase mb-0">Contact</h5>
+        </div>
+        <div class="col-lg-9 col-md-8 col-xs-12 align-self-center">
+            <nav aria-label="breadcrumb" class="mt-2 float-md-right float-left">
+                <ol class="breadcrumb mb-0 justify-content-end p-0">
+                    <li class="breadcrumb-item"><a href="/Contact">Contact</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Definition</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+</div>
+<!-- ============================================================== -->
+<!-- End Bread crumb and right sidebar toggle -->
+<!-- ============================================================== -->
+<!-- ============================================================== -->
+<!-- Container fluid  -->
+<!-- ============================================================== -->
+<div id="divContacts" class="page-content container-fluid">
+    <!-- ============================================================== -->
+    <!-- Start Page Content -->
+    <!-- ============================================================== -->
+    <!--Filter-->
+    
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="row mb-3">
+                        <div id="divReps" class="btn-group col-md-12" data-toggle="buttons">
+                            <div id="btnRep" class="mt-3">
+                                <button id="<!--iUIDrep-->" name="<!--iQIDrep-->" onclick="Contacts_Qry('RepCick', this.name);[RepFunctions]" type="button" class="btn btn-outline-cyan" data-toggle="button" aria-pressed="false" autocomplete="off">
+                                <!--Namerep-->
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-3 col-md-12">
+                            <div class="row button-group">
+                                <div class="col-md-4">
+                                    <a id="btnTotalRecordsNo" class="btn btn-block btn-outline-secondary" href="#">
+                                        <!--Total#ofRec-->
+                                        <div class="spinner-border text-secondary spinner-border-sm" role="status">
+                                            <span class="sr-only">Loading...</span>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="col-md-4">
+                                    <label id="btnResultOfRecords" class="btn btn-block btn-outline-success disabled">
+                                        <!--GridRecords-->
+                                        <div class="spinner-border text-success spinner-border-sm" role="status">
+                                            <span class="sr-only">Loading...</span>
+                                        </div>
+                                    </label>
+                                </div>
+                                <div class="col-md-4">
+                                    <a id="btnRecordsNo" class="btn btn-block btn-outline-warning" href="#">
+                                        <!--Tota#ofResult-->
+                                        <div class="spinner-border text-warning spinner-border-sm" role="status">
+                                            <span class="sr-only">Loading...</span>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group col-md-12 col-lg-4">
+                            <form action="Contacts_Qry('Search', '')">
+                                <div class="form-body">
+                                    <div class="input-group">
+                                        <input id="inputSearch" type="text" class="form-control" aria-label="Text input with dropdown button" placeholder="Search..." onchange="Contacts_Qry('Search', '')" value="">
+                                        <div class="input-group-append">
+                                            <button id="BtnSearchBy" class="btn btn-outline-info dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Search by</button>
+                                            <div class="dropdown-menu">
+                                                <a class="dropdown-item" name="ByNone" onclick="$('#inputhiddenSearchBy').val(''); $('#BtnSearchBy').text('Search by'); Contacts_Qry('Search', '');">None</a>
+                                                <div role="separator" class="dropdown-divider"></div>
+                                                <a class="dropdown-item" name="ByiUID" onclick="SearchBy(this.name);$('#BtnSearchBy').text('By iUID'); Contacts_Qry('Search', '');">by iUID</a>
+                                                <div role="separator" class="dropdown-divider"></div>
+                                                <a class="dropdown-item" name="ByName" onclick="SearchBy(this.name);$('#BtnSearchBy').text('By Name'); Contacts_Qry('Search', '');">by Name</a>
+                                            </div>
+                                        </div>
+                                        <button type="button" class="btn btn-info" onclick="Contacts_Qry('Search', '')"><i class="fas fa-search"></i></button>
+                                        <button type="button" class="btn btn-info" onclick="$('#inputSearch').val('');$('#inputhiddenSearchBy').val(''); $('#BtnSearchBy').text('Search by'); Contacts_Qry('Search', '')"><i class="fas fa-times"></i></button>
+                                        <input type="hidden" name="inputhiddenSearchBy" id="inputhiddenSearchBy" />
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="col-lg-2 col-md-12">
+                            <div class="form-body">
+                                <div class="input-group">
+                                    <input id="inputTop" type="text" class="form-control text-center" aria-label="Text input with dropdown button" placeholder="100" value="100">
+                                    <button type="button" class="btn btn-success" onclick="Contacts_Qry('Search', '')"><i class="fas fa-redo-alt"></i> </button>
+                                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target=".bs-addDef-modal-lg" onclick="$('#FormLbl').text('Insert');"><i class="fas fas fa-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                </div>
+                <div class="card-body">
+                    <!-- Grid -->
+                    <div id="divContacts" class="row">
+                        <div class="col-md-12">
+                            <div class="panel">
+                                <div class="table-responsive">
+                                    <table id="demo-foo-pagination" class="table table-hover table-bordered table-striped" data-paging="true" data-paging-size="10">
+                                        <thead>
+                                            <tr>
+                                                <th class="text-center" width="50">#</th>
+                                                <th width="150">iUID</th>
+                                                <th>Name</th>
+                                                <th class="text-center" width="200">Edit/Delete</th>
+                                                <th class="text-center" width="150">View Details</th>
+                                            </tr>
+                                        </thead>
+                                        <div id="ContactLoad" class="card d-none">
+                                            <div class="card-body text-center">
+                                                <div class="spinner-border text-primary" role="status">
+                                                    <span class="sr-only">Loading...</span>
+                                                </div>
+                                                <div class="spinner-border text-secondary" role="status">
+                                                    <span class="sr-only">Loading...</span>
+                                                </div>
+                                                <div class="spinner-border text-success" role="status">
+                                                    <span class="sr-only">Loading...</span>
+                                                </div>
+                                                <div class="spinner-border text-danger" role="status">
+                                                    <span class="sr-only">Loading...</span>
+                                                </div>
+                                                <div class="spinner-border text-warning" role="status">
+                                                    <span class="sr-only">Loading...</span>
+                                                </div>
+                                                <div class="spinner-border text-info" role="status">
+                                                    <span class="sr-only">Loading...</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <tbody id="tbodyContact"><!--tbodyContact--></tbody>
+                                    </table>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body" id="divForm">
+                    <div class="modal bs-addDef-modal-lg ps-active-x" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true" style="display: none;">
+                        <div class="modal-dialog modal-xl modal-dialog-centered">
+                            <div class="modal-content" style="height: 800px;overflow-y: scroll;">
+                                <div class="modal-header">
+                                    <h4 class="modal-title" id="FormLbl"></h4>
+                                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true" onclick="clearForm();">×</button>                                    
+                                </div>
+                                <div class="modal-body">
+                                    <div class="card">
+                                        <ul id="addDefModal-tabs" class="nav nav-tabs customtab" role="tablist">
+                                            <li class="nav-item"> <a class="nav-link active" data-toggle="tab" href="#basictab" role="tab"><span class="hidden-sm-up"><span class="hidden-xs-down">Basics</span></a> </li>
+                                            <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#identitytab" role="tab"><span class="hidden-xs-down">Identity</span></a> </li>
+                                            <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#linkstab" role="tab"><span class="hidden-xs-down">Links</span></a> </li>
+                                            <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#classtab" role="tab"><span class="hidden-xs-down">Classification</span></a> </li>
+                                            <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#locationtab" role="tab"><span class="hidden-xs-down">Location</span></a> </li>
+                                            <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#systemtab" role="tab"><span class="hidden-xs-down">System Unique ID</span></a> </li>
+                                            <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#trackingtab" role="tab"><span class="hidden-xs-down">Tracking</span></a> </li>
+                                        </ul>
+                                        <!-- Tab panes -->
+                                        <div class="tab-content tabcontent-border">
+                                            <div class="tab-pane p-4 active" id="basictab" role="tabpanel">
+                                                <div class="row">
+                                                    <div class="col-md-4">
+                                                        <div class="form-group">
+                                                            <div class="form-check form-check-inline">
+                                                                <div class="custom-control custom-checkbox">
+                                                                    <input type="checkbox" id="checkboxActiveContact">
+                                                                    <label for="checkboxActiveContact">Active Contact</label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4 col-md-12">
+                                                        <div class="form-group">
+                                                            <input id="inputUserName" type="text" class="form-control" placeholder="User Name">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4 col-md-6">
+                                                        <div class="form-group">
+                                                            <input id="inputContactID" type="text" class="form-control" placeholder="Contact ID">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4 col-md-6">
+                                                        <div class="form-group">
+                                                            <input id="inputiUID" type="text" class="form-control" placeholder="iUID">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4 col-md-6">
+                                                        <div class="form-group">
+                                                            <div>Gender: <span class="text-warning" style="color: red">*</span></div>
+                                                            <select class="select2 form-control custom-select" id="SelectGender" value="o">
+                                                                <option value="o">Select Gender</option>
+                                                                <option value="m">Male</option>
+                                                                <option value="f">Female</option>
+                                                                <option value="o">Other</option>
+                                                            </select>
+                                                            <!--<small id="genderLbl" class="badge badge-default badge-warning form-text text-white float-right mb-2 d-none">Please select a Gender first!</small>-->
+                                                        </div>
+
+                                                    </div>
+                                                    <div class="col-lg-4 col-md-12">
+                                                        <div class="form-group">
+                                                            <div>Number Of Dependents: <span class="text-warning" style="color: red">*</span></div>
+                                                            <input id="inputNumberOfDependents" min="0" type="number" class="form-control text-center" placeholder="Number Of Dependents" value="0">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div id="divLanguageTabs">
+                                                    <ul class="nav nav-tabs customtab" role="tablist" id="ulLanguages">
+                                                        <li class="nav-item" id="langLbl"> <a id="langdefLbl" class="nav-link" data-toggle="tab" href="#DataTabStandard" role="tab"><i class="languageClass"></i> <span class="hidden-xs-down">Standard</span></a> </li>
+                                                    </ul>
+                                                    <!--Lang Tab panes -->
+                                                    <div id="langtabContent" class="tab-content tabcontent-border">
+                                                        <div class="tab-pane p-3" id="DataTabStandard" role="tabpanel">
+                                                            <div class="row">
+                                                                <div class="col-lg-4 col-md-12">
+                                                                    <div class="form-group">
+                                                                        <input id="inputName" type="text" class="form-control" placeholder="Contact Name">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div id="EmployeesBasicsinputs" class="d-none">
+                                                                <div class="row">
+                                                                    <div class="col-lg-3 col-md-6">
+                                                                        <div class="form-group">
+                                                                            <input id="inputFirstName" type="text" class="form-control" placeholder="First Name">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-lg-3 col-md-6">
+                                                                        <div class="form-group">
+                                                                            <input id="inputSecondName" type="text" class="form-control" placeholder="Second Name">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-lg-3 col-md-6">
+                                                                        <div class="form-group">
+                                                                            <input id="inputThirdName" type="text" class="form-control" placeholder="Third Name">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-lg-3 col-md-6">
+                                                                        <div class="form-group">
+                                                                            <input id="inputFourthName" type="text" class="form-control" placeholder="Fourth Name">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-lg-3 col-md-6">
+                                                                        <div class="form-group">
+                                                                            <input id="inputFamilyName" type="text" class="form-control" placeholder="Family Name">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-lg-3 col-md-6">
+                                                                        <div class="form-group">
+                                                                            <input id="inputTitle" type="text" class="form-control" placeholder="Title">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-lg-3 col-md-6">
+                                                                        <div class="form-group">
+                                                                            <input id="inputNickname" type="text" class="form-control" placeholder="Nick name">
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="row">
+                                                                <div class="col-lg-6 col-md-12">
+                                                                    <div class="form-group">
+                                                                        <textarea id="textareaNotes" class="form-control" rows="5" placeholder="Notes..."></textarea>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="tab-pane p-4" id="identitytab" role="tabpanel">
+                                                <div id="EmployeesIdentityinputs" class="d-none">
+                                                    <div class="row">
+                                                        <div class="col-lg-4 col-md-12">
+                                                            <label class="text-secondary">Birth Date: </label>
+                                                            <div class="input-group">
+                                                                <input id="inputBirthDate" type="text" class="form-control date" placeholder="Birth Date">
+                                                            </div>
+                                                            <span class="text-secondary">Month/Day/Year </span>
+                                                        </div>
+
+                                                        <div class="col-lg-3 col-md-6">
+                                                            <div class="form-group">
+                                                                <div>Birth Zone: </div>
+                                                                <select id="SelectBirthZone" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="">
+                                                                    <option value="">Select Birth Zone</option>
+                                                                    <!--<option value="Load">Load</option>-->
+                                                                </select>
+                                                                <div id="loadBirthZone" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                                    <span class="sr-only">Loading...</span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4 col-md-12">
+                                                            <div class="form-group">
+                                                                <label class="text-secondary">Place of Birth: </label>
+                                                                <label class="text-secondary">&nbsp;</label>
+                                                                <input id="inputPlaceOfBirth" type="text" class="form-control" placeholder="Place Of Birth">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-lg-4 col-md-12">
+                                                            <div class="form-group">
+                                                                <label class="text-secondary"> </label>
+                                                                <input id="inputSocialInsuranceNo" type="text" class="form-control" placeholder="Social Insurance No">
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-3 col-md-6">
+                                                            <div class="form-group">
+                                                                <div>Category: Insurance Status</div>
+                                                                <select id="SelectCategory" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="">
+                                                                    <option value="">Select Category</option>
+                                                                </select>
+                                                                <div id="loadCategory" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                                    <span class="sr-only">Loading...</span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-lg-4 col-md-12">
+                                                            <div class="form-group">
+                                                                <input id="inputNational" type="text" class="form-control" placeholder="National ID">
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4 col-md-12">
+                                                            <div class="form-group">
+                                                                <input id="inputPassport" type="text" class="form-control" placeholder="Passport No.">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-lg-4 col-md-12">
+                                                            <div class="form-group">
+                                                                <input id="inputDriverLicense" type="text" class="form-control" placeholder="Driver License">
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-3 col-md-6">
+                                                            <div class="form-group">
+                                                                <div>Class: Type of License</div>
+                                                                <select id="SelectClass" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="">
+                                                                    <option value="">Select Class</option>
+                                                                </select>
+                                                                <div id="loadClass" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                                    <span class="sr-only">Loading...</span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div id="CustomerIdentityinputs">
+                                                    <div class="row">
+                                                        <div class="col-lg-4 col-md-12">
+                                                            <div class="form-group">
+                                                                <input id="inputTaxRegistrationCode" type="text" class="form-control" placeholder="Tax Registration Code">
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4 col-md-12">
+                                                            <div class="form-group">
+                                                                <input id="inputTaxSalesRegistrationCode" type="text" class="form-control" placeholder="Tax Sales Registration Code">
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4 col-md-12">
+                                                            <div class="form-group">
+                                                                <input id="inputCommercialRegisterationNO" type="text" class="form-control" placeholder="Commercial Registeration NO">
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4 col-md-12">
+                                                            <div class="form-group">
+                                                                <label class="text-secondary">Commercial Registeration Date:</label>
+                                                                <input id="inputCommercialRegisterationDate" type="datetime-local" class="form-control pickadate-monyear-dropdown" placeholder="Commercial Registeration Date">
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4 col-md-12">
+                                                            <div class="form-group">
+                                                                <label class="text-secondary">Established Date: </label>
+                                                                <input id="inputEstablishedDate" type="datetime-local" class="form-control pickadate-monyear-dropdown" placeholder="Established Date">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="tab-pane p-4" id="linkstab" role="tabpanel">
+                                                <div id="Employeeslinksinputs" class="d-none">
+                                                    <div class="row">
+                                                        <div class="col-md-12">
+                                                            <div class="input-group mb-3">
+                                                                <div class="input-group-prepend">
+                                                                    <span class="input-group-text">Image URL</span>
+                                                                </div>
+                                                                <div class="custom-file">
+                                                                    <input type="file" class="custom-file-input" id="inputGroupFileImageURL" disabled>
+                                                                    <label class="custom-file-label" for="inputGroupFileImageURL">Choose file</label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div id="CustomerLinksinputs">
+                                                    <div class="row">
+                                                        <div class="col-md-12">
+                                                            <div class="input-group mb-3">
+                                                                <div class="input-group-prepend">
+                                                                    <span class="input-group-text">Logo URL</span>
+                                                                </div>
+                                                                <div class="custom-file">
+                                                                    <input type="file" class="custom-file-input" id="inputGroupFileLogoURL" disabled>
+                                                                    <label class="custom-file-label" for="inputGroupFileLogoURL">Choose file</label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <input id="inputSiteURL" type="text" class="form-control" placeholder="SiteURL">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="tab-pane p-4" id="classtab" role="tabpanel">
+                                                <div id="EmployeesClassinputs" class="d-none">
+                                                    <div class="row">
+                                                        <div class="col-lg-3 col-md-6">
+                                                            <!--<div class="form-group">-->
+                                                            <div class="form-group">
+                                                                <div>Military: </div>
+                                                                <select id="SelectMilitary" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="">
+                                                                    <option value="">Select Military</option>
+                                                                </select>
+                                                            </div>
+                                                            <div id="loadMilitary" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                                <span class="sr-only">Loading...</span>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-3 col-md-6">
+                                                            <div class="form-group">
+                                                                <div>Marital Status: </div>
+                                                                <select id="SelectMarital" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="">
+                                                                    <option value="">Select Marital</option>
+                                                                </select>
+                                                                <div id="loadMarital" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                                    <span class="sr-only">Loading...</span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-3 col-md-6">
+                                                            <div class="form-group">
+                                                                <div>Religion: </div>
+                                                                <select id="SelectReligion" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="">
+                                                                    <option value="">Select Religion</option>
+                                                                </select>
+                                                                <div id="loadReligion" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                                    <span class="sr-only">Loading...</span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-3 col-md-6">
+                                                            <div class="form-group">
+                                                                <div>Job: </div>
+                                                                <select id="SelectJob" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="">
+                                                                    <option value="">Select Job</option>
+                                                                </select>
+                                                                <div id="loadJob" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                                    <span class="sr-only">Loading...</span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-3 col-md-6">
+                                                            <div class="form-group">
+                                                                <div>Blood Group: </div>
+                                                                <select id="SelectBloodGroup" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="">
+                                                                    <option value="">Select Blood Group</option>
+                                                                </select>
+                                                                <div id="loadBloodGroup" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                                    <span class="sr-only">Loading...</span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div id="CustomerClassinputs">
+                                                    <div class="row">
+                                                        <div class="col-lg-3 col-md-12">
+                                                            <div class="form-group">
+                                                                <div>Business: </div>
+                                                                <select id="SelectBusiness" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="">
+                                                                    <option value="">Select Business</option>
+                                                                </select>
+                                                                <div id="loadBusiness" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                                    <span class="sr-only">Loading...</span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-lg-3 col-md-6">
+                                                        <div class="form-group">
+                                                            <div>Template: </div>
+                                                            <select id="SelectTemplate" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="">
+                                                                <option value="">Select Template</option>
+                                                            </select>
+                                                            <div id="loadTemplate" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                                <span class="sr-only">Loading...</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-3 col-md-6">
+                                                        <div class="form-group">
+                                                            <div>Group: </div>
+                                                            <select id="SelectGroup" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="">
+                                                                <option value="">Select Group</option>
+                                                            </select>
+                                                            <div id="loadGroup" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                                <span class="sr-only">Loading...</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-3 col-md-6">
+                                                        <div class="form-group">
+                                                            <div>Section: </div>
+                                                            <select id="SelectSection" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="">
+                                                                <option value="">Select Section</option>
+                                                            </select>
+                                                            <div id="loadSection" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                                <span class="sr-only">Loading...</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-3 col-md-6">
+                                                        <div class="form-group">
+                                                            <div>Sector: </div>
+                                                            <select id="SelectSector" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="">
+                                                                <option value="">Select Sector</option>
+                                                            </select>
+                                                            <div id="loadSector" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                                <span class="sr-only">Loading...</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-3 col-md-6">
+                                                        <div class="form-group">
+                                                            <div>Division: </div>
+                                                            <select id="SelectDivision" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="">
+                                                                <option value="">Select Division</option>
+                                                            </select>
+                                                            <div id="loadDivision" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                                <span class="sr-only">Loading...</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                            <div class="tab-pane p-4" id="locationtab" role="tabpanel">
+                                                <div class="row">
+                                                    <div class="col-lg-3 col-md-12">
+                                                        <div class="input-group">
+                                                            <div>Zone: </div>
+                                                            <select id="SelectZones" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="">
+                                                                <option value="">Select Zone</option>
+                                                            </select>
+                                                        </div>
+                                                        <div id="loadZone" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                            <span class="sr-only">Loading...</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-3 col-md-12">
+                                                        <div class="form-group">
+                                                            <div>Nationality: </div>
+                                                            <select id="SelectNationality" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="">
+                                                                <option value="">Select Nationality</option>
+                                                            </select>
+                                                        </div>
+                                                        <div id="loadNationality" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                            <span class="sr-only">Loading...</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-3 col-md-12">
+                                                        <div class="form-group">
+                                                            <div>Second Nationality: </div>
+                                                            <select id="SelectSecondNationality" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="">
+                                                                <option value="">Select Second Nationality</option>
+                                                            </select>
+                                                            <div id="loadSecondNationality" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                                <span class="sr-only">Loading...</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="tab-pane p-4" id="systemtab" role="tabpanel">
+                                                <div class="row">
+                                                    <div class="col-lg-6 col-sm-12" id="div-labeliQID">
+                                                        <p>iQID: <label id="labeliQID" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labelRepQID">
+                                                        <p>RepQID: <label id="labelRepQID" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+
+                                                    <div class="col-lg-12 row" id="CustomerSystemlabels">
+                                                        <div class="col-lg-6 col-sm-12" id="div-labelBusinessQID">
+                                                            <p>BusinessQID: <label id="labelBusinessQID" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-12 row d-none" id="EmployeesSystemlabels">
+                                                        <div class="col-lg-6 col-sm-12" id="div-labelBirthZoneQID">
+                                                            <p>BirthZoneQID: <label id="labelBirthZoneQID" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                        </div>
+                                                        <div class="col-lg-6 col-sm-12" id="div-labelMaritalQID">
+                                                            <p>MaritalQID: <label id="labelMaritalQID" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                        </div>
+                                                        <div class="col-lg-6 col-sm-12" id="div-labelReligionQID">
+                                                            <p>ReligionQID: <label id="labelReligionQID" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                        </div>
+                                                        <div class="col-lg-6 col-sm-12" id="div-labelMilitaryQID">
+                                                            <p>MilitaryQID: <label id="labelMilitaryQID" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                        </div>
+                                                        <div class="col-lg-6 col-sm-12" id="div-labelBloodGroupQID">
+                                                            <p>BloodGroupQID: <label id="labelBloodGroupQID" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                        </div>
+                                                        <div class="col-lg-6 col-sm-12" id="div-labelJobQID">
+                                                            <p>JobQID: <label id="labelJobQID" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-lg-6 col-sm-12" id="div-labelNationalityQID">
+                                                        <p>NationalityQID: <label id="labelNationalityQID" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labelSecondNationalityQID">
+                                                        <p>SecondNationalityQID: <label id="labelSecondNationalityQID" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labelZoneQID">
+                                                        <p>ZoneQID: <label id="labelZoneQID" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labelSectorQID">
+                                                        <p>SectorQID: <label id="labelSectorQID" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labelSectionQID">
+                                                        <p>SectionQID: <label id="labelSectionQID" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labelClassQID">
+                                                        <p>ClassQID: <label id="labelClassQID" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labelCategoryQID">
+                                                        <p>CategoryQID: <label id="labelCategoryQID" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labelDivisionQID">
+                                                        <p>DivisionQID: <label id="labelDivisionQID" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labelGroupQID">
+                                                        <p>GroupQID: <label id="labelGroupQID" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labelTemplateQID">
+                                                        <p>TemplateQID: <label id="labelTemplateQID" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="tab-pane p-4" id="trackingtab" role="tabpanel">
+                                                <b>Account Data:</b>
+                                                <div class="row">
+                                                    <div class="col-lg-6 col-md-12">
+                                                        <p>iAccountQID: <label id="labeliAccountQID" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                </div>
+                                                <b>Security Data:</b>
+                                                <div class="row">
+                                                    <div class="col-lg-6 col-sm-12" id="div-labeliEntry">
+                                                        <p>iEntry: <label id="labeliEntry" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labeliEntryTime">
+                                                        <p>iEntryTime: <label id="labeliEntryTime" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labeliEntrySystem">
+                                                        <p>iEntrySystem: <label id="labeliEntrySystem" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labeliEntryDevice">
+                                                        <p>iEntryDevice: <label id="labeliEntryDevice" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labeliModify">
+                                                        <p>iModify: <label id="labeliModify" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labeliModifyTime">
+                                                        <p>iModifyTime: <label id="labeliModifyTime" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labeliModifySystem">
+                                                        <p>iModifySystem: <label id="labeliModifySystem" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labeliModifyDevice">
+                                                        <p>iModifyDevice: <label id="labeliModifyDevice" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <div class="button-group" style="text-align:right">
+                                        <button id="btnSave" type="button" class="btn btn-success" data-dismiss="modal" aria-hidden="true" onclick="Contacts_Save();">Save</button>
+                                        <button type="button" class="btn waves-effect waves-light btn-outline-info" onclick="clearForm();">New</button>
+                                        <button id="btnSave-New" type="button" class="btn waves-effect waves-light btn-outline-secondary" onclick="Contacts_Save();">Save and New</button>
+                                        <button type="button" class="btn btn-primary waves-effect text-left" data-dismiss="modal" onclick="clearForm();">Cancel</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- /.modal-content -->
+                        </div>
+                        <!-- /.modal-dialog -->
+                    </div>
+                    <!--Del Def-->
+                    <div class="modal fade" id="delDefModal" role="dialog" aria-labelledby="delDefModalLabel1">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h4 class="modal-title" id="myModalLabel">Delete</h4>
+                                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                                </div>
+                                <div class="modal-body">
+                                    <h5>Are you sure you want to delete this Contact?</h5>
+                                    <a class="btn btn-danger waves-effect waves-light" data-dismiss="modal" aria-hidden="true" onclick="Contacts_Delete();">Yes</a>
+                                    <button type="button" class="btn btn-success waves-effect waves-light" data-dismiss="modal" aria-hidden="true">No</button>
+                                </div>
+                            </div>
+                            <!-- /.modal-content -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- ============================================================== -->
+    <!-- End PAge Content -->
+    <!-- ============================================================== -->
+    <!-- ============================================================== -->
+    <!-- Right sidebar -->
+    <!-- ============================================================== -->
+    <!-- .right-sidebar -->
+    <!-- ============================================================== -->
+    <!-- End Right sidebar -->
+    <!-- ============================================================== -->
+</div>
+<!-- ============================================================== -->
+<!-- End Container fluid  -->
+<!-- ============================================================== -->
+<!-- This select drop JS -->
+    </div>

@@ -1511,7 +1511,7 @@ namespace DMC_System.iServices.Core.Gld
              iUser,
              ref iMessage,
               ref iMessageText);
-                iMessageText = "Number of effected rows is " + entries.Rows.Count.ToString();
+                //iMessageText = "The Entry Has been Confirmed ";
             }
             catch (Exception e)
             {
@@ -2819,7 +2819,7 @@ namespace DMC_System.iServices.Core.Gld
                     object data = dr[dc.ColumnName];
                     string datastring = "";
 
-                    if (dc.ColumnName.Contains("Value") || dc.ColumnName.Contains("Total"))
+                    if ((dc.ColumnName.Contains("Value") || dc.ColumnName.Contains("Total"))&& !dc.ColumnName.Contains("ValueText"))
                     {
                         iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
                         datastring = formatDataType.GetDecimalValue(data, 2);

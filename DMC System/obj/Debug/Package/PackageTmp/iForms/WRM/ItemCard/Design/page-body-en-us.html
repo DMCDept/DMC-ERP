@@ -1,0 +1,190 @@
+﻿<!-- ============================================================== -->
+<!-- Bread crumb and right sidebar toggle -->
+<!-- ============================================================== -->
+<div class="page-breadcrumb">
+    <div class="row">
+        <div class="col-lg-3 col-md-4 col-xs-12 align-self-center row">
+            <!--<h5 id="CurrentKeeperLbl" class="font-medium text-uppercase mb-0">
+                <div class="spinner-border text-dark spinner-border-sm" role="status">
+                    <span class="sr-only">Loading...</span>
+                </div>
+            </h5>
+            &nbsp; - &nbsp;-->
+            <h5 class="font-medium text-uppercase mb-0">Item Card</h5>
+        </div>
+        <div class="col-lg-9 col-md-8 col-xs-12 align-self-center">
+            <nav aria-label="breadcrumb" class="mt-2 float-md-right float-left">
+                <ol class="breadcrumb mb-0 justify-content-end p-0">
+                    <li class="breadcrumb-item"><a href="/Warehouses">Warehouses</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Item Card</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+</div>
+<!-- ============================================================== -->
+<!-- End Bread crumb and right sidebar toggle -->
+<!-- ============================================================== -->
+<!-- ============================================================== -->
+<!-- Container fluid  -->
+<!-- ============================================================== -->
+<div id="divItemCard" class="page-content container-fluid">
+    <!-- ============================================================== -->
+    <!-- Start Page Content -->
+    <!-- ============================================================== -->
+    <!--Filter-->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <!--Filters-->
+                    <div class="row mt-3">
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <div class="form-check form-check-inline">
+                                    <div class="custom-control custom-checkbox text-center pt-3">
+                                        <input type="checkbox" id="checkboxClosedTransactions">
+                                        <label for="checkboxClosedTransactions">Include Closed Transactions</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="input-group m-2">
+                                <select id="FilterByWarehouse" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="checkMandatoryFilters()">
+                                    <option value="">Select Warehouse</option>
+                                </select>
+                                <div id="loadWarehouse" class="spinner-border spinner-border-sm text-info float-right" role="status">
+                                    <span class="sr-only">Loading...</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="input-group m-2">
+                                <select id="FilterByProductCategory" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="checkMandatoryFilters()">
+                                    <option value="">Select Product Category</option>
+                                </select>
+                                <div id="loadProductCategory" class="spinner-border spinner-border-sm text-info float-right" role="status">
+                                    <span class="sr-only">Loading...</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="input-group m-2">
+                                <select id="FilterByProduct" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="checkMandatoryFilters(), Batch_Validation()">
+                                    <option value="">Select Product</option>
+                                </select>
+                                <div id="loadProduct" class="spinner-border spinner-border-sm text-info float-right" role="status">
+                                    <span class="sr-only">Loading...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="input-group pt-1 m-2">
+                                <select id="FilterByBatch" class="select2 form-control custom-select" style="width: 100%; height:36px;">
+                                    <option value="">Select Batch</option>
+                                </select>
+                                <div id="loadBatch" class="spinner-border spinner-border-sm text-info float-right" role="status">
+                                    <span class="sr-only">Loading...</span>
+                                </div>
+                            </div>
+                        </div>                
+                        <div class="col-lg-2 col-md-4">
+                            <button id="buttonSubmit" type="button" class="btn waves-effect waves-light btn-block btn-info mt-2" disabled onclick="ItemCard_Qry()">Submit</button>
+                        </div>
+                        <div class="col-lg-2 col-md-4">
+                            <button id="buttonCalculate" type="button" class="btn waves-effect waves-light btn-block btn-success mt-2" disabled onclick="ItemCard_Calculate()">
+                                Calculate
+                                <div id="loadCalculate" class="spinner-border spinner-border-sm text-white d-none" role="status">
+                                    <span class="sr-only">Loading...</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <!-- Grid -->
+                    <div id="divItemCard-Grid" class="row">
+                        <div class="col-md-12">
+                            <div class="panel">
+                                <div class="table-responsive">
+                                    <table id="tableItemCard" class="table table-striped border display">
+                                        <thead>
+                                            <tr>
+                                                <!--<th data-field="id">#</th>-->
+                                                <th>Name</th>
+                                                <th>iUID</th>
+                                                <th>Grantee</th>
+                                                <th>Date Time</th>
+                                                <th>Impact</th>
+                                                <th>LoT</th>
+                                                <th>Expired</th>
+                                                <th>Qty</th>
+                                                <th>+/-</th>
+                                                <th>OnHand</th>
+                                                <th>Notes</th>
+                                            </tr>
+                                        </thead>
+                                        <tfoot>
+                                            <tr>
+                                                <th></th>
+                                                <th></th>
+                                                <th></th>
+                                                <th></th>
+                                                <th></th>
+                                                <th></th>
+                                                <th></th>
+                                                <th></th>
+                                                <th></th>
+                                                <th></th>
+                                                <th></th>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                    <div id="ItemCardLoad" class="card d-none">
+                                        <div class="card-body text-center">
+                                            <div class="spinner-border text-primary" role="status">
+                                                <span class="sr-only">Loading...</span>
+                                            </div>
+                                            <div class="spinner-border text-secondary" role="status">
+                                                <span class="sr-only">Loading...</span>
+                                            </div>
+                                            <div class="spinner-border text-success" role="status">
+                                                <span class="sr-only">Loading...</span>
+                                            </div>
+                                            <div class="spinner-border text-danger" role="status">
+                                                <span class="sr-only">Loading...</span>
+                                            </div>
+                                            <div class="spinner-border text-warning" role="status">
+                                                <span class="sr-only">Loading...</span>
+                                            </div>
+                                            <div class="spinner-border text-info" role="status">
+                                                <span class="sr-only">Loading...</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- ============================================================== -->
+    <!-- End PAge Content -->
+    <!-- ============================================================== -->
+    <!-- ============================================================== -->
+    <!-- Right sidebar -->
+    <!-- ============================================================== -->
+    <!-- .right-sidebar -->
+    <!-- ============================================================== -->
+    <!-- End Right sidebar -->
+    <!-- ============================================================== -->
+</div>
+<!-- ============================================================== -->
+<!-- End Container fluid  -->
+<!-- ============================================================== -->
+<!-- This select drop JS -->

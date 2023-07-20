@@ -1,0 +1,77 @@
+﻿<div class="d-none">
+    <div id="ct-visits"></div>
+    <div id="ct-daily-sales"></div>
+    <div id="morris-area-chart2"></div>
+    <input type='text' class="form-control pickadate" placeholder="Default Pickadate" />
+    <input type='text' class="form-control pickatime" placeholder="Default Pickatime" />
+</div>
+<!-- ============================================================== -->
+<!-- All Jquery -->
+<!-- ============================================================== -->
+<script src="/iResources/assets/libs/jquery/dist/jquery.min.js"></script>
+<!-- Bootstrap tether Core JavaScript -->
+<script src="/iResources/assets/libs/popper.js/dist/umd/popper.min.js"></script>
+<script src="/iResources/assets/libs/bootstrap/dist/js/bootstrap.min.js"></script>
+<!-- apps -->
+<script src="/iResources/dist/js/app.min.js"></script>
+<script src="/iResources/dist/js/app.init.mini-sidebar.js"></script>
+<script src="/iResources/dist/js/app-style-switcher.js"></script>
+<!-- slimscrollbar scrollbar JavaScript -->
+<script src="/iResources/assets/libs/perfect-scrollbar/dist/perfect-scrollbar.jquery.min.js"></script>
+<script src="/iResources/assets/extra-libs/sparkline/sparkline.js"></script>
+<!--Wave Effects -->
+<script src="/iResources/dist/js/waves.js"></script>
+<!--Menu sidebar -->
+<script src="/iResources/dist/js/sidebarmenu.js"></script>
+<!--Custom JavaScript -->
+<script src="/iResources/dist/js/custom.min.js"></script>
+<!-- This Page JS -->
+<script src="/iResources/assets/libs/chartist/dist/chartist.min.js"></script>
+<script src="/iResources/dist/js/pages/chartist/chartist-plugin-tooltip.js"></script>
+<script src="/iResources/assets/extra-libs/c3/d3.min.js"></script>
+<script src="/iResources/assets/extra-libs/c3/c3.min.js"></script>
+<script src="/iResources/assets/libs/raphael/raphael.min.js"></script>
+<script src="/iResources/assets/libs/morris.js/morris.min.js"></script>
+<script src="/iResources/dist/js/pages/dashboards/dashboard1.js"></script>
+<script src="/iResources/assets/libs/moment/min/moment.min.js"></script>
+<script src="/iResources/assets/libs/fullcalendar/dist/fullcalendar.min.js"></script>
+<script src="/iResources/dist/js/pages/calendar/cal-init.js"></script>
+<script>
+    $('#calendar').fullCalendar('option', 'height', 650);
+
+</script>
+<script src="/iScripts/Langs/Language.js"></script>
+<script src="/iScripts/Global-Script.js"></script>
+
+<script src="/iScripts/ReadSettings.js"></script>
+<script src="/iScripts/Utilities/progress.js"></script>
+<script src="/iScripts/Message/notification.js"></script>
+<script src="/iScripts/Accounts/Master.js"></script>
+<script src="/iScripts/Users/CurrentUser.js"></script>
+
+<script>
+    $(document).ready(function () {
+        $('.SelectZone').select2();
+    });
+    function getDayName(argu) {
+        let weekdays = new Array(7);
+        weekdays[0] = "Sunday";
+        weekdays[1] = "Monday";
+        weekdays[2] = "Tuesday";
+        weekdays[3] = "Wednesday";
+        weekdays[4] = "Thursday";
+        weekdays[5] = "Friday";
+        weekdays[6] = "Saturday";
+
+        let dayName = weekdays[new Date(argu).getDay()];
+        return dayName;
+    }
+
+    function getMonthName(argu) {
+        let month = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+        let monthName = month[new Date(argu).getMonth()];
+        return monthName;
+    }
+
+</script>
