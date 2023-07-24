@@ -126,7 +126,7 @@
       <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Web.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Wrm">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Wrm.dll</HintPath>
+      <HintPath>..\..\..\..\iSemiColon\Devperfect\iCore.Wrm\iCore.Wrm\bin\Debug\iCore.Wrm.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
       <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>

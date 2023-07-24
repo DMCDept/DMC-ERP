@@ -215,33 +215,4 @@ D:\Semi-ERP\DMC System\DMC System\obj\Debug\DMC System.csproj.CopyComplete
 D:\Semi-ERP\DMC System\DMC System\obj\Debug\DMC System.dll
 D:\Semi-ERP\DMC System\DMC System\obj\Debug\DMC System.pdb
 G:\Development\DMC\Dmc%20System\DMC System\bin\iCore.Gld.pdb
-G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\csc.exe
-G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\csc.exe.config
-G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\csc.rsp
-G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\csi.exe
-G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\csi.exe.config
-G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\csi.rsp
-G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
-G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
-G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
-G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.CodeAnalysis.dll
-G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
-G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
-G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.CSharp.Core.targets
-G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
-G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
-G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.Managed.Core.targets
-G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.VisualBasic.Core.targets
-G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\System.Buffers.dll
-G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\System.Collections.Immutable.dll
-G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\System.Memory.dll
-G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\System.Numerics.Vectors.dll
-G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\System.Reflection.Metadata.dll
-G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\System.Runtime.CompilerServices.Unsafe.dll
-G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\System.Text.Encoding.CodePages.dll
-G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\System.Threading.Tasks.Extensions.dll
-G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\vbc.exe
-G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\vbc.exe.config
-G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\vbc.rsp
-G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\VBCSCompiler.exe
-G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\VBCSCompiler.exe.config
+G:\Development\DMC\Dmc%20System\DMC System\bin\iCore.Wrm.pdb
