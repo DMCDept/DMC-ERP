@@ -1,7 +1,6 @@
 ﻿jQuery(window).ready(
     function () {
         initMainStyle();
-        CheckEmployee();
     }
 );
 
@@ -11,30 +10,9 @@ function initMainStyle() {
     $(".logo-text").text("Security");
     $(".dt-button").addClass("btn btn-info");
 }
-function CheckEmployee() {
 
-    var url = "/iServices/Utilities/Encryption.asmx/GetCredential";
-    ShowProgressSmall("#divPreloader");
-    $.ajax(
-        {
-            type: "POST",
-            url: url,
-            //data: data,
-            contentType: "application/json; charset=utf-8",
-            dataType: "json",
-            //async: "true",
-            //cache: "false",
-            success: function (response) {
-                jQuery('#inputhiddenCredential').val(response.d);
-                GetCurrentEmployee();
-            },
-            error: function (response, status, err) {
-                AlertDissmissalText(err, "Danger", "#loginform", "before");
-                jQuery('#divShowProgress').remove();
-            }
-        });
 
-}
+
 function GetCurrentEmployee() {
     jQuery('#divMessage').remove();
     jQuery('#divShowProgress').remove();
@@ -158,7 +136,7 @@ function Permissions_Qry() {
     argument.push(''); //Where
     let Keyword = jQuery('#inputSearch').val();
     argument.push('%' + Keyword);//Keyword
-    argument.push(''); //Order
+    argument.push('ORDER BY [ModuleQID_Name],[FormQID_Name] ASC'); //Order
 
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);
@@ -466,7 +444,7 @@ function UpdateDevicesRow(result) {
 
     //$('#inputhiddenPermissions').val(iQID);
     var UpdRow = jQuery('#' + iQID + '-tr');
-        
+
     UpdRow.find('#' + iQID + '-ModuleForm').text(ModuleQID_Name + ' - ' + FormQID_Name);
     UpdRow.find('#' + iQID + '-Permission').text(Permission);
     UpdRow.find('#' + iQID + '-Notes').text(Notes);
@@ -638,8 +616,8 @@ function Permissions_View(iQID) {
             //async: "true",
             //cache: "false",
             success: function (response) {
-                    ViewPermissions(response.d);
-                    //clearForm();
+                ViewPermissions(response.d);
+                //clearForm();
             },
             error: function (response, status, err) {
                 AlertDissmissalText(err, "Danger", "#divPermissions", "before");
@@ -695,7 +673,7 @@ function ViewPermissions(result) {
     jQuery('#inputhiddenLanguageQID').val(LanguageQID);
     jQuery('#inputhiddenCultureQID').val(CultureQID);
     jQuery('#inputhiddenModuleForm').val(ModuleQID + "|" + FormQID);
-    jQuery('#labelModuleForm').text(ModuleQID_Name + " - "  + FormQID_Name);
+    jQuery('#labelModuleForm').text(ModuleQID_Name + " - " + FormQID_Name);
 
     jQuery('#labelUsername').text(UserName);
 
