@@ -29,10 +29,10 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>12/08/2020 20:05:32</publishTime>
     </File>
     <File Include="bin/DMC System.dll">
-      <publishTime>07/24/2023 11:59:00</publishTime>
+      <publishTime>07/25/2023 13:45:57</publishTime>
     </File>
     <File Include="bin/DMC System.pdb">
-      <publishTime>07/24/2023 11:59:00</publishTime>
+      <publishTime>07/25/2023 13:45:57</publishTime>
     </File>
     <File Include="bin/iCore.Acc.dll">
       <publishTime>09/28/2020 17:44:40</publishTime>
@@ -104,7 +104,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>11/30/2022 20:40:14</publishTime>
     </File>
     <File Include="bin/iCore.Gld.dll">
-      <publishTime>07/17/2023 20:00:35</publishTime>
+      <publishTime>07/25/2023 13:44:49</publishTime>
     </File>
     <File Include="bin/iCore.Gld.LG.dll">
       <publishTime>06/04/2023 20:02:07</publishTime>
@@ -113,7 +113,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>09/14/2022 09:12:29</publishTime>
     </File>
     <File Include="bin/iCore.Gld.pdb">
-      <publishTime>07/17/2023 20:00:35</publishTime>
+      <publishTime>07/25/2023 13:44:49</publishTime>
     </File>
     <File Include="bin/iCore.HR.Att.dll">
       <publishTime>06/04/2023 20:02:12</publishTime>
@@ -2645,7 +2645,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>06/04/2023 10:34:25</publishTime>
     </File>
     <File Include="iForms/GLD-Entries/Entries/Design/page-body-en-us.html">
-      <publishTime>07/19/2023 10:00:25</publishTime>
+      <publishTime>07/24/2023 13:10:48</publishTime>
     </File>
     <File Include="iForms/GLD-Entries/Entries/Design/page-body-fr-fr.html">
       <publishTime>06/04/2023 10:34:25</publishTime>
@@ -2852,7 +2852,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>08/31/2020 13:45:20</publishTime>
     </File>
     <File Include="iForms/GLD-Entries/Scripts/Entries.js">
-      <publishTime>07/20/2023 15:35:57</publishTime>
+      <publishTime>07/24/2023 13:24:40</publishTime>
     </File>
     <File Include="iForms/GLD-Entries/Scripts/Entries.selectCommands.js">
       <publishTime>06/04/2023 12:00:33</publishTime>
@@ -36680,7 +36680,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>01/12/2019 10:21:31</publishTime>
     </File>
     <File Include="Web.config">
-      <publishTime>07/24/2023 11:59:08</publishTime>
+      <publishTime>07/25/2023 13:50:33</publishTime>
     </File>
   </ItemGroup>
 </Project>
