@@ -461,7 +461,7 @@ function Cheque_Savecontinue() {
     let Exchange = '';
     argument.push(Exchange);//Exchange     5
 
-    let ExchangeValue = 0;//jQuery('#textareaNotes-Standatd0').val();
+    let ExchangeValue = jQuery('#inputExchangeValue').val();;//jQuery('#textareaNotes-Standatd0').val();
     argument.push(ExchangeValue);//ExchangeValue     5
 
     let Value = jQuery('#inputValue').val();
@@ -787,7 +787,12 @@ function ViewCheques(result) {
 
     jQuery('#inputChequeNo').val(ChequeNo);
     jQuery('#inputGranteeName').val(GranteeName);
-
+    jQuery('#inputExchangeValue').val(ExchangeValue);
+    if (CurrencyQID !== '') {
+        jQuery('#optgroupCurrencyQIDoption').html('');
+        jQuery('#optgroupCurrencyQIDoption').append('<option value="' + CurrencyQID + '">' + CurrencyQID_Name + '</option>');
+        jQuery('#selectCurrencyQID').val(CurrencyQID);
+    }
 
     $('#inputReferenceDate').val(_Date);
     jQuery('#inputDate').val(_Date);

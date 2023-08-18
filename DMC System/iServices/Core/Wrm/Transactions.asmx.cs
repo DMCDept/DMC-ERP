@@ -871,7 +871,7 @@ namespace DMC_System.iServices.Core.Wrm
             try
             {
                 #region iWrm_Transactions_Sp_Qry  
-                transactions.iWrm_Transactions_Sp_Qry(
+                transactions.iWrm_Transactions_Sp_Qry_Extra_Costs(
              ref iAffectedRowsNo,
              iSession,
              iLang,

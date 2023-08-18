@@ -23,8 +23,8 @@ namespace DMC_System
 
                 Check(out IsActive, out IsAllow);
 
-                //if (!IsActive.Value || !IsAllow.Value)
-                //    Response.Redirect("~/Center");
+                if (!IsActive.Value || !IsAllow.Value)
+                    Response.Redirect("~/Center");
 
             }
         }

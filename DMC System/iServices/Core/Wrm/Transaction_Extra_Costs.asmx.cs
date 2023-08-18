@@ -1877,9 +1877,12 @@ namespace DMC_System.iServices.Core.Wrm
                 case "LocalFreightValue": result = true; break;
                 case "LocalTradeValue": result = true; break;
                 case "Value": result = true; break;
+                case "VendorValue": result = true; break;
+                case "CustomeValue": result = true; break;
                 case "CurrencyQID": result = true; break;
                 case "Exchange": result = true; break;
                 case "ExchangeValue": result = true; break;
+                case "ExchangeCustome": result = true; break;
                 case "LocalValue": result = true; break;
                 case "TransactionValue": result = true; break;
                 case "ClearanceCurrencyQID": result = true; break;
@@ -1897,6 +1900,8 @@ namespace DMC_System.iServices.Core.Wrm
                 case "Expenses": result = true; break;
                 case "OtherValues": result = true; break;
                 case "Notes": result = true; break;
+                case "TaxVAT": result = true; break;
+                case "TaxWithHolding": result = true; break;
                 case "iAccountQID": result = true; break;
                 case "iEntry": result = true; break;
                 case "iEntryTime": result = true; break;

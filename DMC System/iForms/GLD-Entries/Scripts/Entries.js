@@ -9,6 +9,7 @@ function InitEntries() {
 
     var url = "/iServices/Utilities/Encryption.asmx/GetCredential";
     ShowProgressSmall("#divEntries");
+
     $.ajax(
         {
             type: "POST",
@@ -971,6 +972,11 @@ function ShowUbdateingrid(result) {
         htmlrow += '</tr>';
     }
 
+
+
+        
+
+
     jQuery('#tableEntries tbody').prepend(htmlrow);
     jQuery('#atotalnumberTable').html(NumberOfTable);
     jQuery('#atotalnumbersearch').html(NumberOfsearch);
@@ -978,7 +984,12 @@ function ShowUbdateingrid(result) {
     jQuery('#h4AccountName').html(AccountName);
 
 }
-
+function Entries_Print() {
+    let iQID = $('#labelQID').text();
+    let ChartQID = $('#labelChart').text();
+    let url = '/GLD-Entries/Entry_Print/' + ChartQID + '/' + iQID;
+    window.open(url, '_blank');
+}
 
 function DeletEntrieAnalytical(Deleteargument) {
     jQuery('#divMessage').remove();
@@ -2094,10 +2105,10 @@ function Entries_Confirm_Grid(confirmargument) {
 }
 
 //Print
-function Entries_Print() {
+    function Entries_PrintInForm() {
     let iQID = $('#labelQID').text();
-    let ChartQID = $('#inputhiddenChartQID').val();
-    let url = '/GLD-Entries/Entry_Print/' + ChartQID + '/' + iQID;
+    let ChartQID = $('#labelChart').text();
+    let url = '/GLD-FT/Receipt_in_out/' + ChartQID + '/' + iQID;
     window.open(url, '_blank');
 }
 

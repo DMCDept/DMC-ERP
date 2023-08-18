@@ -204,7 +204,7 @@ function OnClick_Add() {
 /////////////Qry///////////////
 function Accountnts_Check_Qry() {
     jQuery('#divMessage').remove();
-    jQuery('#divShowProgress').remove();
+    ShowProgressSmall("#divShowProgress");
 
     var Entrycred;
 
@@ -242,6 +242,8 @@ function Accountnts_Check_Qry() {
                 GetAccountnts(response.d);
 
                 initCurrentChart();
+                jQuery('#divShowProgress').remove();
+
             },
             error: function (response, status, err) {
                 AlertDissmissalText(err.responseJSON.Message, "Danger", "#divPreloader", "after");
@@ -1788,7 +1790,7 @@ function Account_DetailTreasury_Qry() {
             },
             error: function (response, status, err) {
                 AlertDissmissalText(err.responseJSON.Message, "Danger", "#divPreloader", "after");
-                jQuery('#divShowProgress').remove();
+                jQuery('#divselectAccountDebit').remove();
             }
         });
 
@@ -2095,11 +2097,11 @@ function InitEntries() {
             success: function (response) {
                 jQuery('#inputhiddenCredential').val(response.d);
                 Accountnts_Check_Qry();
-                jQuery('#divShowProgress').remove();
+                jQuery('#divPreloader').remove();
             },
             error: function (response, status, err) {
                 AlertDissmissalText(err, "Danger", "#loginform", "after");
-                jQuery('#divShowProgress').remove();
+                jQuery('#divPreloader').remove();
             }
         });
 
