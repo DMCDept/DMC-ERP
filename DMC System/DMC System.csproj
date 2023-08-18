@@ -101,6 +101,9 @@
     <Reference Include="iCore.iHrP">
       <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.iHrP.dll</HintPath>
     </Reference>
+    <Reference Include="iCore.Pos">
+      <HintPath>..\..\..\..\iSemiColon\Devperfect\iCore.Pos\iCore.Pos\iCore.Pos\bin\Debug\iCore.Pos.dll</HintPath>
+    </Reference>
     <Reference Include="iCore.Sal">
       <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Sal.dll</HintPath>
     </Reference>
@@ -808,6 +811,31 @@
     <Content Include="iForms\iSecurity\Users\Design\page-header-fr-fr.html" />
     <Content Include="iForms\iSecurity\Users\Design\page-header.html" />
     <Content Include="iForms\iSecurity\Users\Settings.xml" />
+    <Content Include="iForms\POS\Customers\Design\global.html" />
+    <Content Include="iForms\POS\Customers\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\POS\Customers\Design\page-body-en-us.html" />
+    <Content Include="iForms\POS\Customers\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\POS\Customers\Design\page-body.html" />
+    <Content Include="iForms\POS\Customers\Design\page-footer.html" />
+    <Content Include="iForms\POS\Customers\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\POS\Customers\Design\page-header-en-us.html" />
+    <Content Include="iForms\POS\Customers\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\POS\Customers\Design\page-header.html" />
+    <Content Include="iForms\POS\Customers\Settings.xml" />
+    <Content Include="iForms\POS\Items\Design\global.html" />
+    <Content Include="iForms\POS\Items\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\POS\Items\Design\page-body-en-us.html" />
+    <Content Include="iForms\POS\Items\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\POS\Items\Design\page-body.html" />
+    <Content Include="iForms\POS\Items\Design\page-footer.html" />
+    <Content Include="iForms\POS\Items\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\POS\Items\Design\page-header-en-us.html" />
+    <Content Include="iForms\POS\Items\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\POS\Items\Design\page-header.html" />
+    <Content Include="iForms\POS\Items\Settings.xml" />
+    <Content Include="iForms\POS\Scrips\Customers.js" />
+    <Content Include="iForms\POS\Scrips\Items.js" />
+    <Content Include="iForms\POS\Settings.xml" />
     <Content Include="iForms\WRM\MOH-Report\Design\global.html" />
     <Content Include="iForms\WRM\MOH-Report\Design\page-body-ar-eg.html" />
     <Content Include="iForms\WRM\MOH-Report\Design\page-body-en-us.html" />
@@ -7583,6 +7611,8 @@
     <Content Include="iServices\Core\HrT\Requests_Approve.asmx" />
     <Content Include="iServices\Core\iHrP\Years.asmx" />
     <Content Include="iServices\Core\iHrP\Year_Periods.asmx" />
+    <Content Include="iServices\Core\Pos\Customers.asmx" />
+    <Content Include="iServices\Core\Pos\Items.asmx" />
     <Content Include="iServices\Core\Sal\Contact_Departments.asmx" />
     <Content Include="iServices\Core\Sal\Coordinators.asmx" />
     <Content Include="iServices\Core\Sal\Customers.asmx" />
@@ -7664,6 +7694,7 @@
     <Content Include="iSettings\ModuleDesign\Administration.xml" />
     <Content Include="iSettings\ModuleDesign\Basics.xml" />
     <Content Include="iSettings\ModuleDesign\ETA.xml" />
+    <Content Include="iSettings\ModuleDesign\POS.xml" />
     <Content Include="iSettings\ModuleDesign\GLD.xml" />
     <Content Include="iSettings\ModuleDesign\HrO.xml" />
     <Content Include="iSettings\ModuleDesign\iStore.xml" />
@@ -8337,6 +8368,14 @@
     </Compile>
     <Compile Include="iServices\Core\iHrP\Year_Periods.asmx.cs">
       <DependentUpon>Year_Periods.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Pos\Customers.asmx.cs">
+      <DependentUpon>Customers.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Pos\Items.asmx.cs">
+      <DependentUpon>Items.asmx</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="iServices\Core\Sal\Contact_Departments.asmx.cs">

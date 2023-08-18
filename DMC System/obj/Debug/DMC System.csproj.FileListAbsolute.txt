@@ -246,3 +246,5 @@ G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\vbc.exe.config
 G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\vbc.rsp
 G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\VBCSCompiler.exe
 G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\VBCSCompiler.exe.config
+G:\Development\DMC\Dmc%20System\DMC System\bin\iCore.Pos.dll
+G:\Development\DMC\Dmc%20System\DMC System\bin\iCore.Pos.pdb
