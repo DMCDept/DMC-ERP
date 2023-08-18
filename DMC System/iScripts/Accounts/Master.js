@@ -47,7 +47,7 @@ function Read() {
     arr.push(cred.u);
 
 
-    var data = { Credential: arr};
+    var data = { Credential: arr };
     var datastr = JSON.stringify(data);
     var srv = "/iServices/Accounts/Account.asmx/GetSelected";
 
@@ -73,20 +73,27 @@ function ShowOpen(result) {
 
     var rows = jQuery.parseJSON(result);
 
-    var msg = rows.iMessage;
-    var cls = rows.iClass;
+    let msg = rows.iMessage;
+    let cls = rows.iClass;
 
-    var iData = rows.iData[0];
+    let iData = rows.iData[0];
 
-    var accname = jQuery('#spanAccountName').html();
+    let accname = jQuery('#spanAccountName').html();
     accname = accname.replace("<!--AccountName-->", iData.iLangName);
 
-    
-    
+
+
     jQuery('#spanAccountName').html(accname);
     jQuery('#h5FullName').text(iData.iLangFullName);
-    jQuery('#imgLogoUrl').attr("src", iData.iLangLogoURL);
+    jQuery('#imgLogoUrl').attr("src", `/iResources/iAccounts/${iData.iUID}/logo.png`);
 
-    //AlertDissmissalText(msg, cls, "#divPreloader", "after");
+    let lightLogoTxt = document.querySelectorAll("[id='lightLogoTxt']");
+    lightLogoTxt.forEach((item) => item.src = `/iResources/iAccounts/${iData.iUID}/logo-light-text.png`);
+
+    let logoIcon = document.querySelectorAll("[id='logoIcon']");
+    logoIcon.forEach((item) => item.src = `/iResources/iAccounts/${iData.iUID}/logo-icon.png`);
+
+    let lightLogoIcon = document.querySelectorAll("[id='lightLogoIcon']");
+    lightLogoIcon.forEach((item) => item.src = `/iResources/iAccounts/${iData.iUID}/logo-light-icon.png`);
 
 }
