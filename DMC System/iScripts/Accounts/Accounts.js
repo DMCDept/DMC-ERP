@@ -19,7 +19,7 @@ function GetAccounts() {
     arr.push(cred.u);
 
 
-    var data = { Credential: arr};
+    var data = { Credential: arr };
     var datastr = JSON.stringify(data);
     var srv = "/iServices/Accounts/Account.asmx/GetAccounts";
 
@@ -50,9 +50,9 @@ function ShowRow(result) {
     var cls = rows.iClass;
     var Acc = jQuery('#divAccountData').html();
     jQuery('#divDataForm').html('');
-    
 
-    
+
+
 
     if (cls !== "Success") {
         AlertDissmissalText(msg, cls, "#divPreloader", "after");
@@ -60,7 +60,7 @@ function ShowRow(result) {
     }
     for (i = 0; i < rows.iData.length; ++i) {
 
-        
+
         var row = rows.iData[i];
 
         var iQID = row["iQID"];
@@ -70,7 +70,7 @@ function ShowRow(result) {
         var Info = row["iLangInformation"];
         var LogoURL = row["iLangLogoURL"];
 
-        var accdata = Acc.replace('<!--LogoURL-->', LogoURL);
+        var accdata = Acc.replace('<!--LogoURL-->', `/iResources/iAccounts/${iUID}/logo.png`);
         accdata = accdata.replace('<!--iUID-->', iUID);
 
         if (IsApproved === "True")
