@@ -1440,6 +1440,8 @@ namespace DMC_System.iServices.Core.Wrm
                 case "ClearanceFreight": result = true; break;
                 case "ClearanceValue": result = true; break;
                 case "Value": result = true; break;
+                case "VendorValue": result = true; break;
+                case "CustomeValue": result = true; break;
                 case "ForeignValue": result = true; break;
                 case "Custom": result = true; break;
                 case "VerificationFees": result = true; break;
@@ -1449,6 +1451,8 @@ namespace DMC_System.iServices.Core.Wrm
                 case "ProductFees": result = true; break;
                 case "ProductOtherValues": result = true; break;
                 case "ExtraCost": result = true; break;
+                case "TaxVAT": result = true; break;
+                case "TaxWithHolding": result = true; break;
                 //case "Notes": result = true; break;
                 //case "iAccountQID": result = true; break;
                 //case "iEntry": result = true; break;
