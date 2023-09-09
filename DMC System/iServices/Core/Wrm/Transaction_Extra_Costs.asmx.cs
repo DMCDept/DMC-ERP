@@ -1081,7 +1081,11 @@ namespace DMC_System.iServices.Core.Wrm
 
             System.Guid? iQID = null;
             if (Data[1].Length != 0)
-                iQID = new Guid(Data[1]);           
+                iQID = new Guid(Data[1]);
+
+            System.Boolean? DistTotalCustom = null;
+            if (Data[2].Length != 0)
+                DistTotalCustom = Convert.ToBoolean(Data[2]);
 
             System.Guid? iAccountQID = null;
 
@@ -1127,6 +1131,7 @@ namespace DMC_System.iServices.Core.Wrm
                    ref iProcess,
                     WarehouseQID,
                     iQID,
+                    DistTotalCustom,
                    iAccountQID,
                    iEntry,
                    iEntryTime,
@@ -1387,85 +1392,105 @@ namespace DMC_System.iServices.Core.Wrm
             if (Data[27] != null && Data[27].Length != 0)
                 Value = Convert.ToDecimal(Data[27]);
 
-            System.Guid? CurrencyQID = null;
+            System.Decimal? VendorValue = null;
             if (Data[28] != null && Data[28].Length != 0)
-                CurrencyQID = new Guid(Data[28]);
+                VendorValue = Convert.ToDecimal(Data[28]);
+
+            System.Decimal? CustomeValue = null;
+            if (Data[29] != null && Data[29].Length != 0)
+                CustomeValue = Convert.ToDecimal(Data[29]);
+
+            System.Guid? CurrencyQID = null;
+            if (Data[30] != null && Data[30].Length != 0)
+                CurrencyQID = new Guid(Data[30]);
 
             System.Byte? Exchange = null;
-            if (Data[29] != null && Data[29].Length != 0)
-                Exchange = Convert.ToByte(Data[29]);
+            if (Data[31] != null && Data[31].Length != 0)
+                Exchange = Convert.ToByte(Data[31]);
 
             System.Decimal? ExchangeValue = null;
-            if (Data[30] != null && Data[30].Length != 0)
-                ExchangeValue = Convert.ToDecimal(Data[30]);
-
+            if (Data[32] != null && Data[32].Length != 0)
+                ExchangeValue = Convert.ToDecimal(Data[32]);
+            
+            System.Decimal? ExchangeCustome = null;
+            if (Data[33] != null && Data[33].Length != 0)
+                ExchangeCustome = Convert.ToDecimal(Data[33]);
+            
             System.Decimal? LocalValue = null;
-            if (Data[31] != null && Data[31].Length != 0)
-                LocalValue = Convert.ToDecimal(Data[31]);
+            if (Data[34] != null && Data[34].Length != 0)
+                LocalValue = Convert.ToDecimal(Data[34]);
 
             System.Decimal? TransactionValue = null;
-            if (Data[32] != null && Data[32].Length != 0)
-                TransactionValue = Convert.ToDecimal(Data[32]);
+            if (Data[35] != null && Data[35].Length != 0)
+                TransactionValue = Convert.ToDecimal(Data[35]);
 
             System.Guid? ClearanceCurrencyQID = null;
-            if (Data[33] != null && Data[33].Length != 0)
-                ClearanceCurrencyQID = new Guid(Data[33]);
+            if (Data[36] != null && Data[36].Length != 0)
+                ClearanceCurrencyQID = new Guid(Data[36]);
 
             System.Decimal? ClearanceShipping = null;
-            if (Data[34] != null && Data[34].Length != 0)
-                ClearanceShipping = Convert.ToDecimal(Data[34]);
+            if (Data[37] != null && Data[37].Length != 0)
+                ClearanceShipping = Convert.ToDecimal(Data[37]);
 
             System.Decimal? ClearanceInsurance = null;
-            if (Data[35] != null && Data[35].Length != 0)
-                ClearanceInsurance = Convert.ToDecimal(Data[35]);
+            if (Data[38] != null && Data[38].Length != 0)
+                ClearanceInsurance = Convert.ToDecimal(Data[38]);
 
             System.Decimal? ClearanceQC = null;
-            if (Data[36] != null && Data[36].Length != 0)
-                ClearanceQC = Convert.ToDecimal(Data[36]);
+            if (Data[39] != null && Data[39].Length != 0)
+                ClearanceQC = Convert.ToDecimal(Data[39]);
 
             System.Decimal? ClearanceFreight = null;
-            if (Data[37] != null && Data[37].Length != 0)
-                ClearanceFreight = Convert.ToDecimal(Data[37]);
+            if (Data[40] != null && Data[40].Length != 0)
+                ClearanceFreight = Convert.ToDecimal(Data[40]);
 
             System.Decimal? ClearanceValue = null;
-            if (Data[38] != null && Data[38].Length != 0)
-                ClearanceValue = Convert.ToDecimal(Data[38]);
+            if (Data[41] != null && Data[41].Length != 0)
+                ClearanceValue = Convert.ToDecimal(Data[41]);
 
             System.Decimal? Demurrage = null;
-            if (Data[39] != null && Data[39].Length != 0)
-                Demurrage = Convert.ToDecimal(Data[39]);
+            if (Data[42] != null && Data[42].Length != 0)
+                Demurrage = Convert.ToDecimal(Data[42]);
 
             System.Decimal? LandingCost = null;
-            if (Data[40] != null && Data[40].Length != 0)
-                LandingCost = Convert.ToDecimal(Data[40]);
+            if (Data[43] != null && Data[43].Length != 0)
+                LandingCost = Convert.ToDecimal(Data[43]);
 
             System.Decimal? ClearanceFees = null;
-            if (Data[41] != null && Data[41].Length != 0)
-                ClearanceFees = Convert.ToDecimal(Data[41]);
+            if (Data[44] != null && Data[44].Length != 0)
+                ClearanceFees = Convert.ToDecimal(Data[44]);
 
             System.Decimal? VerificationFees = null;
-            if (Data[42] != null && Data[42].Length != 0)
-                VerificationFees = Convert.ToDecimal(Data[42]);
+            if (Data[45] != null && Data[45].Length != 0)
+                VerificationFees = Convert.ToDecimal(Data[45]);
 
             System.Decimal? BankFees = null;
-            if (Data[43] != null && Data[43].Length != 0)
-                BankFees = Convert.ToDecimal(Data[43]);
+            if (Data[46] != null && Data[46].Length != 0)
+                BankFees = Convert.ToDecimal(Data[46]);
 
             System.Decimal? LocalShipping = null;
-            if (Data[44] != null && Data[44].Length != 0)
-                LocalShipping = Convert.ToDecimal(Data[44]);
+            if (Data[47] != null && Data[47].Length != 0)
+                LocalShipping = Convert.ToDecimal(Data[47]);
 
             System.Decimal? Expenses = null;
-            if (Data[45] != null && Data[45].Length != 0)
-                Expenses = Convert.ToDecimal(Data[45]);
+            if (Data[48] != null && Data[48].Length != 0)
+                Expenses = Convert.ToDecimal(Data[48]);
 
             System.Decimal? OtherValues = null;
-            if (Data[46] != null && Data[46].Length != 0)
-                OtherValues = Convert.ToDecimal(Data[46]);
+            if (Data[49] != null && Data[49].Length != 0)
+                OtherValues = Convert.ToDecimal(Data[49]);
 
             System.String Notes = null;
-            if (Data[47] != null && Data[47].Length != 0)
-                Notes = Data[47];
+            if (Data[50] != null && Data[50].Length != 0)
+                Notes = Data[50];
+
+            System.Decimal? TaxVAT = null;
+            if (Data[51] != null && Data[51].Length != 0)
+                TaxVAT = Convert.ToDecimal(Data[51]);
+
+            System.Decimal? TaxWithHolding = null;
+            if (Data[52] != null && Data[52].Length != 0)
+                TaxWithHolding = Convert.ToDecimal(Data[52]);
 
             System.Guid? iAccountQID = null;
 
@@ -1533,10 +1558,13 @@ namespace DMC_System.iServices.Core.Wrm
                     FreightExchangeValue,
                     LocalFreightValue,
                     LocalTradeValue,
-                    Value,
+                    Value,  
+                    VendorValue,
+                    CustomeValue,
                     CurrencyQID,
                     Exchange,
                     ExchangeValue,
+                    ExchangeCustome,
                     LocalValue,
                     TransactionValue,
                     ClearanceCurrencyQID,
@@ -1554,6 +1582,8 @@ namespace DMC_System.iServices.Core.Wrm
                     Expenses,
                     OtherValues,
                    Notes,
+                   TaxVAT,
+                   TaxWithHolding,
                    iAccountQID,
                    iModify,
                    iModifyTime,
@@ -1810,9 +1840,11 @@ namespace DMC_System.iServices.Core.Wrm
                         dc.ColumnName.Contains("LocalFreightValue") ||
                         dc.ColumnName.Contains("LocalTradeValue") ||
                         dc.ColumnName.Contains("Value") ||
+                        dc.ColumnName.Contains("VendorValue") ||
+                        dc.ColumnName.Contains("CustomeValue") ||
                         dc.ColumnName.Contains("ForeignValue") ||
                         dc.ColumnName.Contains("ExchangeValue") ||
-                        dc.ColumnName.Contains("ExchangeValue") ||
+                        dc.ColumnName.Contains("ExchangeCustome") ||
                         dc.ColumnName.Contains("LocalValue") ||
                         dc.ColumnName.Contains("TransactionValue") ||
                         dc.ColumnName.Contains("ClearanceShipping") ||
@@ -1827,7 +1859,9 @@ namespace DMC_System.iServices.Core.Wrm
                         dc.ColumnName.Contains("BankFees") ||
                         dc.ColumnName.Contains("LocalShipping") ||
                         dc.ColumnName.Contains("Expenses") ||
-                        dc.ColumnName.Contains("OtherValues"))
+                        dc.ColumnName.Contains("OtherValues") ||
+                        dc.ColumnName.Contains("TaxVAT") ||
+                        dc.ColumnName.Contains("TaxWithHolding"))
                     {
                         iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
                         Dec = 2;

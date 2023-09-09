@@ -352,8 +352,15 @@ function ReevaluateTransaction_Extra_Cost() {
     var argument = [];
     let WarehouseQID = $('#inputhiddenWarehouse').val();
     let iQID = $('#inputhiddenTransaction').val();
+
+    let DistTotalCustom = '';
+    if ($("#checkboxDistTotalCustom").is(':checked'))
+        DistTotalCustom = true;
+    else
+        DistTotalCustom = false;
     argument.push(WarehouseQID);//WarehouseQID   0
     argument.push(iQID);//iQID 1
+    argument.push(DistTotalCustom);//iQID 1
 
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);
@@ -506,9 +513,16 @@ function Transaction_Extra_Costs_Update() {
     argument.push(0);//LocalFreightValue     25
     argument.push(0);//LocalTradeValue    26
     argument.push(0);//Value    27
+    let VendorValue = $('#inputVendorValue').val();
+    argument.push(VendorValue);//Value    29
+
+    let CustomeValue = $('#inputCustomeValue').val();
+    argument.push(CustomeValue);//Value    28
+
+
        
     let CurrencyQID = $('#selectCurrencyQID').val();
-    argument.push(CurrencyQID);//CurrencyQID    28
+    argument.push(CurrencyQID);//CurrencyQID    30
     //argument.push('');//CurrencyQID    28
      
     //let Exchange = $('#inputExchange').val();
@@ -523,6 +537,10 @@ function Transaction_Extra_Costs_Update() {
     argument.push('');//Exchange    29
     let ExchangeValue = jQuery('#inputExchangeValue').val();
     argument.push(ExchangeValue);//ExchangeValue     30
+
+    let ExchangeCustome = jQuery('#inputExchangeCustome').val();
+    argument.push(ExchangeCustome);//ExchangeValue  33
+
     argument.push(0);//LocalValue     31
 
     let TransactionValue = jQuery('#inputTransactionValue').val();
@@ -576,6 +594,12 @@ function Transaction_Extra_Costs_Update() {
 
     let Notes = $('#textareaNotes').val();
     argument.push(Notes);//Note  47
+
+    let TaxVAT = $('#inputTaxVAT').val();
+    argument.push(TaxVAT);//Note  47
+
+    let TaxWithHolding = $('#inputTaxWithHolding').val();
+    argument.push(TaxWithHolding);//Note  47
 
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);
@@ -958,9 +982,12 @@ function ViewTransaction_Extra_Costs(result) {
     let LocalFreightValue  = row["LocalFreightValue"];
     let LocalTradeValue  = row["LocalTradeValue"];
     let Value  = row["Value"];
+    let VendorValue = row["VendorValue"];
+    let CustomeValue = row["CustomeValue"];
     let CurrencyQID = row["CurrencyQID"];
     let Exchange = row["Exchange"];
     let ExchangeValue  = row["ExchangeValue"];
+    let ExchangeCustome = row["ExchangeCustome"];
     let LocalValue = row["LocalValue"];
     let TransactionValue = row["TransactionValue"];
     let ClearanceCurrencyQID  = row["ClearanceCurrencyQID"];
@@ -978,6 +1005,8 @@ function ViewTransaction_Extra_Costs(result) {
     let Expenses = row["Expenses"];
     let OtherValues = row["OtherValues"];
     let Notes = row["Notes"];
+    let TaxVAT = row["TaxVAT"];
+    let TaxWithHolding = row["TaxWithHolding"];
     let iAccountQID = row["iAccountQID"];
     let iEntry = row["iEntry"];
     let iEntryTime = row["iEntryTime"];
@@ -1005,6 +1034,8 @@ function ViewTransaction_Extra_Costs(result) {
         LocalFreightValue.includes(',') ||
         LocalTradeValue.includes(',') ||
         Value.includes(',') ||
+        VendorValue.includes(',') ||
+        CustomeValue.includes(',') ||
         ExchangeValue.includes(',') ||
         LocalValue.includes(',') ||
         TransactionValue.includes(',') ||
@@ -1016,7 +1047,9 @@ function ViewTransaction_Extra_Costs(result) {
         VerificationFees.includes(',') ||
         BankFees.includes(',') ||
         Expenses.includes(',') ||
-        OtherValues.includes(',')) {
+        OtherValues.includes(',') ||  
+        TaxVAT.includes(',') ||
+        TaxWithHolding.includes(',')) {
 
         QCValue = QCValue.replace(',', '');
         QCExchange = QCExchange.replace(',', '');
@@ -1027,7 +1060,10 @@ function ViewTransaction_Extra_Costs(result) {
         LocalFreightValue = LocalFreightValue.replace(',', '');
         LocalTradeValue = LocalTradeValue.replace(',', '');
         Value = Value.replace(',', '');
+        VendorValue = VendorValue.replace(',', '');
+        CustomeValue = CustomeValue.replace(',', '');
         ExchangeValue = ExchangeValue.replace(',', '');
+        ExchangeCustome = ExchangeCustome.replace(',', '');
         LocalValue = LocalValue.replace(',', '');
         TransactionValue = TransactionValue.replace(',', '');
         ClearanceQC = ClearanceQC.replace(',', '');
@@ -1039,6 +1075,8 @@ function ViewTransaction_Extra_Costs(result) {
         BankFees = BankFees.replace(',', '');
         Expenses = Expenses.replace(',', '');
         OtherValues = OtherValues.replace(',', '');
+        TaxVAT = TaxVAT.replace(',', '');
+        TaxWithHolding = TaxWithHolding.replace(',', '');
     }
 
     $('#inputhiddenWarehouse').val(WarehouseQID);
@@ -1068,6 +1106,11 @@ function ViewTransaction_Extra_Costs(result) {
     $('#inputClearanceValue').val(ClearanceValue);
     $('#inputClearanceFees').val(ClearanceFees);
     $('#inputExchangeValue').val(ExchangeValue);
+    $('#inputVendorValue').val(VendorValue);
+    $('#inputCustomeValue').val(CustomeValue);
+    $('#inputExchangeCustome').val(ExchangeCustome);
+    $('#inputTaxVAT').val(TaxVAT);
+    $('#inputTaxWithHolding').val(TaxWithHolding);
     //$('#selectCurrencyQID  option:selected').val(CurrencyQID);
 
     jQuery('#selectCurrencyQID').val(CurrencyQID);
@@ -1464,7 +1507,13 @@ function TransactionProducts_Extra_Cost_Update() {
     argument.push(ClearanceValue);//ClearanceValue   15 
 
     let trValue = jQuery('#inputDetailTransactionValue').val();
-    argument.push(trValue);//Value    16 
+    argument.push(trValue);//Value    16
+
+    let VendorValue = jQuery('#inputVendorValue').val();
+    argument.push(VendorValue);//Value    16 
+
+    let ExchangeCustome = jQuery('#inputExchangeCustome').val();
+    argument.push(ExchangeCustome);//Value    16 
 
     let ForeignValue = jQuery('#inputDetailTransactionForeignValue').val();
     argument.push(ForeignValue);//ForeignValue
@@ -1497,6 +1546,13 @@ function TransactionProducts_Extra_Cost_Update() {
 
     let Notes =$('#textareaDetailNotes').val();
     argument.push(Notes);//Notes  24 
+
+    let TaxVAT = $('#inputTaxVAT').val();
+    argument.push(TaxVAT);//Notes  24
+
+    let TaxWithHolding = $('#inputTaxWithHolding').val();
+    argument.push(TaxWithHolding);//Notes  24 
+
 
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);
@@ -1748,11 +1804,16 @@ function ViewTransactionProducts_Extra_Cost(result) {
     let VerificationFees = row["VerificationFees"];
     let Expenses = row["Expenses"];
     let OtherValues = row["OtherValues"];
+    let VendorValue = row["VendorValue"];
+    let CustomeValue = row["CustomeValue"];
+    let ExchangeCustome = row["ExchangeCustome"];
     let ProductExpenses = row["ProductExpenses"];
     let ProductFees = row["ProductFees"];
     let ProductOtherValues = row["ProductOtherValues"];
     let ExtraCost = row["ExtraCost"];
     let Notes = row["Notes"];
+    let TaxVAT = row["TaxVAT"];
+    let TaxWithHolding = row["TaxWithHolding"];
     let iAccountQID = row["iAccountQID"];
     let iEntry = row["iEntry"];
     let iEntryTime = row["iEntryTime"];
@@ -1801,6 +1862,11 @@ function ViewTransactionProducts_Extra_Cost(result) {
         ProductFees = ProductFees.replace(',', '');
         ProductOtherValues = ProductOtherValues.replace(',', '');
         ExtraCost = ExtraCost.replace(',', '');
+        VendorValue = VendorValue.replace(',', '');
+        ExchangeCustome = ExchangeCustome.replace(',', '');
+        CustomeValue = CustomeValue.replace(',', '');
+        TaxVAT = TaxVAT.replace(',', '');
+        TaxWithHolding = TaxWithHolding.replace(',', '');
         TotalQuantity = TotalQuantity.replace(',', '');
     }
     
@@ -1835,6 +1901,9 @@ function ViewTransactionProducts_Extra_Cost(result) {
 
     //$('#inputdetailExtraCost').val(ExtraCost);
     $('#inputdetailOtherValues').val(OtherValues);
+    $('#inputVendorValue').val(VendorValue);
+    $('#inputCustomeValue').val(CustomeValue);
+    $('#inputExchangeCustome').val(ExchangeCustome);
     $('#inputdetailExpenses').val(Expenses);
     $('#inputdetailVerificationFees').val(VerificationFees);
     
@@ -1842,6 +1911,8 @@ function ViewTransactionProducts_Extra_Cost(result) {
     $('#inputhiddenTransactionProductExtraCost').val(SID);
  
     $('#textareaDetailNotes').val(Notes);
+    $('#inputTaxVAT').val(TaxVAT);
+    $('#inputTaxWithHolding').val(TaxWithHolding);
 
 }
 

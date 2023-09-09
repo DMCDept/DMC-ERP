@@ -32,14 +32,14 @@
                         <div class="form-group col-md-12">
                                 <div class="form-body">
                                     <div class="row">
-                                        <div class="col-md-4">                                            
-                                            <div class="form-group">             
+                                        <div class="col-md-3">
+                                            <div class="form-group">
                                                 <div class="input-group">
                                                     <input id="inputTransactioniUID" type="text" class="form-control" placeholder="Transaction iUID..." value="">
                                                     <button id="buttonAddDef-keyword" type="button" class="btn btn-info" onclick="GetTransactionQID();">Re-Evaluate</button>
                                                 </div>
                                             </div>
-                                        </div>                            
+                                        </div>
                                         <div class="col-md-3">
                                             <div class="input-group">
                                                 <p><label id="labelTransactionDate" class="text-secondary border border-secondary rounded p-1 btn-block text-center">Transaction Date</label></p>
@@ -48,6 +48,14 @@
                                         <div class="col-md-3">
                                             <div class="input-group">
                                                 <p><label id="labelGranteeName" class="text-secondary border border-secondary rounded p-1 btn-block">Grantee Name</label></p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <div class="custom-control custom-checkbox">
+                                                    <input type="checkbox" id="checkboxDistTotalCustom">
+                                                    <label for="checkboxDistTotalCustom">Use Total Custom</label>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -391,10 +399,56 @@
                                                                     <input id="inputDetailTransactionCustom" type="number" step="0.01" class="form-control text-center" placeholder="Custom" value="0">
                                                                 </div>
                                                             </div>
+                                                            <div class="col-lg-4">
+                                                                <div class="input-group mb-3">
+
+                                                                    <div class="input-group-prepend">
+                                                                        <span class="input-group-text" id="basic-addon1">Vendor Value</span>
+                                                                    </div>
+                                                                    <input id="inputVendorValue" type="number" step="0.01" class="form-control text-center" placeholder="VendorValue" value="0">
+                                                                </div>
+                                                            </div>
+                                                            
+                                                            <div class="col-lg-4">
+
+                                                                <div class="input-group mb-3">
+                                                                    <div class="input-group-prepend">
+                                                                        <span class="input-group-text" id="basic-addon1">Exchange Custom</span>
+                                                                    </div>
+                                                                    <input id="inputExchangeCustome" type="number" step="0.01" class="form-control text-center" placeholder="ExchangeCustome" value="0">
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-4">
+                                                                <div class="input-group mb-3">
+
+                                                                    <div class="input-group-prepend">
+                                                                        <span class="input-group-text" id="basic-addon1">Custome Value</span>
+                                                                    </div>
+                                                                    <input id="inputCustomeValue" type="number" step="0.01" class="form-control text-center" placeholder="CustomeValue" value="0">
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-4">
+
+                                                                <div class="input-group mb-3">
+                                                                    <div class="input-group-prepend">
+                                                                        <span class="input-group-text" id="basic-addon1">Tax VAT</span>
+                                                                    </div>
+                                                                    <input id="inputTaxVAT" type="number" step="0.01" class="form-control text-center" placeholder="TaxVAT" value="0">
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-4">
+                                                                <div class="input-group mb-3">
+                                                                    <div class="input-group-prepend">
+                                                                        <span class="input-group-text" id="basic-addon1">Tax With Holding</span>
+                                                                    </div>
+                                                                    <input id="inputTaxWithHolding" type="number" step="0.01" class="form-control text-center" placeholder="TaxWithHolding" value="0">
+                                                                </div>
+                                                            </div>
                                                         </div>
-                                                    </div>
-                                                </div>      
+
+                                                    </div>      
                                                         
+                                                </div>
                                             </div>
                                             <div class="tab-pane p-4" id="moretab-detail" role="tabpanel">
                                                 <div class="row">

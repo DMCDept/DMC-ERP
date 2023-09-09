@@ -1022,45 +1022,61 @@ namespace DMC_System.iServices.Core.Wrm
             if (Data[16] != null && Data[16].Length != 0)
                 trValue = Convert.ToDecimal(Data[16]);
 
-            System.Decimal? ForeignValue = null;
+            System.Decimal? VendorValue = null;
             if (Data[17] != null && Data[17].Length != 0)
-                ForeignValue = Convert.ToDecimal(Data[17]);
+                VendorValue = Convert.ToDecimal(Data[17]);
+
+            System.Decimal? CustomeValue = null;
+            if (Data[18] != null && Data[18].Length != 0)
+                CustomeValue = Convert.ToDecimal(Data[19]);
+
+            System.Decimal? ForeignValue = null;
+            if (Data[18] != null && Data[18].Length != 0)
+                ForeignValue = Convert.ToDecimal(Data[18]);
 
             System.Decimal? trCustom = null;
-            if (Data[18] != null && Data[18].Length != 0)
-                trCustom = Convert.ToDecimal(Data[18]);
+            if (Data[19] != null && Data[19].Length != 0)
+                trCustom = Convert.ToDecimal(Data[19]);
 
             System.Decimal? VerificationFees = null;
-            if (Data[19] != null && Data[19].Length != 0)
-                VerificationFees = Convert.ToDecimal(Data[19]);
+            if (Data[20] != null && Data[20].Length != 0)
+                VerificationFees = Convert.ToDecimal(Data[20]);
 
             System.Decimal? Expenses = null;
-            if (Data[20] != null && Data[20].Length != 0)
-                Expenses = Convert.ToDecimal(Data[20]);
+            if (Data[21] != null && Data[21].Length != 0)
+                Expenses = Convert.ToDecimal(Data[21]);
 
             System.Decimal? OtherValues = null;
-            if (Data[21] != null && Data[21].Length != 0)
-                OtherValues = Convert.ToDecimal(Data[21]);
+            if (Data[22] != null && Data[22].Length != 0)
+                OtherValues = Convert.ToDecimal(Data[22]);
 
             System.Decimal? ProductExpenses = null;
-            if (Data[22] != null && Data[22].Length != 0)
-                ProductExpenses = Convert.ToDecimal(Data[22]);
+            if (Data[23] != null && Data[23].Length != 0)
+                ProductExpenses = Convert.ToDecimal(Data[23]);
 
             System.Decimal? ProductFees = null;
-            if (Data[23] != null && Data[23].Length != 0)
-                ProductFees = Convert.ToDecimal(Data[23]);
+            if (Data[24] != null && Data[24].Length != 0)
+                ProductFees = Convert.ToDecimal(Data[24]);
 
             System.Decimal? ProductOtherValues = null;
-            if (Data[24] != null && Data[24].Length != 0)
-                ProductOtherValues = Convert.ToDecimal(Data[24]);
+            if (Data[25] != null && Data[25].Length != 0)
+                ProductOtherValues = Convert.ToDecimal(Data[25]);
 
             System.Decimal? ExtraCost = null;
-            if (Data[25] != null && Data[25].Length != 0)
-                ExtraCost = Convert.ToDecimal(Data[25]);
+            if (Data[26] != null && Data[26].Length != 0)
+                ExtraCost = Convert.ToDecimal(Data[26]);
 
             System.String Notes = null;
-            if (Data[26] != null && Data[26].Length != 0)
-                Notes = Data[26];
+            if (Data[27] != null && Data[27].Length != 0)
+                Notes = Data[27];
+
+            System.Decimal? TaxVAT = null;
+            if (Data[28] != null && Data[28].Length != 0)
+                TaxVAT = Convert.ToDecimal(Data[28]);
+
+            System.Decimal? TaxWithHolding = null;
+            if (Data[29] != null && Data[29].Length != 0)
+                TaxWithHolding = Convert.ToDecimal(Data[29]);
 
             System.Guid? iAccountQID = null;
 
@@ -1118,6 +1134,8 @@ namespace DMC_System.iServices.Core.Wrm
                    ClearanceFreight,
                    ClearanceValue,
                    trValue,
+                   VendorValue,
+                   CustomeValue,
                    ForeignValue,
                    trCustom,
                    VerificationFees,
@@ -1128,6 +1146,8 @@ namespace DMC_System.iServices.Core.Wrm
                    ProductOtherValues,
                    ExtraCost,
                    Notes,
+                   TaxVAT,
+                   TaxWithHolding,
                    iAccountQID,
                    iModify,
                    iModifyTime,
