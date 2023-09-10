@@ -628,11 +628,19 @@ namespace DMC_System.iServices.Core.Wrm
             if (Data[3] != null && Data[3].Length != 0)
                 Description = Data[3];
 
+            System.String HSCode = null;
+            if (Data[4] != null && Data[4].Length != 0)
+                HSCode = Data[4];
+
+            System.Decimal? CustomePct = null;
+            if (Data[5] != null && Data[5].Length != 0)
+                CustomePct = Convert.ToDecimal(Data[5]);
+
             System.Guid? iAccountQID = null;
 
             System.String iEntry = null;
-            if (Data[4] != null && Data[4].Length != 0)
-                iEntry = Data[4];
+            if (Data[6] != null && Data[6].Length != 0)
+                iEntry = Data[6];
 
             System.DateTime? iEntryTime = DateTime.Now;
 
@@ -674,6 +682,8 @@ namespace DMC_System.iServices.Core.Wrm
                    iUID,
                    Name,
                    Description,
+                   HSCode,
+                   CustomePct,
                    iAccountQID,
                    iEntry,
                    iEntryTime,
@@ -789,11 +799,20 @@ namespace DMC_System.iServices.Core.Wrm
             if (Data[4] != null && Data[4].Length != 0)
                 Description = Data[4];
 
+            System.String HSCode = null;
+            if (Data[5] != null && Data[5].Length != 0)
+                HSCode = Data[5];
+
+            System.Decimal? CustomePct = null;
+            if (Data[6] != null && Data[6].Length != 0)
+                CustomePct = Convert.ToDecimal(Data[6]);
+
+
             System.Guid? iAccountQID = null;
 
             System.String iModify = null;
-            if (Data[5] != null && Data[5].Length != 0)
-                iModify = Data[5];
+            if (Data[7] != null && Data[7].Length != 0)
+                iModify = Data[7];
 
             System.DateTime? iModifyTime = DateTime.Now;
 
@@ -836,6 +855,8 @@ namespace DMC_System.iServices.Core.Wrm
                    iUID,
                    Name,
                    Description,
+                   HSCode,
+                   CustomePct,
                    iAccountQID,
                    iModify,
                    iModifyTime,
@@ -1087,6 +1108,8 @@ namespace DMC_System.iServices.Core.Wrm
                 case "iUID": result = true; break;
                 case "Name": result = true; break;
                 case "Description": result = true; break;
+                case "HSCode": result = true; break;
+                case "CustomePCT": result = true; break;
                 case "iAccountQID": result = true; break;
                 case "iEntry": result = true; break;
                 case "iEntryTime": result = true; break;

@@ -1509,11 +1509,11 @@ function TransactionProducts_Extra_Cost_Update() {
     let trValue = jQuery('#inputDetailTransactionValue').val();
     argument.push(trValue);//Value    16
 
-    let VendorValue = jQuery('#inputVendorValue').val();
+    let VendorValue = jQuery('#inputPVendorValue').val();
     argument.push(VendorValue);//Value    16 
 
-    let ExchangeCustome = jQuery('#inputExchangeCustome').val();
-    argument.push(ExchangeCustome);//Value    16 
+    let CustomeValue = jQuery('#inputPCustomeValue').val();
+    argument.push(CustomeValue);//Value    16 
 
     let ForeignValue = jQuery('#inputDetailTransactionForeignValue').val();
     argument.push(ForeignValue);//ForeignValue
@@ -1540,17 +1540,17 @@ function TransactionProducts_Extra_Cost_Update() {
     argument.push(ProductOtherValues);//ProductOtherValues  22 ==> can be updated
 
     let ExtraCost = jQuery('#labeldetailExtraCost').text();
-    argument.push(ExtraCost);//ExtraCost  23     
-
+    argument.push(ExtraCost);//ExtraCost  23   
+    
     var standardDiv = jQuery('#DataTabStandarddetail'); 
 
     let Notes =$('#textareaDetailNotes').val();
     argument.push(Notes);//Notes  24 
 
-    let TaxVAT = $('#inputTaxVAT').val();
+    let TaxVAT = $('#inputPTaxVAT').val();
     argument.push(TaxVAT);//Notes  24
 
-    let TaxWithHolding = $('#inputTaxWithHolding').val();
+    let TaxWithHolding = $('#inputPTaxWithHolding').val();
     argument.push(TaxWithHolding);//Notes  24 
 
 
@@ -1806,7 +1806,6 @@ function ViewTransactionProducts_Extra_Cost(result) {
     let OtherValues = row["OtherValues"];
     let VendorValue = row["VendorValue"];
     let CustomeValue = row["CustomeValue"];
-    let ExchangeCustome = row["ExchangeCustome"];
     let ProductExpenses = row["ProductExpenses"];
     let ProductFees = row["ProductFees"];
     let ProductOtherValues = row["ProductOtherValues"];
@@ -1862,11 +1861,6 @@ function ViewTransactionProducts_Extra_Cost(result) {
         ProductFees = ProductFees.replace(',', '');
         ProductOtherValues = ProductOtherValues.replace(',', '');
         ExtraCost = ExtraCost.replace(',', '');
-        VendorValue = VendorValue.replace(',', '');
-        ExchangeCustome = ExchangeCustome.replace(',', '');
-        CustomeValue = CustomeValue.replace(',', '');
-        TaxVAT = TaxVAT.replace(',', '');
-        TaxWithHolding = TaxWithHolding.replace(',', '');
         TotalQuantity = TotalQuantity.replace(',', '');
     }
     
@@ -1901,9 +1895,8 @@ function ViewTransactionProducts_Extra_Cost(result) {
 
     //$('#inputdetailExtraCost').val(ExtraCost);
     $('#inputdetailOtherValues').val(OtherValues);
-    $('#inputVendorValue').val(VendorValue);
-    $('#inputCustomeValue').val(CustomeValue);
-    $('#inputExchangeCustome').val(ExchangeCustome);
+    $('#inputPVendorValue').val(VendorValue);
+    $('#inputPCustomeValue').val(CustomeValue);
     $('#inputdetailExpenses').val(Expenses);
     $('#inputdetailVerificationFees').val(VerificationFees);
     
@@ -1911,8 +1904,8 @@ function ViewTransactionProducts_Extra_Cost(result) {
     $('#inputhiddenTransactionProductExtraCost').val(SID);
  
     $('#textareaDetailNotes').val(Notes);
-    $('#inputTaxVAT').val(TaxVAT);
-    $('#inputTaxWithHolding').val(TaxWithHolding);
+    $('#inputPTaxVAT').val(TaxVAT);
+    $('#inputPTaxWithHolding').val(TaxWithHolding);
 
 }
 

@@ -45,6 +45,12 @@ function Product_Families_Save() {
     var Description = standardDiv.find('#textareaDescription').val();
     argument.push(Description);//Description     4
 
+    var Description = standardDiv.find('#textareaDescription').val();
+    argument.push(Description);//Description  
+
+    var Description = standardDiv.find('#textareaDescription').val();
+    argument.push(Description);//Description  
+
     argument.push('');//iModify     5
 
     var data = { Credential: arr, Data: argument };

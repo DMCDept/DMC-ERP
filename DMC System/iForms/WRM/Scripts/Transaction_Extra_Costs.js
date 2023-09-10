@@ -1509,10 +1509,10 @@ function TransactionProducts_Extra_Cost_Update() {
     let trValue = jQuery('#inputDetailTransactionValue').val();
     argument.push(trValue);//Value    16
 
-    let VendorValue = jQuery('#inputVendorValue').val();
+    let VendorValue = jQuery('#inputPVendorValue').val();
     argument.push(VendorValue);//Value    16 
 
-    let CustomeValue = jQuery('#inputCustomeValue').val();
+    let CustomeValue = jQuery('#inputPCustomeValue').val();
     argument.push(CustomeValue);//Value    16 
 
     let ForeignValue = jQuery('#inputDetailTransactionForeignValue').val();
@@ -1540,17 +1540,17 @@ function TransactionProducts_Extra_Cost_Update() {
     argument.push(ProductOtherValues);//ProductOtherValues  22 ==> can be updated
 
     let ExtraCost = jQuery('#labeldetailExtraCost').text();
-    argument.push(ExtraCost);//ExtraCost  23     
-
+    argument.push(ExtraCost);//ExtraCost  23   
+    
     var standardDiv = jQuery('#DataTabStandarddetail'); 
 
     let Notes =$('#textareaDetailNotes').val();
     argument.push(Notes);//Notes  24 
 
-    let TaxVAT = $('#inputTaxVAT').val();
+    let TaxVAT = $('#inputPTaxVAT').val();
     argument.push(TaxVAT);//Notes  24
 
-    let TaxWithHolding = $('#inputTaxWithHolding').val();
+    let TaxWithHolding = $('#inputPTaxWithHolding').val();
     argument.push(TaxWithHolding);//Notes  24 
 
 

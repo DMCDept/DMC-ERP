@@ -45,6 +45,12 @@ function Product_Families_Save() {
     var Description = standardDiv.find('#textareaDescription').val();
     argument.push(Description);//Description     4
 
+    var HSCode = $('#inputHSCode').val();
+    argument.push(HSCode);//Description  
+
+    var CustomePCT = $('#inputCustomePCT').val();
+    argument.push(CustomePCT);//Description  
+
     argument.push('');//iModify     5
 
     var data = { Credential: arr, Data: argument };
@@ -569,6 +575,8 @@ function ViewProduct_Families(result) {
     var iUID = row["iUID"];
     var Name = row["Name"];
     var Description = row["Description"];
+    var HSCode = row["HSCode"];
+    var CustomePCT = row["CustomePCT"];
     var iAccountQID = row["iAccountQID"];
     var iEntry = row["iEntry"];
     var iEntryTime = row["iEntryTime"];
@@ -588,6 +596,8 @@ function ViewProduct_Families(result) {
     basicDiv.find('#inputiUID').val(iUID); 
     standardDiv.find('#inputName').val(Name);
     standardDiv.find('#textareaDescription').val(Description);
+    standardDiv.find('#inputHSCode').val(HSCode);
+    standardDiv.find('#inputCustomePCT').val(CustomePCT);
 
     //systemtab
     jQuery('#labeliQID').text(iQID);
