@@ -519,9 +519,11 @@ namespace DMC_System.iServices.Core.Wrm
                         dc.ColumnName.Contains("LocalFreightValue") ||
                         dc.ColumnName.Contains("LocalTradeValue") ||
                         dc.ColumnName.Contains("Value") ||
+                        dc.ColumnName.Contains("VendorValue") ||
+                        dc.ColumnName.Contains("CustomeValue") ||
                         dc.ColumnName.Contains("ExchangeValue") ||
                         dc.ColumnName.Contains("ForeignValue") ||
-                        dc.ColumnName.Contains("ExchangeValue") ||
+                        dc.ColumnName.Contains("ExchangeCustome") ||
                         dc.ColumnName.Contains("LocalValue") ||
                         dc.ColumnName.Contains("TransactionValue") ||
                         dc.ColumnName.Contains("ClearanceShipping") ||
@@ -536,7 +538,10 @@ namespace DMC_System.iServices.Core.Wrm
                         dc.ColumnName.Contains("BankFees") ||
                         dc.ColumnName.Contains("LocalShipping") ||
                         dc.ColumnName.Contains("Expenses") ||
-                        dc.ColumnName.Contains("OtherValues"))
+                        dc.ColumnName.Contains("OtherValues") ||
+                        dc.ColumnName.Contains("TaxVAT") ||
+                        dc.ColumnName.Contains("TaxWithHolding") 
+                        )
                     {
                         iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
                         Dec = 2;

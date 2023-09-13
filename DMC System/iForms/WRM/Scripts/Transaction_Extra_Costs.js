@@ -1034,9 +1034,7 @@ function ViewTransaction_Extra_Costs(result) {
         LocalFreightValue.includes(',') ||
         LocalTradeValue.includes(',') ||
         Value.includes(',') ||
-        VendorValue.includes(',') ||
-        CustomeValue.includes(',') ||
-        ExchangeValue.includes(',') ||
+        
         LocalValue.includes(',') ||
         TransactionValue.includes(',') ||
         ClearanceQC.includes(',') ||
@@ -1047,7 +1045,7 @@ function ViewTransaction_Extra_Costs(result) {
         VerificationFees.includes(',') ||
         BankFees.includes(',') ||
         Expenses.includes(',') ||
-        OtherValues.includes(',') ||  
+        OtherValues.includes(',') ||
         TaxVAT.includes(',') ||
         TaxWithHolding.includes(',')) {
 

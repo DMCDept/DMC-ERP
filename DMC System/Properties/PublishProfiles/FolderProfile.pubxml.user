@@ -29,10 +29,10 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>12/08/2020 20:05:32</publishTime>
     </File>
     <File Include="bin/DMC System.dll">
-      <publishTime>09/10/2023 13:53:36</publishTime>
+      <publishTime>09/13/2023 11:15:13</publishTime>
     </File>
     <File Include="bin/DMC System.pdb">
-      <publishTime>09/10/2023 13:53:36</publishTime>
+      <publishTime>09/13/2023 11:15:13</publishTime>
     </File>
     <File Include="bin/iCore.Acc.dll">
       <publishTime>09/28/2020 17:44:40</publishTime>
@@ -2852,7 +2852,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>08/31/2020 13:45:20</publishTime>
     </File>
     <File Include="iForms/GLD-Entries/Scripts/Entries.js">
-      <publishTime>07/24/2023 13:24:40</publishTime>
+      <publishTime>09/11/2023 15:42:43</publishTime>
     </File>
     <File Include="iForms/GLD-Entries/Scripts/Entries.selectCommands.js">
       <publishTime>06/04/2023 12:00:33</publishTime>
@@ -8663,7 +8663,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>06/04/2023 19:43:50</publishTime>
     </File>
     <File Include="iForms/WRM-Product-Def/Product_Families/Design/page-body-en-us.html">
-      <publishTime>09/10/2023 13:30:14</publishTime>
+      <publishTime>09/10/2023 14:24:43</publishTime>
     </File>
     <File Include="iForms/WRM-Product-Def/Product_Families/Design/page-body-fr-fr.html">
       <publishTime>06/04/2023 19:43:50</publishTime>
@@ -8849,7 +8849,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>06/04/2023 19:43:50</publishTime>
     </File>
     <File Include="iForms/WRM-Product-Def/Scripts/Product_Families.js">
-      <publishTime>09/10/2023 13:53:26</publishTime>
+      <publishTime>09/10/2023 14:37:51</publishTime>
     </File>
     <File Include="iForms/WRM-Product-Def/Scripts/Product_Materials.js">
       <publishTime>06/04/2023 19:43:50</publishTime>
@@ -9524,7 +9524,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>06/04/2023 19:43:50</publishTime>
     </File>
     <File Include="iForms/WRM/Scripts/Transaction_Extra_Costs.js">
-      <publishTime>09/10/2023 13:53:26</publishTime>
+      <publishTime>09/12/2023 15:23:40</publishTime>
     </File>
     <File Include="iForms/WRM/Scripts/Transaction_Extra_Costs.selectCommands.js">
       <publishTime>06/04/2023 19:43:50</publishTime>
@@ -9605,7 +9605,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>06/04/2023 19:43:50</publishTime>
     </File>
     <File Include="iForms/WRM/Transactions_Extra_Costs/Design/page-body-en-us.html">
-      <publishTime>09/09/2023 14:25:41</publishTime>
+      <publishTime>09/13/2023 11:15:04</publishTime>
     </File>
     <File Include="iForms/WRM/Transactions_Extra_Costs/Design/page-body-fr-fr.html">
       <publishTime>06/04/2023 19:43:50</publishTime>

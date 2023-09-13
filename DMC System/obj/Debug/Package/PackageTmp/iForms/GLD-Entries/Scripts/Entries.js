@@ -1942,7 +1942,6 @@ function GetEntriesform(result) {
         jQuery('#savedetail').prop('disabled', false);
         jQuery('#saveEntryAnalytical').prop('disabled', false);
         $("#divDetailsForm").removeClass(["d-none"]);
-
     }
     else if (IsConfirmeds === "False" && checkAccountantQID !== ByAccountantQID && checkAccountantQID !== AccountantQID) {
         jQuery('#buttonDeleteForm').prop('disabled', true);
