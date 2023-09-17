@@ -215,6 +215,7 @@ namespace DMC_System.iServices.Core.Gld
                 case "EntryQID": result = true; break;
                 case "DetailID": result = true; break;
                 case "YearQID": result = true; break;
+                case "EntryUID": result = true; break;
                 case "PeriodQID": result = true; break;
                 case "Sort": result = true; break;
                 case "AccountantQID": result = true; break;

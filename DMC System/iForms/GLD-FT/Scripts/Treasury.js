@@ -164,7 +164,7 @@ function initCharts(result) {
 /////////////Event///////////////
 function OnChange_Accounts() {
     ShowProgressSmall("#selectAccountTreasury");
-    RegisterTransactionsCheck_Qry();
+    Currencies_Qry();
     ClearAllfeilds();
 }
 
@@ -274,16 +274,23 @@ function Fiscal_Year_Period_TrialBalance_Qry() {
     argument.push('');//PeriodQID
     argument.push('');//DetailID
 
-    let AccountQID = $('#selectAccountTreasury  option:selected').val();//AccountQID
-    if (AccountQID === null || AccountQID === "undefined" || AccountQID === 'Select')
-        argument.push('');
-    else
-        argument.push(AccountQID);
-    argument.push('');//CurrencyQID
+    let AccountQID = $('#selectAccountTreasury option:selected').val();//AccountQID
+    if (faltyValue(AccountQID)) {
+        return;
+    }
+    argument.push(AccountQID);
+
+    let CurrencyQID = $('#selectCurrency option:selected').val();
+    if (faltyValue(CurrencyQID)) {
+        return;
+    }
+    argument.push(CurrencyQID);//CurrencyQID
+
+
     argument.push('');//AnalyticalQID
     argument.push('');//AUnitQID
     argument.push('');//BankAccountQID
-    argument.push('');//Top
+    argument.push('TOP 1');//Top
     argument.push('cast(getdate() as date) Between fromDate and ToDate');//Where
     argument.push('');//Keyword
     argument.push('');//Order
@@ -358,7 +365,6 @@ function RegisterTransactionsCheck_Qry() {
             success: function (response) {
                 ShowRegisterTransactionsCheck(response.d);
                 ShowRegisterTransactions(response.d);
-                Currencies_Qry();
                 Entries_Qry();
                 Fiscal_Year_Period_TrialBalance_Qry();
                 ClearAllfeilds();
@@ -390,7 +396,7 @@ function Entries_Detail_Qry() {
     let ChartQID = argu[0];
     let iQID = argu[1];
 
-    if (iQID === undefined || iQID === '') {
+    if (faltyValue(iQID)) {
         jQuery('#tbodyEntries_detail_Treasury').html('');
         return;
     }
@@ -469,7 +475,9 @@ function Entries_Qry() {
 
     $('#inputhiddenTreasuryEntryQID').val(iQID);
 
-
+    if (faltyValue(iQID) || faltyValue(ChartQID)) {
+        return;
+    }
 
     var argument = [];
     argument.push(ChartQID);//ChartQID
@@ -618,13 +626,13 @@ function Entries_Analytical_Save() {
     argument.push(ChartQID);////ChartQID
     argument.push(iQID);////EntryQID
 
-    if (AnalyticalQID === null || AnalyticalQID === "undefined" || AnalyticalQID === 'Select')
+    if (faltyValue(AnalyticalQID))
         argument.push('');
     else
         argument.push(AnalyticalQID);// AnalyticalQID
 
 
-    if (AUnitQID === null || AUnitQID === "undefined" || AUnitQID === 'Select')
+    if (faltyValue(AUnitQID))
         argument.push('');
     else
         argument.push(AUnitQID);
@@ -677,7 +685,7 @@ function Entry_Analytical_Qry() {
     let ChartQID = argu[0];
     let iQID = argu[1];
 
-    if (iQID === undefined || iQID === '') {
+    if (faltyValue(iQID)) {
         jQuery('#tbodyEntriesAnalytical').html('');
         return;
     }
@@ -731,7 +739,6 @@ function ShowRegisterTransactions(result) {
     }
 
     var row = rows.iData[0];
-    var rowDetails = rows.iDataDetails[0];
 
     let ChartQID = row.ChartQID;
     let iQID = row.iQID;
@@ -1193,14 +1200,24 @@ function Entries_Insert() {
     argument.push('');////ByAccountantQID
     argument.push('');////IsConfirmed
 
-    argument.push('');////CurrencyQID
+    let CurrencyQID = $('#selectCurrency  option:selected').val();//CurrencyQID
+    if (faltyValue(CurrencyQID)) {
+
+        return;
+    }
+
+    argument.push(CurrencyQID)
+
 
     let AccountQID = $('#selectAccountTreasury  option:selected').val();//AccountQID
-    if (AccountQID === null || AccountQID === "undefined" || AccountQID === 'Select')
-        argument.push('');
-    else
-        argument.push(AccountQID);
+    if (faltyValue(AccountQID)) {
 
+
+        argument.push('');
+        return;
+    }
+    
+    argument.push(AccountQID);
     argument.push('');//AnalyticalQID
     argument.push('');//AUnitQID
     argument.push('');////BankAccountQID
@@ -1333,7 +1350,7 @@ function Entries_Detail_Ins() {
     argument.push(Impact);//Impact
 
     let AccountTreasuryQID = $('#selectAccount_DetailTreasury  option:selected').val();//AccountQID
-    if (AccountTreasuryQID === null || AccountTreasuryQID === "undefined" || AccountTreasuryQID === "Select")
+    if (faltyValue(AccountTreasuryQID))
         argument.push('');
     else
         argument.push(AccountTreasuryQID);
@@ -1345,13 +1362,15 @@ function Entries_Detail_Ins() {
     argument.push('');//LocalValue
     argument.push('');//ImpactValue
     argument.push('');//ImpactLocalValue
-    let CurrencyDebit = $('#selectCurrency  option:selected').val();//CurrencyQID
-    if (CurrencyDebit === null || CurrencyDebit === "undefined" || CurrencyDebit === "Select")
-        argument.push('');
-    else
-        argument.push(CurrencyDebit);
+
+    let CurrencyQID = $('#selectCurrency  option:selected').val();//CurrencyQID
+    if (faltyValue(CurrencyQID))
+        return;
+
+    argument.push(CurrencyQID);
 
     argument.push('');//Exchange
+
     let ExchangeValue = $('#inputExchangeValue').val();
     argument.push(ExchangeValue);//ExchangeValue
 
@@ -1463,7 +1482,11 @@ function Entries_Update() {
     else
         argument.push(AccountQID);
 
-    argument.push('');////CurrencyQID
+    let CurrencyQID = $('#selectCurrency option:selected').val();
+    if (faltyValue(CurrencyQID)) {
+        return;
+    }
+    argument.push(CurrencyQID);//CurrencyQID
 
     let d = new Date();
     let date = (d.getMonth() + 1) + "/" + d.getDate() + "/" + d.getFullYear();
@@ -1554,6 +1577,7 @@ function RegisterTransactions_Update(){
             //async: "true",
             //cache: "false",
             success: function (response) {
+                RegisterTransactionsCheck_Qry();
                 ShowRegisterTransactions(response.d);
                 
             },
@@ -2054,7 +2078,7 @@ function ClearAllfeilds() {
 
     $("#selectAnalyticalUnits").val($("#selectAnalyticalUnits option:first").val());
 
-    $("#selectCurrency").val($("#selectCurrency option:first").val());
+    //$("#selectCurrency").val($("#selectCurrency option:first").val());
     
 
     jQuery('#textareaDescriptionTreasury').val('');
