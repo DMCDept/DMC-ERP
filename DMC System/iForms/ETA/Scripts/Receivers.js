@@ -100,105 +100,122 @@ function Receivers_Save() {
     arr.push(cred.h);
     arr.push(cred.m);
     arr.push(cred.u);
-
-    var argument = [];
-
-    let iQID = $('#inputhiddenReceivers').val();
-    let event = '';
-
-    if (iQID === '') {
-        argument.push('');//iQID   0
-        event = 'Insert';
-    }
-    else {
-        argument.push(iQID);//iQID   0
-        argument.push(iQID);//iQIDOld 1
-        event = 'Update';
-    }
-
-    var standardDiv = jQuery('#DataTabStandard');
-
-    let CompanyName = jQuery("#inputCompanyName").val();
-    argument.push(CompanyName);//CompanyName   2
-    let CompanyNameAR = jQuery('#inputCompanyNameAR').val();
-    argument.push(CompanyNameAR);//CompanyNameAR    3
-    var RegistrationNumber = jQuery('#inputRegistrationNumber').val();
-    argument.push(RegistrationNumber);//RegistrationNumber    4
-    var RegistrationDate = jQuery('#inputRegistrationDate').val();
-    argument.push(RegistrationDate);//RegistrationDate   5
-    var rType = jQuery('#SelectType').val();
-    argument.push(rType);//rType   6
-    var ActivityCode = jQuery('#SelectActivityCode').val();
-    argument.push(ActivityCode);//ActivityCode   7
-    var BranchId = jQuery('#inputBranchId').val();
-    argument.push(BranchId);//BranchId   8
-    var Country = jQuery('#SelectCountry').val();
-    argument.push(Country);//FamilyName   9 
-    var Governate = jQuery('#SelectGovernate').val();
-    argument.push(Governate);//Governate   10
-    var RegionCity = standardDiv.find('#inputRegionCity').val();
-    argument.push(RegionCity);//RegionCity  11
-
-    let Street = standardDiv.find('#inputStreet').val();
-    argument.push(Street);//Street    12    
-   
-    let BuildingNumber = standardDiv.find('#inputBuildingNumber').val();
-    argument.push(BuildingNumber);//BuildingNumber   13
-
     let PostalCode = jQuery('#inputPostalCode').val();
-    argument.push(PostalCode);//PostalCode    14
-
-    let CurrencyCode = jQuery('#SelectCurrency').val();    
-    argument.push(CurrencyCode);//CurrencyCode    15
-
-    let ContactQID = jQuery('#SelectContactQID').val();
-    argument.push(ContactQID);//ContactQID     17
-
-    let Stoped = '';
-    if ($("#checkboxStoped").is(':checked'))
-        Stoped = true;
-    else
-        Stoped = false;
-    argument.push(Stoped);//Stoped    46
-
-    let IssuerQID = jQuery('#inputhiddenIssuerQID').val();
-    argument.push(IssuerQID); //IssuerQID
-
-    var data = { Credential: arr, Data: argument };
-    var datastr = JSON.stringify(data);
-
-    var srv = "";
-
-    if (iQID === '') {
-        srv = "/iServices/Core/ETA/Receivers.asmx/iEta_Receivers_Sp_Ins";
+    if (PostalCode === null || PostalCode === '') {
+        alert("Postal Code Can not be empty");
+        return;
     }
-    else {
-        srv = "/iServices/Core/ETA/Receivers.asmx/iEta_Receivers_Sp_Upd";
+    var Governate = jQuery('#SelectGovernate').val();
+    if (Governate === null || Governate === '') {
+        alert("Government Can not be empty");
+        return;
     }
 
 
-    $.ajax(
-        {
-            type: "POST",
-            url: srv,
-            data: datastr,
-            contentType: "application/json; charset=utf-8",
-            dataType: "json",
-            //async: "true",
-            //cache: "false",
-            success: function (response) {
-                if (iQID === '') ShowNewRecivers(response.d);
-                else UpdateReciverRow(response.d);
-                //saveTableLocalizations(response.d);
-                clearForm();    
-                SelectContactCommands();
-                var message = JSON.parse(response.d);
-                AlertDissmissalText(message.iMessage, message.iClass, "#divReceivers", "before");
-            },
-            error: function (response, status, err) {
-                AlertDissmissalText(err, "Danger", "#divReceivers", "before");
+        var argument = [];
+
+        let iQID = $('#inputhiddenReceivers').val();
+        let event = '';
+
+        if (iQID === '') {
+            argument.push('');//iQID   0
+            event = 'Insert';
+        }
+        else {
+            argument.push(iQID);//iQID   0
+            argument.push(iQID);//iQIDOld 1
+            event = 'Update';
+        }
+
+        var standardDiv = jQuery('#DataTabStandard');
+
+        let CompanyName = jQuery("#inputCompanyName").val();
+        argument.push(CompanyName);//CompanyName   2
+        let CompanyNameAR = jQuery('#inputCompanyNameAR').val();
+        argument.push(CompanyNameAR);//CompanyNameAR    3
+        var RegistrationNumber = jQuery('#inputRegistrationNumber').val();
+        argument.push(RegistrationNumber);//RegistrationNumber    4
+        var RegistrationDate = jQuery('#inputRegistrationDate').val();
+        argument.push(RegistrationDate);//RegistrationDate   5
+        var rType = jQuery('#SelectType').val();
+        argument.push(rType);//rType   6
+        var ActivityCode = jQuery('#SelectActivityCode').val();
+        argument.push(ActivityCode);//ActivityCode   7
+        var BranchId = jQuery('#inputBranchId').val();
+        argument.push(BranchId);//BranchId   8
+        var Country = jQuery('#SelectCountry').val();
+        argument.push(Country);//FamilyName   9 
+
+        argument.push(Governate);//Governate   10
+        var RegionCity = standardDiv.find('#inputRegionCity').val();
+        argument.push(RegionCity);//RegionCity  11
+
+        let Street = standardDiv.find('#inputStreet').val();
+        argument.push(Street);//Street    12    
+   
+        let BuildingNumber = standardDiv.find('#inputBuildingNumber').val();
+        argument.push(BuildingNumber);//BuildingNumber   13
+
+
+    
+        argument.push(PostalCode);//PostalCode    14
+
+        let CurrencyCode = jQuery('#SelectCurrency').val();    
+        argument.push(CurrencyCode);//CurrencyCode    15
+        
+        let ContactQID = jQuery('#selectContactQID').val();
+        argument.push(ContactQID);//ContactQID     17
+
+            if (faltyValue(ContactQID)) { 
+                alert('Contact must be selected');
+                return;
             }
-        });
+        let Stoped = '';
+        if ($("#checkboxStoped").is(':checked'))
+            Stoped = true;
+        else
+            Stoped = false;
+        argument.push(Stoped);//Stoped    46
+
+        let IssuerQID = jQuery('#inputhiddenIssuerQID').val();
+        argument.push(IssuerQID); //IssuerQID
+
+        var data = { Credential: arr, Data: argument };
+        var datastr = JSON.stringify(data);
+
+        var srv = "";
+
+        if (iQID === '') {
+            srv = "/iServices/Core/ETA/Receivers.asmx/iEta_Receivers_Sp_Ins";
+        }
+        else {
+            srv = "/iServices/Core/ETA/Receivers.asmx/iEta_Receivers_Sp_Upd";
+        }
+
+
+        $.ajax(
+            {
+                type: "POST",
+                url: srv,
+                data: datastr,
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                //async: "true",
+                //cache: "false",
+                success: function (response) {
+                    if (iQID === '') ShowNewRecivers(response.d);
+                    else UpdateReciverRow(response.d);
+                    //saveTableLocalizations(response.d);
+                    clearForm();    
+                    selectContactsCommands();
+                    var message = JSON.parse(response.d);
+                    AlertDissmissalText(message.iMessage, message.iClass, "#divReceivers", "before");
+                },
+                error: function (response, status, err) {
+                    AlertDissmissalText(err, "Danger", "#divReceivers", "before");
+                }
+            });
+    
 }
 
 function ShowNewRecivers(result) {
@@ -513,7 +530,7 @@ function Receivers_Qry() {
             //async: "true",
             //cache: "false",
             success: function (response) {
-                ShowLanguage(response.d);
+                //ShowLanguage(response.d);
                 ShowReciverResults(response.d);
                 ShowRecivers(response.d);
                 $("#ReceiversLoad").addClass(["d-none"]);
@@ -608,6 +625,7 @@ function ShowLanguage(result) {
     var rows = jQuery.parseJSON(result);
 
     var cls = rows.iClass;
+    var msg = rows.iMessager
     var LanguageList = jQuery('#ulLanguages').html();
     var LanguageContent = jQuery('#langtabContent').html();
 
@@ -847,12 +865,19 @@ function ViewSelectCommands(result) {
     });
 
 
-    let ContactOption = '<option id="selectedContactOption" value="' + ContactQID + '"  disapled>' + ContactQID_Name + '</option>\n';
-    jQuery('#SelectContactQID').append(ContactOption);
-    jQuery('#SelectContactQID').val(ContactQID);
-    $("#SelectContactQID").select2().on('select2:select', function (evt) {
-        $(this).attr("title", $(this).val());
-    });
+    if (ContactQID !== '') {
+
+        jQuery('#selectContactQID').html('');
+        jQuery('#selectContactQID').append('<option value="">Select Contects...</option>');
+        jQuery('#selectContactQID').append('<option value="load">Load</option>');
+        jQuery('#selectContactQID').append('<option value="' + ContactQID + '">' + ContactQID_Name + '</option>');
+        jQuery('#selectContactQID').val(ContactQID);
+
+        $("#selectContactQID").select2().on('select2:select', function (evt) {
+            $(this).attr("title", $(this).val());
+        });
+
+    }
 
     jQuery('#SelectCountry').val(Country);
     $("#SelectCountry").select2().on('select2:select', function (evt) {
@@ -869,7 +894,7 @@ function ViewSelectCommands(result) {
         $(this).attr("title", $(this).val());
     });
 
-    jQuery('#SelectGovernate').val(Governate);
+        jQuery('#SelectGovernate').val(Governate);
     $("#SelectGovernate").select2().on('select2:select', function (evt) {
         $(this).attr("title", $(this).val());
     });
@@ -982,9 +1007,7 @@ function clearForm() {
     }
 
     //Contact
-    jQuery('#SelectContactQID').val($("#SelectContactQID option:first").val());
-    $("#SelectContactQID").trigger('change');
-    jQuery('#selectedContactOption').remove();
+    //jQuery('#selectContactQID').val(null).trigger('change');
 
     //Issuer
     jQuery('#SelectIssuer').val($("#SelectIssuer option:first").val());
@@ -998,6 +1021,7 @@ function clearForm() {
     //Activity Code
     jQuery('#SelectActivityCode').val($("#SelectActivityCode option:first").val());
     $("#SelectActivityCode").trigger('change');
+
 
     //Currency
     jQuery('#SelectCurrency').val($("#SelectCurrency option:first").val());
@@ -1013,7 +1037,7 @@ function clearForm() {
 }
 
 function initselect() {
-    SelectContactCommands();
+    //selectContactsCommands();
     SelectActivityCodes();
     SelectCountryCodes();
     SelectCurrencyCodes();

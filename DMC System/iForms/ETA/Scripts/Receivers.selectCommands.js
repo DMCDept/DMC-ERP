@@ -1,8 +1,13 @@
-﻿function SelectContactCommands() {
+﻿function selectContactsCommands(action) {
     jQuery('#divMessage').remove();
     jQuery('#divShowProgress').remove();
 
-    jQuery('#loadContact').removeClass(["d-none"]);
+    $("#loadContactQID").removeClass(["d-none"]);
+
+    if (action !== 'load') {
+        $("#loadContactQID").addClass(["d-none"]);
+        return;
+    }
 
     var cred;
 
@@ -16,32 +21,35 @@
 
     var argument = [];
     argument.push('');//iQID
-    argument.push('');//BirthZoneQID
-    argument.push('');//MaritalQID
-    argument.push('');//ReligionQID
-    argument.push('');//NationalityQID
-    argument.push('');//MilitaryQID
-    argument.push('');//BusinessQID
-    argument.push('');//BloodGroupQID
-    argument.push('');//JobQID
-    argument.push('');//SecondNationalityQID
-    argument.push('');//ZoneQID
-    argument.push('');//ClassQID
-    argument.push('');//CategoryQID
-    argument.push('');//DivisionQID
-    argument.push('');//SectorQID
-    argument.push('');//SectionQID
-    argument.push('');//GroupQID
-    argument.push('');//TemplateQID
-    argument.push('');//RepQID
-    argument.push('');//Top
-    argument.push('[iQID] NOT IN (SELECT [ContactQID] FROM [iEta].[Receivers])');//Where
+    argument.push('');//ContactQID
+    argument.push('');//iAccountQID
+    argument.push('');//iAccountQID
+    argument.push('');//iAccountQID
+    argument.push('');//iAccountQID
+    argument.push('');//iAccountQID
+    argument.push('');//iAccountQID
+    argument.push('');//iAccountQID
+    argument.push('');//iAccountQID
+    argument.push('');//iAccountQID
+    argument.push('');//iAccountQID
+    argument.push('');//iAccountQID
+    argument.push('');//iAccountQID
+    argument.push('');//iAccountQID
+    argument.push('');//iAccountQID
+    argument.push('');//iAccountQID
+    argument.push('');//iAccountQID
+    argument.push('');//iAccountQID
+    argument.push('');//
+    let Where = ' [iQID] NOT IN (SELECT [ContactQID] FROM [iGld].[Accountants])';
+
+    argument.push(Where);//Where
     argument.push('');//Keyword
     argument.push('Order By Name ASC');//Order
 
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);
-    var srv = "/iServices/Core/Cnt/Contacts.asmx/iCnt_Contacts_Sp_CustomersQry";
+    var srv = "/iServices/Core/Cnt/Contacts.asmx/iCnt_Contacts_Sp_Qry";
+    //
     $.ajax(
         {
             type: "POST",
@@ -52,45 +60,49 @@
             //async: "true",
             //cache: "false",
             success: function (response) {
-                initContactCommands(response.d);
-                jQuery('#loadContact').addClass(["d-none"]);
+                initContactsCommands(response.d);
+                $("#loadContactQID").addClass(["d-none"]);
             },
             error: function (response, status, err) {
-                AlertDissmissalText(err, "Danger", "#SelectContactQID", "before");
+                AlertDissmissalText(err, "Danger", "#selectContactQID", "after");
             }
         });
 
 
 }
 
-function initContactCommands(result) {
+function initContactsCommands(result) {
 
     var rows = JSON.parse(result);
     var msg = rows.iMessage;
     var cls = rows.iClass;
 
+    jQuery('#selectContactQID').html('');
+
     if (cls !== "Success") {
-        AlertDissmissalText(msg, cls, "#SelectContactQID", "before");
+        AlertDissmissalText(msg, cls, "#selectContactQID", "after");
         return;
     }
 
-    jQuery('#optgroupContactoptions').remove();
-
-    let ContactOption = '<optgroup id="optgroupContactoptions" label="Contact List">\n';
 
     if (rows.iData.length === 0) {
-        ContactOption += '<option value=""> No Data To Provide</option>\n';
+        jQuery('#selectContactQID').append('<option value="">No Data To Provide</option>');
+        jQuery('#selectContactQID').append('<option value="load">Reload</option>');
+        return;
     }
 
+    jQuery('#selectContactQID').append('<option value="">Select Contects...</option>');
+    jQuery('#selectContactQID').append('<option value="load">Load</option>');
+
+    let ContactQIDoption = '';
     for (z = 0; z < rows.iData.length; ++z) {
         let row = rows.iData[z];
         let iQID = row["iQID"];
-        let iUID = row["iUID"];
-        let ContactName = row["Name"];
-        ContactOption += '<option value="' + iQID + '">' + iUID + '-' + ContactName + '</option>\n';
+        let Name = row["Name"];
+        ContactQIDoption += '<option value="' + iQID + '">' + Name + '</option>\n';
     }
-    ContactOption += '</optgroup>';
-    jQuery('#SelectContactQID').append(ContactOption);
+    jQuery('#selectContactQID').append(ContactQIDoption);
+    //$("#selectContactQID").select2('');
 }
 
 function SelectActivityCodes() {
