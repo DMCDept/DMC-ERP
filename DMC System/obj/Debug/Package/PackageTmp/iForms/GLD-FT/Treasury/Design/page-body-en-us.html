@@ -112,15 +112,15 @@
 <!-- ============================================================== -->
 <div class="page-content container-fluid">
     <div class="card">
-        <div class="card-body">
+        <div class="card-body"style="padding: 0px">
             <ul id="addDefModal-tabs" class="nav nav-tabs customtab" role="tablist">
                 <li class="nav-item"> <a class="nav-link active" data-toggle="tab" href="#basictab" role="tab"><span class="hidden-xs-down">Basics</span></a> </li>
                 <li class="nav-item"><a class="nav-link" href="#attachmentstab" data-toggle="tab" role="tab" aria-selected="false">Attachments</a></li>
             </ul>
         </div>
-        <div class="card-body">
+        <div class="card-body" style="padding:0px;">
             <div class="tab-content tabcontent-border">
-                <div class="tab-pane p-4 active" id="basictab" role="tabpanel">
+                <div class="tab-pane p-4 active" id="basictab" role="tabpanel" style="padding:0px;">
                     <div class="row p-3">
 
                         <div class="col-12 col-md-4">
@@ -139,25 +139,6 @@
                                 <input id="inputTreasuryValue" type="number" class="form-control text-center" value="0" onchange="CheckMandatoryFields('', this.value)">
                             </div>
                         </div>
-
-                        
-                    </div>
-                    <div class="row p-3">
-
-
-                        <div class="col-12 col-md-4">
-                            <div class="input-group mb-3">
-                                <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="inlineTreasuryOptions" id="RadioTreasury" value="C"onclick="RegisterTransactions_Update(); FinishCheck_Qry();">
-                                    <label class="form-check-label" for="RadioTreasury">Out</label>
-                                </div>
-                                <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="inlineTreasuryOptions" checked="checked" id="RadioTreasury" value="D"onclick="RegisterTransactions_Update(); FinishCheck_Qry();">
-                                    <label class="form-check-label" for="RadioTreasury">In</label>
-                                </div>
-                            </div>
-                        </div>
-                       
                         <div class="col-12 col-md-4">
                             <div class="input-group">
                                 <div class="input-group-prepend">
@@ -167,14 +148,36 @@
                             </div>
                         </div>
 
-                        <div class="col-12 col-md-4">
+
+                    </div>
+                    <div class="row p-3">
+
+
+
+
+                        <div class="col-12 col-md-6">
                             <textarea id="textareaDescriptionEntry" class="form-control" rows="3" placeholder="Entry Description..."></textarea>
                         </div>
-                        <div class="col-12 col-md-4">
+                        <div class="col-12 col-md-6">
                             <textarea id="textareaDescriptionTreasury" class="form-control" rows="3" placeholder="Detail Description"></textarea>
                         </div>
+                    </div>
+                    <div class="row p-3">
 
-                        <div class="col-md-2">
+                        <div class="col-12 col-md-6">
+                            <div class="input-group mb-3">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="inlineTreasuryOptions" id="RadioTreasury" value="C" onclick="RegisterTransactions_Update(); FinishCheck_Qry();">
+                                    <label class="form-check-label" for="RadioTreasury">Out</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="inlineTreasuryOptions" checked="checked" id="RadioTreasury" value="D" onclick="RegisterTransactions_Update(); FinishCheck_Qry();">
+                                    <label class="form-check-label" for="RadioTreasury">In</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
                             <button id="saveTreasury" type="button" onclick="OnClick_Add()" class="btn btn-info" disabled>Save</button>
                         </div>
                     </div>

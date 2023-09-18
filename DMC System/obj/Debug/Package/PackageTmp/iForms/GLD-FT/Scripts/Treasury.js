@@ -1577,6 +1577,7 @@ function RegisterTransactions_Update(){
             //async: "true",
             //cache: "false",
             success: function (response) {
+                RegisterTransactionsCheck_Qry();
                 ShowRegisterTransactions(response.d);
                 
             },
