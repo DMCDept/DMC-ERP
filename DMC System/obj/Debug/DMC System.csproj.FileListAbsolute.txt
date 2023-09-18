@@ -238,3 +238,75 @@ G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\vbc.exe.config
 G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\vbc.rsp
 G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\VBCSCompiler.exe
 G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\VBCSCompiler.exe.config
+F:\DMC\Dmc%20System\DMC System\obj\Debug\DMC System.csproj.AssemblyReference.cache
+F:\DMC\Dmc%20System\DMC System\obj\Debug\DMC System.csproj.CoreCompileInputs.cache
+F:\DMC\Dmc%20System\DMC System\obj\Debug\DMC System.dll
+F:\DMC\Dmc%20System\DMC System\obj\Debug\DMC System.pdb
+F:\DMC\Dmc%20System\DMC System\bin\DMC System.dll.config
+F:\DMC\Dmc%20System\DMC System\bin\DMC System.dll
+F:\DMC\Dmc%20System\DMC System\bin\DMC System.pdb
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\csc.exe
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\csc.exe.config
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\csc.rsp
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\csi.exe
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\csi.exe.config
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\csi.rsp
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.CodeAnalysis.dll
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.CSharp.Core.targets
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.Managed.Core.targets
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.VisualBasic.Core.targets
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\System.Buffers.dll
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\System.Collections.Immutable.dll
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\System.Memory.dll
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\System.Numerics.Vectors.dll
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\System.Reflection.Metadata.dll
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\System.Runtime.CompilerServices.Unsafe.dll
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\System.Text.Encoding.CodePages.dll
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\System.Threading.Tasks.Extensions.dll
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\vbc.exe
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\vbc.exe.config
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\vbc.rsp
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\VBCSCompiler.exe
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\VBCSCompiler.exe.config
+F:\DMC\Dmc%20System\DMC System\bin\iCore.Account.dll
+F:\DMC\Dmc%20System\DMC System\bin\iCore.Apps.dll
+F:\DMC\Dmc%20System\DMC System\bin\iCore.Arc.dll
+F:\DMC\Dmc%20System\DMC System\bin\iCore.Bas.dll
+F:\DMC\Dmc%20System\DMC System\bin\iCore.Cnt.dll
+F:\DMC\Dmc%20System\DMC System\bin\iCore.Crd.dll
+F:\DMC\Dmc%20System\DMC System\bin\iCore.DB.dll
+F:\DMC\Dmc%20System\DMC System\bin\iCore.Encryption.dll
+F:\DMC\Dmc%20System\DMC System\bin\iCore.ETA.dll
+F:\DMC\Dmc%20System\DMC System\bin\iCore.Gld.dll
+F:\DMC\Dmc%20System\DMC System\bin\iCore.Gld.LG.dll
+F:\DMC\Dmc%20System\DMC System\bin\iCore.HR.Att.dll
+F:\DMC\Dmc%20System\DMC System\bin\iCore.HR.HrO.dll
+F:\DMC\Dmc%20System\DMC System\bin\iCore.HR.Sal.dll
+F:\DMC\Dmc%20System\DMC System\bin\iCore.HrE.dll
+F:\DMC\Dmc%20System\DMC System\bin\iCore.HrP.dll
+F:\DMC\Dmc%20System\DMC System\bin\iCore.HrS.dll
+F:\DMC\Dmc%20System\DMC System\bin\iCore.HrT.dll
+F:\DMC\Dmc%20System\DMC System\bin\iCore.iHrP.dll
+F:\DMC\Dmc%20System\DMC System\bin\iCore.Pos.dll
+F:\DMC\Dmc%20System\DMC System\bin\iCore.Sal.dll
+F:\DMC\Dmc%20System\DMC System\bin\iCore.Set.dll
+F:\DMC\Dmc%20System\DMC System\bin\iCore.Settings.dll
+F:\DMC\Dmc%20System\DMC System\bin\iCore.Store.dll
+F:\DMC\Dmc%20System\DMC System\bin\iCore.Sys.dll
+F:\DMC\Dmc%20System\DMC System\bin\iCore.Tax.dll
+F:\DMC\Dmc%20System\DMC System\bin\iCore.Trg.dll
+F:\DMC\Dmc%20System\DMC System\bin\iCore.Web.dll
+F:\DMC\Dmc%20System\DMC System\bin\iCore.Wrm.dll
+F:\DMC\Dmc%20System\DMC System\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+F:\DMC\Dmc%20System\DMC System\bin\Pkcs11Interop.dll
+F:\DMC\Dmc%20System\DMC System\bin\Semi ERP.dll
+F:\DMC\Dmc%20System\DMC System\bin\System.Threading.Tasks.Extensions.dll
+F:\DMC\Dmc%20System\DMC System\bin\Newtonsoft.Json.dll
+F:\DMC\Dmc%20System\DMC System\obj\Debug\DMC System.csproj.CopyComplete

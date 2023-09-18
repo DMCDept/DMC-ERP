@@ -45,98 +45,101 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="iCore.Account">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Account.dll</HintPath>
+      <HintPath>..\..\iCore.DLL\iCore.Account.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Apps">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Apps.dll</HintPath>
+      <HintPath>..\..\iCore.DLL\iCore.Apps.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Arc">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Arc.dll</HintPath>
+      <HintPath>..\..\iCore.DLL\iCore.Arc.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Bas">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Bas.dll</HintPath>
+      <HintPath>..\..\iCore.DLL\iCore.Bas.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Cnt">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Cnt.dll</HintPath>
+      <HintPath>..\..\iCore.DLL\iCore.Cnt.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Crd">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Crd.dll</HintPath>
+      <HintPath>..\..\iCore.DLL\iCore.Crd.dll</HintPath>
     </Reference>
     <Reference Include="iCore.DB">
-      <HintPath>..\..\iCore.Gld\iCore.Gld\bin\Debug\iCore.DB.dll</HintPath>
+      <HintPath>..\..\iCore.DLL\iCore.DB.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Encryption">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Encryption.dll</HintPath>
+      <HintPath>..\..\iCore.DLL\iCore.Encryption.dll</HintPath>
     </Reference>
     <Reference Include="iCore.ETA">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.ETA.dll</HintPath>
+      <HintPath>..\..\iCore.DLL\iCore.ETA.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Gld">
-      <HintPath>..\..\iCore.Gld\iCore.Gld\bin\Debug\iCore.Gld.dll</HintPath>
+      <HintPath>..\..\iCore.DLL\iCore.Gld.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Gld.LG">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Gld.LG.dll</HintPath>
+      <HintPath>..\..\iCore.DLL\iCore.Gld.LG.dll</HintPath>
     </Reference>
     <Reference Include="iCore.HR.Att">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.HR.Att.dll</HintPath>
+      <HintPath>..\..\iCore.DLL\iCore.HR.Att.dll</HintPath>
     </Reference>
     <Reference Include="iCore.HR.HrO">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.HR.HrO.dll</HintPath>
+      <HintPath>..\..\iCore.DLL\iCore.HR.HrO.dll</HintPath>
     </Reference>
     <Reference Include="iCore.HR.Sal">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.HR.Sal.dll</HintPath>
+      <HintPath>..\..\iCore.DLL\iCore.HR.Sal.dll</HintPath>
     </Reference>
     <Reference Include="iCore.HrE">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.HrE.dll</HintPath>
+      <HintPath>..\..\iCore.DLL\iCore.HrE.dll</HintPath>
     </Reference>
     <Reference Include="iCore.HrP">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.HrP.dll</HintPath>
+      <HintPath>..\..\iCore.DLL\iCore.HrP.dll</HintPath>
     </Reference>
     <Reference Include="iCore.HrS">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.HrS.dll</HintPath>
+      <HintPath>..\..\iCore.DLL\iCore.HrS.dll</HintPath>
     </Reference>
     <Reference Include="iCore.HrT">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.HrT.dll</HintPath>
+      <HintPath>..\..\iCore.DLL\iCore.HrT.dll</HintPath>
     </Reference>
     <Reference Include="iCore.iHrP">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.iHrP.dll</HintPath>
+      <HintPath>..\..\iCore.DLL\iCore.iHrP.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Pos">
-      <HintPath>..\..\..\..\iSemiColon\Devperfect\iCore.Pos\iCore.Pos\iCore.Pos\bin\Debug\iCore.Pos.dll</HintPath>
+      <HintPath>..\..\iCore.DLL\iCore.Pos.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Sal">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Sal.dll</HintPath>
+      <HintPath>..\..\iCore.DLL\iCore.Sal.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Set">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Set.dll</HintPath>
+      <HintPath>..\..\iCore.DLL\iCore.Set.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Settings">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Settings.dll</HintPath>
+      <HintPath>..\..\iCore.DLL\iCore.Settings.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Store">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Store.dll</HintPath>
+      <HintPath>..\..\iCore.DLL\iCore.Store.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Sys">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Sys.dll</HintPath>
+      <HintPath>..\..\iCore.DLL\iCore.Sys.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Tax">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Tax.dll</HintPath>
+      <HintPath>..\..\iCore.DLL\iCore.Tax.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Trg">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Trg.dll</HintPath>
+      <HintPath>..\..\iCore.DLL\iCore.Trg.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Web">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Web.dll</HintPath>
+      <HintPath>..\..\iCore.DLL\iCore.Web.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Wrm">
-      <HintPath>..\..\..\..\iSemiColon\Devperfect\iCore.Wrm\iCore.Wrm\bin\Debug\iCore.Wrm.dll</HintPath>
+      <HintPath>..\..\iCore.DLL\iCore.Wrm.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+      <HintPath>..\..\iCore.DLL\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="Pkcs11Interop">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\Pkcs11Interop.dll</HintPath>
+      <HintPath>..\..\DAL\Pkcs11Interop.dll</HintPath>
+    </Reference>
+    <Reference Include="Semi ERP">
+      <HintPath>..\..\iCore.DLL\Semi ERP.dll</HintPath>
     </Reference>
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.ServiceModel" />
