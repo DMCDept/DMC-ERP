@@ -686,6 +686,36 @@
     <Content Include="iForms\GLD-Entries\TrialBalance - Copy\Design\page-header-fr-fr.html" />
     <Content Include="iForms\GLD-Entries\TrialBalance - Copy\Design\page-header.html" />
     <Content Include="iForms\GLD-Entries\TrialBalance - Copy\Settings.xml" />
+    <Content Include="iForms\GLD-WRM\index.html" />
+    <Content Include="iForms\GLD-WRM\Card-Cost\Design\global.html" />
+    <Content Include="iForms\GLD-WRM\Card-Cost\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\GLD-WRM\Card-Cost\Design\page-body-en-us.html" />
+    <Content Include="iForms\GLD-WRM\Card-Cost\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\GLD-WRM\Card-Cost\Design\page-body.html" />
+    <Content Include="iForms\GLD-WRM\Card-Cost\Design\page-footer.html" />
+    <Content Include="iForms\GLD-WRM\Card-Cost\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\GLD-WRM\Card-Cost\Design\page-header-en-us.html" />
+    <Content Include="iForms\GLD-WRM\Card-Cost\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\GLD-WRM\Card-Cost\Design\page-header.html" />
+    <Content Include="iForms\GLD-WRM\Card-Cost\Settings.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="iForms\GLD-WRM\Balance-Cost\Design\global.html" />
+    <Content Include="iForms\GLD-WRM\Balance-Cost\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\GLD-WRM\Balance-Cost\Design\page-body-en-us.html" />
+    <Content Include="iForms\GLD-WRM\Balance-Cost\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\GLD-WRM\Balance-Cost\Design\page-body.html" />
+    <Content Include="iForms\GLD-WRM\Balance-Cost\Design\page-footer.html" />
+    <Content Include="iForms\GLD-WRM\Balance-Cost\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\GLD-WRM\Balance-Cost\Design\page-header-en-us.html" />
+    <Content Include="iForms\GLD-WRM\Balance-Cost\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\GLD-WRM\Balance-Cost\Design\page-header.html" />
+    <Content Include="iForms\GLD-WRM\Balance-Cost\Settings.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="iForms\GLD-WRM\Scripts\Card-Cost.js" />
+    <Content Include="iForms\GLD-WRM\Scripts\Balance-Cost.js" />
+    <Content Include="iForms\GLD-WRM\Settings.xml" />
     <Content Include="iForms\GLD\Account-Aging\Design\global.html" />
     <Content Include="iForms\GLD\Account-Aging\Design\page-body-ar-eg.html" />
     <Content Include="iForms\GLD\Account-Aging\Design\page-body-en-us.html" />
@@ -7726,6 +7756,7 @@
     <Content Include="iSettings\ModuleDesign\GLD-Entries.xml" />
     <Content Include="iSettings\ModuleDesign\iSecurity.xml" />
     <Content Include="iSettings\ModuleDesign\SalesRep.xml" />
+    <Content Include="iSettings\ModuleDesign\GLD-WRM.xml" />
     <Content Include="iSettings\ModuleDesign\WRM-Transaction-Approvals.xml" />
     <Content Include="iSettings\ModuleDesign\WRM-Transaction-Def.xml" />
     <Content Include="iSettings\ModuleDesign\WRM-Warehouses-Def.xml" />
