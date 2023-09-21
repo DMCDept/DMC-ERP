@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<Settings>
+  <Authorization>
+    <Allow></Allow>
+    <Deny></Deny>
+  </Authorization>
+  <MasterPage Name="ampleadmin">
+    <Header>
+      <head>
+        <Authorization>
+          <Allow></Allow>
+          <Deny></Deny>
+        </Authorization>
+        <Default>~/iForms/Admin/Design/head-ltr.html</Default>
+        <en-us>~/iForms/Admin/Design/head-ltr.html</en-us>
+        <fr-fr>~/iForms/Admin/Design/head-ltr.html</fr-fr>
+        <ar-eg>~/iForms/Admin/Design/head-rtl.html</ar-eg>
+      </head>
+    </Header>
+    <Footer>
+      <Footer>
+        <Authorization>
+          <Allow></Allow>
+          <Deny></Deny>
+        </Authorization>
+        <Default>~/iForms/Admin/Design/footer.html</Default>
+      </Footer>
+    </Footer>
+  </MasterPage>
+</Settings>

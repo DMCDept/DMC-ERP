@@ -799,6 +799,7 @@
     <Content Include="iForms\iEmployee\Activity_Balance\Settings.xml" />
     <Content Include="iForms\iEmployee\Scripts\Activity_Balance.js" />
     <Content Include="iForms\iEmployee\Scripts\Activity_Balance_Select_Command.js" />
+    <Content Include="iForms\iSecurity\Scripts\PermissionsSelectComands.js" />
     <Content Include="iForms\iSecurity\Scripts\Users.js" />
     <Content Include="iForms\iSecurity\Users\Design\global.html" />
     <Content Include="iForms\iSecurity\Users\Design\page-body-ar-eg.html" />

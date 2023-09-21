@@ -98,8 +98,10 @@ function initContactsCommands(result) {
     for (z = 0; z < rows.iData.length; ++z) {
         let row = rows.iData[z];
         let iQID = row["iQID"];
+        let iUID = row["iUID"];
         let Name = row["Name"];
-        ContactQIDoption += '<option value="' + iQID + '">' + Name + '</option>\n';
+        ContactQIDoption += '<option value="' + iQID + '">' + iUID + '-' + Name + '</option>';
+
     }
     jQuery('#selectContactQID').append(ContactQIDoption);
     //$("#selectContactQID").select2('');
@@ -107,19 +109,19 @@ function initContactsCommands(result) {
 
 function SelectActivityCodes() {
     $.ajax(
-    {
-        type: 'GET',
-        dataType: 'json',
-        contentType: "application/json; charset=utf-8",
+        {
+            type: 'GET',
+            dataType: 'json',
+            contentType: "application/json; charset=utf-8",
             url: '/iForms/ETA/Scripts/ActivityCodes.json',
-        async: false,
-        success: function (data) {
-            let datastr = JSON.stringify(data);
-            initActivityCodes(datastr);
-        },
-        error: function () {
-        }
-    });
+            async: false,
+            success: function (data) {
+                let datastr = JSON.stringify(data);
+                initActivityCodes(datastr);
+            },
+            error: function () {
+            }
+        });
 }
 
 function initActivityCodes(result) {
@@ -163,7 +165,7 @@ function initCountryCodes(result) {
         let code = row["code"];
         let Desc_en = row["Desc_en"];
         let Desc_ar = row["Desc_ar"];
-        CountryCodesOption += '<option value="' + code + '">' + Desc_en + ' - '+ Desc_ar + '</option>\n';
+        CountryCodesOption += '<option value="' + code + '">' + Desc_en + ' - ' + Desc_ar + '</option>\n';
     }
     CountryCodesOption += '</optgroup>';
     jQuery('#SelectCountry').append(CountryCodesOption);
