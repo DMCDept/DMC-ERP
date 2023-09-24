@@ -1040,6 +1040,8 @@ namespace DMC_System.iServices.Core.ETA
                 case "PostalCode": result = true; break;
                 case "CurrencyCode": result = true; break;
                 case "ContactQID": result = true; break;
+                case "ContactQID_iUID": result = true; break;
+                case "ContactQID_Name": result = true; break;
                 case "Stoped": result = true; break;
                 case "IssuerQID": result = true; break;
                 case "iEntry": result = true; break;

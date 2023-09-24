@@ -182,12 +182,16 @@
                                                             </div>
                                                         </div>
                                                         <div class="col-lg-4 col-md-12">
-                                                            <div class="form-group">
-                                                                <div>Contact: </div>
-                                                                <select id="SelectContactQID" class="select2 form-control custom-select" style="width: 100%; height:36px;">
+                                                            <div class="form-group ">
+                                                                <label for="selectContactQID">Select Contact</label>
+                                                                <select id="selectContactQID" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="selectContactsCommands(this.value);">
                                                                     <option value="">Select Contact</option>
+                                                                    <option value="load">Load...</option>
+                                                                    <optgroup id="optgroupContactQIDoption" label="Form List">
+                                                                    </optgroup>
+
                                                                 </select>
-                                                                <div id="loadContact" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                                <div id="loadContactQID" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
                                                                     <span class="sr-only">Loading...</span>
                                                                 </div>
                                                             </div>

@@ -1,0 +1,312 @@
+﻿<input type="hidden" id="inputhiddenLangs" name="inputhiddenLangs" value="" />
+<input type="hidden" id="inputhiddenUser" name="inputhiddenUser" value="" />
+<input type="hidden" id="inputhiddenTypeName" name="inputhiddenTypeName" value="" />
+<input type="hidden" id="inputhiddeniQID" name="inputhiddeniQID" value="" />
+
+
+<!-- ============================================================== -->
+<!-- Bread crumb and right sidebar toggle -->
+<!-- ============================================================== -->
+<div class="page-breadcrumb">
+    <div class="row">
+        <div class="col-lg-3 col-md-4 col-xs-12 align-self-center">
+            <h5 class="font-medium text-uppercase mb-0">Users</h5>
+        </div>
+        <div class="col-lg-9 col-md-8 col-xs-12 align-self-center">
+            <nav aria-label="breadcrumb" class="mt-2 float-md-right float-left">
+                <ol class="breadcrumb mb-0 justify-content-end p-0">
+                    <li class="breadcrumb-item"><a href="/iSecurity">iSecurity</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Users</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+</div>
+<!-- ============================================================== -->
+<!-- End Bread crumb and right sidebar toggle -->
+<!-- ============================================================== -->
+<!-- ============================================================== -->
+<!-- Container fluid  -->
+<!-- ============================================================== -->
+<div id="divUser" class="page-content container-fluid">
+    <!-- ============================================================== -->
+    <!-- Start Page Content -->
+    <!-- ============================================================== -->
+    <!--Filter-->
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="row mt-3">
+                        <div class="col-lg-3 col-md-12">
+                            <div class="row button-group">
+                                <!--<div class="col-md-4">
+                                    <label id="btnTotalRecordsNo" class="btn btn-block btn-outline-secondary" href="#">-->
+                                        <!--Total#ofRec-->
+                                        <!--<div class="spinner-border text-secondary spinner-border-sm" role="status">
+                                            <span class="sr-only">Loading...</span>
+                                        </div>
+                                    </label>
+                                </div>
+                                <div class="col-md-4">
+                                    <a id="btnResultOfRecords" class="btn btn-block btn-outline-success disabled">-->
+                                        <!--GridRecords-->
+                                        <!--<div class="spinner-border text-success spinner-border-sm" role="status">
+                                            <span class="sr-only">Loading...</span>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="col-md-4">
+                                    <a id="btnRecordsNo" class="btn btn-block btn-outline-warning" href="#">-->
+                                        <!--Tota#ofResult-->
+                                        <!--<div class="spinner-border text-warning spinner-border-sm" role="status">
+                                            <span class="sr-only">Loading...</span>
+                                        </div>
+                                    </a>
+                                </div>-->
+                            </div>
+                        </div>
+                        <div class="form-group col-md-12 col-lg-6">
+                            <form action="">
+                                <div class="form-body">
+                                    <div class="row">
+                                        <div class="col-md-8">
+                                            <div class="form-group">
+                                                <input id="inputSearch" type="text" class="form-control" placeholder="Search..." onchange="" value="">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 button-group">
+                                            <button type="button" class="btn btn-info" onclick="User_Qry();"><i class="fas fa-search"></i></button>
+                                            <button type="button" class="btn btn-info" onclick="clear_Qry();"><i class="fas fa-times"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="col-lg-3 col-md-12">
+                            <form class="form-check-inline" action="">
+                                <!--<input id="inputTop" type="text" class="form-control text-center" placeholder="100" value="100">-->
+                                <button type="button" class="btn btn-success" onclick="clear_Qry();"><i class="fas fa-redo-alt"></i> </button>
+
+                                <button type="button" class="btn btn-primary" data-toggle="modal" data-target=".bs-addDef-modal-lg" onclick="NewUsers();"><i class="fas fas fa-plus"></i></button>
+                            </form>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+
+                                <label for="IsApproved">Approved:</label>
+
+                                <select name="IsApproved" id="IsApproved">
+                                    <option value="All">All</option>
+                                    <option value="IsApproved">IsApproved</option>
+                                    <option value="NotApproved">NotApproved</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+
+                                <label for="IsLockedOut">IsLockedOut:</label>
+
+                                <select name="IsLockedOut" id="IsLockedOut">
+                                    <option value="All">All</option>
+                                    <option value="IsLockedOut">Is Locked Out</option>
+                                    <option value="NotLockedOut">Not Locked Out</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+
+                                <label for="IsOnline">IsOnline:</label>
+
+                                <select name="IsOnline" id="IsOnline">
+                                    <option value="All">All</option>
+                                    <option value="IsOnline">Is Online</option>
+                                    <option value="NotOnline">Not Online</option>
+                                </select>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <!-- Grid -->
+                    <div id="divUsers_Grid" class="row">
+                        <div class="col-md-12">
+                            <div class="panel">
+                                <div class="table-responsive">
+                                    <table id="demo-foo-pagination" class="table table-hover table-bordered table-striped" data-paging="true" data-paging-size="10">
+                                        <thead>
+                                            <tr>
+                                                <th class="text-center" width="50">#</th>
+                                                <th>UserName</th>
+                                                <th width="200">LastActivityDate</th>
+                                                <th width="100">IsApproved</th>
+                                                <th width="100">IsLockedOut</th>
+                                                <th width="100">IsOnline</th>                                               
+                                                <th width="100">Details</th>                                               
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tbodyUsers"><!--tbodyUsers--></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer" id="divForm">
+                    <div class="modal bs-addDef-modal-lg ps-active-x" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true" style="display: none;">
+                        <div class="modal-dialog modal-lg modal-dialog-centered">
+                            <div class="scrollable modal-content ps-container ps-theme-default ps-active-y" style="height: 700px;overflow-y: scroll;">
+                                <div class="modal-header">
+                                    <h4 class="modal-title" id="FormLbl"></h4>
+                                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true" onclick="clearForm();">×</button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="card">
+                                        <ul id="addDefModal-tabs" class="nav nav-tabs customtab" role="tablist">
+                                            <li class="nav-item"> <a class="nav-link active" data-toggle="tab" href="#basictab" role="tab"><span class="hidden-sm-up"><span class="hidden-xs-down">Basics</span></a> </li>
+                                            <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#ResetPassword" role="tab"><span class="hidden-xs-down">Reset Password</span></a> </li>
+                                        </ul>
+                                        <!-- Tab panes -->
+                                        <div class="tab-content tabcontent-border">
+                                            <div class="tab-pane p-4 active" id="basictab" role="tabpanel">
+                                                <div class="row">
+
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="inputName">UserName</label>
+                                                            <input id="inputName" type="text" class="form-control" placeholder="Name" disabled>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="inputPasswordQuestion">PasswordQuestion</label>
+                                                            <input id="inputPasswordQuestion" type="password" class="form-control" placeholder="PasswordQuestion" disabled>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="row">
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label for="inputProviderName">ProviderName</label>
+                                                            <input id="inputProviderName" type="text" class="form-control" placeholder="ProviderName" disabled>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="inputComment">Comment</label>
+                                                            <input id="inputComment" type="text" class="form-control" placeholder="Comment" disabled>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="inputEmail">Email</label>
+                                                            <input id="inputEmail" type="text" class="form-control" placeholder="Email" disabled>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="col-md-6">
+                                                            <div class="form-group">
+                                                                <label for="inputLastLockoutDate">Last Lockout Date</label>
+                                                                <input id="inputLastLockoutDate" type="datetime" class="form-control" placeholder="LastLockoutDate" disabled>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="col-md-6">
+                                                            <div class="form-group">
+                                                                <label for="inputLastLoginDate">Last Login Date</label>
+                                                                <input id="inputLastLoginDate" type="datetime" class="form-control" placeholder="LastLoginDate" disabled>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="inputCreationDate">Creation Date</label>
+                                                            <input id="inputCreationDate" type="datetime" class="form-control" placeholder="CreationDate" disabled>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="inputLastPasswordChangedDate">Last Password Changed Date</label>
+                                                            <input id="inputLastPasswordChangedDate" type="datetime" class="form-control" placeholder="LastPasswordChangedDate" disabled>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <div class="tab-pane p-4 active" id="ResetPassword" role="tabpanel">
+                                                <div class="row">
+                                                    <div class="form-group">
+
+                                                        <label for="inputReUserName">Enter your Username</label>
+                                                        <input id="inputReUserName" type="text" class="form-control" placeholder="Enter Your UserName" disabled>
+                                                    </div>
+                                                    <div class="form-group">
+
+                                                        <label for="inputNewPassword">Enter New Password</label>
+                                                        <input id="inputNewPassword" type="password" class="form-control" placeholder="Enter New Password">
+                                                    </div>
+                                                    <div class="form-group">
+
+                                                        <label for="inputReNewPassword">ReEnter New Password</label>
+                                                        <input id="inputReNewPassword" type="password" class="form-control" placeholder="ReEnter New Password">
+                                                    </div>
+
+
+
+                                                </div>
+                                                <div class="row">
+                                                    <div class="form-group">
+
+                                                        <button type="button" class="btn waves-effect waves-light btn-outline-info" onclick="User_Password_Upd(this.value); cleardata();">Reset</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            </div>
+                                    </div>
+                            </div>
+                                <div class="modal-footer">
+                                    <div class="button-group">
+                                        <!--<button id="save" class="btn btn-success" onclick="saveOrUpdate(); cleardata();" data-dismiss="modal">Save</button>-->
+                                        <button type="button" class="btn waves-effect waves-light btn-outline-info" onclick="cleardata();">New</button>
+                                        <button type="button" class="btn btn-primary waves-effect text-left" data-dismiss="modal" onclick="cleardata();">Cancel</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- /.modal-content -->
+                        </div>
+                        <!-- /.modal-dialog -->
+                    </div>
+                    <!--Del Def-->
+                
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- ============================================================== -->
+<!-- End PAge Content -->
+<!-- ============================================================== -->
+<!-- ============================================================== -->
+<!-- Right sidebar -->
+<!-- ============================================================== -->
+<!-- .right-sidebar -->
+<!-- ============================================================== -->
+<!-- End Right sidebar -->
+<!-- ============================================================== -->
+</div>
+<!-- ============================================================== -->
+<!-- End Container fluid  -->
+<!-- ============================================================== -->
+<!-- This select drop JS -->
