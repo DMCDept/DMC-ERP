@@ -98,8 +98,10 @@ function initContactsCommands(result) {
     for (z = 0; z < rows.iData.length; ++z) {
         let row = rows.iData[z];
         let iQID = row["iQID"];
+        let iUID = row["iUID"];
         let Name = row["Name"];
-        ContactQIDoption += '<option value="' + iQID + '">' + Name + '</option>\n';
+        ContactQIDoption += '<option value="' + iQID + '">' + iUID + '-' + Name + '</option>';
+
     }
     jQuery('#selectContactQID').append(ContactQIDoption);
     //$("#selectContactQID").select2('');

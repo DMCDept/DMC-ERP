@@ -65,7 +65,19 @@ namespace DMC_System.iCode
             result = System.Convert.ToDecimal(Value).ToString(F);
 
             return result;
-        }
+        }        
+        
+        public string GetDecimalValueN2(object Value, byte Format)
+        {
+            string result = "";
+
+            if (Value == null || Value == DBNull.Value)
+                return result;
+            string F = "N2" + Format.ToString();
+            result = System.Convert.ToDecimal(Value).ToString(F);
+
+            return result;
+        }        
 
         public string GetDateTimeValue(object Value)
         {
@@ -74,6 +86,17 @@ namespace DMC_System.iCode
             if (Value == null || Value == DBNull.Value)
                 return result;
             result = ((DateTime)Value).ToString("yyyy-MM-dd hh:mm:ss");
+
+            return result;
+        }
+
+        public string GetDateYearMonthValue(object Value)
+        {
+            string result = "";
+
+            if (Value == null || Value == DBNull.Value)
+                return result;
+            result = ((DateTime)Value).ToString("yyyy-MM");
 
             return result;
         }

@@ -856,6 +856,7 @@ function ViewSelectCommands(result) {
     let iLangIssuerQID_CompanyName = row["iLangIssuerQID_CompanyName"];
     let ContactQID = row["ContactQID"];
     let ContactQID_Name = row["ContactQID_Name"];
+    let ContactQID_iUID = row["ContactQID_iUID"]
     let iLangContactQID_Name = row["iLangContactQID_Name"];
 
 
@@ -870,7 +871,7 @@ function ViewSelectCommands(result) {
         jQuery('#selectContactQID').html('');
         jQuery('#selectContactQID').append('<option value="">Select Contects...</option>');
         jQuery('#selectContactQID').append('<option value="load">Load</option>');
-        jQuery('#selectContactQID').append('<option value="' + ContactQID + '">' + ContactQID_Name + '</option>');
+        jQuery('#selectContactQID').append('<option value="' + ContactQID + '">' + ContactQID_iUID + '-' + ContactQID_Name + '</option>');
         jQuery('#selectContactQID').val(ContactQID);
 
         $("#selectContactQID").select2().on('select2:select', function (evt) {
