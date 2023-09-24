@@ -66,6 +66,18 @@ namespace DMC_System.iCode
 
             return result;
         }        
+        
+        public string GetDecimalValueN2(object Value, byte Format)
+        {
+            string result = "";
+
+            if (Value == null || Value == DBNull.Value)
+                return result;
+            string F = "N2" + Format.ToString();
+            result = System.Convert.ToDecimal(Value).ToString(F);
+
+            return result;
+        }        
 
         public string GetDateTimeValue(object Value)
         {

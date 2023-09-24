@@ -2050,8 +2050,8 @@
     <Content Include="iForms\WRM\Scripts\Product_Life_Path.js" />
     <Content Include="iForms\WRM\Scripts\Transactions_Confirm.js" />
     <Content Include="iForms\WRM\Scripts\Transactions_Print.js" />
-    <Content Include="iForms\WRM\Scripts\Transaction_Extra_Costs.js" />
-    <Content Include="iForms\WRM\Scripts\Transaction_Extra_Costs.selectCommands.js" />
+    <Content Include="iForms\GLD-WRM\Scripts\Transaction_Extra_Costs.js" />
+    <Content Include="iForms\GLD-WRM\Scripts\Transaction_Extra_Costs.selectCommands.js" />
     <Content Include="iForms\WRM\Transactions_Confirm\Design\global.html" />
     <Content Include="iForms\WRM\Transactions_Confirm\Design\page-body-ar-eg.html" />
     <Content Include="iForms\WRM\Transactions_Confirm\Design\page-body-en-us.html" />
@@ -2065,17 +2065,17 @@
     <Content Include="iForms\WRM\Transactions_Confirm\Settings.xml">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="iForms\WRM\Transactions_Extra_Costs\Design\global.html" />
-    <Content Include="iForms\WRM\Transactions_Extra_Costs\Design\page-body-ar-eg.html" />
-    <Content Include="iForms\WRM\Transactions_Extra_Costs\Design\page-body-en-us.html" />
-    <Content Include="iForms\WRM\Transactions_Extra_Costs\Design\page-body-fr-fr.html" />
-    <Content Include="iForms\WRM\Transactions_Extra_Costs\Design\page-body.html" />
-    <Content Include="iForms\WRM\Transactions_Extra_Costs\Design\page-footer.html" />
-    <Content Include="iForms\WRM\Transactions_Extra_Costs\Design\page-header-ar-eg.html" />
-    <Content Include="iForms\WRM\Transactions_Extra_Costs\Design\page-header-en-us.html" />
-    <Content Include="iForms\WRM\Transactions_Extra_Costs\Design\page-header-fr-fr.html" />
-    <Content Include="iForms\WRM\Transactions_Extra_Costs\Design\page-header.html" />
-    <Content Include="iForms\WRM\Transactions_Extra_Costs\Settings.xml" />
+    <Content Include="iForms\GLD-WRM\Transactions_Extra_Costs\Design\global.html" />
+    <Content Include="iForms\GLD-WRM\Transactions_Extra_Costs\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\GLD-WRM\Transactions_Extra_Costs\Design\page-body-en-us.html" />
+    <Content Include="iForms\GLD-WRM\Transactions_Extra_Costs\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\GLD-WRM\Transactions_Extra_Costs\Design\page-body.html" />
+    <Content Include="iForms\GLD-WRM\Transactions_Extra_Costs\Design\page-footer.html" />
+    <Content Include="iForms\GLD-WRM\Transactions_Extra_Costs\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\GLD-WRM\Transactions_Extra_Costs\Design\page-header-en-us.html" />
+    <Content Include="iForms\GLD-WRM\Transactions_Extra_Costs\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\GLD-WRM\Transactions_Extra_Costs\Design\page-header.html" />
+    <Content Include="iForms\GLD-WRM\Transactions_Extra_Costs\Settings.xml" />
     <Content Include="iForms\WRM\Transactions_Print\Design\footer.html" />
     <Content Include="iForms\WRM\Transactions_Print\Design\global.html" />
     <Content Include="iForms\WRM\Transactions_Print\Design\page-body-ar-eg.html" />

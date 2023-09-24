@@ -178,81 +178,6 @@ function initProductFilter(result) {
     jQuery('#FilterByProduct').append(productoption);
 }
 
-//filterProductCategoryQID
-function filterProductCategoryCommands() {
-    jQuery('#divMessage').remove();
-    jQuery('#divShowProgress').remove();
-
-    var cred;
-
-    cred = jQuery('#inputhiddenCredential').val();
-
-    cred = JSON.parse(cred);
-    var arr = [];
-    arr.push(cred.h);
-    arr.push(cred.m);
-    arr.push(cred.u);
-
-    var argument = [];
-    argument.push(''); //iQID
-    argument.push(''); //CategoryQID
-    argument.push('');//Top
-    argument.push('');//Where
-    argument.push('');//Keyword
-    argument.push('Order By [iUID] ASC');//Order
-
-    var data = { Credential: arr, Data: argument };
-    var datastr = JSON.stringify(data);
-    var srv = "/iServices/Core/Wrm/Product_Categories.asmx/iWrm_Product_Categories_Sp_Qry";
-
-    $.ajax(
-        {
-            type: "POST",
-            url: srv,
-            data: datastr,
-            contentType: "application/json; charset=utf-8",
-            dataType: "json",
-            //async: "true",
-            //cache: "false",
-            success: function (response) {
-                initProductCategoryFilter(response.d);
-                jQuery('#loadProductCategory').remove();
-            },
-            error: function (response, status, err) {
-                AlertDissmissalText(err, "Danger", "#FilterByProductCategory", "before");
-            }
-        });
-
-
-}
-
-function initProductCategoryFilter(result) {
-
-    var rows = JSON.parse(result);
-    var msg = rows.iMessage;
-    var cls = rows.iClass;
-
-    if (cls !== "Success") {
-        AlertDissmissalText(msg, cls, "#FilterByProductCategory", "before");
-        return;
-    }
-
-    let productCategoryoption = '<optgroup id="optgroupproductCategoryoptions" label="Product Category List">\n';
-
-    if (rows.iData.length === 0) {
-        productCategoryoption += '<option value=""> No Data To Provide</option>\n';
-    }
-
-    for (z = 0; z < rows.iData.length; ++z) {
-        let row = rows.iData[z];
-        let iQID = row["iQID"];
-        let DescriptionPath = row["DescriptionPath"];
-        let iUID = row["iUID"];
-        productCategoryoption += '<option value="' + iQID + '">' + iUID + ' - ' + DescriptionPath + '</option>\n';
-    }
-    productCategoryoption += '</optgroup>';
-    jQuery('#FilterByProductCategory').append(productCategoryoption);
-}
 
 //filterBatchQID
 
@@ -730,7 +655,7 @@ function InitItemCard() {
             success: function (response) {
                 jQuery('#inputhiddenCredential').val(response.d);
                 filterWarehouseCommands();
-                filterProductCategoryCommands();
+                //filterProductCategoryCommands();
                 filterProductCommands();
                 //filterBatchCommands();
                 filterExtensionCommands();
