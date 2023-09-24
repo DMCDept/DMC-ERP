@@ -246,6 +246,38 @@ F:\DMC\Dmc%20System\DMC System\bin\Semi ERP.dll
 F:\DMC\Dmc%20System\DMC System\bin\System.Threading.Tasks.Extensions.dll
 F:\DMC\Dmc%20System\DMC System\bin\Newtonsoft.Json.dll
 F:\DMC\Dmc%20System\DMC System\obj\Debug\DMC System.csproj.CopyComplete
+<<<<<<< HEAD
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\csc.exe
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\csc.exe.config
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\csc.rsp
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\csi.exe
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\csi.exe.config
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\csi.rsp
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.CodeAnalysis.dll
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.CSharp.Core.targets
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.Managed.Core.targets
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\Microsoft.VisualBasic.Core.targets
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\System.Buffers.dll
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\System.Collections.Immutable.dll
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\System.Memory.dll
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\System.Numerics.Vectors.dll
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\System.Reflection.Metadata.dll
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\System.Runtime.CompilerServices.Unsafe.dll
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\System.Text.Encoding.CodePages.dll
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\System.Threading.Tasks.Extensions.dll
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\vbc.exe
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\vbc.exe.config
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\vbc.rsp
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\VBCSCompiler.exe
+F:\DMC\Dmc%20System\DMC System\bin\roslyn\VBCSCompiler.exe.config
+=======
 G:\Development\DMC\Dmc%20System\DMC System\bin\iCore.Gld.pdb
 G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\csc.exe
 G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\csc.exe.config
@@ -277,3 +309,4 @@ G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\vbc.exe.config
 G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\vbc.rsp
 G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\VBCSCompiler.exe
 G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\VBCSCompiler.exe.config
+>>>>>>> 6c6ea4adf6137c6c38e2f2290adf62dbaee5312c
