@@ -750,17 +750,8 @@ function LocalBalances_Qry() {
     argument.push(''); //RecentTransactionQID
     argument.push(''); //RecentSID
     argument.push('');//Top
-    let where = '';
-
-    if (jQuery('#FilterFromDate').val() !== '' && jQuery('#FilterToDate').val() !== '' && jQuery('#FilterToDate').val() !== "undefined--undefined" && jQuery('#FilterFromDate').val() !== "undefined--undefined" && jQuery('#FilterToDate').val() !== "undefined" && jQuery('#FilterFromDate').val() !== "undefined" && jQuery('#FilterToDate').val() !== null && jQuery('#FilterFromDate').val() !== null)
-        where = ('[DateTime] >= \''+jQuery('#FilterFromDate').val()+'\' AND [OnHand] <> 0   AND [DateTime] <= \''+ jQuery('#FilterToDate').val()+'\'');
-    else
-        where = ('[OnHand] <> 0');//Where
-    if (where !== '')
-        argument.push(where);
-    else
-        argument.push('');//Where
-
+    let where  = ('[OnHand] <> 0');//Where
+    argument.push(where);
     argument.push('');//Keyword
     argument.push('ORDER BY  [DateTime] ASC, [WarehouseQID_iUID] ASC, [ProductQID_iUID] ASC');//Order
 

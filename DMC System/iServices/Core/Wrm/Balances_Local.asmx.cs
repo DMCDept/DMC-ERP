@@ -1304,20 +1304,27 @@ namespace DMC_System.iServices.Core.Wrm
                     if (dc.ColumnName == "Decimal")
                         Dec = System.Convert.ToByte(data);
 
+                    if (dc.ColumnName.Contains("ToDate"))
+                    {
+                        iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
+                        datastring = formatDataType.GetDateYearMonthValue(data);
+                    }
+
                     if (dc.ColumnName == "DateTime")
                     {
                         iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
                         datastring = formatDataType.GetDateTimeValue(data);
                     }
-                    if (dc.ColumnName == "ToDate")
-                    {
-                        iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
-                        datastring = formatDataType.GetDateYearMonthValue(data);
-                    }
-                    if (dc.ColumnName.Contains("Balance") || dc.ColumnName.Contains("Quantity") || dc.ColumnName.Contains("Cost")    || dc.ColumnName.Contains("OnHand"))
+                   
+                    if (dc.ColumnName.Contains("Balance") || dc.ColumnName.Contains("Quantity")  || dc.ColumnName.Contains("OnHand"))
                     {
                         iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
                         datastring = formatDataType.GetDecimalValue(data, Dec);
+                    }
+                    if (dc.ColumnName.Contains("Cost"))
+                    {
+                        iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
+                        datastring = formatDataType.GetDecimalValueN2(data, Dec);
                     }
                     else if (dc.ColumnName.Contains("BatchExpiredDate") || dc.ColumnName.Contains("ExpiredDate"))
                     {

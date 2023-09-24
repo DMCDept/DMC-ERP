@@ -545,160 +545,6 @@ function initBatchFilter(result) {
 }
 
 
-//filterExtensionQID
-function filterExtensionCommands() {
-    jQuery('#divMessage').remove();
-    jQuery('#divShowProgress').remove();
-
-    var cred;
-
-    cred = jQuery('#inputhiddenCredential').val();
-
-    cred = JSON.parse(cred);
-    var arr = [];
-    arr.push(cred.h);
-    arr.push(cred.m);
-    arr.push(cred.u);
-
-    var argument = [];
-    argument.push('');//iQID   
-    argument.push('');//Top
-    argument.push('');//Where
-    argument.push('');//Keyword
-    argument.push('Order By Name ASC');//Order
-
-    var data = { Credential: arr, Data: argument };
-    var datastr = JSON.stringify(data);
-    var srv = "/iServices/Core/Wrm/Extensions.asmx/iWrm_Extensions_Sp_Qry";
-
-    $.ajax(
-        {
-            type: "POST",
-            url: srv,
-            data: datastr,
-            contentType: "application/json; charset=utf-8",
-            dataType: "json",
-            //async: "true",
-            //cache: "false",
-            success: function (response) {
-                initExtensionFilter(response.d);
-                jQuery('#loadExtension').remove();
-            },
-            error: function (response, status, err) {
-                AlertDissmissalText(err, "Danger", "#FilterByExtension", "before");
-            }
-        });
-
-
-}
-
-function initExtensionFilter(result) {
-
-    var rows = JSON.parse(result);
-    var msg = rows.iMessage;
-    var cls = rows.iClass;
-
-
-    if (cls !== "Success") {
-        AlertDissmissalText(msg, cls, "#FilterByExtension", "before");
-        return;
-    }
-
-    let extensionoption = '<optgroup id="optgroupextensionoption" label="Extension List">\n';
-
-    if (rows.iData.length === 0) {
-        extensionoption += '<option value=""> No Data To Provide</option>\n';
-    }
-
-    for (z = 0; z < rows.iData.length; ++z) {
-        let row = rows.iData[z];
-        let iQID = row["iQID"];
-        let iUID = row["iUID"];
-        let ExtensionName = row["Name"];
-        extensionoption += '<option value="' + iQID + '">' + ExtensionName + '</option>\n';
-    }
-    extensionoption += '</optgroup>';
-    jQuery('#FilterByExtension').append(extensionoption);
-}
-
-//filterValueQID
-function filterValueCommands() {
-    jQuery('#divMessage').remove();
-    jQuery('#divShowProgress').remove();
-
-    var cred;
-
-    cred = jQuery('#inputhiddenCredential').val();
-
-    cred = JSON.parse(cred);
-    var arr = [];
-    arr.push(cred.h);
-    arr.push(cred.m);
-    arr.push(cred.u);
-
-    var argument = [];
-    argument.push(''); //iQID
-    argument.push(''); //ExtensionQID
-    argument.push('');//Top
-    argument.push('');//Where
-    argument.push('');//Keyword
-    argument.push('Order By ExtensionQID ASC');//Order
-
-    var data = { Credential: arr, Data: argument };
-    var datastr = JSON.stringify(data);
-    var srv = "/iServices/Core/Wrm/Extension_Values.asmx/iWrm_Extension_Values_Sp_Qry";
-
-    $.ajax(
-        {
-            type: "POST",
-            url: srv,
-            data: datastr,
-            contentType: "application/json; charset=utf-8",
-            dataType: "json",
-            //async: "true",
-            //cache: "false",
-            success: function (response) {
-                initValueFilter(response.d);
-                jQuery('#loadValue').remove();
-            },
-            error: function (response, status, err) {
-                AlertDissmissalText(err, "Danger", "#FilterByValue", "before");
-            }
-        });
-
-
-}
-
-function initValueFilter(result) {
-
-    var rows = JSON.parse(result);
-    var msg = rows.iMessage;
-    var cls = rows.iClass;
-
-
-    if (cls !== "Success") {
-        AlertDissmissalText(msg, cls, "#FilterByValue", "before");
-        return;
-    }
-
-    let extensionvalueoption = '<optgroup id="optgroupextensionvalueoption" label="Extension Value List">\n';
-
-    if (rows.iData.length === 0) {
-        extensionvalueoption += '<option value=""> No Data To Provide</option>\n';
-    }
-
-    for (z = 0; z < rows.iData.length; ++z) {
-        let row = rows.iData[z];
-        let iQID = row["iQID"];
-        let iUID = row["iUID"];
-        let ExtensionValueName = row["Name"];
-        let ExtensionValueSeries = row["Series"];
-        extensionvalueoption += '<option value="' + iQID + '">' + ExtensionValueName + ' | ' + ExtensionValueSeries + '</option>\n';
-    }
-    extensionvalueoption += '</optgroup>';
-    jQuery('#FilterByValue').append(extensionvalueoption);
-}
-
 //Qry
 function LocalBalances_Qry() {
     jQuery('#divMessage').remove();
@@ -727,11 +573,9 @@ function LocalBalances_Qry() {
     argument.push(''); //Method
     argument.push(''); //SID
     let ProductQID = jQuery('#FilterByProduct').val();
-    argument.push(ProductQID); //ProductQID
-    let ExtensionQID = jQuery('#FilterByExtension').val();
-    argument.push(ExtensionQID); //ExtensionQID
-    let ValueQID = jQuery('#FilterByValue').val();
-    argument.push(ValueQID); //ValueQID
+    argument.push(ProductQID); //ProductQID   
+    argument.push(''); //ExtensionQID
+    argument.push(''); //ValueQID
 
     if (jQuery('#FilterByBatch').val() !== '') {
         let Batch = jQuery('#FilterByBatch').val().split(",");
@@ -750,17 +594,8 @@ function LocalBalances_Qry() {
     argument.push(''); //RecentTransactionQID
     argument.push(''); //RecentSID
     argument.push('');//Top
-    let where = '[IsClosed] = 1 AND ';
-
-    if (jQuery('#FilterFromDate').val() !== '' && jQuery('#FilterToDate').val() !== '' && jQuery('#FilterToDate').val() !== "undefined--undefined" && jQuery('#FilterFromDate').val() !== "undefined--undefined" && jQuery('#FilterToDate').val() !== "undefined" && jQuery('#FilterFromDate').val() !== "undefined" && jQuery('#FilterToDate').val() !== null && jQuery('#FilterFromDate').val() !== null)
-        where = ('[DateTime] >= \''+jQuery('#FilterFromDate').val()+'\' AND [OnHand] <> 0   AND [DateTime] <= \''+ jQuery('#FilterToDate').val()+'\'');
-    else
-        where = ('[OnHand] <> 0');//Where
-    if (where !== '')
-        argument.push(where);
-    else
-        argument.push('');//Where
-
+    let where = '[IsClosed] = 1 AND [OnHand] <> 0';   
+    argument.push(where);   
     argument.push('');//Keyword
     argument.push('ORDER BY  [DateTime] ASC, [WarehouseQID_iUID] ASC, [ProductQID_iUID] ASC');//Order
 
@@ -812,7 +647,6 @@ function ShowLocalBalance(result) {
         pageLength: 100,
         lengthMenu: [[100, 150, 200, -1], ['100', '150', '200', 'Show All']],
         columns: [
-            { 'data': 'iAccountQID_Name' },//0
             { 'data': 'ToDate' },//1
             { 'data': 'ProductQID_iUID' },//2
             { 'data': 'ProductQID_Name' },//3
@@ -839,61 +673,7 @@ function ShowLocalBalance(result) {
             { 'data': 'VendorQID_Name' },//24
             { 'data': 'CategoryQID_Description' }//25
         ],
-        drawCallback: function () {
-            var api = this.api();
-            $(api.column(6).footer()).html(
-                api.column(6).data().sum().toLocaleString()
-            );
-            $(api.column(7).footer()).html(
-                api.column(7).data().sum().toLocaleString()
-            );
-            $(api.column(8).footer()).html(
-                api.column(8).data().sum().toLocaleString()
-            );
-            $(api.column(9).footer()).html(
-                api.column(9).data().sum().toLocaleString()
-            );
-            $(api.column(10).footer()).html(
-                api.column(10).data().sum().toLocaleString()
-            );
-            $(api.column(11).footer()).html(
-                api.column(11).data().sum().toLocaleString()
-            );
-            $(api.column(12).footer()).html(
-                api.column(12).data().sum().toLocaleString()
-            );
-            $(api.column(13).footer()).html(
-                api.column(13).data().sum().toLocaleString()
-            );
-            $(api.column(14).footer()).html(
-                api.column(14).data().sum().toLocaleString()
-            );
-            $(api.column(15).footer()).html(
-                api.column(15).data().sum().toLocaleString()
-            );
-            $(api.column(16).footer()).html(
-                api.column(16).data().sum().toLocaleString()
-            );
-            $(api.column(17).footer()).html(
-                api.column(17).data().sum().toLocaleString()
-            );
-            $(api.column(18).footer()).html(
-                api.column(18).data().sum().toLocaleString()
-            );
-            $(api.column(19).footer()).html(
-                api.column(19).data().sum().toLocaleString()
-            );
-            $(api.column(20).footer()).html(
-                api.column(20).data().sum().toLocaleString()
-            );
-            $(api.column(21).footer()).html(
-                api.column(21).data().sum().toLocaleString()
-            );
-            $(api.column(22).footer()).html(
-                api.column(22).data().sum().toLocaleString()
-            );
-                  
-        },
+        
         dom: 'Bfrtip',
         buttons: [
             'copy', 'csv', 'excel', {
@@ -932,9 +712,8 @@ function InitLocalBalances() {
                 filterProductCategoryCommands();
                 filterProductCommands();
                 //filterBatchCommands();
-                //filterBatchProductCommands();               
-                filterExtensionCommands();
-                filterValueCommands();
+                //filterBatchProductCommands();              
+           
                 jQuery('#divShowProgress').remove();
             },
             error: function (response, status, err) {
