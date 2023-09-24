@@ -5,102 +5,26 @@
 );
 
 function initMainStyle() {
+    Permissions_Qry();
     $("#navbarSupportedContent").attr("data-navbarbg", "skin5");
     $(".left-sidebar").attr("data-sidebarbg", "skin5");
     $(".logo-text").text("Security");
     $(".dt-button").addClass("btn btn-info");
+
 }
 
 
+$("#inputhiddenUser_EmployeeQID").change(function () {
+    let EmployeeQID = JSON.parse($(this).val());
 
-function GetCurrentEmployee() {
-    jQuery('#divMessage').remove();
-    jQuery('#divShowProgress').remove();
-
-    var cred;
-
-    cred = jQuery('#inputhiddenCredential').val();
-
-    cred = JSON.parse(cred);
-    var arr = [];
-    arr.push(cred.h);
-    arr.push(cred.m);
-    arr.push(cred.u);
-
-    var argument = [];
-    argument.push(''); //iQID
-    argument.push(''); //ContactQID
-    argument.push(''); //JobQID
-    argument.push(''); //LocationQID
-    argument.push(''); //DepartmentQID
-    argument.push(''); //CurrencyQID
-    argument.push(''); //ClassQID
-    argument.push(''); //CategoryQID
-    argument.push(''); //DivisionQID
-    argument.push(''); //SectorQID
-    argument.push(''); //SectionQID
-    argument.push(''); //GroupQID
-    argument.push(''); //iAccountQID
-    argument.push(''); //iUser
-    argument.push(''); //iMessage
-    argument.push(''); //iMessageText
-    argument.push(''); //Top
-    argument.push(''); //Where
-    argument.push(''); //Keyword
-    argument.push(''); //Order
-
-    var data = { Credential: arr, Data: argument };
-    var datastr = JSON.stringify(data);
-    var srv = "/iServices/Core/HrE/Employees.asmx/iHrE_CurrenEmployee_Sp_Qry";
-
-    $.ajax(
-        {
-            type: "POST",
-            url: srv,
-            data: datastr,
-            contentType: "application/json; charset=utf-8",
-            dataType: "json",
-            //async: "true",
-            //cache: "false",
-            success: function (response) {
-                GetEmployee(response.d);
-            },
-            error: function (response, status, err) {
-                AlertDissmissalText(err, "Danger", "#divPermissions", "before");
-            }
-        });
-}
-function GetEmployee(result) {
-
-    var rows = JSON.parse(result);
-
-    var msg = rows.iMessage;
-    var cls = rows.iClass;
-
-    if (cls !== "Success") {
-        AlertDissmissalText(msg, cls, "#divPermissions", "before");
+    if (faltyValue(EmployeeQID)) {
+        $('#AuthorizationModal').modal('show');
         return;
     }
-
-    if (rows.iData.length === 0) {
-        $('#AuthorizationModal').modal('show');
-    }
-
-    for (c = 0; c < rows.iData.length; ++c) {
-        var row = rows.iData[c];
-        var iQID = row["iQID"];
-        var ContactQID = row["ContactQID"];
-        var ContactQID_Name = row["ContactQID_Name"];
-
-        let employee = $('#inputhiddenEmployee').val();
-
-        if (employee === '') {
-            $('#inputhiddenEmployee').val(iQID);
-            Permissions_Qry();
-            GenrateLangTabs();
-        }
-    }
-}
+    $('#inputhiddenEmployee').val(EmployeeQID);
+    Permissions_Qry();
+    GenrateLangTabs();
+});
 
 //Permissions
 function Permissions_Qry() {
@@ -117,23 +41,41 @@ function Permissions_Qry() {
     arr.push(cred.m);
     arr.push(cred.u);
 
-    $("#PermissionsLoad").removeClass("d-none");
 
-    //let ModuleForm = jQuery('#inputhiddenModuleForm').val();
-    //var Argus = ModuleForm.split('|', 2);
-    //let ModuleQID = Argus[0];
-    //let FormQID = Argus[1];
-    //argument.push(ModuleQID); //ModuleQID
-    //argument.push(FormQID); //FormQID
+
 
     var argument = [];
+    let currentUserName = $('#inputUserName').val();//Where
+    let where = '';
+
+
     argument.push(''); //iQID
-    argument.push(''); //ModuleQID
-    argument.push(''); //FormQID
+    let ModuleQID = jQuery('#selectModuleQID').val();
+    if (faltyValue(ModuleQID))
+        ModuleQID = '';
+    else ModuleQID = jQuery('#selectModuleQID').val();
+
+    argument.push(ModuleQID); //ModuleQID
+
+    let FormQID = jQuery('#selectFormQID').val();
+    if (faltyValue(FormQID))
+        FormQID = '';
+    else FormQID = jQuery('#selectFormQID').val();
+
+    argument.push(FormQID); //FormQID
     argument.push(''); //LanguageQID
     let Top = 'Top ' + jQuery('#inputTop').val();
     argument.push(Top);//Top
-    argument.push(''); //Where
+
+    if (!faltyValue(currentUserName)) {
+        where = 'UserName =\'' + currentUserName + '\'';
+
+    }
+
+    if (where !== '')
+        argument.push(where);
+    else
+        argument.push('');//Where
     let Keyword = jQuery('#inputSearch').val();
     argument.push('%' + Keyword);//Keyword
     argument.push('ORDER BY [ModuleQID_Name],[FormQID_Name] ASC'); //Order
@@ -239,6 +181,7 @@ function ShowPermissions(result) {
         rowdetails += '<td class="text-nowrap text-center align-middle" scope="row">' + rownumber + '</td>';
 
         rowdetails += '<td class="align-middle text-center" id ="' + iQID + '-MainPK">' + ModuleFormName + '</td>';
+        rowdetails += '<td class="align-middle text-center" id ="' + iQID + '-UserName">' + UserName + '</td>';
         rowdetails += '<td class="align-middle text-center" id ="' + iQID + '-Permission">' + Permission + '</td>';
         if (IsAllow === 'True')
             rowdetails += '<td class="align-middle text-center"><input type="checkbox" id="' + iQID + '-IsAllow" checked disabled=""></td>';
@@ -387,7 +330,8 @@ function ShowNewDevices(result) {
         newrowdetails += '<td class="text-nowrap text-center align-middle" scope="row">' + rownumber + '</td>';
 
         newrowdetails += '<td class="align-middle text-center" id ="' + iQID + '-ModuleForm">' + ModuleQID_Name - FormQID_Name + '</td>';
-        newrowdetails += '<td class="align-middle text-center" id ="' + iQID + '-Permission">' + Permission + '</td>';
+        newrowdetails += '<td class="align-middle text-center" id ="' + iQID + '-ModuleForm">' + ModuleQID_Name - FormQID_Name + '</td>';
+        newrowdetails += '<td class="align-middle text-center" id ="' + iQID + '-UserName">' + UserName + '</td>';
         if (IsAllow === 'True')
             newrowdetails += '<td class="align-middle text-center"><input type="checkbox" id="' + iQID + '-IsAllow" checked disabled=""></td>';
         else

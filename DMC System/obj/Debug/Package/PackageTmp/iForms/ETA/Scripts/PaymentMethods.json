@@ -1,0 +1,47 @@
+[
+  {
+    "code": "C",
+    "en_description": "Cash",
+    "ar_description": "نقدي"
+  },
+  {
+    "code": "V",
+    "en_description": "Visa",
+    "ar_description": "فيزا"
+  },
+  {
+    "code": "CC",
+    "en_description": "Cash with contractor",
+    "ar_description": "نقدا مع المقاول"
+  },
+  {
+    "code": "VC",
+    "en_description": "Visa with contractor",
+    "ar_description": "فيزا مع المقاول"
+  },
+  {
+    "code": "VO",
+    "en_description": "Vouchers",
+    "ar_description": "القسائم"
+  },
+  {
+    "code": "PR",
+    "en_description": "Promotion",
+    "ar_description": "ترقية وظيفية"
+  },
+  {
+    "code": "GC",
+    "en_description": "Gift Card",
+    "ar_description": "كرت هدية"
+  },
+  {
+    "code": "P",
+    "en_description": "Points",
+    "ar_description": "نقاط"
+  },
+  {
+    "code": "O",
+    "en_description": "Others",
+    "ar_description": "أحرى"
+  }
+]

@@ -1,0 +1,293 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!-- Tell the browser to be responsive to screen width -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Freedom cannot be bestowed, it must be achieved.">
+    <meta name="author" content="Semi ERP">
+    <!-- Favicon icon -->
+    <link rel="icon" type="image/png" sizes="16x16" href="/iResources/assets/images/favicon.png">
+    <title>Perfect Survey - Semi ERP</title>
+    <link rel="canonical" href="https://www.wrappixel.com/templates/ampleadmin/" />
+    <!-- chartist CSS -->
+    <link href="/iResources/assets/libs/chartist/dist/chartist.min.css" rel="stylesheet">
+    <link href="/iResources/assets/libs/chartist-plugin-tooltips/dist/chartist-plugin-tooltip.css" rel="stylesheet">
+    <!--c3 CSS -->
+    <link href="/iResources/assets/libs/morris.js/morris.css" rel="stylesheet">
+    <link href="/iResources/assets/extra-libs/c3/c3.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="/iResources/assets/libs/fullcalendar/dist/fullcalendar.min.css" rel="stylesheet" />
+    <link href="/iResources/assets/extra-libs/calendar/calendar.css" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="/iResources/assets/libs/pickadate/lib/themes/default.css">
+    <link rel="stylesheet" type="text/css" href="/iResources/assets/libs/pickadate/lib/themes/default.date.css">
+    <link rel="stylesheet" type="text/css" href="/iResources/assets/libs/pickadate/lib/themes/default.time.css">
+
+    <link href="/iResources/assets/libs/bootstrap-table/dist/bootstrap-table.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- needed css -->
+    <link href="/iResources/dist/css/style.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="/iResources/assets/extra-libs/prism/prism.css">
+    <link rel="stylesheet" type="text/css" href="/iResources/assets/libs/bootstrap-datepicker/dist/css/bootstrap-datepicker.min.css">
+
+    <link href="/iResources/assets/extra-libs/datatables.net-bs4/css/dataTables.bootstrap4.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="/iResources/assets/libs/select2/dist/css/select2.min.css">
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+    <style>
+        .db {
+            display: block
+        }
+
+        .dn {
+            display: none
+        }
+    </style>
+    <title>File Upload</title>
+</head>
+<body>
+    <input type="hidden" id="inputhiddenCredential" name="inputhiddenCredential" value="" />
+    <input type="hidden" id="inputhiddenWebService" name="inputhiddenWebService" value="" />
+
+    <div class="card">
+        <div class="card-body">
+            <div class="row">
+                <input type="hidden" id="inputhiddenReferenceModule" name="inputhiddenReferenceModule" value="" />
+                <input type="hidden" id="inputhiddenReferenceID" name="inputhiddenReferenceID" value="" />
+                <input type="hidden" id="inputhiddenReferenceDate" name="inputhiddenReferenceDate" value="" />
+                <input type="hidden" id="inputhiddenSourceQID1" name="inputhiddenSourceQID1" value="" />
+                <input type="hidden" id="inputhiddenSourceQID2" name="inputhiddenSourceQID2" value="" />
+                <input type="hidden" id="inputhiddenSourceQID3" name="inputhiddenSourceQID3" value="" />
+                <input type="hidden" id="inputhiddenSourceSID" name="inputhiddenSourceSID" value="" />
+                <input type="hidden" id="inputhiddenSourceID" name="inputhiddenSourceID" value="" />
+                <input type="hidden" id="inputhiddeniAccountQID" name="inputhiddeniAccountQID" value="" />
+                <div class="col-12 col-md-6 border">
+                    <div class="row justify-content-between m-3">
+                        <div class="col-md-7 text-center">
+                            <span id="addFilesLbl" class="text-danger d-none">Please Browse Files To Upload</span>
+                        </div>
+                        <div class="col-md-3 text-right">
+                            <button id="uploadingLbl" class="btn btn-primary d-none" type="button" disabled>
+                                <span class="spinner-grow spinner-grow-sm" role="status" aria-hidden="true"></span>
+                                Uploading...
+                            </button>
+                        </div>
+                    </div>
+                    <div id="row1" class="input-group py-2">
+                        <div class="custom-file">
+                            <input type="file" class="form-control" id="archiveFiles" multiple>
+                            <label class="custom-file-label" for="archiveFiles" id="archiveFilesLbl">Choose file(s)</label>
+                        </div>
+                        <div class="input-group-append">
+                            <button id="btnUploadSelected" type="button" class="btn waves-effect waves-light btn-outline-success" disabled onclick="uploadFiles()">Upload Selected</button>
+                            <button type="button" class="btn waves-effect waves-light btn-success" onclick="uploadFiles()">Upload All</button>
+                        </div>
+                    </div>
+                    <div id="row2" class="input-group py-2"></div>
+
+                </div>
+                <div class="col-12 col-md-6">
+                    <table id="filesTable" class="table table-hover table-bordered table-striped" data-paging="true" data-paging-size="10">
+                        <thead>
+                            <tr>
+                                <th width="250">File Name</th>
+                                <th>Upload Date</th>
+                                <th width="200">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyFiles"><!--tbodyFiles--></tbody>
+                    </table>
+                    <div id="FilesLoad" class="card d-none">
+                        <div class="card-body text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                            <div class="spinner-border text-secondary" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                            <div class="spinner-border text-success" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                            <div class="spinner-border text-danger" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                            <div class="spinner-border text-warning" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                            <div class="spinner-border text-info" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="delFileModal" role="dialog" aria-labelledby="delDefModalLabel1">
+            <input type="hidden" id="inputhiddenFileID" name="inputhiddenFileID" value="" />
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="myModalLabel">Delete File</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                    </div>
+                    <div class="modal-body">
+                        <h5>Are you sure you want to delete this File?</h5>
+                        <a class="btn btn-danger waves-effect waves-light" data-dismiss="modal" aria-hidden="true" onclick="File_Delete();">Yes</a>
+                        <button type="button" class="btn btn-success waves-effect waves-light" data-dismiss="modal" aria-hidden="true">No</button>
+                    </div>
+                </div>
+                <!-- /.modal-content -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="d-none">
+            <div id="ct-visits"></div>
+            <div id="ct-daily-sales"></div>
+            <div id="morris-area-chart2"></div>
+            <input type='text' class="form-control pickadate" placeholder="Default Pickadate" />
+            <input type='text' class="form-control pickatime" placeholder="Default Pickatime" />
+        </div>
+        <!-- ============================================================== -->
+        <!-- All Jquery -->
+        <!-- ============================================================== -->
+        <script src="/iResources/assets/libs/jquery/dist/jquery.min.js"></script>
+
+        <script src="/iResources/assets/libs/select2/dist/js/select2.full.min.js"></script>
+        <script src="/iResources/assets/libs/select2/dist/js/select2.min.js"></script>
+        <script src="/iResources/dist/js/pages/forms/select2/select2.init.js"></script>
+        <!-- Bootstrap tether Core JavaScript -->
+        <script src="/iResources/assets/libs/popper.js/dist/umd/popper.min.js"></script>
+        <script src="/iResources/assets/libs/bootstrap/dist/js/bootstrap.min.js"></script>
+        <!-- apps -->
+        <script src="/iResources/dist/js/app.min.js"></script>
+        <script src="/iResources/dist/js/app.init.mini-sidebar.js"></script>
+        <script src="/iResources/dist/js/app-style-switcher.js"></script>
+        <!-- slimscrollbar scrollbar JavaScript -->
+        <script src="/iResources/assets/libs/perfect-scrollbar/dist/perfect-scrollbar.jquery.min.js"></script>
+        <script src="/iResources/assets/extra-libs/sparkline/sparkline.js"></script>
+        <!--Wave Effects -->
+        <script src="/iResources/dist/js/waves.js"></script>
+        <!--Menu sidebar -->
+        <script src="/iResources/dist/js/sidebarmenu.js"></script>
+        <!--Custom JavaScript -->
+        <script src="/iResources/dist/js/custom.min.js"></script>
+
+        <script src="/iResources/assets/libs/pickadate/lib/compressed/picker.js"></script>
+        <script src="/iResources/assets/libs/pickadate/lib/compressed/picker.date.js"></script>
+        <script src="/iResources/assets/libs/pickadate/lib/compressed/picker.time.js"></script>
+        <script src="/iResources/assets/libs/pickadate/lib/compressed/legacy.js"></script>
+        <script src="/iResources/assets/libs/moment/moment.js"></script>
+        <script src="/iResources/assets/libs/daterangepicker/daterangepicker.js"></script>
+        <script src="/iResources/dist/js/pages/forms/datetimepicker/datetimepicker.init.js"></script>
+        <!-- Pages JS-->
+        <script src="/iResources/assets/libs/chartist/dist/chartist.min.js"></script>
+        <script src="/iResources/dist/js/pages/chartist/chartist-plugin-tooltip.js"></script>
+        <script src="/iResources/assets/extra-libs/c3/d3.min.js"></script>
+        <script src="/iResources/assets/extra-libs/c3/c3.min.js"></script>
+        <script src="/iResources/assets/libs/raphael/raphael.min.js"></script>
+        <script src="/iResources/assets/libs/morris.js/morris.min.js"></script>
+        <script src="/iResources/dist/js/pages/dashboards/dashboard1.js"></script>
+        <script src="/iResources/assets/libs/moment/min/moment.min.js"></script>
+        <script src="/iResources/assets/libs/fullcalendar/dist/fullcalendar.min.js"></script>
+        <script src="/iResources/dist/js/pages/calendar/cal-init.js"></script>
+        <script src="/iResources/assets/extra-libs/prism/prism.js"></script>
+        <script src="/iResources/assets/libs/moment/moment.js"></script>
+        <script src="/iResources/assets/libs/bootstrap-datepicker/dist/js/bootstrap-datepicker.min.js"></script>
+
+        <script src="/iResources/assets/extra-libs/datatables.net/js/jquery.dataTables.min.js"></script>
+        <script src="/iResources/assets/extra-libs/datatables.net-bs4/js/dataTables.responsive.min.js"></script>
+        <script src="/iResources/dist/js/pages/datatable/datatable-basic.init.js"></script>
+
+        <script src="https://cdn.datatables.net/buttons/1.5.1/js/dataTables.buttons.min.js"></script>
+        <script src="https://cdn.datatables.net/buttons/1.5.1/js/buttons.flash.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.32/pdfmake.min.js"></script>
+        <!--<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.32/vfs_fonts.js"></script>-->
+        <script src="https://cdn.datatables.net/buttons/1.5.1/js/buttons.html5.min.js"></script>
+        <script src="https://cdn.datatables.net/buttons/1.5.1/js/buttons.print.min.js"></script>
+        <script src="/iResources/dist/js/pages/datatable/datatable-advanced.init.js"></script>
+        <!--<script src="https://code.jquery.com/jquery-3.5.1.js"></script>-->
+        <!--<script src="https://cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script>-->
+        <!--//<script src="https://cdn.datatables.net/buttons/1.6.2/js/dataTables.buttons.min.js"></script>-->
+        <!--//<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>-->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+        <!--//<script src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.html5.min.js"></script>-->
+        <script src="https://cdn.datatables.net/plug-ins/1.10.21/api/sum().js"></script>
+
+        <script>
+            // Date Picker
+            jQuery('.mydatepicker, #datepicker, .input-group.date').datepicker();
+            jQuery('#datepicker-autoclose').datepicker({
+                autoclose: true,
+                todayHighlight: true
+            });
+            jQuery('#date-range').datepicker({
+                toggleActive: true
+            });
+            jQuery('#datepicker-inline').datepicker({
+                todayHighlight: true
+            });
+
+            $('#calendar').fullCalendar('option', 'height', 650);
+
+        </script>
+        <!--This page plugins -->
+
+
+        <script src="/iScripts/ReadSettings.js"></script>
+        <script src="/iScripts/Utilities/progress.js"></script>
+        <script src="/iScripts/Message/notification.js"></script>
+
+
+        <script src="/iScripts/Langs/Language.js"></script>
+
+
+        <script src="/iScripts/ReadSettings.js"></script>
+        <script src="/iScripts/Utilities/progress.js"></script>
+        <script src="/iScripts/Message/notification.js"></script>
+
+        <script>
+            $(document).ready(function () {
+                $('.SelectZone').select2();
+            });
+            function getDayName(argu) {
+                let weekdays = new Array(7);
+                weekdays[0] = "Sunday";
+                weekdays[1] = "Monday";
+                weekdays[2] = "Tuesday";
+                weekdays[3] = "Wednesday";
+                weekdays[4] = "Thursday";
+                weekdays[5] = "Friday";
+                weekdays[6] = "Saturday";
+
+                let dayName = weekdays[new Date(argu).getDay()];
+                return dayName;
+            }
+
+            function getMonthName(argu) {
+                let month = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+                let monthName = month[new Date(argu).getMonth()];
+                return monthName;
+            }
+
+        </script>
+    </footer>
+
+    <script src="/iScripts/file-archive.js"></script>
+    <script src="/iScripts/Global-Script.js"></script>
+
+</body>
+</html>
