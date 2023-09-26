@@ -1,3 +1,4 @@
 .vs/*
-/DMC System/bin/
-/DMC System/obj/
+DMC System/bin/
+DMC System/obj/
+.gitignore
