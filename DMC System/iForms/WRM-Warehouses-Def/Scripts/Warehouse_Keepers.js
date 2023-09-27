@@ -501,7 +501,8 @@ function Warehouse_Keepers_Qry(event) {
     var argument = [];
     argument.push('');//WarehouseQID 
     argument.push('');//KeeperQID 
-    argument.push('');//Top
+    let Top = "Top " + jQuery('#inputTop').val();
+    argument.push(Top);//Top
     argument.push('');//Where
     let Keyword = jQuery('#inputSearch').val();
     argument.push(Keyword);//Keyword
