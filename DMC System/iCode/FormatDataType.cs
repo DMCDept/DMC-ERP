@@ -73,8 +73,8 @@ namespace DMC_System.iCode
 
             if (Value == null || Value == DBNull.Value)
                 return result;
-            string F = "N2" + Format.ToString();
-            result = System.Convert.ToDecimal(Value).ToString(F);
+            //string F = "F2" + Format.ToString();
+            result = System.Convert.ToDecimal(Value).ToString("N2");
 
             return result;
         }        
