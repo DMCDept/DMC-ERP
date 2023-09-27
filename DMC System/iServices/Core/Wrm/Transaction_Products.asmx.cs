@@ -3464,7 +3464,7 @@ namespace DMC_System.iServices.Core.Wrm
 
             System.Int32? SourceSID = null;
             if (Data[18].Length != 0)
-                SourceSID = Convert.ToInt16(Data[18]);
+                SourceSID = Convert.ToInt32(Data[18]);
 
             System.Guid? KeeperQID = null;
             if (Data[19].Length != 0)

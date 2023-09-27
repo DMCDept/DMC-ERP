@@ -440,10 +440,10 @@ function ItemCard_Qry() {
 
     var srv = "";
     if (!includeClosedTransactions) {
-        srv = "/iServices/Core/Wrm/Transaction_Products.asmx/iWrm_Product_Card_Qry";
+        srv = "/iServices/Core/Wrm/Transaction_Products.asmx/iWrm_Product_Card_Qry";      
     }
     else {
-        srv = "/iServices/Core/Wrm/Transaction_Products.asmx/iWrm_Product_Card_Qry_Closed";
+        srv = "/iServices/Core/Wrm/Transaction_Products.asmx/iWrm_Product_Card_Qry_Closed";   
     }
 
     $.ajax(
@@ -465,7 +465,6 @@ function ItemCard_Qry() {
                 AlertDissmissalText(err, "Danger", "#divItemCard", "before");
             }
         });
-
 
 }
 
@@ -541,6 +540,7 @@ function ShowCardItems(result) {
         ]
     });
 }
+
 
 //Qry
 function ItemCard_Calculate() {
