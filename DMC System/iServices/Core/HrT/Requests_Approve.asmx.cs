@@ -223,7 +223,7 @@ namespace DMC_System.iServices.Core.HrT
                     }
                     else if (dc.ColumnName == "Date")
                     {
-                        datastring = System.Convert.ToDateTime(data).ToString("yyyy-MM-dd");
+                        datastring = System.Convert.ToDateTime(data).ToString("yyyy-MM-dd HH:mm:ss");
                     }
                     else if (dc.ColumnName.Contains("Before") || dc.ColumnName.Contains("After") ||
                         dc.ColumnName.Contains("Late") || dc.ColumnName.Contains("Early") ||
@@ -874,7 +874,7 @@ namespace DMC_System.iServices.Core.HrT
                     }
                     else if (dc.ColumnName == "Date")
                     {
-                        datastring = System.Convert.ToDateTime(data).ToString("yyyy-MM-dd");
+                        datastring = System.Convert.ToDateTime(data).ToString("yyyy-MM-dd HH:mm:ss");
                     }
                     else if (dc.ColumnName.Contains("Before") || dc.ColumnName.Contains("After") ||
                         dc.ColumnName.Contains("Late") || dc.ColumnName.Contains("Early") ||
@@ -999,7 +999,7 @@ namespace DMC_System.iServices.Core.HrT
                     }
                     else if (dc.ColumnName == "Date")
                     {
-                        datastring = System.Convert.ToDateTime(data).ToString("yyyy-MM-dd");
+                        datastring = System.Convert.ToDateTime(data).ToString("yyyy-MM-dd HH:mm:ss");
                     }
                     else if (dc.ColumnName.Contains("Before") || dc.ColumnName.Contains("After") ||
                         dc.ColumnName.Contains("Late") || dc.ColumnName.Contains("Early") ||
