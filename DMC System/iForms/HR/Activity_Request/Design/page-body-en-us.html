@@ -1,0 +1,205 @@
+﻿<input type="hidden" id="inputhiddenLangs" name="inputhiddenLangs" value="" />
+<input type="hidden" id="inputhiddenActivity_Request" name="inputhiddenActivity_Request" value="" />
+<input type="hidden" id="inputhiddeniQID" name="inputhiddeniQID" value="" />
+<input type="hidden" id="CurrentRequestQID" name="CurrentRequestQID" value="" />
+
+<!-- ============================================================== -->
+<!-- Bread crumb and right sidebar toggle -->
+<!-- ============================================================== -->
+<div class="page-breadcrumb">
+    <div class="row">
+        <div class="col-lg-3 col-md-4 col-xs-12 align-self-center">
+            <h5 class="font-medium text-uppercase mb-0">Activity_Request</h5>
+        </div>
+        <div class="col-lg-9 col-md-8 col-xs-12 align-self-center">
+            <nav aria-label="breadcrumb" class="mt-2 float-md-right float-left">
+                <ol class="breadcrumb mb-0 justify-content-end p-0">
+                    <li class="breadcrumb-item"><a href="/HR">HR</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Activity_Request</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+</div>
+<!-- ============================================================== -->
+<!-- End Bread crumb and right sidebar toggle -->
+<!-- ============================================================== -->
+<!-- ============================================================== -->
+<!-- Container fluid  -->
+<!-- ============================================================== -->
+<div id="divActivity_Request" class="page-content container-fluid">
+    <!-- ============================================================== -->
+    <!-- Start Page Content -->
+    <!-- ============================================================== -->
+    <!--Filter-->
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+
+                    <div id="SuccessMsg" class="alert alert-success d-none">
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close"> <span aria-hidden="true">×</span> </button>
+                        <h3 class="text-success"><i class="fa fa-check-circle"></i> Success</h3>
+                    </div>
+                    <div class="row mt-3">
+
+                        <div class="form-group col-md-12 col-lg-6">
+                            <form action="Activity_Request_Qry()">
+                                <div class="form-body">
+                                    <div class="row">
+                                        <div class="col-md-8">
+                                            <div class="form-group">
+                                                <input id="inputSearch" type="text" class="form-control" placeholder="Search..." onchange="" value="">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2 button-group">
+                                            <button type="button" class="btn btn-info" onclick="Employees_Qry();"><i class="fas fa-search"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <!-- Grid -->
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <div class="custom-control custom-checkbox" onchange="tryingSelectAll()">
+                                            <input type="checkbox" id="checkboxSelectAll">
+                                            <label for="checkboxSelectAll">Select All</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <div class="custom-control custom-checkbox">
+                                            <input type="checkbox" id="checkboxReverseSelected" onchange="tryreverseselect()">
+                                            <label for="checkboxReverseSelected">Reverse Selected</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12" id="checkBox_list"></div>
+                            </div>
+                        </div>
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="input-group">
+                                                <label>Activity</label>
+                                                <select id="ActivityQID" class="select2 form-control custom-select" style="width: 100%; line-height:50px;" onchange="Activitysplit();">
+                                                    <option value="">Select</option>
+                                                </select>
+                                                <div id="LoadActivityQID" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                    <span class="sr-only">Loading...</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="input-group">
+                                                <label>Shift</label>
+                                                <select id="ShiftQID" class="select2 form-control custom-select" style="width: 100%; line-height:50px;">
+                                                    <option value="">Select</option>
+                                                </select>
+                                                <div id="LoadShiftQID" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                    <span class="sr-only">Loading...</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="input-group">
+                                                <label>Cause</label>
+                                                <select id="CauseQID" class="select2 form-control custom-select" style="width: 100%; line-height:50px;">
+                                                    <option value="">Select</option>
+                                                </select>
+                                                <div id="LoadCauseQID" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                    <span class="sr-only">Loading...</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-12">
+
+                                            <label class="mr-sm-2" for="StatusDate">Date</label>
+                                            <div class="input-group">
+                                                <input id="StatusDate" type="datetime" class="form-control mydatepicker" placeholder="yyyy/mm/dd">
+                                                <div class="input-group-append">
+                                                    <span class="input-group-text"><i class="icon-calender"></i></span>
+                                                </div>
+
+                                                <input id="hours" type="number" class="form-control" placeholder="HH" value="00">
+                                                <input id="minuts" type="number" class="form-control" placeholder="mm" value="00">
+                                            </div>
+
+
+                                            <label class="mr-sm-2" for="StatusDate">Value</label>
+                                            <div class="input-group">
+                                                <input id="value" type="number">
+                                            </div>
+
+                                            <button type="button" class="btn btn-success mt-3" id="btn-search" onclick="Request();">Request</button>
+                                            <span id="requestsuccessmsg"></span>
+
+                                            <div class="input-group">
+                                                <label>Cause Notes</label>
+                                                <textarea id="CauseNotes" class="form-control" style="width: 100%;" rows="6" placeholder="Cause Notes..."></textarea>
+                                            </div>
+                                            <div id="ShowMyRequestTable" class="col-md-12 d-none">
+                                                <div class="panel">
+                                                    <div class="table-responsive">
+                                                        <table id="demo-foo-pagination" class="table table-hover table-bordered table-striped" data-paging="true" data-paging-size="10">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th class="text-center" width="50">#</th>
+                                                                    <th>iUID</th>
+                                                                    <th>Date</th>
+                                                                    <th>Name</th>
+                                                                    <th>Employee ID</th>
+                                                                    <th>Value</th>
+                                                                    <th>Activity</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="tbodyViewRequest"><!--tbodyViewRequest--></tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                                    <button type="button" class="btn btn-danger mt-3" id="btn-search cancelrequest" onclick="CancelRequest();">Cancel Request</button>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                            </div>
+
+                            <div class="card-footer" id="divForm">
+
+                            </div>
+                        </div>
+        </div>
+    </div>
+    <!-- ============================================================== -->
+    <!-- End PAge Content -->
+    <!-- ============================================================== -->
+    <!-- ============================================================== -->
+    <!-- Right sidebar -->
+    <!-- ============================================================== -->
+    <!-- .right-sidebar -->
+    <!-- ============================================================== -->
+    <!-- End Right sidebar -->
+    <!-- ============================================================== -->
+</div>
+<!-- ============================================================== -->
+<!-- End Container fluid  -->
+<!-- ============================================================== -->
+<!-- This select drop JS -->

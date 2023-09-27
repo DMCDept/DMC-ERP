@@ -1,0 +1,26 @@
+﻿    <!-- ============================================================== -->
+<!-- All Required js -->
+<!-- ============================================================== -->
+<script src="/iResources/assets/libs/jquery/dist/jquery.min.js"></script>
+<!-- Bootstrap tether Core JavaScript -->
+<script src="/iResources/assets/libs/popper.js/dist/umd/popper.min.js"></script>
+<script src="/iResources/assets/libs/bootstrap/dist/js/bootstrap.min.js"></script>
+<!-- ============================================================== -->
+<!-- This page plugin js -->
+<!-- ============================================================== -->
+<script>
+    $('[data-toggle="tooltip"]').tooltip();
+    $(".preloader").fadeOut();
+    // ==============================================================
+    // Login and Recover Password
+    // ==============================================================
+    $('#to-recover').on("click", function () {
+        $("#loginform").slideUp();
+        $("#recoverform").fadeIn();
+    });
+</script>
+<script src="/iScripts/ReadSettings.js"></script>
+<script src="/iScripts/Utilities/progress.js"></script>
+<script src="/iScripts/Message/notification.js"></script>
+<script src="/iScripts/Credentials/Credential.js"></script>
+<script src="/iScripts/Langs/Language.js"></script>

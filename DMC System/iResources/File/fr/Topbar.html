@@ -1,0 +1,252 @@
+﻿<!-- ============================================================== -->
+<!-- Main wrapper - style you can find in pages.scss -->
+<!-- ============================================================== -->
+<div id="main-wrapper">
+    <!-- ============================================================== -->
+    <!-- Topbar header - style you can find in pages.scss -->
+    <!-- ============================================================== -->
+    <header class="topbar">
+        <nav class="navbar top-navbar navbar-expand-md navbar-dark">
+            <div class="navbar-header">
+                <!-- This is for the sidebar toggle which is visible on mobile only -->
+                <a class="nav-toggler waves-effect waves-light d-block d-md-none" href="javascript:void(0)"><i class="ti-menu ti-close"></i></a>
+                <a class="navbar-brand d-block d-md-none" href="/Admin">
+                    <!-- Logo icon -->
+                    <b class="logo-icon">
+                        <!--You can put here icon as well // <i class="wi wi-sunset"></i> //-->
+                        <!-- Dark Logo icon -->
+                        <img id="logoIcon" src="/iResources/iAccounts/logo-icon.png" alt="homepage" class="dark-logo" />
+                        <!-- Light Logo icon -->
+                        <img id="lightLogoIcon" src="/iResources/iAccounts/logo-light-icon.png" alt="homepage" class="light-logo" />
+                    </b>
+                    <!--End Logo icon -->
+                    <!-- Logo text -->
+                    <span class="logo-text">
+                        <!-- dark Logo text -->
+                        <img id="lightLogoTxt" src="/iResources/iAccounts/logo-text.png" alt="homepage" class="dark-logo" />
+                        <!-- Light Logo text -->
+                        <img id="lightLogoTxt" src="/iResources/iAccounts/logo-text.png" class="light-logo" alt="homepage" />
+                    </span>
+                </a>
+                <div class="d-none d-md-block text-center">
+                    <a class="sidebartoggler waves-effect waves-light d-flex align-items-center side-start" href="javascript:void(0)" data-sidebartype="mini-sidebar">
+                        <i class="mdi mdi-menu"></i>
+                        <span class="navigation-text ml-3"> La Navigation</span>
+                    </a>
+                </div>
+                <!-- ============================================================== -->
+                <!-- End Logo -->
+                <!-- ============================================================== -->
+                <!-- ============================================================== -->
+                <!-- Toggle which is visible on mobile only -->
+                <!-- ============================================================== -->
+                <a class="topbartoggler d-block d-md-none waves-effect waves-light" href="javascript:void(0)" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><i class="ti-more"></i></a>
+            </div>
+            <!-- ============================================================== -->
+            <!-- End Logo -->
+            <!-- ============================================================== -->
+            <div class="navbar-collapse collapse" id="navbarSupportedContent">
+                <!-- ============================================================== -->
+                <!-- toggle and nav items -->
+                <!-- ============================================================== -->
+                <ul class="navbar-nav float-left mr-auto">
+                    <!-- ============================================================== -->
+                    <!-- Logo -->
+                    <!-- ============================================================== -->
+                    <li class="nav-item border-right">
+                        <a class="nav-link navbar-brand d-none d-md-block" href="/Admin">
+                            <!-- Logo icon -->
+                            <b class="logo-icon">
+                                <!--You can put here icon as well // <i class="wi wi-sunset"></i> //-->
+                                <!-- Dark Logo icon -->
+                                <img id="logoIcon" src="/iResources/iAccounts/logo-icon.png" alt="homepage" class="dark-logo" />
+                                <!-- Light Logo icon -->
+                                <img id="lightLogoIcon" src="/iResources/iAccounts/logo-light-icon.png" alt="homepage" class="light-logo" />
+                            </b>
+                            <!--End Logo icon -->
+                            <!-- Logo text -->
+                            <span class="logo-text">
+                                <!-- dark Logo text -->
+                                <img id="lightLogoTxt" src="/iResources/iAccounts/logo-text.png" alt="homepage" class="dark-logo" />
+                                <!-- Light Logo text -->
+                                <img id="lightLogoTxt" src="/iResources/iAccounts/logo-text.png" class="light-logo" alt="homepage" />
+                            </span>
+                        </a>
+                    </li>
+
+                    <!-- ============================================================== -->
+                    <!-- ============================================================== -->
+                    <!-- mega menu -->
+                    <!-- ============================================================== -->
+                    <li class="nav-item dropdown mega-dropdown">
+                        <a class="nav-link dropdown-toggle waves-effect waves-dark" href="" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <span class="d-none d-md-block">Modules <i class="icon-options-vertical"></i></span>
+                            <span class="d-block d-md-none"><i class="mdi mdi-dialpad font-24"></i></span>
+                        </a>
+                        <div class="dropdown-menu animated bounceInDown">
+                            <div class="mega-dropdown-menu row">
+                                <div class="col-lg-6 mb-8">
+                                    <h5 class="mb-3">Modules</h5>
+                                    <!-- Accordian -->
+                                    <div id="accordion" class="accordion">
+                                        <div class="row">
+                                            <div class="col-md-6 col-sm-12">
+                                                <div class="card mb-1">
+                                                    <div class="card-header" id="headingOne">
+                                                        <h5 class="mb-0">
+                                                            <a class="btn waves-effect waves-light btn-block btn-info collapsed" data-toggle="collapse" data-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne" href="#collapseOne">
+                                                                Grand Livre
+                                                            </a>
+                                                        </h5>
+                                                    </div>
+                                                    <div id="collapseOne" class="collapse" aria-labelledby="headingOne" data-parent="#accordion">
+                                                        <div class="card-body">
+                                                            <a href="#" class="btn btn-block btn-outline-info">link01</a>
+                                                            <a href="#" class="btn btn-block btn-outline-info">link02</a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="card mb-1">
+                                                    <div class="card-header" id="headingTwo">
+                                                        <h5 class="mb-0">
+                                                            <a class="btn waves-effect waves-light btn-block btn-info collapsed" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo" href="#collapseTwo">
+                                                                Enregistrement
+                                                            </a>
+                                                        </h5>
+                                                    </div>
+                                                    <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordion">
+                                                        <div class="card-body">
+                                                            <a href="#" class="btn btn-block btn-outline-info">link01</a>
+                                                            <a href="#" class="btn btn-block btn-outline-info">link02</a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="card mb-1">
+                                                    <div class="card-header" id="headingThree">
+                                                        <h5 class="mb-0">
+                                                            <a class="btn waves-effect waves-light btn-block btn-info collapsed" data-toggle="collapse" data-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree" href="#collapseThree">
+                                                                Les Ventes
+                                                            </a>
+                                                        </h5>
+                                                    </div>
+                                                    <div id="collapseThree" class="collapse" aria-labelledby="headingThree" data-parent="#accordion">
+                                                        <div class="card-body">
+                                                            <ul class="list-style-none">
+                                                                <a href="#" class="btn btn-block btn-outline-info">link01</a>
+                                                                <a href="#" class="btn btn-block btn-outline-info">link02</a>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 col-sm-12">
+                                                <div class="card mb-1">
+                                                    <div class="card-header" id="heading4">
+                                                        <h5 class="mb-0">
+                                                            <a class="btn waves-effect waves-light btn-block btn-info collapsed" data-toggle="collapse" data-target="#collapse4" aria-expanded="false" aria-controls="collapse4" href="#collapse4">
+                                                                Système RH
+                                                            </a>
+                                                        </h5>
+                                                    </div>
+                                                    <div id="collapse4" class="collapse" aria-labelledby="heading4" data-parent="#accordion">
+                                                        <div class="card-body">
+                                                            <ul class="list-style-none">
+                                                                <a href="#" class="btn btn-block btn-outline-info">link01</a>
+                                                                <a href="#" class="btn btn-block btn-outline-info">link02</a>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="card mb-1">
+                                                    <div class="card-header" id="heading5">
+                                                        <h5 class="mb-0">
+                                                            <a class="btn waves-effect waves-light btn-block btn-info" data-toggle="collapse" data-target="#collapse5" aria-expanded="true" aria-controls="collapse5" href="#collapse5">
+                                                                Repré. Des Ventes Médicales
+                                                            </a>
+                                                        </h5>
+                                                    </div>
+                                                    <div id="collapse5" class="collapse show" aria-labelledby="heading5" data-parent="#accordion">
+                                                        <div class="card-body">
+                                                            <ul class="list-style-none">
+                                                                <a href="/SalesRepAppraisal" class="btn btn-block btn-outline-info">Évaluation Des Ventes</a>
+                                                                <a href="#" class="btn btn-block btn-outline-info">link02</a>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-xlg-4 mb-4">
+                                    <h5 class="mb-3">Accès Rapide</h5>
+                                    <!-- List style -->
+                                    <ul class="list-style-none">
+                                        <li><a href="/SalesRepAppraisal/Policies"><i class="fa fa-check text-success"></i> Évaluation Du Repré. Des Ventes - Politiques</a></li>
+                                        <li><a href="/SalesRepAppraisal/PolicyCustomers"><i class="fa fa-check text-success"></i> Évaluation Du Repré. Des Ventes - Clients De La Politique</a></li>
+                                        <li><a href="/SalesRepAppraisal/PolicyCoordinators"><i class="fa fa-check text-success"></i> Évaluation Du Repré. Des Ventes - Coordinateurs Politiques</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <!-- ============================================================== -->
+                    <!-- End mega menu -->
+                    <!-- ============================================================== -->
+                </ul>
+                <!-- ============================================================== -->
+                <!-- Right side toggle and nav items -->
+                <!-- ============================================================== -->
+                <ul class="navbar-nav float-right">
+                    <!-- ============================================================== -->
+                    <!-- Account Data -->
+                    <!-- ============================================================== -->
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle waves-effect waves-dark pro-pic" href="" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <span id="spanAccountName" class="ml-2 user-text font-medium"><!--AccountName--> </span><span class="fas fa-angle-down ml-2 user-text"></span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right user-dd animated flipInY">
+                            <div class="d-flex no-block align-items-center p-3 mb-2 border-bottom" id="carouselExampleControls">
+                                <div class="col-12">
+                                    <img id="imgLogoUrl" class="d-block img-fluid" src="/iResources/assets/images/big/img1.jpg" alt="account picture">
+                                    <h4 class="mb-0"></h4>
+                                    <p class=" mb-0 text-muted"></p>
+                                    <a href="/Admin" class="btn btn-sm btn-warning text-white mt-2 btn-block">Retour aux admini.</a>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <!-- ============================================================== -->
+                    <!-- User profile and search -->
+                    <!-- ============================================================== -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle waves-effect waves-dark pro-pic" href="" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <img src="/iResources/assets/images/users/1.jpg" alt="user" class="rounded-circle" width="31">
+                            <span class="ml-2 user-text font-medium" id="lblCurrentUser"></span><span class="fas fa-angle-down ml-2 user-text"></span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right user-dd animated flipInY">
+                            <div class="d-flex no-block align-items-center p-3 mb-2 border-bottom">
+                                <div class=""><img src="/iResources/assets/images/users/1.jpg" alt="user" class="rounded" width="80"></div>
+                                <div class="ml-2">
+                                    <h4 class="mb-0" id="lbliContactName"></h4>
+                                    <p class=" mb-0 text-muted">Username: <span id="lbliUserName"></span></p>
+                                </div>
+                            </div>
+                            <a class="dropdown-item" href="/iActivity">iActivity</a>
+                            <a class="dropdown-item" href="/iForms/Security/Default.aspx?Module=Security"><i class="fa fa-power-off mr-1 ml-1"></i> Logout</a>
+                        </div>
+                    </li>
+                    <!-- ============================================================== -->
+                    <!-- User profile and search -->
+                    <!-- ============================================================== -->
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <!-- ============================================================== -->
+    <!-- End Topbar header -->
+    <!-- ============================================================== -->
+    <input type="hidden" id="inputhiddenUser_ContactQID" name="inputhiddenUser_ContactQID" value="" />

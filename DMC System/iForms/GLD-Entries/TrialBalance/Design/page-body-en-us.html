@@ -1,0 +1,242 @@
+﻿<!-- ============================================================== -->
+<!-- Preloader - style you can find in spinners.css -->
+<!-- ============================================================== -->
+<!--<div id="divPreloader" class="preloader">
+    <div class="lds-ripple">
+        <div class="lds-pos"></div>
+        <div class="lds-pos"></div>
+    </div>
+</div>-->
+<div class="page-breadcrumb">
+    <div class="row">
+        <div class="col-lg-3 col-md-4 col-xs-12 align-self-center row">
+            <a id="aChartsModal" class="btn btn-outline-info text-info" data-toggle="modal" data-target="#ChartsModal">
+                <div id="loadCharts" class="spinner-border text-info spinner-border-sm" role="status">
+                    <span class="sr-only">Loading...</span>
+                </div> Select Chart
+            </a>
+            <h5 class="font-medium text-uppercase mb-0 mt-2 ml-3"> Trial Balance levels</h5>
+        </div>
+        <div class="col-lg-9 col-md-8 col-xs-12 align-self-center">
+            <nav aria-label="breadcrumb" class="mt-2 float-md-right float-left">
+                <ol class="breadcrumb mb-0 justify-content-end p-0">
+                    <li class="breadcrumb-item"><a href="/GLD-Entries">GLD</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Trial Balance levels</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+</div>
+<!-- ============================================================== -->
+<!-- Main wrapper - style you can find in pages.scss -->
+<!-- ============================================================== -->
+<div id="main-wrapper">
+
+    <!-- ============================================================== -->
+    <!-- Page wrapper  -->
+    <!-- ============================================================== -->
+    <div class="page-wrapper" style="margin-left:0px;">
+
+        <!-- ============================================================== -->
+        <!-- Container fluid  -->
+        <!-- ============================================================== -->
+        <div class="page-content container-fluid">
+            <!-- ============================================================== -->
+            <!-- Social Cards  -->
+            <!-- ============================================================== -->
+            <div class="row">
+                <!--Charts-->
+                <div class="modal fade" id="ChartsModal" role="dialog" aria-labelledby="AuthorizationModalLabel1">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="scrollable modal-content ps-container ps-theme-default ps-active-y" style="height: 500px;overflow-y: scroll;">
+                            <div class="modal-header bg-info text-white">
+                                <h4 class="modal-title" id="myModalLabel">Select Chart!</h4>
+                            </div>
+                            <div class="modal-body">
+                                <div id="chartOptions" class="row justify-content-center">
+                                </div>
+                            </div>
+                        </div>
+                        <!-- /.modal-content -->
+                    </div>
+                </div>
+                <!---->
+                <div class="col-md-4">
+                    <div class="card text">
+                        <div class="card-body">
+                            <label class="mr-sm-2" for="selectTrialYear">Year</label>
+                            <select id="selectTrialYear" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="Fiscal_Year_Periods_Qry(this.value);">
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card text">
+                        <div class="card-body">
+                            <label class="mr-sm-2" for="selectTrialPeriods">Periods</label>
+                            <select id="selectTrialPeriods" class="select2 form-control custom-select" style="width: 100%; height:36px;">
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card text">
+                        <div class="card-body">
+                            <label class="mr-sm-2" for="selectAccountQID">Account</label>
+                            <select id="selectAccountQID" class="select2 form-control custom-select" style="width: 100%; height:36px;">
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card text">
+                        <div class="card-body">
+                            <label class="mr-sm-2" for="selectFromAccountiUiD">From Account</label>
+                            <select id="selectFromAccountiUiD" class="select2 form-control custom-select" style="width: 100%; height:36px;">
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card text">
+                        <div class="card-body">
+                            <label class="mr-sm-2" for="selectToAccountiUiD">To Account</label>
+                            <select id="selectToAccountiUiD" class="select2 form-control custom-select" style="width: 100%; height:36px;">
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card text">
+                        <div class="card-body">
+                            <label class="mr-sm-2" for="selectCurrencyQID">Currency</label>
+                            <select id="selectCurrencyQID" class="select2 form-control custom-select" style="width: 100%; height:36px;">
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-3">
+                    <div class="card text">
+                        <div class="card-body">
+                            <h4 class="card-title">All</h4>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="inlineAllOptions" id="RadioAll" value="true" checked>
+                                <label class="form-check-label" for="RadioIsActive">True</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="inlineAllOptions" id="RadioAll" value="false">
+                                <label class="form-check-label" for="RadioIsActive">false</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3">
+                    <h4 class="card-title">Fromlevel</h4>
+                    <input id="inputFromlevel" style="text-align:center;" type="number" class="form-control" value="">
+                </div>
+                <div class="col-sm-3">
+                    <h4 class="card-title">Tolevel</h4>
+                    <input id="inputTolevel" style="text-align:center;" type="number" class="form-control" value="">
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="card ">
+                        <div class="card-body">
+                            <button id="inputKeywordsearch" type="button" class="btn waves-effect waves-light btn-primary" onclick="Trial_Balance_Entrirs_Qry()" style="width:100%; height:36px;"><i class="fas fa-search"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="material-card card">
+                        <div class="card-body">
+                            <h4 class="card-title">Trial Balance</h4>
+                            <div id="divTrial_export" class="table-responsive">
+                                <table id="Trial_export" class="table table-striped border display">
+                                    <thead>
+                                        <tr>
+                                            <th>FromDate</th>
+                                            <th>ToDate</th>
+                                            <th>AccountID</th>
+                                            <th>Account Name</th>
+                                            <th>Level</th>
+                                            <th>Currency</th>
+                                            <th>Debit Opening</th>
+                                            <th>Credit Opening</th>
+                                            <th>OpeningExchange</th>
+                                            <th>Debit Local Opening</th>
+                                            <th>Credit Local Opening</th>
+                                            <th>Debit Value</th>
+                                            <th>AvgDebitExchangeValue</th>
+                                            <th>Debit Local Value</th>
+                                            <th>Credit Value</th>
+                                            <th>AvgCreditExchangeValue</th>
+                                            <th>Credit Local Value</th>
+                                            <th>Debit Closing</th>
+                                            <th>Credit Closing</th>
+                                            <th>Debit Local Closing</th>
+                                            <th>Credit Local Closing</th>
+
+
+                                        </tr>
+                                    </thead>
+                                    <tfoot>
+                                        <tr>
+                                            <th>FromDate</th>
+                                            <th>ToDate</th>
+                                            <th>AccountID</th>
+                                            <th>Account Name</th>
+                                            <th>Level</th>
+                                            <th>Currency</th>
+                                            <th>Debit Opening</th>
+                                            <th>Credit Opening</th>
+                                            <th>OpeningExchange</th>
+                                            <th>Debit Local Opening</th>
+                                            <th>Credit Local Opening</th>
+                                            <th>Debit Value</th>
+                                            <th>AvgDebitExchangeValue</th>
+                                            <th>Debit Local Value</th>
+                                            <th>Credit Value</th>
+                                            <th>AvgCreditExchangeValue</th>
+                                            <th>Credit Local Value</th>
+                                            <th>Debit Closing</th>
+                                            <th>Credit Closing</th>
+                                            <th>Debit Local Closing</th>
+                                            <th>Credit Local Closing</th>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <!-- ============================================================== -->
+        <!-- End Container fluid  -->
+        <!-- ============================================================== -->
+        <!-- ============================================================== -->
+        <!-- footer -->
+        <!-- ============================================================== -->
+        <footer class="footer text-center">
+            All Rights Reserved by DMC. Designed and Developed by
+            <a href="http://i-semicolon.com">i-semicolon.com</a>.
+        </footer>
+        <!-- ============================================================== -->
+        <!-- End footer -->
+        <!-- ============================================================== -->
+    </div>
+    <!-- ============================================================== -->
+    <!-- End Page wrapper  -->
+    <!-- ============================================================== -->
+</div>
+<!-- ============================================================== -->
+<!-- End Wrapper -->
+<!-- ============================================================== -->
