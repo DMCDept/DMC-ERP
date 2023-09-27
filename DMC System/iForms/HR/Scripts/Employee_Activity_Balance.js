@@ -35,7 +35,8 @@ function Emp_Act_Bal_View(event, name) {
 
     argument.push('');//Top
     argument.push('');//Where
-    argument.push('');//Keyword
+    let Keyword = jQuery('#inputSearch').val();
+    argument.push(Keyword);//Keyword
     argument.push('');//Order
 
 
@@ -208,7 +209,7 @@ function Emp_Act_Bal_main() {
     let Top = "Top " + jQuery('#inputTop').val();
     argument.push(Top);//Top
     argument.push('');//Where   
-    let Keyword = "%" + jQuery('#inputSearch').val() + "%";
+    let Keyword = jQuery('#inputSearch').val();
     argument.push(Keyword);//Keyword
     argument.push('Order By [FromDate] Desc');//Order
 

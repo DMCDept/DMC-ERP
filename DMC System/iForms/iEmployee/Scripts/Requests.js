@@ -974,7 +974,13 @@ function viewRequestData(result) {
         $('#textareaCauseNotes').val(CauseNotes);
         $('#inputDatepart').val(Datepart);
         $('#textareaVerifyNotes').val(VerifyNotes);
-        $('#textareaApproveNotes').val(ApproveNotes);
+        if (Approved === 1 || Approved==='True') {
+            Approved = "Approved"
+        }
+        else {
+            Approved="Not Approved"
+        }
+        $('#textareaApproveNotes').val(Approved);
         $('#textareaFirstApproveNotes').val(FirstApproveNotes);
         $('#textareaSecondApproveNotes').val(SecondApproveNotes);
         $('#textareaNotes').val(Notes);
