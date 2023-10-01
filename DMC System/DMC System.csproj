@@ -683,6 +683,34 @@
     <Content Include="iForms\GLD-Entries\TrialBalance - Copy\Design\page-header-fr-fr.html" />
     <Content Include="iForms\GLD-Entries\TrialBalance - Copy\Design\page-header.html" />
     <Content Include="iForms\GLD-Entries\TrialBalance - Copy\Settings.xml" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record\Design\footer.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record\Design\global.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record\Design\page-body-en-us.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record\Design\page-body.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record\Design\page-header-en-us.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record\Design\page-header.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record\Settings.xml" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record_Print\Design\footer.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record_Print\Design\global.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record_Print\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record_Print\Design\page-body-en-us.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record_Print\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record_Print\Design\page-body.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record_Print\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record_Print\Design\page-header-en-us.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record_Print\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record_Print\Design\page-header.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record_Print\Settings.xml" />
+    <Content Include="iForms\GLD-Entry-Record\Scripts\Entry_Record.js" />
+    <Content Include="iForms\GLD-Entry-Record\Scripts\Entry_Record.selectCommands.js" />
+    <Content Include="iForms\GLD-Entry-Record\Scripts\Entry_Record_Print.js" />
+    <Content Include="iForms\GLD-Entry-Record\Settings.xml">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="iForms\GLD-WRM\index.html" />
     <Content Include="iForms\GLD-WRM\Card-Cost\Design\global.html" />
     <Content Include="iForms\GLD-WRM\Card-Cost\Design\page-body-ar-eg.html" />
@@ -7510,6 +7538,10 @@
     <Content Include="iServices\Core\Gld\Age_Profiles.asmx" />
     <Content Include="iServices\Core\Gld\Age_Profile_Accounts.asmx" />
     <Content Include="iServices\Core\Gld\Entry_Record.asmx" />
+    <Content Include="iServices\Core\Gld\Entry_Record_Accountants.asmx" />
+    <Content Include="iServices\Core\Gld\Entry_Record_Analytical.asmx" />
+    <Content Include="iServices\Core\Gld\Entry_Record_Details.asmx" />
+    <Content Include="iServices\Core\Gld\Entry_Record_Detail_Analytical.asmx" />
     <Content Include="iServices\Core\Gld\LG\attatch.asmx" />
     <Content Include="iServices\Core\Arc\File_Upload.asmx" />
     <Content Include="iServices\Core\Arc\Folders.asmx" />
@@ -7738,6 +7770,7 @@
     <Content Include="iSettings\ModuleDesign\Administration.xml" />
     <Content Include="iSettings\ModuleDesign\Basics.xml" />
     <Content Include="iSettings\ModuleDesign\ETA.xml" />
+    <Content Include="iSettings\ModuleDesign\GLD-Entry-Record.xml" />
     <Content Include="iSettings\ModuleDesign\POS.xml" />
     <Content Include="iSettings\ModuleDesign\GLD.xml" />
     <Content Include="iSettings\ModuleDesign\HrO.xml" />
@@ -7837,6 +7870,22 @@
     </Compile>
     <Compile Include="iServices\Core\Gld\Entry_Record.asmx.cs">
       <DependentUpon>Entry_Record.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Gld\Entry_Record_Accountants.asmx.cs">
+      <DependentUpon>Entry_Record_Accountants.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Gld\Entry_Record_Analytical.asmx.cs">
+      <DependentUpon>Entry_Record_Analytical.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Gld\Entry_Record_Details.asmx.cs">
+      <DependentUpon>Entry_Record_Details.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Gld\Entry_Record_Detail_Analytical.asmx.cs">
+      <DependentUpon>Entry_Record_Detail_Analytical.asmx</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="iServices\Core\Gld\LG\attatch.asmx.cs">
