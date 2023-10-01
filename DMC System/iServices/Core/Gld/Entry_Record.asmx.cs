@@ -224,8 +224,7 @@ namespace DMC_System.iServices.Core.Gld
 
             return result;
         }
-
- 
+         
 
         [WebMethod(EnableSession = true)]
         [WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]
@@ -874,8 +873,8 @@ namespace DMC_System.iServices.Core.Gld
 
         }
 
-        /***************************************************************************************************************************************************/
-
+        /******************************************************* uncreated functions ********************************************************************************************/
+        /*
         [WebMethod(EnableSession = true)]
         [WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json, UseHttpGet = false)]
@@ -1463,7 +1462,7 @@ namespace DMC_System.iServices.Core.Gld
 
             result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\",\n";
             result += "\"iData\":";
-            result += Get_iGld_Entry_Record_Qry(ChartQID, iQID);
+            result += Get_iGld_Entry_Record_Qry(iQID);
             result += "\n}";
 
             return result;
@@ -1663,523 +1662,7 @@ namespace DMC_System.iServices.Core.Gld
 
         }
 
-        [WebMethod(EnableSession = true)]
-        [WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]
-        [ScriptMethod(ResponseFormat = ResponseFormat.Json, UseHttpGet = false)]
-        public string iGld_Entry_Record_Ins(string[] Credential, string[] Data)
-        {
-            string result = "";
-
-            #region Security
-            string MachineName = HttpContext.Current.Server.MachineName;
-
-            iCore.Encryption.String.Low low = new iCore.Encryption.String.Low();
-
-            string ClientHallmark = Credential[0];
-            string ClientMachineName = Credential[1];
-            string UserName = Credential[2].Trim();
-            iCode.ValidateClient validateClient = new iCode.ValidateClient(ClientHallmark, ClientMachineName, UserName);
-
-            if (!validateClient.IsValidated())
-            {
-                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + ClientHallmark + "\"}";
-                return result;
-            }
-
-
-            try
-            {
-                if (!validateClient.IsUserValidated())
-                {
-                    result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
-                    return result;
-                }
-            }
-            catch (Exception e)
-            {
-                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
-                return result;
-            }
-
-            try
-            {
-                ClientMachineName = low.Decrypt(ClientMachineName, Hallmark);
-                ClientHallmark = low.Decrypt(ClientHallmark, Hallmark);
-                UserName = Credential[2].Trim();
-                UserName = low.Decrypt(UserName, Hallmark);
-
-                if (UserName != HttpContext.Current.User.Identity.Name)
-                {
-                    result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
-                    return result;
-                }
-            }
-            catch (Exception e)
-            {
-                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
-                return result;
-            }
-
-            //UserName = low.Decrypt(UserName);
-            #endregion
-
-
-            languages.ReadCookies(out this.LanguageCode, out this.LanguageDirection);
-
-            #region Paramater
-            //System.Int32 iAffectedRowsNo = 0;
-            System.Guid? iSession = null;
-            System.String iLang = this.LanguageCode;
-            System.Int32? iProcess = null;
-
-            System.Guid? ChartQID = null;
-            if (Data[0] != null && Data[0].Length != 0)
-                ChartQID = new Guid(Data[0]);
-
-
-            System.Guid? iQID = null;
-            if (Data[1] != null && Data[1].Length != 0)
-                iQID = new Guid(Data[1]);
-
-            System.String iUID = null;
-            if (Data[2] != null && Data[2].Length != 0)
-                iUID = Data[2];
-
-            System.Guid? YearQID = null;
-            if (Data[3] != null && Data[3].Length != 0)
-                YearQID = new Guid(Data[3]);
-
-            System.Guid? PeriodQID = null;
-            if (Data[4] != null && Data[4].Length != 0)
-                PeriodQID = new Guid(Data[4]);
-
-            System.DateTime? eDate = null;
-            if (Data[5] != null && Data[5].Length != 0)
-                eDate = Convert.ToDateTime(Data[5]);
-            else eDate = DateTime.Now;
-
-            System.String Description = null;
-            if (Data[6] != null && Data[6].Length != 0)
-                Description = Data[6];
-
-            System.String SystemDescription = null;
-            if (Data[7] != null && Data[7].Length != 0)
-                SystemDescription = Data[7];
-
-            System.Guid? AccountantQID = null;
-            if (Data[8] != null && Data[8].Length != 0)
-                AccountantQID = new Guid(Data[8]);
-
-            System.Guid? ByAccountantQID = null;
-            if (Data[9] != null && Data[9].Length != 0)
-                ByAccountantQID = new Guid(Data[9]);
-
-            System.Boolean? IsConfirmed = null;
-            if (Data[10] != null && Data[10].Length != 0)
-                IsConfirmed = Convert.ToBoolean(Data[10]);
-
-            System.Guid? CurrencyQID = null;
-            if (Data[11] != null && Data[11].Length != 0)
-                CurrencyQID = new Guid(Data[11]);
-
-            System.Guid? AccountQID = null;
-            if (Data[12] != null && Data[12].Length != 0)
-                AccountQID = new Guid(Data[12]);
-
-            System.Guid? AnalyticalQID = null;
-            if (Data[13] != null && Data[13].Length != 0)
-                AnalyticalQID = new Guid(Data[13]);
-
-            System.Guid? AUnitQID = null;
-            if (Data[14] != null && Data[14].Length != 0)
-                AUnitQID = new Guid(Data[14]);
-
-            System.Guid? BankAccountQID = null;
-            if (Data[15] != null && Data[15].Length != 0)
-                BankAccountQID = new Guid(Data[15]);
-
-            System.Guid? ClassQID = null;
-            if (Data[16] != null && Data[16].Length != 0)
-                ClassQID = new Guid(Data[16]);
-
-            System.Guid? CategoryQID = null;
-            if (Data[17] != null && Data[17].Length != 0)
-                CategoryQID = new Guid(Data[17]);
-
-            System.Decimal? TotalDebit = null;
-            if (Data[18] != null && Data[18].Length != 0)
-                TotalDebit = Convert.ToDecimal(Data[18]);
-
-            System.Decimal? TotalCredit = null;
-            if (Data[19] != null && Data[19].Length != 0)
-                TotalCredit = Convert.ToDecimal(Data[19]);
-
-            System.Decimal? ValueDiff = null;
-            if (Data[20] != null && Data[20].Length != 0)
-                ValueDiff = Convert.ToDecimal(Data[20]);
-
-            System.Boolean? IsClosed = null;
-            if (Data[21] != null && Data[21].Length != 0)
-                IsClosed = Convert.ToBoolean(Data[21]);
-
-            System.String ReferenceModule = null;
-            if (Data[22] != null && Data[22].Length != 0)
-                ReferenceModule = Data[22];
-
-            System.String ReferenceID = null;
-            if (Data[23] != null && Data[23].Length != 0)
-                ReferenceID = Data[6];
-
-            System.DateTime? ReferenceDate = null;
-            if (Data[24] != null && Data[24].Length != 0)
-                ReferenceDate = Convert.ToDateTime(Data[24]);
-            else ReferenceDate = DateTime.Now;
-
-            System.Guid? iAccountQID = null;
-
-            System.String iUser = UserName;
-
-            System.Int32? iMessage = null;
-            System.String iMessageText = null;
-
-            System.Data.DataRow iAcc;
-
-            if (HttpContext.Current.Session["iAcc"] == null)
-            {
-                result = "{\"iClass\":\"Warning\", \"iAction\":\"Redirect\", \"iMessage\":\"Please select account first\"}";
-                return result;
-            }
-            else
-            {
-                iAcc = (System.Data.DataRow)HttpContext.Current.Session["iAcc"];
-            }
-
-            iAccountQID = (Guid)iAcc["iQID"];
-            #endregion
-
-            iCore.Gld.iGld_Entry_Record Entry_Record = new iCore.Gld.iGld_Entry_Record(Hallmark);
-
-            System.String iEntry = UserName;
-            System.DateTime? iEntryTime = DateTime.Now;
-            System.String iEntrySystem = "DMS-iGld-Entry_Record";
-            System.String iEntryDevice = HttpContext.Current.Request.ServerVariables["REMOTE_HOST"];
-
-            try
-            {
-                Entry_Record.iGld_Entry_Record_Sp_Ins(
-             iSession,
-             iLang,
-             ref iProcess,
-             ChartQID,
-             ref iQID,
-             "1",
-             YearQID,
-             PeriodQID,
-             eDate,
-             Description,
-             SystemDescription,
-             AccountantQID,
-             ByAccountantQID,
-             false,
-             null,
-             AccountQID,
-             AnalyticalQID,
-             AUnitQID,
-             null,
-             null,
-             null,
-             TotalDebit,
-             TotalCredit,
-             ValueDiff,
-             false,
-             ReferenceModule,
-             ReferenceID,
-             ReferenceDate,
-             iAccountQID,
-             iEntry,
-             iEntryTime,
-             iEntrySystem,
-             iEntryDevice,
-             iUser,
-            ref iMessage,
-            ref iMessageText);
-                iMessageText = "Number of effected rows is " + Entry_Record.Rows.Count.ToString();
-            }
-            catch (Exception e)
-            {
-                result = "{\"iClass\":\"Danger\", \"iMessage\":\"" + e.Message + "\"}";
-                return result;
-            }
-
-
-            result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\",\n";
-            result += "\"iData\":";
-            result += Get_iGld_Entry_Record_Qry(ChartQID, iQID);
-            result += "\n}";
-
-            return result;
-        }
-
-        [WebMethod(EnableSession = true)]
-        [WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]
-        [ScriptMethod(ResponseFormat = ResponseFormat.Json, UseHttpGet = false)]
-        public string iGld_Entry_Record_Upd(string[] Credential, string[] Data)
-        {
-            string result = "";
-
-            #region Security
-            string MachineName = HttpContext.Current.Server.MachineName;
-
-            iCore.Encryption.String.Low low = new iCore.Encryption.String.Low();
-
-            string ClientHallmark = Credential[0];
-            string ClientMachineName = Credential[1];
-            string UserName = Credential[2].Trim();
-            iCode.ValidateClient validateClient = new iCode.ValidateClient(ClientHallmark, ClientMachineName, UserName);
-
-            if (!validateClient.IsValidated())
-            {
-                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + ClientHallmark + "\"}";
-                return result;
-            }
-
-
-            try
-            {
-                if (!validateClient.IsUserValidated())
-                {
-                    result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
-                    return result;
-                }
-            }
-            catch (Exception e)
-            {
-                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
-                return result;
-            }
-            try
-            {
-                ClientMachineName = low.Decrypt(ClientMachineName, Hallmark);
-                ClientHallmark = low.Decrypt(ClientHallmark, Hallmark);
-                UserName = Credential[2].Trim();
-                UserName = low.Decrypt(UserName, Hallmark);
-
-                if (UserName != HttpContext.Current.User.Identity.Name)
-                {
-                    result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
-                    return result;
-                }
-            }
-            catch (Exception e)
-            {
-                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
-                return result;
-            }
-            // UserName = low.Decrypt(UserName);
-            #endregion
-
-
-            languages.ReadCookies(out this.LanguageCode, out this.LanguageDirection);
-
-            #region Paramater
-            System.Guid? iSession = null;
-            System.String iLang = this.LanguageCode;
-            System.Int32? iProcess = null;
-
-            System.Guid? ChartQID = null;
-            if (Data[0] != null && Data[0].Length != 0)
-                ChartQID = new Guid(Data[0]);
-
-            System.Guid? ChartQIDOld = null;
-            if (Data[1] != null && Data[1].Length != 0)
-                ChartQIDOld = new Guid(Data[1]);
-
-            System.Guid? iQID = null;
-            if (Data[2] != null && Data[2].Length != 0)
-                iQID = new Guid(Data[2]);
-
-            System.Guid? iQIDOld = null;
-            if (Data[3] != null && Data[3].Length != 0)
-                iQIDOld = new Guid(Data[3]);
-
-            System.String iUID = null;
-            if (Data[4] != null && Data[4].Length != 0)
-                iUID = Data[4];
-
-            System.Guid? YearQID = null;
-            if (Data[5] != null && Data[5].Length != 0)
-                YearQID = new Guid(Data[5]);
-
-            System.Guid? PeriodQID = null;
-            if (Data[6] != null && Data[6].Length != 0)
-                PeriodQID = new Guid(Data[6]);
-
-            System.DateTime? eDate = null;
-            if (Data[7] != null && Data[7].Length != 0)
-                eDate = Convert.ToDateTime(Data[7]);
-
-            System.String Description = null;
-            if (Data[8] != null && Data[8].Length != 0)
-                Description = Data[8];
-
-            System.String SystemDescription = null;
-            if (Data[9] != null && Data[9].Length != 0)
-                SystemDescription = Data[9];
-
-            System.Guid? AccountantQID = null;
-            if (Data[10] != null && Data[10].Length != 0)
-                AccountantQID = new Guid(Data[10]);
-
-            System.Guid? ByAccountantQID = null;
-            if (Data[11] != null && Data[11].Length != 0)
-                ByAccountantQID = new Guid(Data[11]);
-
-            System.Boolean? IsConfirmed = null;
-            if (Data[12] != null && Data[12].Length != 0)
-                IsConfirmed = Convert.ToBoolean(Data[12]);
-
-            System.Guid? CurrencyQID = null;
-            if (Data[13] != null && Data[13].Length != 0)
-                CurrencyQID = new Guid(Data[13]);
-
-            System.Guid? AccountQID = null;
-            if (Data[14] != null && Data[14].Length != 0)
-                AccountQID = new Guid(Data[14]);
-
-            System.Guid? AnalyticalQID = null;
-            if (Data[15] != null && Data[15].Length != 0)
-                AnalyticalQID = new Guid(Data[15]);
-
-            System.Guid? AUnitQID = null;
-            if (Data[16] != null && Data[16].Length != 0)
-                AUnitQID = new Guid(Data[16]);
-
-            System.Guid? BankAccountQID = null;
-            if (Data[17] != null && Data[17].Length != 0)
-                BankAccountQID = new Guid(Data[17]);
-
-            System.Guid? ClassQID = null;
-            if (Data[18] != null && Data[18].Length != 0)
-                ClassQID = new Guid(Data[18]);
-
-            System.Guid? CategoryQID = null;
-            if (Data[19] != null && Data[19].Length != 0)
-                CategoryQID = new Guid(Data[19]);
-
-            System.Decimal? TotalDebit = null;
-            if (Data[20] != null && Data[20].Length != 0)
-                TotalDebit = Convert.ToDecimal(Data[20]);
-
-            System.Decimal? TotalCredit = null;
-            if (Data[21] != null && Data[21].Length != 0)
-                TotalCredit = Convert.ToDecimal(Data[21]);
-
-            System.Decimal? ValueDiff = null;
-            if (Data[22] != null && Data[22].Length != 0)
-                ValueDiff = Convert.ToDecimal(Data[22]);
-
-            System.Boolean? IsClosed = null;
-            if (Data[23] != null && Data[23].Length != 0)
-                IsClosed = Convert.ToBoolean(Data[23]);
-
-            System.String ReferenceModule = null;
-            if (Data[24] != null && Data[24].Length != 0)
-                ReferenceModule = Data[24];
-
-            System.String ReferenceID = null;
-            if (Data[25] != null && Data[25].Length != 0)
-                ReferenceID = Data[25];
-
-            System.DateTime? ReferenceDate = null;
-            if (Data[26] != null && Data[26].Length != 0)
-                ReferenceDate = Convert.ToDateTime(Data[26]);
-            else ReferenceDate = DateTime.Now;
-
-            System.Guid? iAccountQID = null;
-            System.String iUser = UserName;
-            System.Int32? iMessage = null;
-            System.String iMessageText = null;
-
-            System.Data.DataRow iAcc;
-
-
-            if (HttpContext.Current.Session["iAcc"] == null)
-            {
-                result = "{\"iClass\":\"Warning\", \"iAction\":\"Redirect\", \"iMessage\":\"Please select account first\"}";
-                return result;
-            }
-            else
-            {
-                iAcc = (System.Data.DataRow)HttpContext.Current.Session["iAcc"];
-            }
-            iAccountQID = (Guid)iAcc["iQID"];
-            #endregion
-
-            iCore.Gld.iGld_Entry_Record Entry_Record = new iCore.Gld.iGld_Entry_Record(Hallmark);
-
-            System.String iModify = UserName;
-            System.DateTime? iModifyTime = DateTime.Now;
-            System.String iModifySystem = "DMS-iGld-Entry_Record";
-            System.String iModifyDevice = HttpContext.Current.Request.ServerVariables["REMOTE_HOST"];
-            try
-            {
-                Entry_Record.iGld_Entry_Record_Sp_Upd(
-                    iSession,
-             iLang,
-             ref iProcess,
-             ChartQID,
-             ChartQIDOld,
-             iQID,
-             iQIDOld,
-             iUID,
-             YearQID,
-             PeriodQID,
-             eDate,
-             Description,
-             SystemDescription,
-             AccountantQID,
-             ByAccountantQID,
-             IsConfirmed,
-             CurrencyQID,
-             AccountQID,
-             AnalyticalQID,
-             AUnitQID,
-             BankAccountQID,
-             ClassQID,
-             CategoryQID,
-             TotalDebit,
-             TotalCredit,
-             ValueDiff,
-             IsClosed,
-             ReferenceModule,
-             ReferenceID,
-             ReferenceDate,
-             iAccountQID,
-             iModify,
-             iModifyTime,
-             iModifySystem,
-             iModifyDevice,
-             iUser,
-            ref iMessage,
-            ref iMessageText);
-                iMessageText = "Number of effected rows is " + Entry_Record.Rows.Count.ToString();
-            }
-            catch (Exception e)
-            {
-                result = "{\"iClass\":\"Danger\", \"iMessage\":\"" + e.Message + "\"}";
-                return result;
-            }
-
-
-
-            result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\",\n";
-            result += "\"iData\":";
-            result += Get_iGld_Entry_Record_Qry(ChartQID, iQID);
-            result += "\n}";
-
-            return result;
-        }
-
+        
         [WebMethod(EnableSession = true)]
         [WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json, UseHttpGet = false)]
@@ -2383,407 +1866,7 @@ namespace DMC_System.iServices.Core.Gld
             return result;
         }
 
-        [WebMethod(EnableSession = true)]
-        [WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]
-        [ScriptMethod(ResponseFormat = ResponseFormat.Json, UseHttpGet = false)]
-        public string iGld_Entry_Record_Del(string[] Credential, string[] Data)
-        {
-            string result = "";
-
-            #region Security
-            string MachineName = HttpContext.Current.Server.MachineName;
-
-            iCore.Encryption.String.Low low = new iCore.Encryption.String.Low();
-
-            string ClientHallmark = Credential[0];
-            string ClientMachineName = Credential[1];
-            string UserName = Credential[2].Trim();
-            iCode.ValidateClient validateClient = new iCode.ValidateClient(ClientHallmark, ClientMachineName, UserName);
-
-            if (!validateClient.IsValidated())
-            {
-                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + ClientHallmark + "\"}";
-                return result;
-            }
-
-
-            try
-            {
-                if (!validateClient.IsUserValidated())
-                {
-                    result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
-                    return result;
-                }
-            }
-            catch (Exception e)
-            {
-                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
-                return result;
-            }
-            try
-            {
-                ClientMachineName = low.Decrypt(ClientMachineName, Hallmark);
-                ClientHallmark = low.Decrypt(ClientHallmark, Hallmark);
-                UserName = Credential[2].Trim();
-                UserName = low.Decrypt(UserName, Hallmark);
-
-                if (UserName != HttpContext.Current.User.Identity.Name)
-                {
-                    result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
-                    return result;
-                }
-            }
-            catch (Exception e)
-            {
-                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
-                return result;
-            }
-            // UserName = low.Decrypt(UserName);
-            #endregion
-
-
-            languages.ReadCookies(out this.LanguageCode, out this.LanguageDirection);
-
-            #region Paramater
-
-            System.Guid? iSession = null;
-            System.String iLang = this.LanguageCode;
-            System.Int32? iProcess = null;
-
-            System.Guid? ChartQID = null;
-            if (Data[0].Length != 0)
-                ChartQID = new Guid(Data[0]);
-
-            System.Guid? iQID = null;
-            if (Data[1].Length != 0)
-                iQID = new Guid(Data[1]);
-
-
-            System.String iUser = null;
-            System.Int32? iMessage = null;
-            System.String iMessageText = null;
-
-            System.Boolean? iDeleteRelatedData = null;
-            if (Data[2].Length != 0)
-                iDeleteRelatedData = Convert.ToBoolean(Data[2]);
-
-            System.Int32? iReference = null;
-            if (Data[3].Length != 0)
-                iReference = Convert.ToInt32(Data[3]);
-
-            System.Data.DataRow iAcc;
-
-            if (HttpContext.Current.Session["iAcc"] == null)
-            {
-                result = "{\"iClass\":\"Warning\", \"iAction\":\"Redirect\", \"iMessage\":\"Please select account first\"}";
-                return result;
-            }
-            else
-            {
-                iAcc = (System.Data.DataRow)HttpContext.Current.Session["iAcc"];
-            }
-            //iAccountQID = (Guid)iAcc["iQID"];
-            #endregion
-
-            iCore.Gld.iGld_Entry_Record Entry_Record = new iCore.Gld.iGld_Entry_Record(Hallmark);
-
-            try
-            {
-                Entry_Record.iGld_Entry_Record_Sp_Del(
-            iSession,
-            iLang,
-            ref iProcess,
-            ChartQID,
-            iQID,
-            iUser,
-            ref iMessage,
-            ref iMessageText,
-            iDeleteRelatedData,
-            iReference);
-            }
-            catch (Exception e)
-            {
-                result = "{\"iClass\":\"Danger\", \"iMessage\":\"" + e.Message + "\"}";
-                return result;
-            }
-            JavaScriptSerializer Js = new JavaScriptSerializer();
-            List<Dictionary<string, string>> rows = new List<Dictionary<string, string>>();
-            Dictionary<string, string> row;
-
-
-            foreach (System.Data.DataRow dr in Entry_Record.Rows)
-            {
-                row = new Dictionary<string, string>();
-
-                foreach (System.Data.DataColumn dc in Entry_Record.Columns)
-                {
-                    if (!Accept(dc.ColumnName))
-                        continue;
-                    object data = dr[dc.ColumnName];
-                    string datastring = "";
-
-                    if (dc.ColumnName.Contains("Value") || dc.ColumnName.Contains("Total"))
-                    {
-                        iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
-                        datastring = formatDataType.GetDecimalValue(data, 2);
-                    }
-                    else if (dc.ColumnName == "Date")
-                    {
-                        iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
-                        datastring = formatDataType.GetDateTimeValue(data);
-                    }
-                    else
-                        datastring = data.ToString();
-
-                    row.Add(dc.ColumnName, datastring);
-                }
-
-                rows.Add(row);
-            }
-
-
-
-            result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\",\n";
-            result += "\"iData\":";
-            result += Js.Serialize(rows);
-            result += "\n}";
-
-            return result;
-
-        }
-
-        [WebMethod(EnableSession = true)]
-        [WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]
-        [ScriptMethod(ResponseFormat = ResponseFormat.Json, UseHttpGet = false)]
-        public string iGld_Entry_Record_Rebalance(string[] Credential, string[] Data)
-        {
-            string result = "";
-
-
-            #region Security
-            string MachineName = HttpContext.Current.Server.MachineName;
-            iCore.Encryption.String.Low low = new iCore.Encryption.String.Low();
-
-            string ClientHallmark = Credential[0];
-            string ClientMachineName = Credential[1];
-            string UserName = Credential[2].Trim();
-            iCode.ValidateClient validateClient = new iCode.ValidateClient(ClientHallmark, ClientMachineName, UserName);
-
-            if (!validateClient.IsValidated())
-            {
-                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + ClientHallmark + "\"}";
-                return result;
-            }
-
-
-            try
-            {
-                if (!validateClient.IsUserValidated())
-                {
-                    result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
-                    return result;
-                }
-            }
-            catch (Exception e)
-            {
-                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
-                return result;
-            }
-
-            try
-            {
-                ClientMachineName = low.Decrypt(ClientMachineName, Hallmark);
-                ClientHallmark = low.Decrypt(ClientHallmark, Hallmark);
-                UserName = Credential[2].Trim();
-                UserName = low.Decrypt(UserName, Hallmark);
-
-                if (UserName != HttpContext.Current.User.Identity.Name)
-                {
-                    result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
-                    return result;
-                }
-            }
-            catch (Exception e)
-            {
-                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
-                return result;
-            }
-            #endregion
-
-            languages.ReadCookies(out this.LanguageCode, out this.LanguageDirection);
-
-            #region Paramater
-            System.Guid? iSession = null;
-            System.String iLang = this.LanguageCode;
-            System.Int32? iProcess = null;
-
-            System.Guid? ChartQID = null;
-            if (Data[0].Length != 0)
-                ChartQID = new Guid(Data[0]);
-
-
-            System.Guid? iQID = null;
-            if (Data[1].Length != 0)
-                iQID = new Guid(Data[1]);
-
-            System.Guid? iAccountQID = null;
-
-
-            System.Int32? iMessage = null;
-            System.String iMessageText = null;
-
-
-            System.Data.DataRow iAcc;
-            if (HttpContext.Current.Session["iAcc"] == null)
-            {
-                result = "{\"iClass\":\"Warning\", \"iAction\":\"Redirect\", \"iMessage\":\"Please select account first\"}";
-                return result;
-            }
-            else
-            {
-                iAcc = (System.Data.DataRow)HttpContext.Current.Session["iAcc"];
-            }
-            iAccountQID = (Guid)iAcc["iQID"];
-
-
-            #endregion
-
-            iCore.Gld.iGld_Entry_Record Entry_Record = new iCore.Gld.iGld_Entry_Record(Hallmark);
-
-            try
-            {
-                Entry_Record.iGld_Entry_Record_Sp_Rebalance(
-             iSession,
-             iLang,
-             ref iProcess,
-             ChartQID,
-             iQID,
-             iAccountQID,
-             ref iMessage,
-             ref iMessageText);
-                iMessageText = "Number of effected rows is " + Entry_Record.Rows.Count.ToString();
-            }
-            catch (Exception e)
-            {
-                result = "{\"iClass\":\"Danger\", \"iMessage\":\"" + e.Message + "\"}";
-                return result;
-            }
-
-            result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\",\n";
-            result += "\"iData\":";
-            result += Get_iGld_Entry_Record_Qry(ChartQID, iQID);
-            result += "\n}";
-
-            return result;
-
-
-        }
-
-        string Get_iGld_Entry_Record_Qry(System.Guid? ChartQID, System.Guid? iQID)
-        {
-            string result = "";
-
-            languages.ReadCookies(out this.LanguageCode, out this.LanguageDirection);
-
-            #region Paramater
-            System.Int32 iAffectedRowsNo = 0;
-            System.Guid? iSession = null;
-            System.String iLang = this.LanguageCode;
-            System.Int32? iProcess = null;
-            //System.Guid? ChartQID = null;
-            //System.Guid? iQID = null;
-            System.Guid? YearQID = null;
-            System.Guid? PeriodQID = null;
-            System.Guid? AccountantQID = null;
-            System.Guid? ByAccountantQID = null;
-            System.Guid? CurrencyQID = null;
-            System.Guid? AccountQID = null;
-
-            System.Guid? AnalyticalQID = null;
-            System.Guid? AUnitQID = null;
-            System.Guid? ClassQID = null;
-
-            System.Guid? CategoryQID = null;
-
-            System.Guid? iAccountQID = null;
-            System.String iUser = HttpContext.Current.User.Identity.Name;
-            System.Int32? iMessage = null;
-            System.String iMessageText = null;
-            System.String Top = "Top 1";
-            System.String Where = null;
-            System.String Keyword = null;
-            System.String Order = null;
-            System.Data.DataRow iAcc;
-            iAcc = (System.Data.DataRow)HttpContext.Current.Session["iAcc"];
-            iAccountQID = (Guid)iAcc["iQID"];
-            #endregion
-
-            iCore.Gld.iGld_Entry_Record Entry_Record = new iCore.Gld.iGld_Entry_Record(Hallmark);
-
-            Entry_Record.iGld_Entry_Record_Sp_Qry(
-
-             ref iAffectedRowsNo,
-             iSession,
-             iLang,
-             ref iProcess,
-             ChartQID,
-             iQID,
-             YearQID,
-             PeriodQID,
-             AccountantQID,
-             ByAccountantQID,
-             CurrencyQID,
-             AccountQID,
-             AnalyticalQID,
-             AUnitQID,
-             ClassQID,
-             CategoryQID,
-             iAccountQID,
-             iUser,
-             ref iMessage,
-             ref iMessageText,
-             Top,
-             Where,
-             Keyword,
-             Order);
-            JavaScriptSerializer Js = new JavaScriptSerializer();
-            List<Dictionary<string, string>> rows = new List<Dictionary<string, string>>();
-            Dictionary<string, string> row;
-
-
-            foreach (System.Data.DataRow dr in Entry_Record.Rows)
-            {
-                row = new Dictionary<string, string>();
-
-                foreach (System.Data.DataColumn dc in Entry_Record.Columns)
-                {
-
-                    object data = dr[dc.ColumnName];
-                    string datastring = "";
-
-                    if ((dc.ColumnName.Contains("Value") || dc.ColumnName.Contains("Total")) && !dc.ColumnName.Contains("ValueText"))
-                    {
-                        iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
-                        datastring = formatDataType.GetDecimalValue(data, 2);
-                    }
-                    else if (dc.ColumnName == "Date")
-                    {
-                        iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
-                        datastring = formatDataType.GetDateTimeValue(data);
-                    }
-                    else
-                        datastring = data.ToString();
-
-                    row.Add(dc.ColumnName, datastring);
-                }
-
-                rows.Add(row);
-            }
-            result += Js.Serialize(rows);
-            return result;
-        }
-
-        [WebMethod(EnableSession = true)]
+          [WebMethod(EnableSession = true)]
         [WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json, UseHttpGet = false)]
         public string iGld_Entry_Record_Sp_Unconfirm(string[] Credential, string[] Data)
@@ -3354,6 +2437,962 @@ namespace DMC_System.iServices.Core.Gld
 
 
         }
+
+          [WebMethod(EnableSession = true)]
+        [WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json, UseHttpGet = false)]
+        public string iGld_Entry_Record_Rebalance(string[] Credential, string[] Data)
+        {
+            string result = "";
+
+
+            #region Security
+            string MachineName = HttpContext.Current.Server.MachineName;
+            iCore.Encryption.String.Low low = new iCore.Encryption.String.Low();
+
+            string ClientHallmark = Credential[0];
+            string ClientMachineName = Credential[1];
+            string UserName = Credential[2].Trim();
+            iCode.ValidateClient validateClient = new iCode.ValidateClient(ClientHallmark, ClientMachineName, UserName);
+
+            if (!validateClient.IsValidated())
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + ClientHallmark + "\"}";
+                return result;
+            }
+
+
+            try
+            {
+                if (!validateClient.IsUserValidated())
+                {
+                    result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
+                    return result;
+                }
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
+                return result;
+            }
+
+            try
+            {
+                ClientMachineName = low.Decrypt(ClientMachineName, Hallmark);
+                ClientHallmark = low.Decrypt(ClientHallmark, Hallmark);
+                UserName = Credential[2].Trim();
+                UserName = low.Decrypt(UserName, Hallmark);
+
+                if (UserName != HttpContext.Current.User.Identity.Name)
+                {
+                    result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
+                    return result;
+                }
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
+                return result;
+            }
+            #endregion
+
+            languages.ReadCookies(out this.LanguageCode, out this.LanguageDirection);
+
+            #region Paramater
+            System.Guid? iSession = null;
+            System.String iLang = this.LanguageCode;
+            System.Int32? iProcess = null;
+
+            System.Guid? ChartQID = null;
+            if (Data[0].Length != 0)
+                ChartQID = new Guid(Data[0]);
+
+
+            System.Guid? iQID = null;
+            if (Data[1].Length != 0)
+                iQID = new Guid(Data[1]);
+
+            System.Guid? iAccountQID = null;
+
+
+            System.Int32? iMessage = null;
+            System.String iMessageText = null;
+
+
+            System.Data.DataRow iAcc;
+            if (HttpContext.Current.Session["iAcc"] == null)
+            {
+                result = "{\"iClass\":\"Warning\", \"iAction\":\"Redirect\", \"iMessage\":\"Please select account first\"}";
+                return result;
+            }
+            else
+            {
+                iAcc = (System.Data.DataRow)HttpContext.Current.Session["iAcc"];
+            }
+            iAccountQID = (Guid)iAcc["iQID"];
+
+
+            #endregion
+
+            iCore.Gld.iGld_Entry_Record Entry_Record = new iCore.Gld.iGld_Entry_Record(Hallmark);
+
+            try
+            {
+                Entry_Record.iGld_Entry_Record_Sp_Rebalance(
+             iSession,
+             iLang,
+             ref iProcess,
+             ChartQID,
+             iQID,
+             iAccountQID,
+             ref iMessage,
+             ref iMessageText);
+                iMessageText = "Number of effected rows is " + Entry_Record.Rows.Count.ToString();
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Danger\", \"iMessage\":\"" + e.Message + "\"}";
+                return result;
+            }
+
+            result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\",\n";
+            result += "\"iData\":";
+            result += Get_iGld_Entry_Record_Qry(iQID);
+            result += "\n}";
+
+            return result;
+
+
+        }
+        */
+
+        /***************************************************************************************************************************************************/
+        [WebMethod(EnableSession = true)]
+        [WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json, UseHttpGet = false)]
+        public string iGld_Entry_Record_Ins(string[] Credential, string[] Data)
+        {
+            string result = "";
+
+            #region Security
+            string MachineName = HttpContext.Current.Server.MachineName;
+
+            iCore.Encryption.String.Low low = new iCore.Encryption.String.Low();
+
+            string ClientHallmark = Credential[0];
+            string ClientMachineName = Credential[1];
+            string UserName = Credential[2].Trim();
+            iCode.ValidateClient validateClient = new iCode.ValidateClient(ClientHallmark, ClientMachineName, UserName);
+
+            if (!validateClient.IsValidated())
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + ClientHallmark + "\"}";
+                return result;
+            }
+
+
+            try
+            {
+                if (!validateClient.IsUserValidated())
+                {
+                    result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
+                    return result;
+                }
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
+                return result;
+            }
+
+            try
+            {
+                ClientMachineName = low.Decrypt(ClientMachineName, Hallmark);
+                ClientHallmark = low.Decrypt(ClientHallmark, Hallmark);
+                UserName = Credential[2].Trim();
+                UserName = low.Decrypt(UserName, Hallmark);
+
+                if (UserName != HttpContext.Current.User.Identity.Name)
+                {
+                    result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
+                    return result;
+                }
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
+                return result;
+            }
+
+            //UserName = low.Decrypt(UserName);
+            #endregion
+
+
+            languages.ReadCookies(out this.LanguageCode, out this.LanguageDirection);
+
+            #region Paramater
+            //System.Int32 iAffectedRowsNo = 0;
+            System.Guid? iSession = null;
+            System.String iLang = this.LanguageCode;
+            System.Int32? iProcess = null;
+
+           
+            System.Guid? iQID = null;
+            if (Data[0] != null && Data[0].Length != 0)
+                iQID = new Guid(Data[0]);
+
+            System.String Flag = null;
+            if (Data[1] != null && Data[1].Length != 0)
+                Flag = Data[1];
+
+            System.Guid? RecordAccountantQID = null;
+            if (Data[2] != null && Data[2].Length != 0)
+                RecordAccountantQID = new Guid(Data[2]);
+
+            System.DateTime? RecordDateTime = null;
+            if (Data[3] != null && Data[3].Length != 0)
+                RecordDateTime = Convert.ToDateTime(Data[3]);
+            else RecordDateTime = DateTime.Now;
+
+            System.Guid? ChartQID = null;
+            if (Data[4] != null && Data[4].Length != 0)
+                ChartQID = new Guid(Data[4]);
+
+            System.Guid? EntryQID = null;
+            if (Data[5] != null && Data[5].Length != 0)
+                EntryQID = new Guid(Data[5]);
+
+            System.String iUID = null;
+            if (Data[6] != null && Data[6].Length != 0)
+                iUID = Data[6];
+
+            System.Guid? YearQID = null;
+            if (Data[7] != null && Data[7].Length != 0)
+                YearQID = new Guid(Data[7]);
+
+            System.Guid? PeriodQID = null;
+            if (Data[8] != null && Data[8].Length != 0)
+                PeriodQID = new Guid(Data[8]);
+
+            System.DateTime? EntryRecDate = null;
+            if (Data[9] != null && Data[9].Length != 0)
+                EntryRecDate = Convert.ToDateTime(Data[9]);
+            else EntryRecDate = DateTime.Now;
+
+            System.String Description = null;
+            if (Data[10] != null && Data[10].Length != 0)
+                Description = Data[10];
+
+            System.String SystemDescription = null;
+            if (Data[11] != null && Data[11].Length != 0)
+                SystemDescription = Data[11];
+
+            System.Guid? AccountantQID = null;
+            if (Data[12] != null && Data[12].Length != 0)
+                AccountantQID = new Guid(Data[12]);
+
+            System.Guid? ByAccountantQID = null;
+            if (Data[13] != null && Data[13].Length != 0)
+                ByAccountantQID = new Guid(Data[13]);
+
+            System.Boolean? IsConfirmed = null;
+            if (Data[14] != null && Data[14].Length != 0)
+                IsConfirmed = Convert.ToBoolean(Data[14]);
+
+
+            System.Guid? CurrencyQID = null;
+            if (Data[15] != null && Data[15].Length != 0)
+                CurrencyQID = new Guid(Data[15]);
+
+            System.Guid? AccountQID = null;
+            if (Data[16] != null && Data[16].Length != 0)
+                AccountQID = new Guid(Data[16]);
+
+            System.Guid? AnalyticalQID = null;
+            if (Data[17] != null && Data[17].Length != 0)
+                AnalyticalQID = new Guid(Data[17]);
+
+            System.Guid? AUnitQID = null;
+            if (Data[18] != null && Data[18].Length != 0)
+                AUnitQID = new Guid(Data[18]);
+
+            System.Guid? BankAccountQID = null;
+            if (Data[19] != null && Data[19].Length != 0)
+                BankAccountQID = new Guid(Data[19]);
+
+            System.Guid? ClassQID = null;
+            if (Data[20] != null && Data[20].Length != 0)
+                ClassQID = new Guid(Data[20]);
+
+            System.Guid? CategoryQID = null;
+            if (Data[21] != null && Data[21].Length != 0)
+                CategoryQID = new Guid(Data[21]);
+
+            System.Decimal? TotalDebit = null;
+            if (Data[22] != null && Data[22].Length != 0)
+                TotalDebit = Convert.ToDecimal(Data[22]);
+
+            System.Decimal? TotalCredit = null;
+            if (Data[23] != null && Data[23].Length != 0)
+                TotalCredit = Convert.ToDecimal(Data[23]);
+
+            System.Decimal? ValueDiff = null;
+            if (Data[24] != null && Data[24].Length != 0)
+                ValueDiff = Convert.ToDecimal(Data[24]);
+
+            System.Boolean? IsClosed = null;
+            if (Data[25] != null && Data[25].Length != 0)
+                IsClosed = Convert.ToBoolean(Data[25]);
+
+            System.String ReferenceModule = null;
+            if (Data[26] != null && Data[26].Length != 0)
+                ReferenceModule = Data[26];
+
+            System.String ReferenceID = null;
+            if (Data[27] != null && Data[27].Length != 0)
+                ReferenceID = Data[27];
+
+            System.DateTime? ReferenceDate = null;
+            if (Data[28] != null && Data[28].Length != 0)
+                ReferenceDate = Convert.ToDateTime(Data[28]);
+            else ReferenceDate = DateTime.Now;
+
+            System.Guid? iAccountQID = null;
+
+            System.String iUser = UserName;
+
+            System.Int32? iMessage = null;
+            System.String iMessageText = null;
+
+            System.Data.DataRow iAcc;
+
+            if (HttpContext.Current.Session["iAcc"] == null)
+            {
+                result = "{\"iClass\":\"Warning\", \"iAction\":\"Redirect\", \"iMessage\":\"Please select account first\"}";
+                return result;
+            }
+            else
+            {
+                iAcc = (System.Data.DataRow)HttpContext.Current.Session["iAcc"];
+            }
+
+            iAccountQID = (Guid)iAcc["iQID"];
+            #endregion
+
+            iCore.Gld.iGld_Entry_Record Entry_Record = new iCore.Gld.iGld_Entry_Record(Hallmark);
+
+            System.String iEntry = UserName;
+            System.DateTime? iEntryTime = DateTime.Now;
+            System.String iEntrySystem = "DMS-iGld-Entry_Record";
+            System.String iEntryDevice = HttpContext.Current.Request.ServerVariables["REMOTE_HOST"];
+
+            try
+            {
+                Entry_Record.iGld_Entry_Record_Sp_Ins(
+             iSession,
+             iLang,
+             ref iProcess,
+             ref iQID,
+             Flag,
+             RecordAccountantQID,
+             RecordDateTime,
+             ChartQID,
+             EntryQID,
+             iUID,
+             YearQID,
+             PeriodQID,
+             EntryRecDate,
+             Description,
+             SystemDescription,
+             AccountantQID,
+             ByAccountantQID,
+             IsConfirmed,
+             CurrencyQID,
+             AccountQID,
+             AnalyticalQID,
+             AUnitQID,
+             BankAccountQID,
+             ClassQID,
+             CategoryQID,
+             TotalDebit,
+             TotalCredit,
+             ValueDiff,
+             IsClosed,
+             ReferenceModule,
+             ReferenceID,
+             ReferenceDate,
+             iAccountQID,
+             iEntry,
+             iEntryTime,
+             iEntrySystem,
+             iEntryDevice,
+             iUser,
+            ref iMessage,
+            ref iMessageText);
+                iMessageText = "Number of effected rows is " + Entry_Record.Rows.Count.ToString();
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Danger\", \"iMessage\":\"" + e.Message + "\"}";
+                return result;
+            }
+
+
+            result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\",\n";
+            result += "\"iData\":";
+            result += Get_iGld_Entry_Record_Qry(iQID);
+            result += "\n}";
+
+            return result;
+        }
+
+        [WebMethod(EnableSession = true)]
+        [WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json, UseHttpGet = false)]
+        public string iGld_Entry_Record_Upd(string[] Credential, string[] Data)
+        {
+            string result = "";
+
+            #region Security
+            string MachineName = HttpContext.Current.Server.MachineName;
+
+            iCore.Encryption.String.Low low = new iCore.Encryption.String.Low();
+
+            string ClientHallmark = Credential[0];
+            string ClientMachineName = Credential[1];
+            string UserName = Credential[2].Trim();
+            iCode.ValidateClient validateClient = new iCode.ValidateClient(ClientHallmark, ClientMachineName, UserName);
+
+            if (!validateClient.IsValidated())
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + ClientHallmark + "\"}";
+                return result;
+            }
+
+
+            try
+            {
+                if (!validateClient.IsUserValidated())
+                {
+                    result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
+                    return result;
+                }
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
+                return result;
+            }
+            try
+            {
+                ClientMachineName = low.Decrypt(ClientMachineName, Hallmark);
+                ClientHallmark = low.Decrypt(ClientHallmark, Hallmark);
+                UserName = Credential[2].Trim();
+                UserName = low.Decrypt(UserName, Hallmark);
+
+                if (UserName != HttpContext.Current.User.Identity.Name)
+                {
+                    result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
+                    return result;
+                }
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
+                return result;
+            }
+            // UserName = low.Decrypt(UserName);
+            #endregion
+
+
+            languages.ReadCookies(out this.LanguageCode, out this.LanguageDirection);
+
+            #region Paramater
+            System.Guid? iSession = null;
+            System.String iLang = this.LanguageCode;
+            System.Int32? iProcess = null;
+
+
+            System.Guid? iQID = null;
+            if (Data[0] != null && Data[0].Length != 0)
+                iQID = new Guid(Data[0]);
+
+            System.Guid? iQIDOld = null;
+            if (Data[1] != null && Data[1].Length != 0)
+                iQIDOld = new Guid(Data[1]);
+
+            System.String Flag = null;
+            if (Data[2] != null && Data[2].Length != 0)
+                Flag = Data[2];
+            
+            System.Guid? RecordAccountantQID = null;
+            if (Data[3] != null && Data[3].Length != 0)
+                RecordAccountantQID = new Guid(Data[3]);
+
+            System.DateTime? RecordDateTime = null;
+            if (Data[4] != null && Data[4].Length != 0)
+                RecordDateTime = Convert.ToDateTime(Data[4]);
+            else RecordDateTime = DateTime.Now;
+
+            System.Guid? ChartQID = null;
+            if (Data[5] != null && Data[5].Length != 0)
+                ChartQID = new Guid(Data[5]);
+
+            System.Guid? EntryQID = null;
+            if (Data[6] != null && Data[6].Length != 0)
+                EntryQID = new Guid(Data[6]);
+
+            System.String iUID = null;
+            if (Data[7] != null && Data[7].Length != 0)
+                iUID = Data[7];
+
+            System.Guid? YearQID = null;
+            if (Data[8] != null && Data[8].Length != 0)
+                YearQID = new Guid(Data[8]);
+
+            System.Guid? PeriodQID = null;
+            if (Data[9] != null && Data[9].Length != 0)
+                PeriodQID = new Guid(Data[9]);
+
+            System.DateTime? EntryRecDate = null;
+            if (Data[10] != null && Data[10].Length != 0)
+                EntryRecDate = Convert.ToDateTime(Data[10]);
+            else EntryRecDate = DateTime.Now;
+
+            System.String Description = null;
+            if (Data[11] != null && Data[11].Length != 0)
+                Description = Data[11];
+
+            System.String SystemDescription = null;
+            if (Data[12] != null && Data[12].Length != 0)
+                SystemDescription = Data[12];
+
+            System.Guid? AccountantQID = null;
+            if (Data[13] != null && Data[13].Length != 0)
+                AccountantQID = new Guid(Data[13]);
+
+            System.Guid? ByAccountantQID = null;
+            if (Data[14] != null && Data[14].Length != 0)
+                ByAccountantQID = new Guid(Data[14]);
+
+            System.Boolean? IsConfirmed = null;
+            if (Data[15] != null && Data[15].Length != 0)
+                IsConfirmed = Convert.ToBoolean(Data[15]);
+
+
+            System.Guid? CurrencyQID = null;
+            if (Data[16] != null && Data[16].Length != 0)
+                CurrencyQID = new Guid(Data[16]);
+
+            System.Guid? AccountQID = null;
+            if (Data[17] != null && Data[17].Length != 0)
+                AccountQID = new Guid(Data[17]);
+
+            System.Guid? AnalyticalQID = null;
+            if (Data[18] != null && Data[18].Length != 0)
+                AnalyticalQID = new Guid(Data[18]);
+
+            System.Guid? AUnitQID = null;
+            if (Data[19] != null && Data[19].Length != 0)
+                AUnitQID = new Guid(Data[19]);
+
+            System.Guid? BankAccountQID = null;
+            if (Data[20] != null && Data[20].Length != 0)
+                BankAccountQID = new Guid(Data[20]);
+
+            System.Guid? ClassQID = null;
+            if (Data[21] != null && Data[21].Length != 0)
+                ClassQID = new Guid(Data[21]);
+
+            System.Guid? CategoryQID = null;
+            if (Data[22] != null && Data[22].Length != 0)
+                CategoryQID = new Guid(Data[22]);
+
+            System.Decimal? TotalDebit = null;
+            if (Data[23] != null && Data[23].Length != 0)
+                TotalDebit = Convert.ToDecimal(Data[23]);
+
+            System.Decimal? TotalCredit = null;
+            if (Data[24] != null && Data[24].Length != 0)
+                TotalCredit = Convert.ToDecimal(Data[24]);
+
+            System.Decimal? ValueDiff = null;
+            if (Data[25] != null && Data[25].Length != 0)
+                ValueDiff = Convert.ToDecimal(Data[25]);
+
+            System.Boolean? IsClosed = null;
+            if (Data[26] != null && Data[26].Length != 0)
+                IsClosed = Convert.ToBoolean(Data[26]);
+
+            System.String ReferenceModule = null;
+            if (Data[27] != null && Data[27].Length != 0)
+                ReferenceModule = Data[27];
+
+            System.String ReferenceID = null;
+            if (Data[28] != null && Data[28].Length != 0)
+                ReferenceID = Data[28];
+
+            System.DateTime? ReferenceDate = null;
+            if (Data[29] != null && Data[29].Length != 0)
+                ReferenceDate = Convert.ToDateTime(Data[29]);
+            else ReferenceDate = DateTime.Now;
+
+            System.Guid? iAccountQID = null;
+            System.String iUser = UserName;
+            System.Int32? iMessage = null;
+            System.String iMessageText = null;
+
+            System.Data.DataRow iAcc;
+
+
+            if (HttpContext.Current.Session["iAcc"] == null)
+            {
+                result = "{\"iClass\":\"Warning\", \"iAction\":\"Redirect\", \"iMessage\":\"Please select account first\"}";
+                return result;
+            }
+            else
+            {
+                iAcc = (System.Data.DataRow)HttpContext.Current.Session["iAcc"];
+            }
+            iAccountQID = (Guid)iAcc["iQID"];
+            #endregion
+
+            iCore.Gld.iGld_Entry_Record Entry_Record = new iCore.Gld.iGld_Entry_Record(Hallmark);
+
+            System.String iModify = UserName;
+            System.DateTime? iModifyTime = DateTime.Now;
+            System.String iModifySystem = "DMS-iGld-Entry_Record";
+            System.String iModifyDevice = HttpContext.Current.Request.ServerVariables["REMOTE_HOST"];
+            try
+            {
+                Entry_Record.iGld_Entry_Record_Sp_Upd(
+                    iSession,
+             iLang,
+             ref iProcess,
+             iQID,
+             iQIDOld,
+             Flag,
+             RecordAccountantQID,
+             RecordDateTime,
+             ChartQID,
+             EntryQID,
+             iUID,
+             YearQID,
+             PeriodQID,
+             EntryRecDate,
+             Description,
+             SystemDescription,
+             AccountantQID,
+             ByAccountantQID,
+             IsConfirmed,
+             CurrencyQID,
+             AccountQID,
+             AnalyticalQID,
+             AUnitQID,
+             BankAccountQID,
+             ClassQID,
+             CategoryQID,
+             TotalDebit,
+             TotalCredit,
+             ValueDiff,
+             IsClosed,
+             ReferenceModule,
+             ReferenceID,
+             ReferenceDate,
+             iAccountQID,
+             iModify,
+             iModifyTime,
+             iModifySystem,
+             iModifyDevice,
+             iUser,
+            ref iMessage,
+            ref iMessageText);
+                iMessageText = "Number of effected rows is " + Entry_Record.Rows.Count.ToString();
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Danger\", \"iMessage\":\"" + e.Message + "\"}";
+                return result;
+            }
+
+
+
+            result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\",\n";
+            result += "\"iData\":";
+            result += Get_iGld_Entry_Record_Qry(iQID);
+            result += "\n}";
+
+            return result;
+        }
+
+
+        [WebMethod(EnableSession = true)]
+        [WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json, UseHttpGet = false)]
+        public string iGld_Entry_Record_Del(string[] Credential, string[] Data)
+        {
+            string result = "";
+
+            #region Security
+            string MachineName = HttpContext.Current.Server.MachineName;
+
+            iCore.Encryption.String.Low low = new iCore.Encryption.String.Low();
+
+            string ClientHallmark = Credential[0];
+            string ClientMachineName = Credential[1];
+            string UserName = Credential[2].Trim();
+            iCode.ValidateClient validateClient = new iCode.ValidateClient(ClientHallmark, ClientMachineName, UserName);
+
+            if (!validateClient.IsValidated())
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + ClientHallmark + "\"}";
+                return result;
+            }
+
+
+            try
+            {
+                if (!validateClient.IsUserValidated())
+                {
+                    result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
+                    return result;
+                }
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
+                return result;
+            }
+            try
+            {
+                ClientMachineName = low.Decrypt(ClientMachineName, Hallmark);
+                ClientHallmark = low.Decrypt(ClientHallmark, Hallmark);
+                UserName = Credential[2].Trim();
+                UserName = low.Decrypt(UserName, Hallmark);
+
+                if (UserName != HttpContext.Current.User.Identity.Name)
+                {
+                    result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
+                    return result;
+                }
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
+                return result;
+            }
+            // UserName = low.Decrypt(UserName);
+            #endregion
+
+
+            languages.ReadCookies(out this.LanguageCode, out this.LanguageDirection);
+
+            #region Paramater
+
+            System.Guid? iSession = null;
+            System.String iLang = this.LanguageCode;
+            System.Int32? iProcess = null;
+             
+            System.Guid? iQID = null;
+            if (Data[0].Length != 0)
+                iQID = new Guid(Data[0]);
+
+
+            System.String iUser = null;
+            System.Int32? iMessage = null;
+            System.String iMessageText = null;
+
+            System.Boolean? iDeleteRelatedData = null;
+            if (Data[1].Length != 0)
+                iDeleteRelatedData = Convert.ToBoolean(Data[1]);
+
+            System.Int32? iReference = null;
+            if (Data[2].Length != 0)
+                iReference = Convert.ToInt32(Data[2]);
+
+            System.Data.DataRow iAcc;
+
+            if (HttpContext.Current.Session["iAcc"] == null)
+            {
+                result = "{\"iClass\":\"Warning\", \"iAction\":\"Redirect\", \"iMessage\":\"Please select account first\"}";
+                return result;
+            }
+            else
+            {
+                iAcc = (System.Data.DataRow)HttpContext.Current.Session["iAcc"];
+            }
+            //iAccountQID = (Guid)iAcc["iQID"];
+            #endregion
+
+            iCore.Gld.iGld_Entry_Record Entry_Record = new iCore.Gld.iGld_Entry_Record(Hallmark);
+
+            try
+            {
+                Entry_Record.iGld_Entry_Record_Sp_Del(
+            iSession,
+            iLang,
+            ref iProcess,
+            iQID,
+            iUser,
+            ref iMessage,
+            ref iMessageText,
+            iDeleteRelatedData,
+            iReference);
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Danger\", \"iMessage\":\"" + e.Message + "\"}";
+                return result;
+            }
+            JavaScriptSerializer Js = new JavaScriptSerializer();
+            List<Dictionary<string, string>> rows = new List<Dictionary<string, string>>();
+            Dictionary<string, string> row;
+
+
+            foreach (System.Data.DataRow dr in Entry_Record.Rows)
+            {
+                row = new Dictionary<string, string>();
+
+                foreach (System.Data.DataColumn dc in Entry_Record.Columns)
+                {
+                    if (!Accept(dc.ColumnName))
+                        continue;
+                    object data = dr[dc.ColumnName];
+                    string datastring = "";
+
+                    if (dc.ColumnName.Contains("Value") || dc.ColumnName.Contains("Total"))
+                    {
+                        iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
+                        datastring = formatDataType.GetDecimalValue(data, 2);
+                    }
+                    else if (dc.ColumnName == "Date")
+                    {
+                        iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
+                        datastring = formatDataType.GetDateTimeValue(data);
+                    }
+                    else
+                        datastring = data.ToString();
+
+                    row.Add(dc.ColumnName, datastring);
+                }
+
+                rows.Add(row);
+            }
+
+
+
+            result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\",\n";
+            result += "\"iData\":";
+            result += Js.Serialize(rows);
+            result += "\n}";
+
+            return result;
+
+        }
+              
+
+        string Get_iGld_Entry_Record_Qry(System.Guid? iQID)
+        {
+            string result = "";
+
+            languages.ReadCookies(out this.LanguageCode, out this.LanguageDirection);
+
+            #region Paramater
+            System.Int32 iAffectedRowsNo = 0;
+            System.Guid? iSession = null;
+            System.String iLang = this.LanguageCode;
+            System.Int32? iProcess = null;
+            System.Guid? ChartQID = null;
+            System.Guid? YearQID = null;
+            System.Guid? PeriodQID = null;
+            System.Guid? AccountantQID = null;
+            System.Guid? ByAccountantQID = null;
+            System.Guid? CurrencyQID = null;
+            System.Guid? AccountQID = null;
+            System.Guid? AnalyticalQID = null;
+            System.Guid? AUnitQID = null;
+            System.Guid? BankAccountQID = null;
+            System.Guid? ClassQID = null;
+            System.Guid? CategoryQID = null;
+            System.Guid? iAccountQID = null;
+            System.String iUser = HttpContext.Current.User.Identity.Name;
+            System.Int32? iMessage = null;
+            System.String iMessageText = null;
+            System.String Top = "Top 1";
+            System.String Where = null;
+            System.String Keyword = null;
+            System.String Order = null;
+            System.Data.DataRow iAcc;
+            iAcc = (System.Data.DataRow)HttpContext.Current.Session["iAcc"];
+            iAccountQID = (Guid)iAcc["iQID"];
+            #endregion
+
+            iCore.Gld.iGld_Entry_Record Entry_Record = new iCore.Gld.iGld_Entry_Record(Hallmark);
+
+            Entry_Record.iGld_Entry_Record_Sp_Qry(
+
+             ref iAffectedRowsNo,
+             iSession,
+             iLang,
+             ref iProcess,
+             iQID,
+             ChartQID,
+             YearQID,
+             PeriodQID,
+             AccountantQID,
+             ByAccountantQID,
+             CurrencyQID,
+             AccountQID,
+             AnalyticalQID,
+             AUnitQID,
+             BankAccountQID,
+             ClassQID,
+             CategoryQID,
+             iAccountQID,
+             iUser,
+             ref iMessage,
+             ref iMessageText,
+             Top,
+             Where,
+             Keyword,
+             Order);
+            JavaScriptSerializer Js = new JavaScriptSerializer();
+            List<Dictionary<string, string>> rows = new List<Dictionary<string, string>>();
+            Dictionary<string, string> row;
+
+
+            foreach (System.Data.DataRow dr in Entry_Record.Rows)
+            {
+                row = new Dictionary<string, string>();
+
+                foreach (System.Data.DataColumn dc in Entry_Record.Columns)
+                {
+
+                    object data = dr[dc.ColumnName];
+                    string datastring = "";
+
+                    if ((dc.ColumnName.Contains("Value") || dc.ColumnName.Contains("Total")) && !dc.ColumnName.Contains("ValueText"))
+                    {
+                        iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
+                        datastring = formatDataType.GetDecimalValue(data, 2);
+                    }
+                    else if (dc.ColumnName == "Date")
+                    {
+                        iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
+                        datastring = formatDataType.GetDateTimeValue(data);
+                    }
+                    else
+                        datastring = data.ToString();
+
+                    row.Add(dc.ColumnName, datastring);
+                }
+
+                rows.Add(row);
+            }
+            result += Js.Serialize(rows);
+            return result;
+        }
+              
 
         bool Accept(string name)
         {
