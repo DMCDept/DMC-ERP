@@ -22,22 +22,17 @@ function EntriesPrint_Qry() {
     arr.push(Entrycred.m);
     arr.push(Entrycred.u);
 
-    //let argu = arg.split(';');
-    //let ChartQID = argu[0];
-    //let iQID = argu[1];
-
     var hashes = window.location.href;
     var argu = hashes.split('/');
-    var ChartQID = argu[5];
-    //alert(ChartQID);
-    var iQID = argu[6];
-    //alert(iQID);
+    var iQID = argu[5];
+    var ChartQID = argu[6];
 
 
 
     var argument = [];
-    argument.push(ChartQID);//ChartQID
+
     argument.push(iQID);//iQID
+    argument.push(ChartQID);//ChartQID
     argument.push('');//YearQID
     argument.push('');//PeriodQID
     argument.push('');//AccountantQID
@@ -46,6 +41,7 @@ function EntriesPrint_Qry() {
     argument.push('');//AccountQID
     argument.push('');//AnalyticalQID
     argument.push('');//AUnitQID
+    argument.push('');//BankAccountQID
     argument.push('');//ClassQID
     argument.push('');//CategoryQID
     argument.push('');//Top
@@ -58,7 +54,7 @@ function EntriesPrint_Qry() {
 
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);
-    var srv = "/iServices/Core/Gld/Entries.asmx/iGld_Entries_Qry";
+    var srv = "/iServices/Core/Gld/Entry_Record.asmx/iGld_Entry_Record_Qry";
    // ShowProgressSmall("#divtableEntries");
     $.ajax(
         {
@@ -214,17 +210,17 @@ function Entries_DetailPrint_Qry(ChartQID, iQID) {
 
 
     var argument = [];
+
+    argument.push(RecordQID);//RecordQID
+    argument.push('');//SID
     argument.push(ChartQID);//ChartQID
-    argument.push(iQID);//EntryQID
-    argument.push('');//DetailID
     argument.push('');//YearQID
     argument.push('');//PeriodQID
-
+    argument.push('');//AccountQID
     argument.push('');//CurrencyQID
-    argument.push('');//AccountantQID
     argument.push('');//AnalyticalQID
     argument.push('');//AUnitQID
-    argument.push('');//SourceDetailID
+    argument.push('');//BankAccountQID
     argument.push('');//Top
     argument.push('');//Where
     argument.push('');//Keyword
@@ -232,7 +228,7 @@ function Entries_DetailPrint_Qry(ChartQID, iQID) {
 
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);
-    var srv = "/iServices/Core/Gld/Entry_Details.asmx/iGld_Entry_Details_Qry";
+    var srv = "/iServices/Core/Gld/Entry_Record_Details.asmx/iGld_Entry_Record_Details_Qry";
     //ShowProgressSmall("#divEntries_detail");
     $.ajax(
         {
@@ -375,8 +371,9 @@ function Entry_AnalyticalPrint_Qry(ChartQID, iQID) {
     //let iQID = argu[1];
 
     var argument = [];
+    argument.push(RecordQID);//RecordQID
+    argument.push('');//SID
     argument.push(ChartQID);//ChartQID
-    argument.push(iQID);//EntryQID
     argument.push('');//AnalyticalQID
     argument.push('');//AUnitQID
     argument.push('');//Top
@@ -386,7 +383,7 @@ function Entry_AnalyticalPrint_Qry(ChartQID, iQID) {
 
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);
-    var srv = "/iServices/Core/Gld/Entry_Analytical.asmx/iGld_Entry_Analytical_Qry";
+    var srv = "/iServices/Core/Gld/Entry_Record_Analytical.asmx/iGld_Entry_Record_Analytical_Qry";
     //ShowProgressSmall("#divEntries_detail");
     $.ajax(
         {
