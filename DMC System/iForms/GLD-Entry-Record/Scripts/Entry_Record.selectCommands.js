@@ -175,6 +175,7 @@ function ShowAccount(result) {
         $('#selectAccount').append(op);
         $('#selectAccountDebit').append(op);
         $('#selectAccountCredit').append(op);
+        $('#FilterByAccount').val(iQID);
     }
 
 

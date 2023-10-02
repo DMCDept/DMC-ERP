@@ -68,8 +68,7 @@ function initCurrentChart() {
             //async: "true",
             //cache: "false",
             success: function (response) {
-                getChart(response.d);
-                Accountants_Check_Qry();
+                getChart(response.d);                
                 $("#loadCharts").addClass(["d-none"]);
             },
             error: function (response, status, err) {
@@ -100,87 +99,16 @@ function getChart(result) {
     }
 }
 
-function Accountants_Check_Qry() {
-    jQuery('#divMessage').remove();
-    jQuery('#divShowProgress').remove();
-
-    var Entrycred;
-
-    Entrycred = jQuery('#inputhiddenCredential').val();
-
-    Entrycred = JSON.parse(Entrycred);
-    var arr = [];
-    arr.push(Entrycred.h);
-    arr.push(Entrycred.m);
-    arr.push(Entrycred.u);
-
-    var argument = [];
-
-    argument.push('');//iQID
-    argument.push('');//ContactQID
-    argument.push('');//Top
-    argument.push('');//Where
-    argument.push('');//Keyword
-    argument.push('');//Order
-    argument.push('true');//Current Accountant
-    var data = { Credential: arr, Data: argument };
-    var datastr = JSON.stringify(data);
-    var srv = "/iServices/Core/Gld/Accountants.asmx/iGld_Accountants_Qry";
-
-    $.ajax(
-        {
-            type: "POST",
-            url: srv,
-            data: datastr,
-            contentType: "application/json; charset=utf-8",
-            dataType: "json",
-            //async: "true",
-            //cache: "false",
-            success: function (response) {
-                GetAccountants(response.d);
-            },
-            error: function (response, status, err) {
-                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntry_Record", "before");
-            }
-        });
-
-}
-
-function GetAccountants(result) {
-    var rows = JSON.parse(result);
-
-    var msg = rows.iMessage;
-    var cls = rows.iClass;
-
-    if (cls !== "Success") {
-        AlertDissmissalText(msg, cls, "#divEntry_Record", "before");
-        return;
-    }
-
-    if (rows.iData.length === 0) {
-        $('#AuthorizationModal').modal('show');
-    }
-
-    let stringRow = JSON.stringify(rows.iData[0]);
-    let row = JSON.parse(stringRow);
-    let iQID = row["iQID"];
-    let Name = row["ContactQID_Name"];
-    let iAccountQID = row["iAccountQID"];
-
-    let CurrentAccountantQID = $('#inputhiddenAccountantsQID').val();
-    let CurrentAccountantName = $('#inputhiddenAccountantsName').val();
-
-    $('#inputhiddeniAccountQID').val(iAccountQID);
-
-
-    if (CurrentAccountantQID === '') {
-        $('#inputhiddenAccountantsQID').val(iQID);
-    }
-
-    if (CurrentAccountantName === '') {
-        $('#inputhiddenAccountantsName').val(Name);
-    }
-    Entry_Record_Qry();
+function UpdateChart(ChartName, iQID) {
+    jQuery('#aChartsModal').text(ChartName);
+    $('#inputhiddenChartQID').val(iQID);
+    Account_Qry();
+    filterAccountsCommands();
+    Analyticals_Qry('ready');
+    Analyticals_Qry('detail');
+    Analyticals_Qry_Debit();
+    Analyticals_Qry_Credit();
+    Entry_Record_QryChartQID(iQID);
 }
 
 function Entry_Record_QryChartQID(ChartQID) {
@@ -245,11 +173,9 @@ function Entry_Record_QryChartQID(ChartQID) {
 
     let DatetoSplit = $('#inputDateTofilter').val().split('/');//Where
     let currentDateTo = DatetoSplit[2] + '/' + DatetoSplit[0] + '/' + DatetoSplit[1];
+
     let selectConfirmed = $('#selectConfirmed  option:selected').val();
-
-
     let where = '';
-
     if (!faltyValue(selectConfirmed)) {
         if (selectConfirmed === 'Confirm')
             where = 'IsConfirmed = 1';
@@ -351,36 +277,9 @@ function Entry_Record_QryChartQID(ChartQID) {
 function Entry_Record_Print() {
     let iQID = $('#labelQID').text();
     let ChartQID = $('#labelChart').text();
-    let url = '/GLD-Entry-Record/Entry_Record_Print/' + ChartQID + '/' + iQID;
+    let url = '/GLD-Entry-Record/Entry_Record_Print/' + iQID + '/' + ChartQID;
     window.open(url, '_blank');
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 //Qry
@@ -399,9 +298,10 @@ function Entry_Record_Qry() {
     arr.push(Entrycred.u);
 
     var argument = [];
+
+    argument.push('');//iQID
     let ChartQID = $('#inputhiddenChartQID').val();
     argument.push(ChartQID);//ChartQID
-    argument.push('');//iQID
     argument.push('');//YearQID
     argument.push('');//PeriodQID
 
@@ -432,6 +332,8 @@ function Entry_Record_Qry() {
     else
         AnalyticalsUnitQID = $('#selectAnalyticalsUnitFilter').val();
     argument.push(AnalyticalsUnitQID);
+
+    argument.push('');//BankAccountQID
     argument.push('');//ClassQID
     argument.push('');//CategoryQID
 
@@ -517,12 +419,11 @@ function Entry_Record_Qry() {
     if (!includeClosedTransactions) {
         srv = "/iServices/Core/Gld/Entry_Record.asmx/iGld_Entry_Record_Qry";
     }
-    else {
-        srv = "/iServices/Core/Gld/Entry_Record.asmx/iGld_Entry_Record_closed_Qry";
-    }
+    //else {
+    //    srv = "/iServices/Core/Gld/Entry_Record.asmx/iGld_Entry_Record_closed_Qry";
+    //}
 
 
-    // var srv = "/iServices/Core/Gld/Entry_Record.asmx/iGld_Entry_Record_Qry";
     ShowProgressSmall("#divtableEntry_Record");
     $.ajax(
         {
@@ -546,7 +447,7 @@ function Entry_Record_Qry() {
         });
 }
 
-function Entry_Record_Detail_Qry(ChartQID, iQID) {
+function Entry_Record_Details_Qry(RecordQID, ChartQID) {
     jQuery('#divMessage').remove();
     jQuery('#divShowProgress').remove();
 
@@ -560,22 +461,17 @@ function Entry_Record_Detail_Qry(ChartQID, iQID) {
     arr.push(Entrycred.m);
     arr.push(Entrycred.u);
 
-    //var argu = arg.split(';');
-    //var ChartQID = argu[0];
-    //var iQID = argu[1];
-
     var argument = [];
+    argument.push(RecordQID);//RecordQID
+    argument.push('');//SID
     argument.push(ChartQID);//ChartQID
-    argument.push(iQID);//EntryQID
-    argument.push('');//DetailID
     argument.push('');//YearQID
     argument.push('');//PeriodQID
-
+    argument.push('');//AccountQID
     argument.push('');//CurrencyQID
-    argument.push('');//AccountantQID
     argument.push('');//AnalyticalQID
     argument.push('');//AUnitQID
-    argument.push('');//SourceDetailID
+    argument.push('');//BankAccountQID
     argument.push('');//Top
     argument.push('');//Where
     argument.push('');//Keyword
@@ -593,14 +489,13 @@ function Entry_Record_Detail_Qry(ChartQID, iQID) {
 
     var srv = "";
     if (!includeClosedTransactions) {
-        srv = "/iServices/Core/Gld/Entry_Details.asmx/iGld_Entry_Details_Qry";
+        srv = "/iServices/Core/Gld/Entry_Record_Details.asmx/iGld_Entry_Record_Details_Qry";
     }
-    else {
-        srv = "/iServices/Core/Gld/Entry_Details.asmx/iGld_Entry_Details_Closed_Qry";
-    }
+    //else {
+    //    srv = "/iServices/Core/Gld/Entry_Details.asmx/iGld_Entry_Details_Closed_Qry";
+    //}
 
 
-    // var srv = "/iServices/Core/Gld/Entry_Details.asmx/iGld_Entry_Details_Qry";
     ShowProgressSmall("#divEntry_Record_detail");
     $.ajax(
         {
@@ -623,240 +518,7 @@ function Entry_Record_Detail_Qry(ChartQID, iQID) {
         });
 }
 
-function Entry_Record_Detail_Debit_Ins() {
-    jQuery('#divMessage').remove();
-    jQuery('#divShowProgress').remove();
-
-    var Entrycred;
-
-    Entrycred = jQuery('#inputhiddenCredential').val();
-
-    Entrycred = JSON.parse(Entrycred);
-    var arr = [];
-    arr.push(Entrycred.h);
-    arr.push(Entrycred.m);
-    arr.push(Entrycred.u);
-    var argument = [];
-
-    let ChartQID = $('#labelChart').text();
-    argument.push(ChartQID);////ChartQID 1
-
-    let EntryQID = $('#labelQID').text();
-    argument.push(EntryQID);////EntryQID 2
-
-    argument.push('');//DetailID 3
-    argument.push('');//YearQID 4
-    argument.push('');//PeriodQID 5
-    argument.push('1');//Sort 6
-
-    var AccountantQID = $('#inputhiddenAccountantsQID').val();
-    argument.push(AccountantQID);//AccountantQID 7
-    argument.push('D');//Impact 8
-    let AccountDebitQID = $('#selectAccountDebit').val();//AccountQID
-    if (faltyValue(AccountDebitQID))
-        argument.push('');
-    else
-        argument.push(AccountDebitQID); //9
-
-    let ValueGG = $('#inputEntry_RecordDetailValue').val();
-    argument.push(ValueGG);//Value //10
-
-    argument.push('');//LocalValue 11
-    argument.push('');//ImpactValue 12
-    argument.push('');//ImpactLocalValue 13
-
-    let CurrencyDebit = $('#selectCurrencyDebit  option:selected').val();//CurrencyQID
-    if (faltyValue(CurrencyDebit))
-        argument.push('');
-    else
-        argument.push(CurrencyDebit); //14
-
-    argument.push('');//Exchange //15
-
-    let ExchangeValue = $('#inputExchangeValueDebit').val();
-    argument.push(ExchangeValue);//ExchangeValue 16
-
-    let AnalyticalQID = $('#selectDebitAnalyticals  option:selected').val();
-    if (faltyValue(AnalyticalQID))
-        argument.push('');
-    else
-        argument.push(AnalyticalQID);//AnalyticalQID 17
-
-    let AUnitQID = $('#selectDebitAnalyticalUnits  option:selected').val();
-    if (faltyValue(AUnitQID))
-        argument.push('');
-    else
-        argument.push(AUnitQID);//AUnitQID 18
-
-    argument.push('');//BankAccountQID 19
-    argument.push('');//Balance 20
-    argument.push('D');//BalanceImpact 21
-    argument.push('');//LocalBalance 22
-    argument.push('D');//LocalBalanceImpact 23
-    argument.push('');//ValuePCT 24
-
-    let Date = $('#inputDate').val();//Date
-    if (faltyValue(Date))
-        argument.push('');
-    else
-        argument.push(Date); // 25
-
-    let Description = $('#textareaDescriptionDetail').val();
-    if (faltyValue(Description)) {
-        let DescriptionEntry_Record = $('#textareaDescription').val();
-        argument.push(DescriptionEntry_Record);
-    }
-    else
-        argument.push(Description);//Description 26
-
-    argument.push('');//SystemDescription 27
-
-    argument.push('');//SourceDetailID 28
-
-
-
-    var data = { Credential: arr, Data: argument };
-    var datastr = JSON.stringify(data);
-    var srv = "/iServices/Core/Gld/Entry_Details.asmx/iGld_Entry_Details_Ins";
-
-    $.ajax(
-        {
-            type: "POST",
-            url: srv,
-            data: datastr,
-            contentType: "application/json; charset=utf-8",
-            dataType: "json",
-            //async: "true",
-            //cache: "false",
-            success: function (response) {
-                ShowEntry_RecordDetail(response.d);
-                ClearAllfeilds_EntryDetail();
-                var message = JSON.parse(response.d);
-                AlertDissmissalText(message.iMessage, message.iClass, "#divDetailsForm", "before");
-            },
-            error: function (response, status, err) {
-                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntry_Record", "before");
-            }
-        });
-}
-
-function Entry_Record_Detail_Credit_Ins() {
-    jQuery('#divMessage').remove();
-    jQuery('#divShowProgress').remove();
-
-    var Entrycred;
-
-    Entrycred = jQuery('#inputhiddenCredential').val();
-
-    Entrycred = JSON.parse(Entrycred);
-    var arr = [];
-    arr.push(Entrycred.h);
-    arr.push(Entrycred.m);
-    arr.push(Entrycred.u);
-    var argument = [];
-
-    let ChartQID = $('#labelChart').text();
-    argument.push(ChartQID);////ChartQID
-
-    let EntryQID = $('#labelQID').text();
-    argument.push(EntryQID);////EntryQID
-
-    argument.push('');//DetailID
-    argument.push('');//YearQID
-    argument.push('');//PeriodQID
-    argument.push('1');//Sort
-
-    var AccountantQID = $('#inputhiddenAccountantsQID').val();
-    argument.push(AccountantQID);//AccountantQID 
-    argument.push('C');//Impact
-
-    let AccountCreditQID = $('#selectAccountCredit  option:selected').val();//AccountQID
-    if (faltyValue(AccountCreditQID)) {
-        argument.push('');
-    }
-    else
-        argument.push(AccountCreditQID);
-
-    let ValueGG = $('#inputEntry_RecordDetailValue').val();
-    argument.push(ValueGG);//Value
-
-    argument.push('');//LocalValue
-    argument.push('');//ImpactValue
-    argument.push('');//ImpactLocalValue
-
-    let CurrencyCredit = $('#selectCurrencyCredit  option:selected').val();//CurrencyQID
-    if (faltyValue(CurrencyCredit))
-        argument.push('');
-    else
-        argument.push(CurrencyCredit);
-
-    argument.push('');//Exchange
-
-    let ExchangeValue = $('#inputExchangeValueCredit').val();
-    argument.push(ExchangeValue);//ExchangeValue
-
-    let AnalyticalQID = $('#selectCreditAnalyticals  option:selected').val();
-    if (faltyValue(AnalyticalQID))
-        argument.push('');
-    else
-        argument.push(AnalyticalQID);//AnalyticalQID 17
-
-    let AUnitQID = $('#selectCreditAnalyticalUnits  option:selected').val();
-    if (faltyValue(AUnitQID))
-        argument.push('');
-    else
-        argument.push(AUnitQID);//AUnitQID 18
-    argument.push('');//BankAccountQID
-    argument.push('');//Balance
-    argument.push('C');//BalanceImpact
-    argument.push('');//LocalBalance
-    argument.push('C');//LocalBalanceImpact
-    argument.push('');//ValuePCT
-
-    let Date = $('#inputDate').val();//Date
-    if (faltyValue(Date))
-        argument.push('');
-    else
-        argument.push(Date);
-
-    let Description = $('#textareaDescriptionDetail').val();
-    if (faltyValue(Description)) {
-        let DescriptionEntry_Record = $('#textareaDescription').val();
-        argument.push(DescriptionEntry_Record);
-    }
-    else
-        argument.push(Description);//Description
-
-    argument.push('');//SystemDescription
-
-    argument.push('');//SourceDetailID
-
-    var data = { Credential: arr, Data: argument };
-    var datastr = JSON.stringify(data);
-    var srv = "/iServices/Core/Gld/Entry_Details.asmx/iGld_Entry_Details_Ins";
-
-    $.ajax(
-        {
-            type: "POST",
-            url: srv,
-            data: datastr,
-            contentType: "application/json; charset=utf-8",
-            dataType: "json",
-            //async: "true",
-            //cache: "false",
-            success: function (response) {
-                ShowEntry_RecordDetail(response.d);
-                ClearAllfeilds_EntryDetail();
-                var message = JSON.parse(response.d);
-                AlertDissmissalText(message.iMessage, message.iClass, "#divDetailsForm", "before");
-            },
-            error: function (response, status, err) {
-                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntry_Record", "before");
-            }
-        });
-}
-
-function Entry_Analytical_Qry(arg) {
+function Entry_Record_Analytical_Qry(arg) {
     jQuery('#divMessage').remove();
     jQuery('#divShowProgress').remove();
 
@@ -871,12 +533,13 @@ function Entry_Analytical_Qry(arg) {
     arr.push(Entrycred.u);
 
     var argu = arg.split(';');
-    var ChartQID = argu[0];
-    var iQID = argu[1];
+    var RecordQID = argu[0];
+    var ChartQID = argu[1];
 
     var argument = [];
+    argument.push(RecordQID);//RecordQID
+    argument.push('');//SID
     argument.push(ChartQID);//ChartQID
-    argument.push(iQID);//EntryQID
     argument.push('');//AnalyticalQID
     argument.push('');//AUnitQID
     argument.push('');//Top
@@ -886,7 +549,7 @@ function Entry_Analytical_Qry(arg) {
 
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);
-    var srv = "/iServices/Core/Gld/Entry_Analytical.asmx/iGld_Entry_Analytical_Qry";
+    var srv = "/iServices/Core/Gld/Entry_Record_Analytical.asmx/iGld_Entry_Record_Analytical_Qry";
     ShowProgressSmall("#divEntry_Record_detail");
     $.ajax(
         {
@@ -974,8 +637,8 @@ function Entry_Record_Qry_form(event, arg) {
 
     if (arg !== '') {
         var argu = arg.split(';');
-        ChartQID = argu[0];
-        iQID = argu[1];
+        var iQID = argu[0];
+        var ChartQID = argu[1];
     }
     else {
         ChartQID = $('#inputhiddenChartQID').val();
@@ -983,8 +646,8 @@ function Entry_Record_Qry_form(event, arg) {
     }
 
     var argument = [];
-    argument.push(ChartQID);//ChartQID
     argument.push(iQID);//iQID
+    argument.push(ChartQID);//ChartQID
     argument.push('');//YearQID
     argument.push('');//PeriodQID
     argument.push('');//AccountantQID
@@ -1034,8 +697,8 @@ function Entry_Record_Qry_form(event, arg) {
             //cache: "false",
             success: function (response) {
                 GetEntry_Recordform(response.d);
-                Entry_Record_Detail_Qry(ChartQID, iQID);
-                Entry_Analytical_Qry(arg);
+                Entry_Record_Details_Qry(iQID, ChartQID);
+                Entry_Record_Analytical_Qry(arg);
             },
             error: function (response, status, err) {
                 AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntry_Record", "before");
@@ -1173,67 +836,8 @@ function GetEntry_Recordform(result) {
     function Entry_Record_PrintInForm() {
     let iQID = $('#labelQID').text();
     let ChartQID = $('#labelChart').text();
-    let url = '/GLD-FT/Receipt_in_out/' + ChartQID + '/' + iQID;
+    let url = '/GLD-FT/Receipt_in_out/' + iQID + '/' + ChartQID;
     window.open(url, '_blank');
-}
-
-//Rebalace
-function Entry_Record_Rebalance() {
-    jQuery('#divMessage').remove();
-    jQuery('#divShowProgress').remove();
-
-    var Entrycred;
-
-    Entrycred = jQuery('#inputhiddenCredential').val();
-
-    Entrycred = JSON.parse(Entrycred);
-    var arr = [];
-    arr.push(Entrycred.h);
-    arr.push(Entrycred.m);
-    arr.push(Entrycred.u);
-
-    var argument = [];
-
-    let ChartQID = $('#inputhiddenChartQID').val();
-    argument.push(ChartQID);////ChartQID
-    let QIDConfirm = $('#labelQID').text();
-    argument.push(QIDConfirm);////iQID
-
-    var AccountantQID = $('#inputhiddenAccountantsQID').val();
-    argument.push(AccountantQID);////AccountantQID
-
-    argument.push('');////iEntry
-
-    var data = { Credential: arr, Data: argument };
-    var datastr = JSON.stringify(data);
-    var srv = "/iServices/Core/Gld/Entry_Record.asmx/iGld_Entry_Record_Rebalance";
-
-    $.ajax(
-        {
-            type: "POST",
-            url: srv,
-            data: datastr,
-            contentType: "application/json; charset=utf-8",
-            dataType: "json",
-            //async: "true",
-            //cache: "false",
-            success: function (response) {
-                ShowRebalanceMessage(response.d);
-            },
-            error: function (response, status, err) {
-                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntry_Record", "before");
-            }
-        });
-
-}
-function ShowRebalanceMessage(result) {
-    var rows = JSON.parse(result);
-
-    var msg = rows.iMessage;
-    var cls = rows.iClass;
-
-    AlertDissmissalText(msg, cls, "#divEntry_Record", "before");
-
 }
 
 function ShowFesicalYear(result) {
@@ -1336,23 +940,23 @@ function ShowEntry_Record(result) {
         if (IsConfirmedD === "False" || IsConfirmedD === false) {
             if (checkAccountantQID === ByAccountantQID || checkAccountantQID === AccountantQID) {
                 htmlrow += '<td>';
-                htmlrow += '<button type="button" data-toggle="modal" data-target="#exampleModal" class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name="' + ChartQID + ';' + iQID + '"onclick="Entry_Record_Qry_form(' + "''" + ', this.name)" ><i class="ti-pencil-alt"></i></button>';
+                htmlrow += '<button type="button" data-toggle="modal" data-target="#exampleModal" class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name="' + iQID + ';' + ChartQID + '"onclick="Entry_Record_Qry_form(' + "''" + ', this.name)" ><i class="ti-pencil-alt"></i></button>';
                 
-                htmlrow += '<button type="button" name="' + ChartQID + ';' + iQID + ';' + TotalDebit + ';' + TotalCredit + ';' + ValueDiff + '"  onclick="Entry_Record_Confirm_Grid(this.name)" class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name=" style="top:5px; border-radius:5px"><i class="fas fa-check"></i></button>';
-                htmlrow += '<a href="/GLD-Entry-Record/Entry_Print/' + ChartQID + '/' + iQID + '" target="_blank" class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2"><i class="icon-printer"></i></a>';
+                htmlrow += '<button type="button" name="' + iQID + ';' + ChartQID + ';' + TotalDebit + ';' + TotalCredit + ';' + ValueDiff + '"  onclick="Entry_Record_Confirm_Grid(this.name)" class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name=" style="top:5px; border-radius:5px"><i class="fas fa-check"></i></button>';
+                htmlrow += '<a href="/GLD-Entry-Record/Entry_Record_Print/' + iQID+ '/' + ChartQID + '" target="_blank" class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2"><i class="icon-printer"></i></a>';
                 htmlrow += '</td>';
             }
             else {
                 htmlrow += '<td>';
-                htmlrow += '<button type="button" data-toggle="modal" data-target="#exampleModal" class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name="' + ChartQID + ';' + iQID + '"onclick="Entry_Record_Qry_form(' + "''" + ', this.name)" ><i class="ti-pencil-alt"></i></button>';
-                htmlrow += '<a href="/GLD-Entry-Record/Entry_Print/' + ChartQID + '/' + iQID + '" target="_blank" class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2"><i class="icon-printer"></i></a>';
+                htmlrow += '<button type="button" data-toggle="modal" data-target="#exampleModal" class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name="' + iQID + ';' + ChartQID + '"onclick="Entry_Record_Qry_form(' + "''" + ', this.name)" ><i class="ti-pencil-alt"></i></button>';
+                htmlrow += '<a href="/GLD-Entry-Record/Entry_Record_Print/' + iQID+ '/' + ChartQID + '" target="_blank" class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2"><i class="icon-printer"></i></a>';
                 htmlrow += '</td>';
             }
         }
         else {
             htmlrow += '<td>';
-            htmlrow += '<button type="button" data-toggle="modal" data-target="#exampleModal" class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name="' + ChartQID + ';' + iQID + '"onclick="Entry_Record_Qry_form(' + "''" + ', this.name)" ><i class="ti-pencil-alt"></i></button>';
-            htmlrow += '<a href="/GLD-Entry-Record/Entry_Print/' + ChartQID + '/' + iQID + '" target="_blank" class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" ><i class="icon-printer"></i></a>';
+            htmlrow += '<button type="button" data-toggle="modal" data-target="#exampleModal" class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name="' + iQID + ';' + ChartQID + '"onclick="Entry_Record_Qry_form(' + "''" + ', this.name)" ><i class="ti-pencil-alt"></i></button>';
+            htmlrow += '<a href="/GLD-Entry-Record/Entry_Record_Print/' + iQID+ '/' + ChartQID + '" target="_blank" class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" ><i class="icon-printer"></i></a>';
             htmlrow += '</td>';
         }
 
@@ -1385,6 +989,8 @@ function ShowEntry_RecordDetail(result) {
     for (i = 0; i < rows.iData.length; ++i) {
 
         var row = rows.iData[i];
+        var RecordQID = row["RecordQID"];
+        var SID = row["SID"];
         var ChartQID = row["ChartQID"];
         var EntryQID = row["EntryQID"];
         var DetailID = row["DetailID"];
