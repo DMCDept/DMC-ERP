@@ -72,7 +72,7 @@
       <HintPath>..\..\important txt files\iCore.DLL\iCore.ETA.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Gld">
-      <HintPath>..\..\important txt files\iCore.DLL\iCore.Gld.dll</HintPath>
+      <HintPath>..\..\DAL\iCore.Gld\iCore.Gld\bin\Debug\iCore.Gld.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Gld.LG">
       <HintPath>..\..\important txt files\iCore.DLL\iCore.Gld.LG.dll</HintPath>
@@ -694,20 +694,8 @@
     <Content Include="iForms\GLD-Entry-Record\Entry_Record\Design\page-header-fr-fr.html" />
     <Content Include="iForms\GLD-Entry-Record\Entry_Record\Design\page-header.html" />
     <Content Include="iForms\GLD-Entry-Record\Entry_Record\Settings.xml" />
-    <Content Include="iForms\GLD-Entry-Record\Entry_Record_Print\Design\footer.html" />
-    <Content Include="iForms\GLD-Entry-Record\Entry_Record_Print\Design\global.html" />
-    <Content Include="iForms\GLD-Entry-Record\Entry_Record_Print\Design\page-body-ar-eg.html" />
-    <Content Include="iForms\GLD-Entry-Record\Entry_Record_Print\Design\page-body-en-us.html" />
-    <Content Include="iForms\GLD-Entry-Record\Entry_Record_Print\Design\page-body-fr-fr.html" />
-    <Content Include="iForms\GLD-Entry-Record\Entry_Record_Print\Design\page-body.html" />
-    <Content Include="iForms\GLD-Entry-Record\Entry_Record_Print\Design\page-header-ar-eg.html" />
-    <Content Include="iForms\GLD-Entry-Record\Entry_Record_Print\Design\page-header-en-us.html" />
-    <Content Include="iForms\GLD-Entry-Record\Entry_Record_Print\Design\page-header-fr-fr.html" />
-    <Content Include="iForms\GLD-Entry-Record\Entry_Record_Print\Design\page-header.html" />
-    <Content Include="iForms\GLD-Entry-Record\Entry_Record_Print\Settings.xml" />
     <Content Include="iForms\GLD-Entry-Record\Scripts\Entry_Record.js" />
     <Content Include="iForms\GLD-Entry-Record\Scripts\Entry_Record.selectCommands.js" />
-    <Content Include="iForms\GLD-Entry-Record\Scripts\Entry_Record_Print.js" />
     <Content Include="iForms\GLD-Entry-Record\Settings.xml">
       <SubType>Designer</SubType>
     </Content>

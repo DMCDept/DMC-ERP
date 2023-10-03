@@ -45,7 +45,7 @@ function Accountants_Qry() {
                 ShowAccountants(response.d);
             },
             error: function (response, status, err) {
-                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntries", "before");
+                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntry_Record", "before");
             }
         });
 
@@ -59,7 +59,7 @@ function ShowAccountants(result) {
     var cls = rows.iClass;
 
     if (cls !== "Success") {
-        AlertDissmissalText(msg, cls, "#divEntries", "before");
+        AlertDissmissalText(msg, cls, "#divEntry_Record", "before");
         return;
     }
     $('#selectAccountantsoption').html('');
@@ -78,7 +78,7 @@ function ShowAccountants(result) {
     let AccountantsName = $('#inputhiddenAccountantsName').val();
     $('#h6AccountantName').html(AccountantsName);
 
-    //Entries_Qry();
+    //Entry_Record_Qry();
 }
 
 function Account_Qry() {
@@ -135,7 +135,7 @@ function Account_Qry() {
                 jQuery('#divShowProgress').remove();
             },
             error: function (response, status, err) {
-                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntries", "before");
+                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntry_Record", "before");
                 jQuery('#divShowProgress').remove();
             }
         });
@@ -150,12 +150,12 @@ function ShowAccount(result) {
     var cls = rows.iClass;
 
     if (cls !== "Success") {
-        AlertDissmissalText(msg, cls, "#divEntries", "before");
+        AlertDissmissalText(msg, cls, "#divEntry_Record", "before");
         return;
     }
 
-    $('#selectAccount').html('');
-    $('#selectAccount').append('<option value="">Select</option>');
+    //$('#selectAccount').html('');
+    //$('#selectAccount').append('<option value="">Select</option>');
 
 
     $('#selectAccountDebit').html('');
@@ -172,10 +172,9 @@ function ShowAccount(result) {
         var Name = row.Name;
         var op = '<option value="' + iQID + '">' + iUID + '-' + Name + '</option>';
 
-        $('#selectAccount').append(op);
+        //$('#selectAccount').append(op);
         $('#selectAccountDebit').append(op);
         $('#selectAccountCredit').append(op);
-        $('#FilterByAccount').val(iQID);
     }
 
 
@@ -185,8 +184,7 @@ function filterAccountsCommands() {
     jQuery('#divMessage').remove();
     jQuery('#divShowProgress').remove();
 
-    $("#loadAccountFilter").removeClass(["d-none"]);
-
+    $("#loadAccountFilter").removeClass(["d-none"]); 
     var cred;
 
     cred = jQuery('#inputhiddenCredential').val();
@@ -262,6 +260,7 @@ function initAccountFilter(result) {
         var op = '<option value="' + iQID + '">' + iUID + '-' + Name + '</option>';
 
         $('#FilterByAccount').append(op);
+        $('#FilterByAccount').val(iQID);
     }
 }
 
@@ -308,7 +307,7 @@ function initChartCommands() {
                 $("#loadCharts").addClass(["d-none"]);
             },
             error: function (response, status, err) {
-                AlertDissmissalText(err, "Danger", "#divEntries", "before");
+                AlertDissmissalText(err, "Danger", "#divEntry_Record", "before");
             }
         });
 }
@@ -320,7 +319,7 @@ function initCharts(result) {
 
 
     if (cls !== "Success") {
-        AlertDissmissalText(msg, cls, "#divEntries", "before");
+        AlertDissmissalText(msg, cls, "#divEntry_Record", "before");
         return;
     }
 
@@ -387,7 +386,7 @@ function Analyticals_Qry(event) {
                     ShowFilterAnalyticals(response.d);
             },
             error: function (response, status, err) {
-                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntries", "before");
+                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntry_Record", "before");
             }
         });
 
@@ -401,7 +400,7 @@ function ShowAnalyticals(result) {
     var cls = rows.iClass;
 
     if (cls !== "Success") {
-        AlertDissmissalText(msg, cls, "#divEntries", "before");
+        AlertDissmissalText(msg, cls, "#divEntry_Record", "before");
         return;
     }
 
@@ -437,7 +436,7 @@ function ShowFilterAnalyticals(result) {
     var cls = rows.iClass;
 
     if (cls !== "Success") {
-        AlertDissmissalText(msg, cls, "#divEntries", "before");
+        AlertDissmissalText(msg, cls, "#divEntry_Record", "before");
         return;
     }
     $('#selectAnalyticalsFilter').html('');
@@ -506,7 +505,7 @@ function Analyticals_Qry_Debit() {
                 ShowDebitAnalyticals(response.d);
             },
             error: function (response, status, err) {
-                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntries", "before");
+                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntry_Record", "before");
             }
         });
 
@@ -520,7 +519,7 @@ function ShowDebitAnalyticals(result) {
     var cls = rows.iClass;
 
     if (cls !== "Success") {
-        AlertDissmissalText(msg, cls, "#divEntries", "before");
+        AlertDissmissalText(msg, cls, "#divEntry_Record", "before");
         return;
     }
 
@@ -592,7 +591,7 @@ function Analyticals_Qry_Credit() {
                 ShowCreditAnalyticals(response.d);
             },
             error: function (response, status, err) {
-                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntries", "before");
+                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntry_Record", "before");
             }
         });
 
@@ -606,7 +605,7 @@ function ShowCreditAnalyticals(result) {
     var cls = rows.iClass;
 
     if (cls !== "Success") {
-        AlertDissmissalText(msg, cls, "#divEntries", "before");
+        AlertDissmissalText(msg, cls, "#divEntry_Record", "before");
         return;
     }
 
@@ -688,7 +687,7 @@ function Analytical_Units_Qry(AnalyticalQID, event) {
                     ShowAnalyticalUnits(response.d);
             },
             error: function (response, status, err) {
-                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntries", "before");
+                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntry_Record", "before");
             }
         });
 
@@ -702,7 +701,7 @@ function ShowAnalyticalUnits(result) {
     var cls = rows.iClass;
 
     if (cls !== "Success") {
-        AlertDissmissalText(msg, cls, "#divEntries", "before");
+        AlertDissmissalText(msg, cls, "#divEntry_Record", "before");
         return;
     }
 
@@ -729,7 +728,7 @@ function ShowAnalyticalUnitsFilter(result) {
     var cls = rows.iClass;
 
     if (cls !== "Success") {
-        AlertDissmissalText(msg, cls, "#divEntries", "before");
+        AlertDissmissalText(msg, cls, "#divEntry_Record", "before");
         return;
     }
     $('#selectAnalyticalsUnitFilter').html('');
@@ -793,7 +792,7 @@ function Analytical_Units_Qry_Debit(AnalyticalQID) {
                 ShowDebitAnalyticalUnits(response.d);
             },
             error: function (response, status, err) {
-                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntries", "before");
+                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntry_Record", "before");
             }
         });
 
@@ -807,7 +806,7 @@ function ShowDebitAnalyticalUnits(result) {
     var cls = rows.iClass;
 
     if (cls !== "Success") {
-        AlertDissmissalText(msg, cls, "#divEntries", "before");
+        AlertDissmissalText(msg, cls, "#divEntry_Record", "before");
         return;
     }
 
@@ -873,7 +872,7 @@ function Analytical_Units_Qry_Credit(AnalyticalQID) {
                 ShowCreditAnalyticalUnits(response.d);
             },
             error: function (response, status, err) {
-                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntries", "before");
+                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntry_Record", "before");
             }
         });
 
@@ -887,7 +886,7 @@ function ShowCreditAnalyticalUnits(result) {
     var cls = rows.iClass;
 
     if (cls !== "Success") {
-        AlertDissmissalText(msg, cls, "#divEntries", "before");
+        AlertDissmissalText(msg, cls, "#divEntry_Record", "before");
         return;
     }
 
@@ -948,7 +947,7 @@ function Currencies_Qry() {
 
             },
             error: function (response, status, err) {
-                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntries", "before");
+                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntry_Record", "before");
             }
         });
 
@@ -962,7 +961,7 @@ function ShowCurrencies(result) {
     var cls = rows.iClass;
 
     if (cls !== "Success") {
-        AlertDissmissalText(msg, cls, "#divEntries", "before");
+        AlertDissmissalText(msg, cls, "#divEntry_Record", "before");
         return;
     }
     $('#selectCurrancy').html('');
@@ -1031,7 +1030,7 @@ function Entry_Categories_Qry() {
                 ShowEntryCategories(response.d);
             },
             error: function (response, status, err) {
-                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntries", "before");
+                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntry_Record", "before");
             }
         });
 
@@ -1045,7 +1044,7 @@ function ShowEntryCategories(result) {
     var cls = rows.iClass;
 
     if (cls !== "Success") {
-        AlertDissmissalText(msg, cls, "#divEntries", "before");
+        AlertDissmissalText(msg, cls, "#divEntry_Record", "before");
         return;
     }
     $('#selectCategory').html('');
@@ -1103,7 +1102,7 @@ function Entry_Classes_Qry() {
                 ShowEntryClasses(response.d);
             },
             error: function (response, status, err) {
-                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntries", "before");
+                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntry_Record", "before");
             }
         });
 
@@ -1116,7 +1115,7 @@ function ShowEntryClasses(result) {
     var cls = rows.iClass;
 
     if (cls !== "Success") {
-        AlertDissmissalText(msg, cls, "#divEntries", "before");
+        AlertDissmissalText(msg, cls, "#divEntry_Record", "before");
         return;
     }
     $('#selectClass').html('');

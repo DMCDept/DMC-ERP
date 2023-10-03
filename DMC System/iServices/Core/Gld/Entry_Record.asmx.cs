@@ -1788,7 +1788,159 @@ namespace DMC_System.iServices.Core.Gld
             return result;
 
         }
-              
+
+        [WebMethod(EnableSession = true)]
+        [WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json, UseHttpGet = false)]
+        public string iGld_Entry_Record_Sp_Restore(string[] Credential, string[] Data)
+        {
+            string result = "";
+
+            #region Security
+            string MachineName = HttpContext.Current.Server.MachineName;
+
+            iCore.Encryption.String.Low low = new iCore.Encryption.String.Low();
+
+            string ClientHallmark = Credential[0];
+            string ClientMachineName = Credential[1];
+            string UserName = Credential[2].Trim();
+            iCode.ValidateClient validateClient = new iCode.ValidateClient(ClientHallmark, ClientMachineName, UserName);
+
+            if (!validateClient.IsValidated())
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + ClientHallmark + "\"}";
+                return result;
+            }
+
+
+            try
+            {
+                if (!validateClient.IsUserValidated())
+                {
+                    result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
+                    return result;
+                }
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
+                return result;
+            }
+            try
+            {
+                ClientMachineName = low.Decrypt(ClientMachineName, Hallmark);
+                ClientHallmark = low.Decrypt(ClientHallmark, Hallmark);
+                UserName = Credential[2].Trim();
+                UserName = low.Decrypt(UserName, Hallmark);
+
+                if (UserName != HttpContext.Current.User.Identity.Name)
+                {
+                    result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
+                    return result;
+                }
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
+                return result;
+            }
+            // UserName = low.Decrypt(UserName);
+            #endregion
+
+
+            languages.ReadCookies(out this.LanguageCode, out this.LanguageDirection);
+
+            #region Paramater
+
+            System.Guid? iSession = null;
+            System.String iLang = this.LanguageCode;
+            System.Int32? iProcess = null;
+
+            System.Guid? iQID = null;
+            if (Data[0].Length != 0)
+                iQID = new Guid(Data[0]);
+
+            System.String iUser = null;
+            System.Int32? iMessage = null;
+            System.String iMessageText = null;
+           
+
+            System.Data.DataRow iAcc;
+
+            if (HttpContext.Current.Session["iAcc"] == null)
+            {
+                result = "{\"iClass\":\"Warning\", \"iAction\":\"Redirect\", \"iMessage\":\"Please select account first\"}";
+                return result;
+            }
+            else
+            {
+                iAcc = (System.Data.DataRow)HttpContext.Current.Session["iAcc"];
+            }
+            //iAccountQID = (Guid)iAcc["iQID"];
+            #endregion
+
+            iCore.Gld.iGld_Entry_Record Entry_Record = new iCore.Gld.iGld_Entry_Record(Hallmark);
+
+            try
+            {
+                Entry_Record.iGld_Entry_Record_Sp_Restore(
+            iSession,
+            iLang,
+            ref iProcess,
+            iQID,
+            iUser,
+            ref iMessage,
+            ref iMessageText);
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Danger\", \"iMessage\":\"" + e.Message + "\"}";
+                return result;
+            }
+            JavaScriptSerializer Js = new JavaScriptSerializer();
+            List<Dictionary<string, string>> rows = new List<Dictionary<string, string>>();
+            Dictionary<string, string> row;
+
+
+            foreach (System.Data.DataRow dr in Entry_Record.Rows)
+            {
+                row = new Dictionary<string, string>();
+
+                foreach (System.Data.DataColumn dc in Entry_Record.Columns)
+                {
+                    if (!Accept(dc.ColumnName))
+                        continue;
+                    object data = dr[dc.ColumnName];
+                    string datastring = "";
+
+                    if (dc.ColumnName.Contains("Value") || dc.ColumnName.Contains("Total"))
+                    {
+                        iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
+                        datastring = formatDataType.GetDecimalValue(data, 2);
+                    }
+                    else if (dc.ColumnName == "Date")
+                    {
+                        iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
+                        datastring = formatDataType.GetDateTimeValue(data);
+                    }
+                    else
+                        datastring = data.ToString();
+
+                    row.Add(dc.ColumnName, datastring);
+                }
+
+                rows.Add(row);
+            }
+
+
+
+            result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\",\n";
+            result += "\"iData\":";
+            result += Js.Serialize(rows);
+            result += "\n}";
+
+            return result;
+        }
 
         string Get_iGld_Entry_Record_Qry(System.Guid? iQID)
         {
@@ -1942,9 +2094,11 @@ namespace DMC_System.iServices.Core.Gld
                 case "iLangSystemDescription": result = true; break;
                 case "iLangReferenceModule": result = true; break;
                 case "iLangReferenceID": result = true; break;
+                case "AccountantQID_Note": result = true; break;
                 case "AUnitQID_Name": result = true; break;
                 case "iLangAUnitQID_Name": result = true; break;
-                case "AccountantQID_Note": result = true; break;
+                case "RecordAccountantQID_Note": result = true; break;
+                case "iLangRecordAccountantQID_Note": result = true; break;
                 case "iLangAccountantQID_Note": result = true; break;
                 case "ByAccountantQID_Note": result = true; break;
                 case "iLangByAccountantQID_Note": result = true; break;
