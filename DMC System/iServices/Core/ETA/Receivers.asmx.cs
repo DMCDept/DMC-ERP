@@ -148,12 +148,12 @@ namespace DMC_System.iServices.Core.ETA
             #endregion
 
             iCore.ETA.iEta_Receivers receivers = new iCore.ETA.iEta_Receivers(Hallmark);
-
+            System.Data.DataTable Receivers = null;
             #region Receivers
             try
             {
                 #region iEta_Receivers_Sp_Qry  
-                receivers.iEta_Receivers_Sp_Qry(
+                Receivers = receivers.iEta_Receivers_Sp_Qry(
              ref iAffectedRowsNo,
              iSession,
              iLang,
@@ -184,11 +184,11 @@ namespace DMC_System.iServices.Core.ETA
             Dictionary<string, string> row;
 
 
-            foreach (System.Data.DataRow dr in receivers.Rows)
+            foreach (System.Data.DataRow dr in Receivers.Rows)
             {
                 row = new Dictionary<string, string>();
 
-                foreach (System.Data.DataColumn dc in receivers.Columns)
+                foreach (System.Data.DataColumn dc in Receivers.Columns)
                 {
                     if (!Accept(dc.ColumnName))
                         continue;

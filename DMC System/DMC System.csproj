@@ -45,98 +45,101 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="iCore.Account">
-      <HintPath>..\..\..\iCore.DLL\iCore.Account.dll</HintPath>
-    </Reference>
-    <Reference Include="iCore.Apps">
-      <HintPath>..\..\..\iCore.DLL\iCore.Apps.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Account.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Arc">
-      <HintPath>..\..\..\iCore.DLL\iCore.Arc.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Arc.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Bas">
-      <HintPath>..\..\..\iCore.DLL\iCore.Bas.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Bas.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Cnt">
-      <HintPath>..\..\..\iCore.DLL\iCore.Cnt.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Cnt.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Crd">
-      <HintPath>..\..\..\iCore.DLL\iCore.Crd.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Crd.dll</HintPath>
     </Reference>
     <Reference Include="iCore.DB">
-      <HintPath>..\..\..\iCore.DLL\iCore.DB.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.DB.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Encryption">
-      <HintPath>..\..\..\iCore.DLL\iCore.Encryption.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Encryption.dll</HintPath>
     </Reference>
     <Reference Include="iCore.ETA">
-      <HintPath>..\..\..\iCore.DLL\iCore.ETA.dll</HintPath>
+      <HintPath>..\..\..\..\iSemiColon\Devperfect\iCore.ETA\bin\Debug\iCore.ETA.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Gld">
-      <HintPath>..\..\..\iCore.DLL\iCore.Gld.dll</HintPath>
+      <HintPath>..\..\iCore.Gld\iCore.Gld\bin\Debug\iCore.Gld.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Gld.LG">
-      <HintPath>..\..\..\iCore.DLL\iCore.Gld.LG.dll</HintPath>
+      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\iCore.Gld.LG.dll</HintPath>
     </Reference>
     <Reference Include="iCore.HR.Att">
-      <HintPath>..\..\..\iCore.DLL\iCore.HR.Att.dll</HintPath>
+      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\iCore.HR.Att.dll</HintPath>
     </Reference>
     <Reference Include="iCore.HR.HrO">
-      <HintPath>..\..\..\iCore.DLL\iCore.HR.HrO.dll</HintPath>
+      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\iCore.HR.HrO.dll</HintPath>
     </Reference>
     <Reference Include="iCore.HR.Sal">
-      <HintPath>..\..\..\iCore.DLL\iCore.HR.Sal.dll</HintPath>
+      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\iCore.HR.Sal.dll</HintPath>
     </Reference>
     <Reference Include="iCore.HrE">
-      <HintPath>..\..\..\iCore.DLL\iCore.HrE.dll</HintPath>
+      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\iCore.HrE.dll</HintPath>
     </Reference>
     <Reference Include="iCore.HrP">
-      <HintPath>..\..\..\iCore.DLL\iCore.HrP.dll</HintPath>
+      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\iCore.HrP.dll</HintPath>
     </Reference>
     <Reference Include="iCore.HrS">
-      <HintPath>..\..\..\iCore.DLL\iCore.HrS.dll</HintPath>
+      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\iCore.HrS.dll</HintPath>
     </Reference>
     <Reference Include="iCore.HrT">
-      <HintPath>..\..\..\iCore.DLL\iCore.HrT.dll</HintPath>
+      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\iCore.HrT.dll</HintPath>
     </Reference>
     <Reference Include="iCore.iHrP">
-      <HintPath>..\..\..\iCore.DLL\iCore.iHrP.dll</HintPath>
+      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\iCore.iHrP.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Pos">
-      <HintPath>..\..\..\iCore.DLL\iCore.Pos.dll</HintPath>
+      <HintPath>..\..\..\..\iSemiColon\Devperfect\iCore.Pos\iCore.Pos\iCore.Pos\bin\Debug\iCore.Pos.dll</HintPath>
+    </Reference>
+    <Reference Include="ICore.Prj">
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\ICore.Prj.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Sal">
-      <HintPath>..\..\..\iCore.DLL\iCore.Sal.dll</HintPath>
+      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\iCore.Sal.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Set">
-      <HintPath>..\..\..\iCore.DLL\iCore.Set.dll</HintPath>
+      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\iCore.Set.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Settings">
-      <HintPath>..\..\..\iCore.DLL\iCore.Settings.dll</HintPath>
+      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\iCore.Settings.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Store">
-      <HintPath>..\..\..\iCore.DLL\iCore.Store.dll</HintPath>
+      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\iCore.Store.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Sys">
-      <HintPath>..\..\..\iCore.DLL\iCore.Sys.dll</HintPath>
+      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\iCore.Sys.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Tax">
-      <HintPath>..\..\..\iCore.DLL\iCore.Tax.dll</HintPath>
+      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\iCore.Tax.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Trg">
-      <HintPath>..\..\..\iCore.DLL\iCore.Trg.dll</HintPath>
+      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\iCore.Trg.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Web">
-      <HintPath>..\..\..\iCore.DLL\iCore.Web.dll</HintPath>
+      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\iCore.Web.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Wrm">
-      <HintPath>..\..\..\iCore.DLL\iCore.Wrm.dll</HintPath>
+      <HintPath>..\..\..\..\iSemiColon\Devperfect\iCore.Wrm\iCore.Wrm\bin\Debug\iCore.Wrm.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
-      <HintPath>..\..\..\iCore.DLL\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="Pkcs11Interop">
-      <HintPath>..\..\..\iCore.DLL\Pkcs11Interop.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\Pkcs11Interop.dll</HintPath>
+    </Reference>
+    <Reference Include="Semi ERP">
+      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\Semi ERP.dll</HintPath>
     </Reference>
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.ServiceModel" />
@@ -869,9 +872,33 @@
     <Content Include="iForms\POS\Items\Design\page-header-fr-fr.html" />
     <Content Include="iForms\POS\Items\Design\page-header.html" />
     <Content Include="iForms\POS\Items\Settings.xml" />
+    <Content Include="iForms\POS\Registers\Design\global.html" />
+    <Content Include="iForms\POS\Registers\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\POS\Registers\Design\page-body-en-us.html" />
+    <Content Include="iForms\POS\Registers\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\POS\Registers\Design\page-body.html" />
+    <Content Include="iForms\POS\Registers\Design\page-footer.html" />
+    <Content Include="iForms\POS\Registers\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\POS\Registers\Design\page-header-en-us.html" />
+    <Content Include="iForms\POS\Registers\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\POS\Registers\Design\page-header.html" />
+    <Content Include="iForms\POS\Registers\Settings.xml" />
     <Content Include="iForms\POS\Scrips\Customers.js" />
     <Content Include="iForms\POS\Scrips\Items.js" />
+    <Content Include="iForms\POS\Scrips\Registers.js" />
+    <Content Include="iForms\POS\Scrips\Transaction_Deliveries.js" />
     <Content Include="iForms\POS\Settings.xml" />
+    <Content Include="iForms\POS\Transaction_Deliveries\Design\global.html" />
+    <Content Include="iForms\POS\Transaction_Deliveries\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\POS\Transaction_Deliveries\Design\page-body-en-us.html" />
+    <Content Include="iForms\POS\Transaction_Deliveries\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\POS\Transaction_Deliveries\Design\page-body.html" />
+    <Content Include="iForms\POS\Transaction_Deliveries\Design\page-footer.html" />
+    <Content Include="iForms\POS\Transaction_Deliveries\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\POS\Transaction_Deliveries\Design\page-header-en-us.html" />
+    <Content Include="iForms\POS\Transaction_Deliveries\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\POS\Transaction_Deliveries\Design\page-header.html" />
+    <Content Include="iForms\POS\Transaction_Deliveries\Settings.xml" />
     <Content Include="iForms\WRM\MOH-Report\Design\global.html" />
     <Content Include="iForms\WRM\MOH-Report\Design\page-body-ar-eg.html" />
     <Content Include="iForms\WRM\MOH-Report\Design\page-body-en-us.html" />
@@ -7656,6 +7683,8 @@
     <Content Include="iServices\Core\iHrP\Year_Periods.asmx" />
     <Content Include="iServices\Core\Pos\Customers.asmx" />
     <Content Include="iServices\Core\Pos\Items.asmx" />
+    <Content Include="iServices\Core\Pos\Transactions.asmx" />
+    <Content Include="iServices\Core\Pos\Transaction_Delivery.asmx" />
     <Content Include="iServices\Core\Sal\Contact_Departments.asmx" />
     <Content Include="iServices\Core\Sal\Coordinators.asmx" />
     <Content Include="iServices\Core\Sal\Customers.asmx" />
@@ -8420,6 +8449,14 @@
     </Compile>
     <Compile Include="iServices\Core\Pos\Items.asmx.cs">
       <DependentUpon>Items.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Pos\Transactions.asmx.cs">
+      <DependentUpon>Transactions.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Pos\Transaction_Delivery.asmx.cs">
+      <DependentUpon>Transaction_Delivery.asmx</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="iServices\Core\Sal\Contact_Departments.asmx.cs">
