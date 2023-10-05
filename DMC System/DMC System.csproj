@@ -45,98 +45,98 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="iCore.Account">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Account.dll</HintPath>
+      <HintPath>..\..\important txt files\iCore.DLL\iCore.Account.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Apps">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Apps.dll</HintPath>
+      <HintPath>..\..\important txt files\iCore.DLL\iCore.Apps.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Arc">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Arc.dll</HintPath>
+      <HintPath>..\..\important txt files\iCore.DLL\iCore.Arc.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Bas">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Bas.dll</HintPath>
+      <HintPath>..\..\important txt files\iCore.DLL\iCore.Bas.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Cnt">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Cnt.dll</HintPath>
+      <HintPath>..\..\important txt files\iCore.DLL\iCore.Cnt.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Crd">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Crd.dll</HintPath>
+      <HintPath>..\..\important txt files\iCore.DLL\iCore.Crd.dll</HintPath>
     </Reference>
     <Reference Include="iCore.DB">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.DB.dll</HintPath>
+      <HintPath>..\..\important txt files\iCore.DLL\iCore.DB.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Encryption">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Encryption.dll</HintPath>
+      <HintPath>..\..\important txt files\iCore.DLL\iCore.Encryption.dll</HintPath>
     </Reference>
     <Reference Include="iCore.ETA">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.ETA.dll</HintPath>
+      <HintPath>..\..\important txt files\iCore.DLL\iCore.ETA.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Gld">
-      <HintPath>..\..\iCore.Gld\iCore.Gld\bin\Debug\iCore.Gld.dll</HintPath>
+      <HintPath>..\..\DAL\iCore.Gld\iCore.Gld\bin\Debug\iCore.Gld.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Gld.LG">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Gld.LG.dll</HintPath>
+      <HintPath>..\..\important txt files\iCore.DLL\iCore.Gld.LG.dll</HintPath>
     </Reference>
     <Reference Include="iCore.HR.Att">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.HR.Att.dll</HintPath>
+      <HintPath>..\..\important txt files\iCore.DLL\iCore.HR.Att.dll</HintPath>
     </Reference>
     <Reference Include="iCore.HR.HrO">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.HR.HrO.dll</HintPath>
+      <HintPath>..\..\important txt files\iCore.DLL\iCore.HR.HrO.dll</HintPath>
     </Reference>
     <Reference Include="iCore.HR.Sal">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.HR.Sal.dll</HintPath>
+      <HintPath>..\..\important txt files\iCore.DLL\iCore.HR.Sal.dll</HintPath>
     </Reference>
     <Reference Include="iCore.HrE">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.HrE.dll</HintPath>
+      <HintPath>..\..\important txt files\iCore.DLL\iCore.HrE.dll</HintPath>
     </Reference>
     <Reference Include="iCore.HrP">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.HrP.dll</HintPath>
+      <HintPath>..\..\important txt files\iCore.DLL\iCore.HrP.dll</HintPath>
     </Reference>
     <Reference Include="iCore.HrS">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.HrS.dll</HintPath>
+      <HintPath>..\..\important txt files\iCore.DLL\iCore.HrS.dll</HintPath>
     </Reference>
     <Reference Include="iCore.HrT">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.HrT.dll</HintPath>
+      <HintPath>..\..\important txt files\iCore.DLL\iCore.HrT.dll</HintPath>
     </Reference>
     <Reference Include="iCore.iHrP">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.iHrP.dll</HintPath>
+      <HintPath>..\..\important txt files\iCore.DLL\iCore.iHrP.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Pos">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Pos.dll</HintPath>
+      <HintPath>..\..\important txt files\iCore.DLL\iCore.Pos.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Sal">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Sal.dll</HintPath>
+      <HintPath>..\..\important txt files\iCore.DLL\iCore.Sal.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Set">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Set.dll</HintPath>
+      <HintPath>..\..\important txt files\iCore.DLL\iCore.Set.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Settings">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Settings.dll</HintPath>
+      <HintPath>..\..\important txt files\iCore.DLL\iCore.Settings.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Store">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Store.dll</HintPath>
+      <HintPath>..\..\important txt files\iCore.DLL\iCore.Store.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Sys">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Sys.dll</HintPath>
+      <HintPath>..\..\important txt files\iCore.DLL\iCore.Sys.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Tax">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Tax.dll</HintPath>
+      <HintPath>..\..\important txt files\iCore.DLL\iCore.Tax.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Trg">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Trg.dll</HintPath>
+      <HintPath>..\..\important txt files\iCore.DLL\iCore.Trg.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Web">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Web.dll</HintPath>
+      <HintPath>..\..\important txt files\iCore.DLL\iCore.Web.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Wrm">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Wrm.dll</HintPath>
+      <HintPath>..\..\important txt files\iCore.DLL\iCore.Wrm.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+      <HintPath>..\..\important txt files\iCore.DLL\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="Pkcs11Interop">
-      <HintPath>..\..\DAL\Pkcs11Interop.dll</HintPath>
+      <HintPath>..\..\important txt files\iCore.DLL\Pkcs11Interop.dll</HintPath>
     </Reference>
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.ServiceModel" />
@@ -683,6 +683,22 @@
     <Content Include="iForms\GLD-Entries\TrialBalance - Copy\Design\page-header-fr-fr.html" />
     <Content Include="iForms\GLD-Entries\TrialBalance - Copy\Design\page-header.html" />
     <Content Include="iForms\GLD-Entries\TrialBalance - Copy\Settings.xml" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record\Design\footer.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record\Design\global.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record\Design\page-body-en-us.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record\Design\page-body.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record\Design\page-header-en-us.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record\Design\page-header.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record\Settings.xml" />
+    <Content Include="iForms\GLD-Entry-Record\Scripts\Entry_Record.js" />
+    <Content Include="iForms\GLD-Entry-Record\Scripts\Entry_Record.selectCommands.js" />
+    <Content Include="iForms\GLD-Entry-Record\Settings.xml">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="iForms\GLD-WRM\index.html" />
     <Content Include="iForms\GLD-WRM\Card-Cost\Design\global.html" />
     <Content Include="iForms\GLD-WRM\Card-Cost\Design\page-body-ar-eg.html" />
@@ -7509,6 +7525,11 @@
     <Content Include="iServices\Core\Gld\Account_Aging.asmx" />
     <Content Include="iServices\Core\Gld\Age_Profiles.asmx" />
     <Content Include="iServices\Core\Gld\Age_Profile_Accounts.asmx" />
+    <Content Include="iServices\Core\Gld\Entry_Record.asmx" />
+    <Content Include="iServices\Core\Gld\Entry_Record_Accountants.asmx" />
+    <Content Include="iServices\Core\Gld\Entry_Record_Analytical.asmx" />
+    <Content Include="iServices\Core\Gld\Entry_Record_Details.asmx" />
+    <Content Include="iServices\Core\Gld\Entry_Record_Detail_Analytical.asmx" />
     <Content Include="iServices\Core\Gld\LG\attatch.asmx" />
     <Content Include="iServices\Core\Arc\File_Upload.asmx" />
     <Content Include="iServices\Core\Arc\Folders.asmx" />
@@ -7737,6 +7758,7 @@
     <Content Include="iSettings\ModuleDesign\Administration.xml" />
     <Content Include="iSettings\ModuleDesign\Basics.xml" />
     <Content Include="iSettings\ModuleDesign\ETA.xml" />
+    <Content Include="iSettings\ModuleDesign\GLD-Entry-Record.xml" />
     <Content Include="iSettings\ModuleDesign\POS.xml" />
     <Content Include="iSettings\ModuleDesign\GLD.xml" />
     <Content Include="iSettings\ModuleDesign\HrO.xml" />
@@ -7832,6 +7854,26 @@
     </Compile>
     <Compile Include="iServices\Core\Gld\Age_Profile_Accounts.asmx.cs">
       <DependentUpon>Age_Profile_Accounts.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Gld\Entry_Record.asmx.cs">
+      <DependentUpon>Entry_Record.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Gld\Entry_Record_Accountants.asmx.cs">
+      <DependentUpon>Entry_Record_Accountants.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Gld\Entry_Record_Analytical.asmx.cs">
+      <DependentUpon>Entry_Record_Analytical.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Gld\Entry_Record_Details.asmx.cs">
+      <DependentUpon>Entry_Record_Details.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Gld\Entry_Record_Detail_Analytical.asmx.cs">
+      <DependentUpon>Entry_Record_Detail_Analytical.asmx</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="iServices\Core\Gld\LG\attatch.asmx.cs">
