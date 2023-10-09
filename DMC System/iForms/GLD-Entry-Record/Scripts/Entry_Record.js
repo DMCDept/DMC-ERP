@@ -646,7 +646,8 @@ function Entry_Record_Qry_form(event, arg) {
 
 }
 
-function Entry_Record_Restore(iQID) {
+
+function Entry_Record_Restore(arg) {
     jQuery('#divMessage').remove();
     jQuery('#divShowProgress').remove();
 
@@ -660,8 +661,13 @@ function Entry_Record_Restore(iQID) {
     arr.push(Entrycred.m);
     arr.push(Entrycred.u);
 
+    var argu = arg.split(';');
+    var iQID = argu[0];
+    var AccountantQID = argu[1];
+
     var argument = [];
     argument.push(iQID);//iQID
+    argument.push(AccountantQID);//AccountantQID
 
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);
@@ -928,7 +934,7 @@ function ShowEntry_Record(result) {
         htmlrow += '<td>';
         htmlrow += '<button type="button" data-toggle="modal" data-target="#exampleModal" class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name="' + iQID + ';' + ChartQID + '"onclick="Entry_Record_Qry_form(' + "''" + ', this.name)" ><i class="ti-pencil-alt"></i></button>';        
         //htmlrow += '<button type="button" data-toggle="modal" data-target="#exampleModal" class="btn btn-success waves-effect waves-light btn-sm btn-circle m-2" name="' + iQID + ';' + ChartQID + '"onclick="Entry_Record_Restore(' + "''" + ', this.name)" ><i class="mdi-restore"></i></button>';        
-        htmlrow += '<button type="button" class="btn btn-success waves-effect waves-light btn-sm btn-circle m-2" name="' + iQID + '"onclick="Entry_Record_Restore(this.name)" ><i class=" icon-refresh"></i></button>';        
+        htmlrow += '<button type="button" class="btn btn-success waves-effect waves-light btn-sm btn-circle m-2" name="' + iQID + ';'+ AccountantQID + '"onclick="Entry_Record_Restore(this.name)" ><i class=" icon-refresh"></i></button>';        
         htmlrow += '</td>';
         htmlrow += '</tr>';
 
