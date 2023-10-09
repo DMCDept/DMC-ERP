@@ -69,7 +69,7 @@
       <HintPath>..\..\..\..\iSemiColon\Devperfect\iCore.ETA\bin\Debug\iCore.ETA.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Gld">
-      <HintPath>..\..\iCore.Gld\iCore.Gld\bin\Debug\iCore.Gld.dll</HintPath>
+      <HintPath>..\..\..\..\Semi-ERP\DAL\semierpdlls\icore\iCore.Gld.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Gld.LG">
       <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\iCore.Gld.LG.dll</HintPath>
@@ -137,9 +137,6 @@
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="Pkcs11Interop">
       <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\Pkcs11Interop.dll</HintPath>
-    </Reference>
-    <Reference Include="Semi ERP">
-      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\Semi ERP.dll</HintPath>
     </Reference>
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.ServiceModel" />
@@ -7550,6 +7547,11 @@
     <Content Include="iServices\Core\Gld\Account_Aging.asmx" />
     <Content Include="iServices\Core\Gld\Age_Profiles.asmx" />
     <Content Include="iServices\Core\Gld\Age_Profile_Accounts.asmx" />
+    <Content Include="iServices\Core\Gld\Entry_Record.asmx" />
+    <Content Include="iServices\Core\Gld\Entry_Record_Accountants.asmx" />
+    <Content Include="iServices\Core\Gld\Entry_Record_Analytical.asmx" />
+    <Content Include="iServices\Core\Gld\Entry_Record_Details.asmx" />
+    <Content Include="iServices\Core\Gld\Entry_Record_Detail_Analytical.asmx" />
     <Content Include="iServices\Core\Gld\LG\attatch.asmx" />
     <Content Include="iServices\Core\Arc\File_Upload.asmx" />
     <Content Include="iServices\Core\Arc\Folders.asmx" />
@@ -7780,6 +7782,7 @@
     <Content Include="iSettings\ModuleDesign\Administration.xml" />
     <Content Include="iSettings\ModuleDesign\Basics.xml" />
     <Content Include="iSettings\ModuleDesign\ETA.xml" />
+    <Content Include="iSettings\ModuleDesign\GLD-Entry-Record.xml" />
     <Content Include="iSettings\ModuleDesign\POS.xml" />
     <Content Include="iSettings\ModuleDesign\GLD.xml" />
     <Content Include="iSettings\ModuleDesign\HrO.xml" />
@@ -7875,6 +7878,26 @@
     </Compile>
     <Compile Include="iServices\Core\Gld\Age_Profile_Accounts.asmx.cs">
       <DependentUpon>Age_Profile_Accounts.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Gld\Entry_Record.asmx.cs">
+      <DependentUpon>Entry_Record.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Gld\Entry_Record_Accountants.asmx.cs">
+      <DependentUpon>Entry_Record_Accountants.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Gld\Entry_Record_Analytical.asmx.cs">
+      <DependentUpon>Entry_Record_Analytical.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Gld\Entry_Record_Details.asmx.cs">
+      <DependentUpon>Entry_Record_Details.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Gld\Entry_Record_Detail_Analytical.asmx.cs">
+      <DependentUpon>Entry_Record_Detail_Analytical.asmx</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="iServices\Core\Gld\LG\attatch.asmx.cs">
