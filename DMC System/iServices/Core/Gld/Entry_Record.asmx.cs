@@ -1860,6 +1860,10 @@ namespace DMC_System.iServices.Core.Gld
             if (Data[0].Length != 0)
                 iQID = new Guid(Data[0]);
 
+            System.Guid? AccountantQID = null;
+            if (Data[1].Length != 0)
+                AccountantQID = new Guid(Data[1]);
+
             System.String iUser = null;
             System.Int32? iMessage = null;
             System.String iMessageText = null;
@@ -1880,7 +1884,10 @@ namespace DMC_System.iServices.Core.Gld
             #endregion
 
             iCore.Gld.iGld_Entry_Record Entry_Record = new iCore.Gld.iGld_Entry_Record(Hallmark);
-
+            System.String iEntry = UserName;
+            System.DateTime? iEntryTime = DateTime.Now;
+            System.String iEntrySystem = "DMS-iGld-Entry_Record";
+            System.String iEntryDevice = HttpContext.Current.Request.ServerVariables["REMOTE_HOST"];
             try
             {
                 Entry_Record.iGld_Entry_Record_Sp_Restore(
@@ -1888,6 +1895,11 @@ namespace DMC_System.iServices.Core.Gld
             iLang,
             ref iProcess,
             iQID,
+            AccountantQID,
+            iEntry,
+            iEntryTime,
+            iEntrySystem,
+            iEntryDevice,
             iUser,
             ref iMessage,
             ref iMessageText);
