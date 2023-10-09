@@ -45,98 +45,101 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="iCore.Account">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Account.dll</HintPath>
+      <HintPath>..\..\important txt files\DAL\iCore.Account.dll</HintPath>
+    </Reference>
+    <Reference Include="iCore.Apps">
+      <HintPath>..\..\important txt files\DAL\iCore.Apps.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Arc">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Arc.dll</HintPath>
+      <HintPath>..\..\important txt files\DAL\iCore.Arc.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Bas">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Bas.dll</HintPath>
+      <HintPath>..\..\important txt files\DAL\iCore.Bas.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Cnt">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Cnt.dll</HintPath>
+      <HintPath>..\..\important txt files\DAL\iCore.Cnt.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Crd">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Crd.dll</HintPath>
+      <HintPath>..\..\important txt files\DAL\iCore.Crd.dll</HintPath>
     </Reference>
     <Reference Include="iCore.DB">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.DB.dll</HintPath>
+      <HintPath>..\..\important txt files\DAL\iCore.DB.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Encryption">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Encryption.dll</HintPath>
+      <HintPath>..\..\important txt files\DAL\iCore.Encryption.dll</HintPath>
     </Reference>
     <Reference Include="iCore.ETA">
-      <HintPath>..\..\..\..\iSemiColon\Devperfect\iCore.ETA\bin\Debug\iCore.ETA.dll</HintPath>
+      <HintPath>..\..\important txt files\DAL\iCore.ETA.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Gld">
-      <HintPath>..\..\..\..\Semi-ERP\DAL\semierpdlls\icore\iCore.Gld.dll</HintPath>
+      <HintPath>..\..\important txt files\DAL\iCore.Gld.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Gld.LG">
-      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\iCore.Gld.LG.dll</HintPath>
+      <HintPath>..\..\important txt files\DAL\iCore.Gld.LG.dll</HintPath>
     </Reference>
     <Reference Include="iCore.HR.Att">
-      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\iCore.HR.Att.dll</HintPath>
+      <HintPath>..\..\important txt files\DAL\iCore.HR.Att.dll</HintPath>
     </Reference>
     <Reference Include="iCore.HR.HrO">
-      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\iCore.HR.HrO.dll</HintPath>
+      <HintPath>..\..\important txt files\DAL\iCore.HR.HrO.dll</HintPath>
     </Reference>
     <Reference Include="iCore.HR.Sal">
-      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\iCore.HR.Sal.dll</HintPath>
+      <HintPath>..\..\important txt files\DAL\iCore.HR.Sal.dll</HintPath>
     </Reference>
     <Reference Include="iCore.HrE">
-      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\iCore.HrE.dll</HintPath>
+      <HintPath>..\..\important txt files\DAL\iCore.HrE.dll</HintPath>
     </Reference>
     <Reference Include="iCore.HrP">
-      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\iCore.HrP.dll</HintPath>
+      <HintPath>..\..\important txt files\DAL\iCore.HrP.dll</HintPath>
     </Reference>
     <Reference Include="iCore.HrS">
-      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\iCore.HrS.dll</HintPath>
+      <HintPath>..\..\important txt files\DAL\iCore.HrS.dll</HintPath>
     </Reference>
     <Reference Include="iCore.HrT">
-      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\iCore.HrT.dll</HintPath>
+      <HintPath>..\..\important txt files\DAL\iCore.HrT.dll</HintPath>
     </Reference>
     <Reference Include="iCore.iHrP">
-      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\iCore.iHrP.dll</HintPath>
+      <HintPath>..\..\important txt files\DAL\iCore.iHrP.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Pos">
-      <HintPath>..\..\..\..\iSemiColon\Devperfect\iCore.Pos\iCore.Pos\iCore.Pos\bin\Debug\iCore.Pos.dll</HintPath>
+      <HintPath>..\..\important txt files\DAL\iCore.Pos.dll</HintPath>
     </Reference>
-    <Reference Include="ICore.Prj">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\ICore.Prj.dll</HintPath>
+    <Reference Include="iCore.Prc">
+      <HintPath>..\..\important txt files\DAL\iCore.Prc.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Sal">
-      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\iCore.Sal.dll</HintPath>
+      <HintPath>..\..\important txt files\DAL\iCore.Sal.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Set">
-      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\iCore.Set.dll</HintPath>
+      <HintPath>..\..\important txt files\DAL\iCore.Set.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Settings">
-      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\iCore.Settings.dll</HintPath>
+      <HintPath>..\..\important txt files\DAL\iCore.Settings.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Store">
-      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\iCore.Store.dll</HintPath>
+      <HintPath>..\..\important txt files\DAL\iCore.Store.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Sys">
-      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\iCore.Sys.dll</HintPath>
+      <HintPath>..\..\important txt files\DAL\iCore.Sys.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Tax">
-      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\iCore.Tax.dll</HintPath>
+      <HintPath>..\..\important txt files\DAL\iCore.Tax.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Trg">
-      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\iCore.Trg.dll</HintPath>
+      <HintPath>..\..\important txt files\DAL\iCore.Trg.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Web">
-      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\iCore.Web.dll</HintPath>
+      <HintPath>..\..\important txt files\DAL\iCore.Web.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Wrm">
-      <HintPath>..\..\..\..\iSemiColon\Devperfect\iCore.Wrm\iCore.Wrm\bin\Debug\iCore.Wrm.dll</HintPath>
+      <HintPath>..\..\important txt files\DAL\iCore.Wrm.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
-      <HintPath>..\..\..\..\iSemiColon\Devperfect\icore\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+      <HintPath>..\..\important txt files\DAL\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="Pkcs11Interop">
-      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\Pkcs11Interop.dll</HintPath>
+      <HintPath>..\..\important txt files\DAL\Pkcs11Interop.dll</HintPath>
     </Reference>
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.ServiceModel" />
@@ -697,6 +700,19 @@
     <Content Include="iForms\GLD-Entry-Record\Scripts\Entry_Record.js" />
     <Content Include="iForms\GLD-Entry-Record\Scripts\Entry_Record.selectCommands.js" />
     <Content Include="iForms\GLD-Entry-Record\Settings.xml" />
+    <Content Include="iForms\GLD-WRM\Closing_Periods\Design\global.html" />
+    <Content Include="iForms\GLD-WRM\Closing_Periods\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\GLD-WRM\Closing_Periods\Design\page-body-en-us.html" />
+    <Content Include="iForms\GLD-WRM\Closing_Periods\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\GLD-WRM\Closing_Periods\Design\page-body.html" />
+    <Content Include="iForms\GLD-WRM\Closing_Periods\Design\page-footer.html" />
+    <Content Include="iForms\GLD-WRM\Closing_Periods\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\GLD-WRM\Closing_Periods\Design\page-header-en-us.html" />
+    <Content Include="iForms\GLD-WRM\Closing_Periods\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\GLD-WRM\Closing_Periods\Design\page-header.html" />
+    <Content Include="iForms\GLD-WRM\Closing_Periods\Settings.xml">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="iForms\GLD-WRM\index.html" />
     <Content Include="iForms\GLD-WRM\Card-Cost\Design\global.html" />
     <Content Include="iForms\GLD-WRM\Card-Cost\Design\page-body-ar-eg.html" />
@@ -724,6 +740,7 @@
     <Content Include="iForms\GLD-WRM\Balance-Cost\Settings.xml">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="iForms\GLD-WRM\Scripts\Closing_Periods.js" />
     <Content Include="iForms\GLD-WRM\Scripts\Card-Cost.js" />
     <Content Include="iForms\GLD-WRM\Scripts\Balance-Cost.js" />
     <Content Include="iForms\GLD-WRM\Settings.xml" />
@@ -7701,6 +7718,9 @@
     <Content Include="iServices\Core\Pos\Items.asmx" />
     <Content Include="iServices\Core\Pos\Transactions.asmx" />
     <Content Include="iServices\Core\Pos\Transaction_Delivery.asmx" />
+    <Content Include="iServices\Core\Prc\Wrm\Wrm_Processes.asmx" />
+    <Content Include="iServices\Core\Prc\Wrm\Wrm_Process_Arguments.asmx" />
+    <Content Include="iServices\Core\Prc\Wrm\Wrm_Process_Steps.asmx" />
     <Content Include="iServices\Core\Sal\Contact_Departments.asmx" />
     <Content Include="iServices\Core\Sal\Coordinators.asmx" />
     <Content Include="iServices\Core\Sal\Customers.asmx" />
@@ -8494,6 +8514,18 @@
     </Compile>
     <Compile Include="iServices\Core\Pos\Transaction_Delivery.asmx.cs">
       <DependentUpon>Transaction_Delivery.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Prc\Wrm\Wrm_Processes.asmx.cs">
+      <DependentUpon>Wrm_Processes.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Prc\Wrm\Wrm_Process_Arguments.asmx.cs">
+      <DependentUpon>Wrm_Process_Arguments.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Prc\Wrm\Wrm_Process_Steps.asmx.cs">
+      <DependentUpon>Wrm_Process_Steps.asmx</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="iServices\Core\Sal\Contact_Departments.asmx.cs">
