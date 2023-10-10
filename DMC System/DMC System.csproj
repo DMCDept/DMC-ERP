@@ -686,6 +686,20 @@
     <Content Include="iForms\GLD-Entries\TrialBalance - Copy\Design\page-header-fr-fr.html" />
     <Content Include="iForms\GLD-Entries\TrialBalance - Copy\Design\page-header.html" />
     <Content Include="iForms\GLD-Entries\TrialBalance - Copy\Settings.xml" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record\Design\footer.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record\Design\global.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record\Design\page-body-en-us.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record\Design\page-body.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record\Design\page-header-en-us.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record\Design\page-header.html" />
+    <Content Include="iForms\GLD-Entry-Record\Entry_Record\Settings.xml" />
+    <Content Include="iForms\GLD-Entry-Record\Scripts\Entry_Record.js" />
+    <Content Include="iForms\GLD-Entry-Record\Scripts\Entry_Record.selectCommands.js" />
+    <Content Include="iForms\GLD-Entry-Record\Settings.xml" />
     <Content Include="iForms\GLD-WRM\index.html" />
     <Content Include="iForms\GLD-WRM\Card-Cost\Design\global.html" />
     <Content Include="iForms\GLD-WRM\Card-Cost\Design\page-body-ar-eg.html" />
@@ -887,6 +901,7 @@
     <Content Include="iForms\POS\Scrips\Items.js" />
     <Content Include="iForms\POS\Scrips\Registers.js" />
     <Content Include="iForms\POS\Scrips\Transaction_Deliveries.js" />
+    <Content Include="iForms\POS\Scrips\Transaction_Uploads.js" />
     <Content Include="iForms\POS\Settings.xml" />
     <Content Include="iForms\POS\Transaction_Deliveries\Design\global.html" />
     <Content Include="iForms\POS\Transaction_Deliveries\Design\page-body-ar-eg.html" />
@@ -899,6 +914,17 @@
     <Content Include="iForms\POS\Transaction_Deliveries\Design\page-header-fr-fr.html" />
     <Content Include="iForms\POS\Transaction_Deliveries\Design\page-header.html" />
     <Content Include="iForms\POS\Transaction_Deliveries\Settings.xml" />
+    <Content Include="iForms\POS\Transaction_Uploads\Design\global.html" />
+    <Content Include="iForms\POS\Transaction_Uploads\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\POS\Transaction_Uploads\Design\page-body-en-us.html" />
+    <Content Include="iForms\POS\Transaction_Uploads\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\POS\Transaction_Uploads\Design\page-body.html" />
+    <Content Include="iForms\POS\Transaction_Uploads\Design\page-footer.html" />
+    <Content Include="iForms\POS\Transaction_Uploads\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\POS\Transaction_Uploads\Design\page-header-en-us.html" />
+    <Content Include="iForms\POS\Transaction_Uploads\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\POS\Transaction_Uploads\Design\page-header.html" />
+    <Content Include="iForms\POS\Transaction_Uploads\Settings.xml" />
     <Content Include="iForms\WRM\MOH-Report\Design\global.html" />
     <Content Include="iForms\WRM\MOH-Report\Design\page-body-ar-eg.html" />
     <Content Include="iForms\WRM\MOH-Report\Design\page-body-en-us.html" />
@@ -7684,6 +7710,7 @@
     <Content Include="iServices\Core\Pos\Customers.asmx" />
     <Content Include="iServices\Core\Pos\Items.asmx" />
     <Content Include="iServices\Core\Pos\Transactions.asmx" />
+    <Content Include="iServices\Core\Pos\Transaction_Upload.asmx" />
     <Content Include="iServices\Core\Pos\Transaction_Delivery.asmx" />
     <Content Include="iServices\Core\Sal\Contact_Departments.asmx" />
     <Content Include="iServices\Core\Sal\Coordinators.asmx" />
@@ -8453,6 +8480,10 @@
     </Compile>
     <Compile Include="iServices\Core\Pos\Transactions.asmx.cs">
       <DependentUpon>Transactions.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Pos\Transaction_Upload.asmx.cs">
+      <DependentUpon>Transaction_Upload.asmx</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="iServices\Core\Pos\Transaction_Delivery.asmx.cs">
@@ -9324,6 +9355,7 @@
     <Content Include="iForms\ETA\Scripts\PaymentMethods.json" />
     <Content Include="iForms\HrO\Objects\Attachment\58b209a4-6fc0-447f-8cb7-004ae93646bb.pdf" />
     <Content Include="iForms\HrO\Objects\Attachment\7af904b0-9c45-4b1b-b980-001156af5fd2.pdf" />
+    <Content Include="iForms\Contact.zip" />
     <None Include="packages.config" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Properties\Settings.settings">
