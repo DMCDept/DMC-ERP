@@ -39,9 +39,9 @@
                 <div class="card-header">
                     <!--Filters-->
                     <div class="row mt-3">
-                        <div class="col-md-4">
+                        <div class="col-lg-4 col-md-6">
                             <div class="input-group m-2">
-                                <select id="FilterByYear" class="select2 form-control custom-select" style="width: 100%; height:36px;" >
+                                <select id="FilterByYear" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="filterPeriodCommands(this.value)">
                                     <option value="">Select Year</option>
                                 </select>
                                 <div id="loadYear" class="spinner-border spinner-border-sm text-info float-right" role="status">
@@ -49,9 +49,9 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-4">
+                        <div class="col-lg-4 col-md-6">
                             <div class="input-group m-2">
-                                <select id="FilterByPeriod" class="select2 form-control custom-select" style="width: 100%; height:36px;" >
+                                <select id="FilterByPeriod" class="select2 form-control custom-select" style="width: 100%; height:36px;">
                                     <option value="">Select Period</option>
                                 </select>
                                 <div id="loadPeriod" class="spinner-border spinner-border-sm text-info float-right" role="status">
@@ -59,12 +59,12 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-4">
+                        <div class="col-lg-4 col-md-6">
                             <div class="input-group m-2">
-                                <select id="FilterByImpact" class="select2 form-control custom-select" style="width: 100%; height:36px;" >
+                                <select id="FilterByImpactQID" class="select2 form-control custom-select" style="width: 100%; height:36px;">
                                     <option value="">Select Impact</option>
                                 </select>
-                                <div id="loadImpact" class="spinner-border spinner-border-sm text-info float-right" role="status">
+                                <div id="loadImpactFilter" class="spinner-border spinner-border-sm text-info float-right" role="status">
                                     <span class="sr-only">Loading...</span>
                                 </div>
                             </div>
