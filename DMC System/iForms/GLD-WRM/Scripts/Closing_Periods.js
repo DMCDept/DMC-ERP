@@ -336,17 +336,10 @@ function initWarehouseFilter(result) {
 function filterImpactCommands() {
     jQuery('#divMessage').remove();
     jQuery('#divShowProgress').remove();
-
-    let ImpRep = jQuery('#FilterByImpact').val();
-
-
-    if (ImpRep !== 'Load') {
-        return;
-    }
-
+       
     //jQuery('#loadimpactoption').remove();
 
-    jQuery('#loadImpact').removeClass(["d-none"]);
+    jQuery('#loadImpactFilter').removeClass(["d-none"]);
 
     var cred;
 
@@ -366,13 +359,11 @@ function filterImpactCommands() {
     argument.push('');//Where
     argument.push('');//Keyword
     argument.push('ORDER BY [Name] ASC');//Order
-    let KeeperQID = $('#inputhiddenKeeper').val();
-    argument.push(KeeperQID);//KeeperQID
 
 
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);
-    var srv = "/iServices/Core/Wrm/Transaction_Impact.asmx/iWrm_TrTransaction_Impact_Sp_Qry";
+    var srv = "/iServices/Core/Wrm/Transaction_Impact.asmx/iWrm_Transaction_Impact_Sp_Qry";
 
     $.ajax(
         {
@@ -385,10 +376,10 @@ function filterImpactCommands() {
             //cache: "false",
             success: function (response) {
                 initImpactCommands(response.d);
-                jQuery('#loadImpact').addClass(["d-none"]);
+                jQuery('#loadImpactFilter').addClass(["d-none"]);
             },
             error: function (response, status, err) {
-                AlertDissmissalText(err, "Danger", "#FilterByImpact", "before");
+                AlertDissmissalText(err, "Danger", "#FilterByImpactQID", "before");
             }
         });
 
@@ -402,7 +393,7 @@ function initImpactCommands(result) {
     var cls = rows.iClass;
 
     if (cls !== "Success") {
-        AlertDissmissalText(msg, cls, "#FilterByImpact", "before");
+        AlertDissmissalText(msg, cls, "#FilterByImpactQID", "before");
         return;
     }
 
@@ -423,7 +414,7 @@ function initImpactCommands(result) {
         impactoption += '<option value="' + iQID + ',' + RepQID + '">' + ImpactName + '</option>\n';
     }
     impactoption += '</optgroup>';
-    jQuery('#FilterByImpact').append(impactoption);
+    jQuery('#FilterByImpactQID').append(impactoption);
 }
 
 
@@ -464,7 +455,7 @@ function Closing_PeriodsProcedure() {
     let KeeperQID = $('#inputhiddenKeeper').val();
     argument.push(KeeperQID);//KeeperQID
 
-    let ImpactQID = jQuery('#FilterByImpact').val();
+    let ImpactQID = jQuery('#FilterByImpactQID').val();
     argument.push(ImpactQID);//ImpactQID  
 
     let SystemWarehouseQID = jQuery('#FilterSystemWareHouse').val();
