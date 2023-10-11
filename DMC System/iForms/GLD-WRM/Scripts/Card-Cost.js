@@ -432,19 +432,21 @@ function ItemCard_Qry() {
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);
 
-    let includeClosedTransactions = '';
-    if ($("#checkboxClosedTransactions").is(':checked'))
-        includeClosedTransactions = true;
-    else
-        includeClosedTransactions = false;
+    //let includeClosedTransactions = '';
+    //if ($("#checkboxClosedTransactions").is(':checked'))
+    //    includeClosedTransactions = true;
+    //else
+    //    includeClosedTransactions = false;
 
-    var srv = "";
-    if (!includeClosedTransactions) {
-        srv = "/iServices/Core/Wrm/Transaction_Products.asmx/iWrm_Product_Card_Qry";
-    }
-    else {
-        srv = "/iServices/Core/Wrm/Transaction_Products.asmx/iWrm_Product_Card_Qry_Closed";
-    }
+    //var srv = "";
+    //if (!includeClosedTransactions) {
+    //    srv = "/iServices/Core/Wrm/Transaction_Products.asmx/iWrm_Product_Card_Qry";
+    //}
+    //else {
+    //    srv = "/iServices/Core/Wrm/Transaction_Products.asmx/iWrm_Product_Card_Qry_Closed";
+    //}
+
+    var srv = "/iServices/Core/Wrm/Transaction_Products.asmx/iWrm_Product_Card_Qry_Closed";   
 
     $.ajax(
         {
@@ -465,7 +467,6 @@ function ItemCard_Qry() {
                 AlertDissmissalText(err, "Danger", "#divItemCard", "before");
             }
         });
-
 
 }
 
@@ -542,6 +543,7 @@ function ShowCardItems(result) {
     });
 }
 
+
 //Qry
 function ItemCard_Calculate() {
     jQuery('#divMessage').remove();
@@ -579,7 +581,8 @@ function ItemCard_Calculate() {
     let BatchSID = batNew[1];
 
     // let BatchQID = jQuery('#FilterByBatchQID').val();
-    if (BatchQID === null || BatchQID === 'undefined' || BatchQID === 'Select Batch') {
+    //if (BatchQID === null || BatchQID === 'undefined' || BatchQID === 'Select Batch') {
+    if (faltyValue(BatchQID)) {
         argument.push('');//BatchQID
         argument.push('');//BatchSID
     }
