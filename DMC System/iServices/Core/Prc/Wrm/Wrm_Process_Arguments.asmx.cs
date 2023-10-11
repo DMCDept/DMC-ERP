@@ -467,17 +467,17 @@ namespace DMC_System.iServices.Core.Prc.Wrm
                     object data = dr[dc.ColumnName];
                     string datastring = "";
 
-                    if (dc.ColumnName.Contains("Value") || dc.ColumnName.Contains("Total"))
-                    {
-                        iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
-                        datastring = formatDataType.GetDecimalValue(data, 2);
-                    }
-                    else if (dc.ColumnName == "Date")
-                    {
-                        iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
-                        datastring = formatDataType.GetDateValue(data);
-                    }
-                    else
+                    //if (dc.ColumnName.Contains("Value") || dc.ColumnName.Contains("Total"))
+                    //{
+                    //    iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
+                    //    datastring = formatDataType.GetDecimalValue(data, 2);
+                    //}
+                    //else if (dc.ColumnName == "Date")
+                    //{
+                    //    iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
+                    //    datastring = formatDataType.GetDateValue(data);
+                    //}
+                    //else
                         datastring = data.ToString();
 
 
