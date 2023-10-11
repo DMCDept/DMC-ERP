@@ -491,9 +491,15 @@ function Closing_PeriodsProcedure() {
                 var cls = rows.iClass;
                 var row = rows.iData[0];
                 var iQID = row["iQID"];
-                Processes_Qry(iQID);
-                Process_Steps_Qry(iQID);
-                Process_Arguments_Qry(iQID);
+                setInterval(function () {
+                    //code goes here that will be run every 5 seconds.    
+                    Processes_Qry(iQID);
+                    Process_Steps_Qry(iQID);
+                    Process_Arguments_Qry(iQID);
+                }, 10000);
+                //Processes_Qry(iQID);
+                //Process_Steps_Qry(iQID);
+                //Process_Arguments_Qry(iQID);
             },
             error: function (response, status, err) {
                 AlertDissmissalText(err, "Danger", "#divClosing_Periods", "before");
@@ -589,23 +595,7 @@ function ShowProcesses(result) {
             { 'data': 'SystemMessage' }, // 8
             { 'data': 'iLang' }, // 9
             { 'data': 'Steps' } // 10
-        ],
-        
-        //dom: 'Bfrtip',
-        //buttons: [
-        //    'copy', 'csv', 'excel', {
-        //        'extend': 'pdfHtml5'
-        //    },
-
-        //    {
-        //        extend: 'print',
-        //        messageTop:  function () {
-        //            return headtext;
-                    
-        //        }
-                
-        //    }//, 'pageLength'
-        //]
+        ],        
     });
 }
 
@@ -692,22 +682,6 @@ function ShowProcess_Steps(result) {
             { 'data': 'EndDateTime' }, // 3
             { 'data': 'Status' } // 4
         ],
-
-        //dom: 'Bfrtip',
-        //buttons: [
-        //    'copy', 'csv', 'excel', {
-        //        'extend': 'pdfHtml5'
-        //    },
-
-        //    {
-        //        extend: 'print',
-        //        messageTop: function () {
-        //            return headtext;
-
-        //        }
-
-        //    }//, 'pageLength'
-        //]
     });
 }
 
@@ -791,21 +765,6 @@ function ShowProcess_Arguments(result) {
             { 'data': 'Value' } // 1
         ],
 
-        //dom: 'Bfrtip',
-        //buttons: [
-        //    'copy', 'csv', 'excel', {
-        //        'extend': 'pdfHtml5'
-        //    },
-
-        //    {
-        //        extend: 'print',
-        //        messageTop: function () {
-        //            return headtext;
-
-        //        }
-
-        //    }//, 'pageLength'
-        //]
     });
 }
 
