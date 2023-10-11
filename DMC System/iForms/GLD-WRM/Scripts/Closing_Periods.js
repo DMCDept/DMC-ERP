@@ -566,17 +566,19 @@ function ShowProcesses(result) {
         return;
     }
 
+    var row = rows.iData;
+
     $('#tableProcesses').dataTable({
         destroy: true,
         data: row,
         sort: false,
-        scrollY: "450px",
+       //scrollY: "450px",
         pageLength: 100,
         lengthMenu: [[100, 150, 200, -1], ['100', '150', '200', 'Show All']],
         //ServerSide: true,
         //"createdRow": function (row, data, dataIndex) { $(row).addClass('#');},
         columns: [            
-            { 'data': 'ID' }, // 0 
+            { 'data': 'iUID' }, // 0 
             { 'data': 'Description' }, // 1
             { 'data': 'Procedure' }, // 2
             { 'data': 'PlanedDateTime' }, // 3
@@ -672,11 +674,13 @@ function ShowProcess_Steps(result) {
         return;
     }   
 
+    var row = rows.iData;
+
     $('#tableProcess_Steps').dataTable({
         destroy: true,
         data: row,
         sort: false,
-        scrollY: "450px",
+        //scrollY: "450px",
         pageLength: 100,
         lengthMenu: [[100, 150, 200, -1], ['100', '150', '200', 'Show All']],
         //ServerSide: true,
@@ -777,7 +781,7 @@ function ShowProcess_Arguments(result) {
         destroy: true,
         data: row,
         sort: false,
-        scrollY: "450px",
+        //scrollY: "450px",
         pageLength: 100,
         lengthMenu: [[100, 150, 200, -1], ['100', '150', '200', 'Show All']],
         //ServerSide: true,
