@@ -1895,11 +1895,6 @@ namespace DMC_System.iServices.Core.Gld
             iLang,
             ref iProcess,
             iQID,
-            AccountantQID,
-            iEntry,
-            iEntryTime,
-            iEntrySystem,
-            iEntryDevice,
             iUser,
             ref iMessage,
             ref iMessageText);
