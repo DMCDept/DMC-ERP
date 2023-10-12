@@ -356,7 +356,7 @@ function filterImpactCommands() {
     argument.push('');//RepQID
     argument.push('');//TypeQID
     argument.push('');//Top
-    argument.push('');//Where
+    argument.push('[iUID]=0010007');//Where
     argument.push('');//Keyword
     argument.push('ORDER BY [Name] ASC');//Order
 
