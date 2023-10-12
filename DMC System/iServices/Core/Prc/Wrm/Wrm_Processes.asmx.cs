@@ -912,7 +912,7 @@ namespace DMC_System.iServices.Core.Prc.Wrm
             System.String iUser = UserName;
             System.String Status = null;
             System.String SystemMessage = null;
-            System.Int32? Steps = null;
+            System.Int32? Steps = 0;
             System.Guid? iAccountQID = null;
             System.Int32? iMessage = null;
             System.String iMessageText = null;
@@ -1450,8 +1450,9 @@ namespace DMC_System.iServices.Core.Prc.Wrm
             #endregion
 
             iCore.Prc.iWrm_Processes Processes = new iCore.Prc.iWrm_Processes(Hallmark);
-
-            Processes.iWrm_Processes_Sp_Qry(
+            try
+            {
+                Processes.iWrm_Processes_Sp_Qry(
 
              ref iAffectedRowsNo,
              iSession,
@@ -1466,6 +1467,12 @@ namespace DMC_System.iServices.Core.Prc.Wrm
              Where,
              Keyword,
              Order);
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Danger\", \"iMessage\":\"" + e.Message + "\"}";
+                return result;
+            }
             JavaScriptSerializer Js = new JavaScriptSerializer();
             List<Dictionary<string, string>> rows = new List<Dictionary<string, string>>();
             Dictionary<string, string> row;
