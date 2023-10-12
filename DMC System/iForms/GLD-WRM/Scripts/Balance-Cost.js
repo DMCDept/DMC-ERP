@@ -577,17 +577,30 @@ function LocalBalances_Qry() {
     argument.push(''); //ExtensionQID
     argument.push(''); //ValueQID
 
-    if (jQuery('#FilterByBatch').val() !== '') {
-        let Batch = jQuery('#FilterByBatch').val().split(",");
-        let BatchQID = Batch[0];
-        argument.push(BatchQID); //BatchQID
+    //if (jQuery('#FilterByBatch').val() !== '') {
+    //    let Batch = jQuery('#FilterByBatch').val().split(",");
+    //    let BatchQID = Batch[0];
+    //    argument.push(BatchQID); //BatchQID
 
-        let BatchSID = Batch[1];
-        argument.push(BatchSID); //BatchSID
+    //    let BatchSID = Batch[1];
+    //    argument.push(BatchSID); //BatchSID
+    //}
+    //else {
+    //    argument.push(''); //BatchQID
+    //    argument.push(''); //BatchSID
+    //}
+    let batchNew = jQuery('#FilterByBatch').val();
+    let batNew = batchNew.split(',', 2);
+    let BatchQID = batNew[0];
+    let BatchSID = batNew[1];
+
+    if (faltyValue(BatchQID)) {
+        argument.push('');//BatchQID
+        argument.push('');//BatchSID
     }
-    else {
-        argument.push(''); //BatchQID
-        argument.push(''); //BatchSID
+    else {       
+        argument.push(BatchQID);//BatchQID 
+        argument.push(BatchSID);//BatchSID
     }
 
     argument.push(''); //RecentWarehouseQID
