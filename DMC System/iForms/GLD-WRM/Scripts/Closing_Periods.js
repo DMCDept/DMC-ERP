@@ -356,8 +356,7 @@ function filterImpactCommands() {
     argument.push('');//RepQID
     argument.push('');//TypeQID
     argument.push('');//Top
-    let where = 'Impact = \'A00\'';
-    argument.push(where);//Where
+    argument.push('[iUID]=0010007');//Where
     argument.push('');//Keyword
     argument.push('ORDER BY [Name] ASC');//Order
 
@@ -408,11 +407,11 @@ function initImpactCommands(result) {
     for (z = 0; z < rows.iData.length; ++z) {
         let row = rows.iData[z];
         let iQID = row["iQID"];
-       
+        let RepQID = row["RepQID"];
         let iUID = row["iUID"];
         let ImpactName = row["Name"];
         // ImpactName += '(' + iUID + ')'
-        impactoption += '<option value="' + iQID + '">' + ImpactName + ' (' + iUID + ')</option>\n';
+        impactoption += '<option value="' + iQID + ',' + RepQID + '">' + ImpactName + '</option>\n';
     }
     impactoption += '</optgroup>';
     jQuery('#FilterByImpactQID').append(impactoption);
@@ -491,15 +490,9 @@ function Closing_PeriodsProcedure() {
                 var cls = rows.iClass;
                 var row = rows.iData[0];
                 var iQID = row["iQID"];
-                setInterval(function () {
-                    //code goes here that will be run every 5 seconds.    
-                    Processes_Qry(iQID);
-                    Process_Steps_Qry(iQID);
-                    Process_Arguments_Qry(iQID);
-                }, 10000);
-                //Processes_Qry(iQID);
-                //Process_Steps_Qry(iQID);
-                //Process_Arguments_Qry(iQID);
+                Processes_Qry(iQID);
+                Process_Steps_Qry(iQID);
+                Process_Arguments_Qry(iQID);
             },
             error: function (response, status, err) {
                 AlertDissmissalText(err, "Danger", "#divClosing_Periods", "before");
@@ -538,7 +531,7 @@ function Processes_Qry(iQID) {
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);
     
-    var srv = "/iServices/Core/Prc/Wrm/Wrm_Processes.asmx/iWrm_Processes_Qry";   
+    var srv = "/iServices/Core/Prc/Wrm/Wrm_Processes.asmx/iWrm_Product_Card_Qry_Closed";   
 
     $.ajax(
         {
@@ -572,19 +565,17 @@ function ShowProcesses(result) {
         return;
     }
 
-    var row = rows.iData;
-
     $('#tableProcesses').dataTable({
         destroy: true,
         data: row,
         sort: false,
-       //scrollY: "450px",
+        scrollY: "450px",
         pageLength: 100,
         lengthMenu: [[100, 150, 200, -1], ['100', '150', '200', 'Show All']],
         //ServerSide: true,
         //"createdRow": function (row, data, dataIndex) { $(row).addClass('#');},
         columns: [            
-            { 'data': 'iUID' }, // 0 
+            { 'data': 'ID' }, // 0 
             { 'data': 'Description' }, // 1
             { 'data': 'Procedure' }, // 2
             { 'data': 'PlanedDateTime' }, // 3
@@ -595,7 +586,23 @@ function ShowProcesses(result) {
             { 'data': 'SystemMessage' }, // 8
             { 'data': 'iLang' }, // 9
             { 'data': 'Steps' } // 10
-        ],        
+        ],
+        
+        //dom: 'Bfrtip',
+        //buttons: [
+        //    'copy', 'csv', 'excel', {
+        //        'extend': 'pdfHtml5'
+        //    },
+
+        //    {
+        //        extend: 'print',
+        //        messageTop:  function () {
+        //            return headtext;
+                    
+        //        }
+                
+        //    }//, 'pageLength'
+        //]
     });
 }
 
@@ -664,13 +671,11 @@ function ShowProcess_Steps(result) {
         return;
     }   
 
-    var row = rows.iData;
-
     $('#tableProcess_Steps').dataTable({
         destroy: true,
         data: row,
         sort: false,
-        //scrollY: "450px",
+        scrollY: "450px",
         pageLength: 100,
         lengthMenu: [[100, 150, 200, -1], ['100', '150', '200', 'Show All']],
         //ServerSide: true,
@@ -682,6 +687,22 @@ function ShowProcess_Steps(result) {
             { 'data': 'EndDateTime' }, // 3
             { 'data': 'Status' } // 4
         ],
+
+        //dom: 'Bfrtip',
+        //buttons: [
+        //    'copy', 'csv', 'excel', {
+        //        'extend': 'pdfHtml5'
+        //    },
+
+        //    {
+        //        extend: 'print',
+        //        messageTop: function () {
+        //            return headtext;
+
+        //        }
+
+        //    }//, 'pageLength'
+        //]
     });
 }
 
@@ -755,7 +776,7 @@ function ShowProcess_Arguments(result) {
         destroy: true,
         data: row,
         sort: false,
-        //scrollY: "450px",
+        scrollY: "450px",
         pageLength: 100,
         lengthMenu: [[100, 150, 200, -1], ['100', '150', '200', 'Show All']],
         //ServerSide: true,
@@ -765,6 +786,21 @@ function ShowProcess_Arguments(result) {
             { 'data': 'Value' } // 1
         ],
 
+        //dom: 'Bfrtip',
+        //buttons: [
+        //    'copy', 'csv', 'excel', {
+        //        'extend': 'pdfHtml5'
+        //    },
+
+        //    {
+        //        extend: 'print',
+        //        messageTop: function () {
+        //            return headtext;
+
+        //        }
+
+        //    }//, 'pageLength'
+        //]
     });
 }
 
