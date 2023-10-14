@@ -491,9 +491,15 @@ function Closing_PeriodsProcedure() {
                 var cls = rows.iClass;
                 var row = rows.iData[0];
                 var iQID = row["iQID"];
-                Processes_Qry(iQID);
-                Process_Steps_Qry(iQID);
-                Process_Arguments_Qry(iQID);
+                setInterval(function () {
+                    //code goes here that will be run every 5 seconds.    
+                    Processes_Qry(iQID);
+                    Process_Steps_Qry(iQID);
+                    Process_Arguments_Qry(iQID);
+                }, 10000);
+                //Processes_Qry(iQID);
+                //Process_Steps_Qry(iQID);
+                //Process_Arguments_Qry(iQID);
             },
             error: function (response, status, err) {
                 AlertDissmissalText(err, "Danger", "#divClosing_Periods", "before");
@@ -502,6 +508,7 @@ function Closing_PeriodsProcedure() {
 
 
 }
+
 
 //Qry Processes
 function Processes_Qry(iQID) {
