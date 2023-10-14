@@ -1,7 +1,7 @@
 ﻿
 jQuery(window).ready(
     function () {
-        InitClosing_Periods(); 
+        InitClosing_Periods();
     }
 );
 
@@ -336,7 +336,7 @@ function initWarehouseFilter(result) {
 function filterImpactCommands() {
     jQuery('#divMessage').remove();
     jQuery('#divShowProgress').remove();
-       
+
     //jQuery('#loadimpactoption').remove();
 
     jQuery('#loadImpactFilter').removeClass(["d-none"]);
@@ -356,7 +356,8 @@ function filterImpactCommands() {
     argument.push('');//RepQID
     argument.push('');//TypeQID
     argument.push('');//Top
-    argument.push('[iUID]=0010007');//Where
+    let where = 'Impact = \'A00\'';
+    argument.push(where);//Where
     argument.push('');//Keyword
     argument.push('ORDER BY [Name] ASC');//Order
 
@@ -407,11 +408,11 @@ function initImpactCommands(result) {
     for (z = 0; z < rows.iData.length; ++z) {
         let row = rows.iData[z];
         let iQID = row["iQID"];
-        let RepQID = row["RepQID"];
+
         let iUID = row["iUID"];
         let ImpactName = row["Name"];
         // ImpactName += '(' + iUID + ')'
-        impactoption += '<option value="' + iQID + ',' + RepQID + '">' + ImpactName + '</option>\n';
+        impactoption += '<option value="' + iQID + '">' + ImpactName + ' (' + iUID + ')</option>\n';
     }
     impactoption += '</optgroup>';
     jQuery('#FilterByImpactQID').append(impactoption);
@@ -530,8 +531,8 @@ function Processes_Qry(iQID) {
 
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);
-    
-    var srv = "/iServices/Core/Prc/Wrm/Wrm_Processes.asmx/iWrm_Product_Card_Qry_Closed";   
+
+    var srv = "/iServices/Core/Prc/Wrm/Wrm_Processes.asmx/iWrm_Processes_Qry";
 
     $.ajax(
         {
@@ -543,7 +544,7 @@ function Processes_Qry(iQID) {
             //async: "true",
             //cache: "false",
             success: function (response) {
-                ShowProcesses(response.d);               
+                ShowProcesses(response.d);
                 $("#ProcessesLoad").addClass(["d-none"]);
                 AlertDissmissalText("Processes Generated Successfully!", "Info", "#divClosing_Periods", "before");
             },
@@ -565,17 +566,19 @@ function ShowProcesses(result) {
         return;
     }
 
+    var row = rows.iData;
+
     $('#tableProcesses').dataTable({
         destroy: true,
         data: row,
         sort: false,
-        scrollY: "450px",
+        //scrollY: "450px",
         pageLength: 100,
         lengthMenu: [[100, 150, 200, -1], ['100', '150', '200', 'Show All']],
         //ServerSide: true,
         //"createdRow": function (row, data, dataIndex) { $(row).addClass('#');},
-        columns: [            
-            { 'data': 'ID' }, // 0 
+        columns: [
+            { 'data': 'iUID' }, // 0 
             { 'data': 'Description' }, // 1
             { 'data': 'Procedure' }, // 2
             { 'data': 'PlanedDateTime' }, // 3
@@ -587,7 +590,7 @@ function ShowProcesses(result) {
             { 'data': 'iLang' }, // 9
             { 'data': 'Steps' } // 10
         ],
-        
+
         //dom: 'Bfrtip',
         //buttons: [
         //    'copy', 'csv', 'excel', {
@@ -598,9 +601,9 @@ function ShowProcesses(result) {
         //        extend: 'print',
         //        messageTop:  function () {
         //            return headtext;
-                    
+
         //        }
-                
+
         //    }//, 'pageLength'
         //]
     });
@@ -649,7 +652,7 @@ function Process_Steps_Qry(ProcessQID) {
             //async: "true",
             //cache: "false",
             success: function (response) {
-                ShowProcess_Steps(response.d);               
+                ShowProcess_Steps(response.d);
                 $("#Process_StepsLoad").addClass(["d-none"]);
                 AlertDissmissalText("Process Steps Generated Successfully!", "Info", "#divClosing_Periods", "before");
             },
@@ -669,13 +672,15 @@ function ShowProcess_Steps(result) {
     if (cls !== "Success") {
         AlertDissmissalText(msg, cls, "#divClosing_Periods", "before");
         return;
-    }   
+    }
+
+    var row = rows.iData;
 
     $('#tableProcess_Steps').dataTable({
         destroy: true,
         data: row,
         sort: false,
-        scrollY: "450px",
+        //scrollY: "450px",
         pageLength: 100,
         lengthMenu: [[100, 150, 200, -1], ['100', '150', '200', 'Show All']],
         //ServerSide: true,
@@ -748,7 +753,7 @@ function Process_Arguments_Qry(ProcessQID) {
             //async: "true",
             //cache: "false",
             success: function (response) {
-                ShowProcess_Arguments(response.d);               
+                ShowProcess_Arguments(response.d);
                 $("#Process_ArgumentsLoad").addClass(["d-none"]);
                 AlertDissmissalText("Process Arguments Generated Successfully!", "Info", "#divClosing_Periods", "before");
             },
@@ -770,13 +775,13 @@ function ShowProcess_Arguments(result) {
         return;
     }
 
-    var row = rows.iData;   
+    var row = rows.iData;
 
     $('#tableProcess_Arguments').dataTable({
         destroy: true,
         data: row,
         sort: false,
-        scrollY: "450px",
+        //scrollY: "450px",
         pageLength: 100,
         lengthMenu: [[100, 150, 200, -1], ['100', '150', '200', 'Show All']],
         //ServerSide: true,

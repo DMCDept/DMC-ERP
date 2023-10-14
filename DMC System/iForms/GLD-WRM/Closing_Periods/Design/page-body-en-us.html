@@ -95,182 +95,182 @@
                             <button id="buttonClose" type="button" class="btn waves-effect waves-light btn-block btn-success mt-2" onclick="Closing_PeriodsProcedure()">Close</button>
                         </div>
                     </div>
-                    
-                    </div>
-                    <div class="card-body">
-                        <!-- Grid -->
-                        <div id="divProcesses-Grid" class="row">
-                            <div class="col-md-12">
-                                <label>Processes</label>
-                                <div class="panel">
-                                    <div class="table-responsive">
-                                        <table id="tableProcesses" class="table table-striped border display">
-                                            <thead>
-                                                <tr>
-                                                    <!--<th data-field="id">#</th>-->
-                                                    <th style="text-align: center;">iUID</th>
-                                                    <th style="text-align: center;">Description</th>
-                                                    <th style="text-align: center;">Procedure</th>
-                                                    <th style="text-align: center;">Planed DateTime</th>
-                                                    <th style="text-align: center;">Start DateTime</th>
-                                                    <th style="text-align: center;">End DateTime</th>
-                                                    <th style="text-align: center;">iUser</th>
-                                                    <th style="text-align: center;">Status</th>
-                                                    <th style="text-align: center;">System Message</th>
-                                                    <th style="text-align: center;">iLang</th>
-                                                    <th style="text-align: center;">Steps</th>
-                                                </tr>
-                                            </thead>
-                                            <tfoot>
-                                                <tr>
-                                                    <th></th>
-                                                    <th></th>
-                                                    <th></th>
-                                                    <th></th>
-                                                    <th></th>
-                                                    <th></th>
-                                                    <th></th>
-                                                    <th></th>
-                                                    <th></th>
-                                                    <th></th>
-                                                    <th></th>   
-                                                </tr>
-                                            </tfoot>
-                                        </table>
-                                        <div id="ProcessesLoad" class="card d-none">
-                                            <div class="card-body text-center">
-                                                <div class="spinner-border text-primary" role="status">
-                                                    <span class="sr-only">Loading...</span>
-                                                </div>
-                                                <div class="spinner-border text-secondary" role="status">
-                                                    <span class="sr-only">Loading...</span>
-                                                </div>
-                                                <div class="spinner-border text-success" role="status">
-                                                    <span class="sr-only">Loading...</span>
-                                                </div>
-                                                <div class="spinner-border text-danger" role="status">
-                                                    <span class="sr-only">Loading...</span>
-                                                </div>
-                                                <div class="spinner-border text-warning" role="status">
-                                                    <span class="sr-only">Loading...</span>
-                                                </div>
-                                                <div class="spinner-border text-info" role="status">
-                                                    <span class="sr-only">Loading...</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-lg-8">
-                                <div id="divProcess_Steps-Grid" class="row">
-                                    <div class="col-md-12">
-                                        <label>Process Steps</label>
-                                        <div class="panel">
-                                            <div class="table-responsive">
-                                                <table id="tableProcess_Steps" class="table table-striped border display">
-                                                    <thead>
-                                                        <tr>
-                                                            <!--<th data-field="id">#</th>-->
-                                                            <th style="text-align: center;">Description</th>
-                                                            <th style="text-align: center;">Results</th>
-                                                            <th style="text-align: center;">Start DateTime</th>
-                                                            <th style="text-align: center;">End DateTime</th>
-                                                            <th style="text-align: center;">Status</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tfoot>
-                                                        <tr>
-                                                            <th></th>
-                                                            <th></th>
-                                                            <th></th>
-                                                            <th></th>
-                                                            <th></th>
-                                                        </tr>
-                                                    </tfoot>
-                                                </table>
-                                                <div id="Process_StepsLoad" class="card d-none">
-                                                    <div class="card-body text-center">
-                                                        <div class="spinner-border text-primary" role="status">
-                                                            <span class="sr-only">Loading...</span>
-                                                        </div>
-                                                        <div class="spinner-border text-secondary" role="status">
-                                                            <span class="sr-only">Loading...</span>
-                                                        </div>
-                                                        <div class="spinner-border text-success" role="status">
-                                                            <span class="sr-only">Loading...</span>
-                                                        </div>
-                                                        <div class="spinner-border text-danger" role="status">
-                                                            <span class="sr-only">Loading...</span>
-                                                        </div>
-                                                        <div class="spinner-border text-warning" role="status">
-                                                            <span class="sr-only">Loading...</span>
-                                                        </div>
-                                                        <div class="spinner-border text-info" role="status">
-                                                            <span class="sr-only">Loading...</span>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-4">
-                                <div id="divProcess_Arguments-Grid" class="row">
-                                    <div class="col-md-12">
-                                        <label>Process Arguments</label>
-                                        <div class="panel">
-                                            <div class="table-responsive">
-                                                <table id="tableProcess_Arguments" class="table table-striped border display">
-                                                    <thead>
-                                                        <tr>
-                                                            <!--<th data-field="id">#</th>-->
-                                                            <th style="text-align: center;">Name</th>
-                                                            <th style="text-align: center;">Value</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tfoot>
-                                                        <tr>
-                                                            <th></th>
-                                                            <th></th>
-                                                        </tr>
-                                                    </tfoot>
-                                                </table>
-                                                <div id="Process_ArgumentsLoad" class="card d-none">
-                                                    <div class="card-body text-center">
-                                                        <div class="spinner-border text-primary" role="status">
-                                                            <span class="sr-only">Loading...</span>
-                                                        </div>
-                                                        <div class="spinner-border text-secondary" role="status">
-                                                            <span class="sr-only">Loading...</span>
-                                                        </div>
-                                                        <div class="spinner-border text-success" role="status">
-                                                            <span class="sr-only">Loading...</span>
-                                                        </div>
-                                                        <div class="spinner-border text-danger" role="status">
-                                                            <span class="sr-only">Loading...</span>
-                                                        </div>
-                                                        <div class="spinner-border text-warning" role="status">
-                                                            <span class="sr-only">Loading...</span>
-                                                        </div>
-                                                        <div class="spinner-border text-info" role="status">
-                                                            <span class="sr-only">Loading...</span>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                       
-                        
-                    </div>
+
                 </div>
+                <div class="card-body">
+                    <!-- Grid -->
+                    <div id="divProcesses-Grid" class="row">
+                        <div class="col-md-12">
+                            <label>Processes</label>
+                            <div class="panel">
+                                <div class="table-responsive">
+                                    <table id="tableProcesses" class="table table-striped border display">
+                                        <thead>
+                                            <tr>
+                                                <!--<th data-field="id">#</th>-->
+                                                <th style="text-align: center;">iUID</th>
+                                                <th style="text-align: center;">Description</th>
+                                                <th style="text-align: center;">Procedure</th>
+                                                <th style="text-align: center;">Planed DateTime</th>
+                                                <th style="text-align: center;">Start DateTime</th>
+                                                <th style="text-align: center;">End DateTime</th>
+                                                <th style="text-align: center;">iUser</th>
+                                                <th style="text-align: center;">Status</th>
+                                                <th style="text-align: center;">System Message</th>
+                                                <th style="text-align: center;">iLang</th>
+                                                <th style="text-align: center;">Steps</th>
+                                            </tr>
+                                        </thead>
+                                        <tfoot>
+                                            <tr>
+                                                <th></th>
+                                                <th></th>
+                                                <th></th>
+                                                <th></th>
+                                                <th></th>
+                                                <th></th>
+                                                <th></th>
+                                                <th></th>
+                                                <th></th>
+                                                <th></th>
+                                                <th></th>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                    <div id="ProcessesLoad" class="card d-none">
+                                        <div class="card-body text-center">
+                                            <div class="spinner-border text-primary" role="status">
+                                                <span class="sr-only">Loading...</span>
+                                            </div>
+                                            <div class="spinner-border text-secondary" role="status">
+                                                <span class="sr-only">Loading...</span>
+                                            </div>
+                                            <div class="spinner-border text-success" role="status">
+                                                <span class="sr-only">Loading...</span>
+                                            </div>
+                                            <div class="spinner-border text-danger" role="status">
+                                                <span class="sr-only">Loading...</span>
+                                            </div>
+                                            <div class="spinner-border text-warning" role="status">
+                                                <span class="sr-only">Loading...</span>
+                                            </div>
+                                            <div class="spinner-border text-info" role="status">
+                                                <span class="sr-only">Loading...</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <div id="divProcess_Steps-Grid" class="row">
+                                <div class="col-md-12">
+                                    <label>Process Steps</label>
+                                    <div class="panel">
+                                        <div class="table-responsive">
+                                            <table id="tableProcess_Steps" class="table table-striped border display">
+                                                <thead>
+                                                    <tr>
+                                                        <!--<th data-field="id">#</th>-->
+                                                        <th style="text-align: center;">Description</th>
+                                                        <th style="text-align: center;">Results</th>
+                                                        <th style="text-align: center;">Start DateTime</th>
+                                                        <th style="text-align: center;">End DateTime</th>
+                                                        <th style="text-align: center;">Status</th>
+                                                    </tr>
+                                                </thead>
+                                                <tfoot>
+                                                    <tr>
+                                                        <th></th>
+                                                        <th></th>
+                                                        <th></th>
+                                                        <th></th>
+                                                        <th></th>
+                                                    </tr>
+                                                </tfoot>
+                                            </table>
+                                            <div id="Process_StepsLoad" class="card d-none">
+                                                <div class="card-body text-center">
+                                                    <div class="spinner-border text-primary" role="status">
+                                                        <span class="sr-only">Loading...</span>
+                                                    </div>
+                                                    <div class="spinner-border text-secondary" role="status">
+                                                        <span class="sr-only">Loading...</span>
+                                                    </div>
+                                                    <div class="spinner-border text-success" role="status">
+                                                        <span class="sr-only">Loading...</span>
+                                                    </div>
+                                                    <div class="spinner-border text-danger" role="status">
+                                                        <span class="sr-only">Loading...</span>
+                                                    </div>
+                                                    <div class="spinner-border text-warning" role="status">
+                                                        <span class="sr-only">Loading...</span>
+                                                    </div>
+                                                    <div class="spinner-border text-info" role="status">
+                                                        <span class="sr-only">Loading...</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div id="divProcess_Arguments-Grid" class="row">
+                                <div class="col-md-12">
+                                    <label>Process Arguments</label>
+                                    <div class="panel">
+                                        <div class="table-responsive">
+                                            <table id="tableProcess_Arguments" class="table table-striped border display">
+                                                <thead>
+                                                    <tr>
+                                                        <!--<th data-field="id">#</th>-->
+                                                        <th style="text-align: center;">Name</th>
+                                                        <th style="text-align: center;">Value</th>
+                                                    </tr>
+                                                </thead>
+                                                <tfoot>
+                                                    <tr>
+                                                        <th></th>
+                                                        <th></th>
+                                                    </tr>
+                                                </tfoot>
+                                            </table>
+                                            <div id="Process_ArgumentsLoad" class="card d-none">
+                                                <div class="card-body text-center">
+                                                    <div class="spinner-border text-primary" role="status">
+                                                        <span class="sr-only">Loading...</span>
+                                                    </div>
+                                                    <div class="spinner-border text-secondary" role="status">
+                                                        <span class="sr-only">Loading...</span>
+                                                    </div>
+                                                    <div class="spinner-border text-success" role="status">
+                                                        <span class="sr-only">Loading...</span>
+                                                    </div>
+                                                    <div class="spinner-border text-danger" role="status">
+                                                        <span class="sr-only">Loading...</span>
+                                                    </div>
+                                                    <div class="spinner-border text-warning" role="status">
+                                                        <span class="sr-only">Loading...</span>
+                                                    </div>
+                                                    <div class="spinner-border text-info" role="status">
+                                                        <span class="sr-only">Loading...</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
         </div>
     </div>
     <!-- ============================================================== -->
