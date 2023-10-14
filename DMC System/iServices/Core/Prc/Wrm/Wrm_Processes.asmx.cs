@@ -726,7 +726,7 @@ namespace DMC_System.iServices.Core.Prc.Wrm
             //if (Data[2] != null && Data[2].Length != 0)
             //    Description = Data[2];
 
-             System.String Procedure = null;
+            System.String Procedure = null;
             //if (Data[3] != null && Data[3].Length != 0)
             //    Procedure = Data[3];
 
@@ -761,7 +761,7 @@ namespace DMC_System.iServices.Core.Prc.Wrm
             System.Int32? Steps = null;
             //if (Data[10] != null && Data[10].Length != 0)
             //    Steps = Convert.ToInt32(Data[10]); 
-           
+
 
             System.Guid? iAccountQID = null;
             //System.String iUser = UserName;
@@ -1015,7 +1015,7 @@ namespace DMC_System.iServices.Core.Prc.Wrm
             //System.String iMessageText = null;
             iMessageText = null;
 
-           // System.Data.DataRow iAcc;
+            // System.Data.DataRow iAcc;
 
             if (HttpContext.Current.Session["iAcc"] == null)
             {
