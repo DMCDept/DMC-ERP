@@ -1054,6 +1054,7 @@ namespace DMC_System.iServices.Core.Pos
                 case "SID": result = true; break;
                 case "CashierQID": result = true; break;
                 case "DeliveryManQID": result = true; break;
+                case "DeliveryManQID_Name": result = true; break;
                 case "DateTime": result = true; break;
                 case "Notes": result = true; break;
                 case "Signed": result = true; break;

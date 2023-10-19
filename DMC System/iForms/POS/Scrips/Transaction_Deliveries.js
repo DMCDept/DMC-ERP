@@ -225,9 +225,13 @@ function Transaction_Delivery_Insert() {
     var datastr = JSON.stringify(data);
     if (SID === '') {
         srv = "/iServices/Core/Pos/Transaction_Delivery.asmx/POS_Transaction_Deliveries_Sp_Ins";
+        alert('Inserted Successfully');
+
     }
     else {
         srv = "/iServices/Core/Pos/Transaction_Delivery.asmx/iPos_Transaction_Deliveries_Sp_Upd";
+        alert('Updated Successfully');
+
     }
     $.ajax(
         {
@@ -431,6 +435,7 @@ function TransactionsQRY() {
             //async: "true",
             //cache: "false",
             success: function (response) {
+                selectDeliveryManCommands();
                 ResultTransactionQRY(response.d);
             },
             error: function (response, status, err) {
@@ -487,4 +492,92 @@ function ResultTransactionQRY(result)
     //$('#inputTransactionValue').text(Value);
     Transaction_Delivery_Qry(RegisterQID + ',' + TransactionQID);
 
+
+
+
+}
+
+
+function selectDeliveryManCommands(action) {
+    jQuery('#divMessage').remove();
+    jQuery('#divShowProgress').remove();
+
+    $("#loadDeliveryManQID").removeClass(["d-none"]);
+
+    if (action !== 'load') {
+        $("#loadDeliveryManQID").addClass(["d-none"]);
+        return;
+    }
+
+    var cred;
+
+    cred = jQuery('#inputhiddenCredential').val();
+
+    cred = JSON.parse(cred);
+    var arr = [];
+    arr.push(cred.h);
+    arr.push(cred.m);
+    arr.push(cred.u);
+
+    var argument = [];
+    argument.push('');//iQID
+    argument.push('');//Top
+    argument.push('');//Where
+    argument.push('');//Keyword
+    argument.push('Order By Name ASC');//Order
+
+    var data = { Credential: arr, Data: argument };
+    var datastr = JSON.stringify(data);
+    var srv = "/iServices/Core/Pos/Delivery_men.asmx/POS_Delivery_Men_Sp_Qry";
+    //
+    $.ajax(
+        {
+            type: "POST",
+            url: srv,
+            data: datastr,
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            //async: "true",
+            //cache: "false",
+            success: function (response) {
+                initDeliveryManCommands(response.d);
+                $("#loadDeliveryManQID").addClass(["d-none"]);
+            },
+            error: function (response, status, err) {
+                AlertDissmissalText(err, "Danger", "#selectDeliveryManQID", "after");
+            }
+        });
+
+
+}
+
+function initDeliveryManCommands(result) {
+
+    var rows = JSON.parse(result);
+    var msg = rows.iMessage;
+    var cls = rows.iClass;
+
+    jQuery('#optgroupDeliveryManQIDoption').html('');
+
+    if (cls !== "Success") {
+        AlertDissmissalText(msg, cls, "#selectDeliveryManQID", "after");
+        return;
+    }
+
+
+    if (rows.iData.length === 0) {
+        jQuery('#optgroupDeliveryManQIDoption').append('<option value="">No Data To Provide</option>');
+        jQuery('#optgroupDeliveryManQIDoption').append('<option value="load">Reload</option>');
+        return;
+    }
+
+    let DeliveryManQIDoption = '';
+    for (z = 0; z < rows.iData.length; ++z) {
+        let row = rows.iData[z];
+        let iQID = row["iQID"];
+        let Name = row["Name"];
+        DeliveryManQIDoption += '<option value="' + iQID + '">' + Name + '</option>\n';
+    }
+    jQuery('#optgroupDeliveryManQIDoption').append(DeliveryManQIDoption);
+    $("#selectDeliveryManQID").val('');
 }

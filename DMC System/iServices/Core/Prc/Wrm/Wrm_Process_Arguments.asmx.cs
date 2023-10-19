@@ -478,7 +478,7 @@ namespace DMC_System.iServices.Core.Prc.Wrm
                     //    datastring = formatDataType.GetDateValue(data);
                     //}
                     //else
-                        datastring = data.ToString();
+                    datastring = data.ToString();
 
 
                     row.Add(dc.ColumnName, datastring);
@@ -751,7 +751,7 @@ namespace DMC_System.iServices.Core.Prc.Wrm
             System.String ProcessArgumentValue = null;
             if (Data[3] != null && Data[3].Length != 0)
                 ProcessArgumentValue = Data[3];
-                        
+
             System.Guid? iAccountQID = null;
 
             System.String iUser = UserName;
@@ -1107,17 +1107,17 @@ namespace DMC_System.iServices.Core.Prc.Wrm
                     object data = dr[dc.ColumnName];
                     string datastring = "";
 
-                    if (dc.ColumnName.Contains("Value") || dc.ColumnName.Contains("Total"))
-                    {
-                        iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
-                        datastring = formatDataType.GetDecimalValue(data, 2);
-                    }
-                    else if (dc.ColumnName == "Date")
-                    {
-                        iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
-                        datastring = formatDataType.GetDateTimeValue(data);
-                    }
-                    else
+                    //if (dc.ColumnName.Contains("Value") || dc.ColumnName.Contains("Total"))
+                    //{
+                    //    iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
+                    //    datastring = formatDataType.GetDecimalValue(data, 2);
+                    //}
+                    //else if (dc.ColumnName == "Date")
+                    //{
+                    //    iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
+                    //    datastring = formatDataType.GetDateTimeValue(data);
+                    //}
+                    //else
                         datastring = data.ToString();
 
                     row.Add(dc.ColumnName, datastring);
@@ -1194,17 +1194,17 @@ namespace DMC_System.iServices.Core.Prc.Wrm
                     object data = dr[dc.ColumnName];
                     string datastring = "";
 
-                    if ((dc.ColumnName.Contains("Value") || dc.ColumnName.Contains("Total")) && !dc.ColumnName.Contains("ValueText"))
-                    {
-                        iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
-                        datastring = formatDataType.GetDecimalValue(data, 2);
-                    }
-                    else if (dc.ColumnName == "Date")
-                    {
-                        iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
-                        datastring = formatDataType.GetDateTimeValue(data);
-                    }
-                    else
+                    //if ((dc.ColumnName.Contains("Value") || dc.ColumnName.Contains("Total")) && !dc.ColumnName.Contains("ValueText"))
+                    //{
+                    //    iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
+                    //    datastring = formatDataType.GetDecimalValue(data, 2);
+                    //}
+                    //else if (dc.ColumnName == "Date")
+                    //{
+                    //    iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
+                    //    datastring = formatDataType.GetDateTimeValue(data);
+                    //}
+                    //else
                         datastring = data.ToString();
 
                     row.Add(dc.ColumnName, datastring);
