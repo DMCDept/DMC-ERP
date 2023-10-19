@@ -1,7 +1,7 @@
 ﻿
 jQuery(window).ready(
     function () {
-        InitClosing_Periods(); 
+        InitClosing_Periods();
     }
 );
 
@@ -336,7 +336,7 @@ function initWarehouseFilter(result) {
 function filterImpactCommands() {
     jQuery('#divMessage').remove();
     jQuery('#divShowProgress').remove();
-       
+
     //jQuery('#loadimpactoption').remove();
 
     jQuery('#loadImpactFilter').removeClass(["d-none"]);
@@ -408,7 +408,7 @@ function initImpactCommands(result) {
     for (z = 0; z < rows.iData.length; ++z) {
         let row = rows.iData[z];
         let iQID = row["iQID"];
-       
+
         let iUID = row["iUID"];
         let ImpactName = row["Name"];
         // ImpactName += '(' + iUID + ')'
@@ -509,6 +509,7 @@ function Closing_PeriodsProcedure() {
 
 }
 
+
 //Qry Processes
 function Processes_Qry(iQID) {
     jQuery('#divMessage').remove();
@@ -537,8 +538,8 @@ function Processes_Qry(iQID) {
 
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);
-    
-    var srv = "/iServices/Core/Prc/Wrm/Wrm_Processes.asmx/iWrm_Processes_Qry";   
+
+    var srv = "/iServices/Core/Prc/Wrm/Wrm_Processes.asmx/iWrm_Processes_Qry";
 
     $.ajax(
         {
@@ -550,7 +551,7 @@ function Processes_Qry(iQID) {
             //async: "true",
             //cache: "false",
             success: function (response) {
-                ShowProcesses(response.d);               
+                ShowProcesses(response.d);
                 $("#ProcessesLoad").addClass(["d-none"]);
                 AlertDissmissalText("Processes Generated Successfully!", "Info", "#divClosing_Periods", "before");
             },
@@ -578,12 +579,12 @@ function ShowProcesses(result) {
         destroy: true,
         data: row,
         sort: false,
-       //scrollY: "450px",
+        //scrollY: "450px",
         pageLength: 100,
         lengthMenu: [[100, 150, 200, -1], ['100', '150', '200', 'Show All']],
         //ServerSide: true,
         //"createdRow": function (row, data, dataIndex) { $(row).addClass('#');},
-        columns: [            
+        columns: [
             { 'data': 'iUID' }, // 0 
             { 'data': 'Description' }, // 1
             { 'data': 'Procedure' }, // 2
@@ -595,7 +596,23 @@ function ShowProcesses(result) {
             { 'data': 'SystemMessage' }, // 8
             { 'data': 'iLang' }, // 9
             { 'data': 'Steps' } // 10
-        ],        
+        ],
+
+        //dom: 'Bfrtip',
+        //buttons: [
+        //    'copy', 'csv', 'excel', {
+        //        'extend': 'pdfHtml5'
+        //    },
+
+        //    {
+        //        extend: 'print',
+        //        messageTop:  function () {
+        //            return headtext;
+
+        //        }
+
+        //    }//, 'pageLength'
+        //]
     });
 }
 
@@ -642,7 +659,7 @@ function Process_Steps_Qry(ProcessQID) {
             //async: "true",
             //cache: "false",
             success: function (response) {
-                ShowProcess_Steps(response.d);               
+                ShowProcess_Steps(response.d);
                 $("#Process_StepsLoad").addClass(["d-none"]);
                 AlertDissmissalText("Process Steps Generated Successfully!", "Info", "#divClosing_Periods", "before");
             },
@@ -662,7 +679,7 @@ function ShowProcess_Steps(result) {
     if (cls !== "Success") {
         AlertDissmissalText(msg, cls, "#divClosing_Periods", "before");
         return;
-    }   
+    }
 
     var row = rows.iData;
 
@@ -682,6 +699,22 @@ function ShowProcess_Steps(result) {
             { 'data': 'EndDateTime' }, // 3
             { 'data': 'Status' } // 4
         ],
+
+        //dom: 'Bfrtip',
+        //buttons: [
+        //    'copy', 'csv', 'excel', {
+        //        'extend': 'pdfHtml5'
+        //    },
+
+        //    {
+        //        extend: 'print',
+        //        messageTop: function () {
+        //            return headtext;
+
+        //        }
+
+        //    }//, 'pageLength'
+        //]
     });
 }
 
@@ -727,7 +760,7 @@ function Process_Arguments_Qry(ProcessQID) {
             //async: "true",
             //cache: "false",
             success: function (response) {
-                ShowProcess_Arguments(response.d);               
+                ShowProcess_Arguments(response.d);
                 $("#Process_ArgumentsLoad").addClass(["d-none"]);
                 AlertDissmissalText("Process Arguments Generated Successfully!", "Info", "#divClosing_Periods", "before");
             },
@@ -749,7 +782,7 @@ function ShowProcess_Arguments(result) {
         return;
     }
 
-    var row = rows.iData;   
+    var row = rows.iData;
 
     $('#tableProcess_Arguments').dataTable({
         destroy: true,
@@ -765,6 +798,21 @@ function ShowProcess_Arguments(result) {
             { 'data': 'Value' } // 1
         ],
 
+        //dom: 'Bfrtip',
+        //buttons: [
+        //    'copy', 'csv', 'excel', {
+        //        'extend': 'pdfHtml5'
+        //    },
+
+        //    {
+        //        extend: 'print',
+        //        messageTop: function () {
+        //            return headtext;
+
+        //        }
+
+        //    }//, 'pageLength'
+        //]
     });
 }
 

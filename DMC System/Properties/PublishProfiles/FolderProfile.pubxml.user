@@ -29,10 +29,10 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>09/10/2023 17:11:05</publishTime>
     </File>
     <File Include="bin/DMC System.dll">
-      <publishTime>09/27/2023 17:37:42</publishTime>
+      <publishTime>10/10/2023 18:12:39</publishTime>
     </File>
     <File Include="bin/DMC System.pdb">
-      <publishTime>09/27/2023 17:37:42</publishTime>
+      <publishTime>10/10/2023 18:12:39</publishTime>
     </File>
     <File Include="bin/iCore.Acc.dll">
       <publishTime>09/28/2020 17:44:40</publishTime>
@@ -41,7 +41,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>09/28/2020 17:44:40</publishTime>
     </File>
     <File Include="bin/iCore.Account.dll">
-      <publishTime>06/04/2023 20:01:05</publishTime>
+      <publishTime>05/17/2023 04:40:16</publishTime>
     </File>
     <File Include="bin/iCore.Account.pdb">
       <publishTime>08/16/2022 15:20:30</publishTime>
@@ -53,31 +53,31 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>09/14/2022 08:35:27</publishTime>
     </File>
     <File Include="bin/iCore.Arc.dll">
-      <publishTime>06/04/2023 20:01:16</publishTime>
+      <publishTime>05/17/2023 05:02:00</publishTime>
     </File>
     <File Include="bin/iCore.Arc.pdb">
       <publishTime>09/29/2022 12:07:28</publishTime>
     </File>
     <File Include="bin/iCore.Bas.dll">
-      <publishTime>06/04/2023 20:01:21</publishTime>
+      <publishTime>05/17/2023 05:03:21</publishTime>
     </File>
     <File Include="bin/iCore.Bas.pdb">
       <publishTime>09/14/2022 08:53:11</publishTime>
     </File>
     <File Include="bin/iCore.Cnt.dll">
-      <publishTime>06/04/2023 20:01:28</publishTime>
+      <publishTime>05/17/2023 05:03:25</publishTime>
     </File>
     <File Include="bin/iCore.Cnt.pdb">
       <publishTime>09/14/2022 08:55:41</publishTime>
     </File>
     <File Include="bin/iCore.Crd.dll">
-      <publishTime>06/04/2023 20:01:40</publishTime>
+      <publishTime>05/17/2023 05:04:13</publishTime>
     </File>
     <File Include="bin/iCore.Crd.pdb">
       <publishTime>09/14/2022 08:57:21</publishTime>
     </File>
     <File Include="bin/iCore.DB.dll">
-      <publishTime>06/04/2023 20:01:45</publishTime>
+      <publishTime>05/17/2023 04:46:39</publishTime>
     </File>
     <File Include="bin/iCore.DB.pdb">
       <publishTime>04/09/2020 07:41:44</publishTime>
@@ -89,13 +89,13 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>01/01/0001 00:00:00</publishTime>
     </File>
     <File Include="bin/iCore.Encryption.dll">
-      <publishTime>06/04/2023 20:01:50</publishTime>
+      <publishTime>05/17/2023 02:02:37</publishTime>
     </File>
     <File Include="bin/iCore.Encryption.pdb">
       <publishTime>09/14/2022 08:59:48</publishTime>
     </File>
     <File Include="bin/iCore.ETA.dll">
-      <publishTime>09/10/2023 17:45:29</publishTime>
+      <publishTime>05/17/2023 05:04:17</publishTime>
     </File>
     <File Include="bin/iCore.ETA.dll.config">
       <publishTime>09/10/2023 17:11:05</publishTime>
@@ -104,7 +104,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>09/10/2023 17:45:29</publishTime>
     </File>
     <File Include="bin/iCore.Gld.dll">
-      <publishTime>07/25/2023 13:44:49</publishTime>
+      <publishTime>10/10/2023 16:14:19</publishTime>
     </File>
     <File Include="bin/iCore.Gld.LG.dll">
       <publishTime>05/17/2023 04:45:42</publishTime>
@@ -182,10 +182,16 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>05/02/2020 15:02:55</publishTime>
     </File>
     <File Include="bin/iCore.POS.dll">
-      <publishTime>09/27/2023 12:29:50</publishTime>
+      <publishTime>10/10/2023 17:49:13</publishTime>
     </File>
     <File Include="bin/iCore.POS.pdb">
-      <publishTime>09/27/2023 12:29:50</publishTime>
+      <publishTime>10/10/2023 17:49:13</publishTime>
+    </File>
+    <File Include="bin/iCore.Prc.dll">
+      <publishTime>10/09/2023 11:46:24</publishTime>
+    </File>
+    <File Include="bin/iCore.Prc.pdb">
+      <publishTime>10/09/2023 11:46:24</publishTime>
     </File>
     <File Include="bin/ICore.Prj.dll">
       <publishTime>09/26/2023 11:46:51</publishTime>
@@ -1040,6 +1046,9 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>06/04/2023 19:43:49</publishTime>
     </File>
     <File Include="iForms/Center/Settings.xml">
+      <publishTime>06/04/2023 19:43:49</publishTime>
+    </File>
+    <File Include="iForms/Contact.zip">
       <publishTime>06/04/2023 19:43:49</publishTime>
     </File>
     <File Include="iForms/Contact/Address_Types/Design/global.html">
@@ -3025,6 +3034,48 @@ by editing this MSBuild file. In order to learn more about this please visit htt
     <File Include="iForms/GLD-Entries/Trial_Balance_Entries/Settings.xml">
       <publishTime>06/04/2023 19:43:49</publishTime>
     </File>
+    <File Include="iForms/GLD-Entry-Record/Entry_Record/Design/footer.html">
+      <publishTime>10/05/2023 12:40:15</publishTime>
+    </File>
+    <File Include="iForms/GLD-Entry-Record/Entry_Record/Design/global.html">
+      <publishTime>10/05/2023 12:40:15</publishTime>
+    </File>
+    <File Include="iForms/GLD-Entry-Record/Entry_Record/Design/page-body-ar-eg.html">
+      <publishTime>10/05/2023 12:40:15</publishTime>
+    </File>
+    <File Include="iForms/GLD-Entry-Record/Entry_Record/Design/page-body-en-us.html">
+      <publishTime>10/05/2023 12:40:15</publishTime>
+    </File>
+    <File Include="iForms/GLD-Entry-Record/Entry_Record/Design/page-body-fr-fr.html">
+      <publishTime>10/05/2023 12:40:15</publishTime>
+    </File>
+    <File Include="iForms/GLD-Entry-Record/Entry_Record/Design/page-body.html">
+      <publishTime>10/05/2023 12:40:15</publishTime>
+    </File>
+    <File Include="iForms/GLD-Entry-Record/Entry_Record/Design/page-header-ar-eg.html">
+      <publishTime>10/05/2023 12:40:15</publishTime>
+    </File>
+    <File Include="iForms/GLD-Entry-Record/Entry_Record/Design/page-header-en-us.html">
+      <publishTime>10/05/2023 12:40:15</publishTime>
+    </File>
+    <File Include="iForms/GLD-Entry-Record/Entry_Record/Design/page-header-fr-fr.html">
+      <publishTime>10/05/2023 12:40:15</publishTime>
+    </File>
+    <File Include="iForms/GLD-Entry-Record/Entry_Record/Design/page-header.html">
+      <publishTime>10/05/2023 12:40:15</publishTime>
+    </File>
+    <File Include="iForms/GLD-Entry-Record/Entry_Record/Settings.xml">
+      <publishTime>10/05/2023 12:40:15</publishTime>
+    </File>
+    <File Include="iForms/GLD-Entry-Record/Scripts/Entry_Record.js">
+      <publishTime>10/10/2023 15:59:11</publishTime>
+    </File>
+    <File Include="iForms/GLD-Entry-Record/Scripts/Entry_Record.selectCommands.js">
+      <publishTime>10/05/2023 12:40:15</publishTime>
+    </File>
+    <File Include="iForms/GLD-Entry-Record/Settings.xml">
+      <publishTime>10/05/2023 12:40:15</publishTime>
+    </File>
     <File Include="iForms/GLD-FT/Banking_statment/Design/footer.html">
       <publishTime>06/04/2023 19:43:49</publishTime>
     </File>
@@ -3329,7 +3380,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>09/24/2023 14:46:55</publishTime>
     </File>
     <File Include="iForms/GLD-WRM/Balance-Cost/Design/page-body-en-us.html">
-      <publishTime>09/27/2023 16:07:44</publishTime>
+      <publishTime>10/05/2023 12:38:36</publishTime>
     </File>
     <File Include="iForms/GLD-WRM/Balance-Cost/Design/page-body-fr-fr.html">
       <publishTime>09/24/2023 14:46:55</publishTime>
@@ -3362,7 +3413,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>09/24/2023 14:46:55</publishTime>
     </File>
     <File Include="iForms/GLD-WRM/Card-Cost/Design/page-body-en-us.html">
-      <publishTime>09/24/2023 14:46:55</publishTime>
+      <publishTime>10/08/2023 20:44:28</publishTime>
     </File>
     <File Include="iForms/GLD-WRM/Card-Cost/Design/page-body-fr-fr.html">
       <publishTime>09/24/2023 14:46:55</publishTime>
@@ -3392,10 +3443,13 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>09/24/2023 14:46:55</publishTime>
     </File>
     <File Include="iForms/GLD-WRM/Scripts/Balance-Cost.js">
-      <publishTime>09/24/2023 14:46:55</publishTime>
+      <publishTime>10/08/2023 20:44:28</publishTime>
     </File>
     <File Include="iForms/GLD-WRM/Scripts/Card-Cost.js">
-      <publishTime>09/27/2023 16:07:44</publishTime>
+      <publishTime>10/08/2023 20:44:28</publishTime>
+    </File>
+    <File Include="iForms/GLD-WRM/Scripts/Closing_Periods.js">
+      <publishTime>10/10/2023 15:59:11</publishTime>
     </File>
     <File Include="iForms/GLD-WRM/Scripts/Transaction_Extra_Costs.js">
       <publishTime>09/27/2023 13:35:21</publishTime>
@@ -6280,6 +6334,39 @@ by editing this MSBuild file. In order to learn more about this please visit htt
     <File Include="iForms/Partner/Settings.xml">
       <publishTime>09/02/2020 04:35:12</publishTime>
     </File>
+    <File Include="iForms/POS/Cashiers/Design/global.html">
+      <publishTime>10/09/2023 14:31:03</publishTime>
+    </File>
+    <File Include="iForms/POS/Cashiers/Design/page-body-ar-eg.html">
+      <publishTime>10/09/2023 14:31:03</publishTime>
+    </File>
+    <File Include="iForms/POS/Cashiers/Design/page-body-en-us.html">
+      <publishTime>10/10/2023 15:30:41</publishTime>
+    </File>
+    <File Include="iForms/POS/Cashiers/Design/page-body-fr-fr.html">
+      <publishTime>10/09/2023 14:31:03</publishTime>
+    </File>
+    <File Include="iForms/POS/Cashiers/Design/page-body.html">
+      <publishTime>10/09/2023 14:31:03</publishTime>
+    </File>
+    <File Include="iForms/POS/Cashiers/Design/page-footer.html">
+      <publishTime>10/09/2023 15:53:53</publishTime>
+    </File>
+    <File Include="iForms/POS/Cashiers/Design/page-header-ar-eg.html">
+      <publishTime>10/09/2023 14:31:03</publishTime>
+    </File>
+    <File Include="iForms/POS/Cashiers/Design/page-header-en-us.html">
+      <publishTime>10/09/2023 14:31:03</publishTime>
+    </File>
+    <File Include="iForms/POS/Cashiers/Design/page-header-fr-fr.html">
+      <publishTime>10/09/2023 14:31:03</publishTime>
+    </File>
+    <File Include="iForms/POS/Cashiers/Design/page-header.html">
+      <publishTime>10/09/2023 14:31:03</publishTime>
+    </File>
+    <File Include="iForms/POS/Cashiers/Settings.xml">
+      <publishTime>10/09/2023 15:13:28</publishTime>
+    </File>
     <File Include="iForms/POS/Customers/Design/global.html">
       <publishTime>08/09/2023 14:35:17</publishTime>
     </File>
@@ -6346,14 +6433,125 @@ by editing this MSBuild file. In order to learn more about this please visit htt
     <File Include="iForms/POS/Items/Settings.xml">
       <publishTime>08/14/2023 12:45:59</publishTime>
     </File>
+    <File Include="iForms/POS/Registers/Design/global.html">
+      <publishTime>10/05/2023 12:39:45</publishTime>
+    </File>
+    <File Include="iForms/POS/Registers/Design/page-body-ar-eg.html">
+      <publishTime>10/05/2023 12:39:45</publishTime>
+    </File>
+    <File Include="iForms/POS/Registers/Design/page-body-en-us.html">
+      <publishTime>10/05/2023 12:39:45</publishTime>
+    </File>
+    <File Include="iForms/POS/Registers/Design/page-body-fr-fr.html">
+      <publishTime>10/05/2023 12:39:45</publishTime>
+    </File>
+    <File Include="iForms/POS/Registers/Design/page-body.html">
+      <publishTime>10/05/2023 12:39:45</publishTime>
+    </File>
+    <File Include="iForms/POS/Registers/Design/page-footer.html">
+      <publishTime>10/05/2023 12:39:45</publishTime>
+    </File>
+    <File Include="iForms/POS/Registers/Design/page-header-ar-eg.html">
+      <publishTime>10/05/2023 12:39:45</publishTime>
+    </File>
+    <File Include="iForms/POS/Registers/Design/page-header-en-us.html">
+      <publishTime>10/05/2023 12:39:45</publishTime>
+    </File>
+    <File Include="iForms/POS/Registers/Design/page-header-fr-fr.html">
+      <publishTime>10/05/2023 12:39:45</publishTime>
+    </File>
+    <File Include="iForms/POS/Registers/Design/page-header.html">
+      <publishTime>10/05/2023 12:39:45</publishTime>
+    </File>
+    <File Include="iForms/POS/Registers/Settings.xml">
+      <publishTime>10/05/2023 12:39:45</publishTime>
+    </File>
+    <File Include="iForms/POS/Scrips/Cashiers.js">
+      <publishTime>10/10/2023 15:37:19</publishTime>
+    </File>
     <File Include="iForms/POS/Scrips/Customers.js">
       <publishTime>08/13/2023 15:43:13</publishTime>
     </File>
     <File Include="iForms/POS/Scrips/Items.js">
       <publishTime>08/16/2023 15:47:28</publishTime>
     </File>
+    <File Include="iForms/POS/Scrips/Registers.js">
+      <publishTime>10/05/2023 12:39:45</publishTime>
+    </File>
+    <File Include="iForms/POS/Scrips/Transaction_Deliveries.js">
+      <publishTime>10/05/2023 12:39:45</publishTime>
+    </File>
+    <File Include="iForms/POS/Scrips/Transaction_Uploads.js">
+      <publishTime>10/08/2023 20:01:14</publishTime>
+    </File>
     <File Include="iForms/POS/Settings.xml">
       <publishTime>08/09/2023 16:34:06</publishTime>
+    </File>
+    <File Include="iForms/POS/Transaction_Deliveries/Design/global.html">
+      <publishTime>10/05/2023 12:39:45</publishTime>
+    </File>
+    <File Include="iForms/POS/Transaction_Deliveries/Design/page-body-ar-eg.html">
+      <publishTime>10/05/2023 12:39:45</publishTime>
+    </File>
+    <File Include="iForms/POS/Transaction_Deliveries/Design/page-body-en-us.html">
+      <publishTime>10/05/2023 12:39:45</publishTime>
+    </File>
+    <File Include="iForms/POS/Transaction_Deliveries/Design/page-body-fr-fr.html">
+      <publishTime>10/05/2023 12:39:45</publishTime>
+    </File>
+    <File Include="iForms/POS/Transaction_Deliveries/Design/page-body.html">
+      <publishTime>10/05/2023 12:39:45</publishTime>
+    </File>
+    <File Include="iForms/POS/Transaction_Deliveries/Design/page-footer.html">
+      <publishTime>10/05/2023 12:39:45</publishTime>
+    </File>
+    <File Include="iForms/POS/Transaction_Deliveries/Design/page-header-ar-eg.html">
+      <publishTime>10/05/2023 12:39:45</publishTime>
+    </File>
+    <File Include="iForms/POS/Transaction_Deliveries/Design/page-header-en-us.html">
+      <publishTime>10/05/2023 12:39:45</publishTime>
+    </File>
+    <File Include="iForms/POS/Transaction_Deliveries/Design/page-header-fr-fr.html">
+      <publishTime>10/05/2023 12:39:45</publishTime>
+    </File>
+    <File Include="iForms/POS/Transaction_Deliveries/Design/page-header.html">
+      <publishTime>10/05/2023 12:39:45</publishTime>
+    </File>
+    <File Include="iForms/POS/Transaction_Deliveries/Settings.xml">
+      <publishTime>10/05/2023 12:39:45</publishTime>
+    </File>
+    <File Include="iForms/POS/Transaction_Uploads/Design/global.html">
+      <publishTime>10/05/2023 12:29:59</publishTime>
+    </File>
+    <File Include="iForms/POS/Transaction_Uploads/Design/page-body-ar-eg.html">
+      <publishTime>10/05/2023 12:29:59</publishTime>
+    </File>
+    <File Include="iForms/POS/Transaction_Uploads/Design/page-body-en-us.html">
+      <publishTime>10/08/2023 16:52:16</publishTime>
+    </File>
+    <File Include="iForms/POS/Transaction_Uploads/Design/page-body-fr-fr.html">
+      <publishTime>10/05/2023 12:29:59</publishTime>
+    </File>
+    <File Include="iForms/POS/Transaction_Uploads/Design/page-body.html">
+      <publishTime>10/05/2023 12:29:59</publishTime>
+    </File>
+    <File Include="iForms/POS/Transaction_Uploads/Design/page-footer.html">
+      <publishTime>10/05/2023 12:47:52</publishTime>
+    </File>
+    <File Include="iForms/POS/Transaction_Uploads/Design/page-header-ar-eg.html">
+      <publishTime>10/05/2023 12:29:59</publishTime>
+    </File>
+    <File Include="iForms/POS/Transaction_Uploads/Design/page-header-en-us.html">
+      <publishTime>10/05/2023 12:29:59</publishTime>
+    </File>
+    <File Include="iForms/POS/Transaction_Uploads/Design/page-header-fr-fr.html">
+      <publishTime>10/05/2023 12:29:59</publishTime>
+    </File>
+    <File Include="iForms/POS/Transaction_Uploads/Design/page-header.html">
+      <publishTime>10/05/2023 12:29:59</publishTime>
+    </File>
+    <File Include="iForms/POS/Transaction_Uploads/Settings.xml">
+      <publishTime>10/05/2023 12:46:59</publishTime>
     </File>
     <File Include="iForms/SalesRep/coordinator_check/Design/global.html">
       <publishTime>06/04/2023 19:43:50</publishTime>
@@ -9083,7 +9281,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>06/04/2023 19:43:50</publishTime>
     </File>
     <File Include="iForms/WRM-Warehouses-Def/Scripts/Warehouse_Keepers.js">
-      <publishTime>09/27/2023 17:28:39</publishTime>
+      <publishTime>10/05/2023 12:39:45</publishTime>
     </File>
     <File Include="iForms/WRM-Warehouses-Def/Scripts/Warehouse_Keepers.selectCommands.js">
       <publishTime>06/04/2023 19:43:50</publishTime>
@@ -24224,7 +24422,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>06/04/2023 19:43:50</publishTime>
     </File>
     <File Include="iResources/File/en/LeftSidebar.html">
-      <publishTime>09/24/2023 14:46:55</publishTime>
+      <publishTime>10/10/2023 17:16:34</publishTime>
     </File>
     <File Include="iResources/File/en/page-breadcrumb.html">
       <publishTime>06/04/2023 19:43:50</publishTime>
@@ -24287,7 +24485,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>06/04/2023 19:43:50</publishTime>
     </File>
     <File Include="iResources/File/LeftSidebar.html">
-      <publishTime>09/24/2023 14:46:55</publishTime>
+      <publishTime>10/10/2023 17:16:35</publishTime>
     </File>
     <File Include="iResources/File/page-breadcrumb.html">
       <publishTime>06/04/2023 19:43:50</publishTime>
@@ -36301,6 +36499,21 @@ by editing this MSBuild file. In order to learn more about this please visit htt
     <File Include="iServices/Core/Gld/Entry_Detail_Analytical.asmx">
       <publishTime>06/04/2023 19:43:54</publishTime>
     </File>
+    <File Include="iServices/Core/Gld/Entry_Record.asmx">
+      <publishTime>10/05/2023 12:40:15</publishTime>
+    </File>
+    <File Include="iServices/Core/Gld/Entry_Record_Accountants.asmx">
+      <publishTime>10/05/2023 12:40:15</publishTime>
+    </File>
+    <File Include="iServices/Core/Gld/Entry_Record_Analytical.asmx">
+      <publishTime>10/05/2023 12:40:15</publishTime>
+    </File>
+    <File Include="iServices/Core/Gld/Entry_Record_Details.asmx">
+      <publishTime>10/05/2023 12:40:15</publishTime>
+    </File>
+    <File Include="iServices/Core/Gld/Entry_Record_Detail_Analytical.asmx">
+      <publishTime>10/05/2023 12:40:15</publishTime>
+    </File>
     <File Include="iServices/Core/Gld/Entry_Versions.asmx">
       <publishTime>06/04/2023 19:43:54</publishTime>
     </File>
@@ -36520,11 +36733,32 @@ by editing this MSBuild file. In order to learn more about this please visit htt
     <File Include="iServices/Core/iHrP/Year_Periods.asmx">
       <publishTime>06/04/2023 19:43:55</publishTime>
     </File>
+    <File Include="iServices/Core/Pos/Cashiers.asmx">
+      <publishTime>10/10/2023 17:23:58</publishTime>
+    </File>
     <File Include="iServices/Core/Pos/Customers.asmx">
       <publishTime>08/10/2023 16:52:44</publishTime>
     </File>
     <File Include="iServices/Core/Pos/Items.asmx">
       <publishTime>08/16/2023 11:41:12</publishTime>
+    </File>
+    <File Include="iServices/Core/Pos/Transactions.asmx">
+      <publishTime>10/05/2023 12:39:45</publishTime>
+    </File>
+    <File Include="iServices/Core/Pos/Transaction_Delivery.asmx">
+      <publishTime>10/05/2023 12:39:45</publishTime>
+    </File>
+    <File Include="iServices/Core/Pos/Transaction_Upload.asmx">
+      <publishTime>10/08/2023 20:48:20</publishTime>
+    </File>
+    <File Include="iServices/Core/Prc/Wrm/Wrm_Processes.asmx">
+      <publishTime>10/10/2023 15:59:11</publishTime>
+    </File>
+    <File Include="iServices/Core/Prc/Wrm/Wrm_Process_Arguments.asmx">
+      <publishTime>10/10/2023 15:59:11</publishTime>
+    </File>
+    <File Include="iServices/Core/Prc/Wrm/Wrm_Process_Steps.asmx">
+      <publishTime>10/10/2023 15:59:11</publishTime>
     </File>
     <File Include="iServices/Core/Sal/Contact_Departments.asmx">
       <publishTime>06/04/2023 19:43:54</publishTime>
@@ -36803,7 +37037,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>06/04/2023 19:43:55</publishTime>
     </File>
     <File Include="iSettings/Databases.xml">
-      <publishTime>09/07/2023 15:22:35</publishTime>
+      <publishTime>10/05/2023 12:39:45</publishTime>
     </File>
     <File Include="iSettings/Defaults.xml">
       <publishTime>06/04/2023 19:43:55</publishTime>
@@ -36837,6 +37071,9 @@ by editing this MSBuild file. In order to learn more about this please visit htt
     </File>
     <File Include="iSettings/ModuleDesign/GLD-Entries.xml">
       <publishTime>06/04/2023 19:43:55</publishTime>
+    </File>
+    <File Include="iSettings/ModuleDesign/GLD-Entry-Record.xml">
+      <publishTime>10/05/2023 12:40:15</publishTime>
     </File>
     <File Include="iSettings/ModuleDesign/GLD-FT.xml">
       <publishTime>06/04/2023 19:43:55</publishTime>
@@ -36929,7 +37166,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>01/12/2019 10:21:31</publishTime>
     </File>
     <File Include="Web.config">
-      <publishTime>09/27/2023 16:26:58</publishTime>
+      <publishTime>10/11/2023 11:40:28</publishTime>
     </File>
   </ItemGroup>
 </Project>
