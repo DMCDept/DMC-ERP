@@ -1396,6 +1396,7 @@ namespace DMC_System.iServices.Core.Wrm
                         dc.ColumnName.Contains("ClearanceFreight") ||
                         dc.ColumnName.Contains("ClearanceValue") ||
                         dc.ColumnName.Contains("Value") ||
+                        dc.ColumnName.Contains("VendorValue") ||
                         dc.ColumnName.Contains("VerificationFees") ||
                         dc.ColumnName.Contains("Expenses") ||
                         dc.ColumnName.Contains("OtherValues") ||
