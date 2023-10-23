@@ -518,7 +518,6 @@ namespace DMC_System.iServices.Core.Wrm
                         dc.ColumnName.Contains("FreightExchangeValue") ||
                         dc.ColumnName.Contains("LocalFreightValue") ||
                         dc.ColumnName.Contains("LocalTradeValue") ||
-                        dc.ColumnName.Contains("Value") ||
                         dc.ColumnName.Contains("VendorValue") ||
                         dc.ColumnName.Contains("CustomeValue") ||
                         dc.ColumnName.Contains("ForeignValue") ||
@@ -1846,8 +1845,6 @@ namespace DMC_System.iServices.Core.Wrm
                         dc.ColumnName.Contains("VendorValue") ||
                         dc.ColumnName.Contains("CustomeValue") ||
                         dc.ColumnName.Contains("ForeignValue") ||
-                        dc.ColumnName.Contains("ExchangeValue") ||
-                        dc.ColumnName.Contains("ExchangeCustome") ||
                         dc.ColumnName.Contains("LocalValue") ||
                         dc.ColumnName.Contains("TransactionValue") ||
                         dc.ColumnName.Contains("ClearanceShipping") ||
