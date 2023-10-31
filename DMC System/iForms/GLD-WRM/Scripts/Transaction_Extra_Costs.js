@@ -1060,7 +1060,6 @@ function ViewTransaction_Extra_Costs(result) {
         Value = Value.replace(',', '');
         VendorValue = VendorValue.replace(',', '');
         CustomeValue = CustomeValue.replace(',', '');
-        ExchangeValue = ExchangeValue.replace(',', '');
         ExchangeCustome = ExchangeCustome.replace(',', '');
         LocalValue = LocalValue.replace(',', '');
         TransactionValue = TransactionValue.replace(',', '');
