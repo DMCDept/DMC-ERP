@@ -77,8 +77,19 @@ namespace DMC_System.iCode
             result = System.Convert.ToDecimal(Value).ToString("N2");
 
             return result;
-        }        
+        }
 
+        public string GetDecimalValueF2(object Value, byte Format)
+        {
+            string result = "";
+
+            if (Value == null || Value == DBNull.Value)
+                return result;
+            //string F = "F2" + Format.ToString();
+            result = System.Convert.ToDecimal(Value).ToString("F2");
+
+            return result;
+        }
         public string GetDateTimeValue(object Value)
         {
             string result = "";
