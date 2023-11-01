@@ -1,1 +1,1 @@
-﻿<%@ WebService Language="C#" CodeBehind="Extensions.asmx.cs" Class="Semi_ERP.iServices.Core.Pos.Extensions" %>
+﻿<%@ WebService Language="C#" CodeBehind="Extensions.asmx.cs" Class="DMC_System.iServices.Core.Pos.Extensions" %>
