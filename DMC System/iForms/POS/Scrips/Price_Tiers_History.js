@@ -4,13 +4,13 @@ jQuery(window).ready(
         $("#FilterByItems").change(function () {
             let ItemQID = $('#FilterByItems  option:selected').val();//ItemQID    
             $("#FilterByItems").val(ItemQID);
-            Price_Tiers_History_Current_Qry();
+            Price_Tiers_History_Qry();
 
         });
         $("#FilterByPriceTiers").change(function () {
             let PriceQID = $('#FilterByPriceTiers  option:selected').val();//PriceQID            
             $("#FilterByPriceTiers").val(PriceQID);
-            Price_Tiers_History_Current_Qry();
+            Price_Tiers_History_Qry();
         });
         InitPrice_Tiers_History();
     }
@@ -310,7 +310,8 @@ function Price_Tiers_History_Current_Qry() {
     argument.push('');//CopyID
     argument.push('');//CurrencyQID
     argument.push('');//CurrentDate
-    argument.push('');//Top
+    let top = 'Top 100';
+    argument.push(top);//Top
     argument.push('');//Where
     argument.push('');//Keyword
     argument.push('');//OrderBy
@@ -384,7 +385,9 @@ function Price_Tiers_History_Qry() {
     argument.push('');//ValueQID
     argument.push('');//CopyID
     argument.push('');//CurrencyQID
-    argument.push('');//Top
+    let top = 'Top 100';
+    argument.push(top);//Top
+    //argument.push('');//Top
     argument.push('');//Where
     argument.push('');//Keyword
     argument.push('');//OrderBy
@@ -578,7 +581,8 @@ function Price_Tiers_HistoryView(args) {
     argument.push('');//ValueQID
     argument.push('');//CopyID
     argument.push('');//CurrencyQID
-    argument.push('');//Top
+    let top = 'Top 100';
+    argument.push(top);//Top
     argument.push('');//Where
     argument.push('');//Keyword
     argument.push('');//OrderBy
@@ -644,8 +648,8 @@ function Price_Tiers_HistoryCurrentView(args) {
     argument.push('');//ValueQID
     argument.push('');//CopyID
     argument.push('');//CurrencyQID
-    argument.push('');//CurrentDate
-    argument.push('');//Top
+    let top = 'Top 100';
+    argument.push(top);//Top
     argument.push('');//Where
     argument.push('');//Keyword
     argument.push('');//OrderBy
@@ -995,7 +999,8 @@ function clear_Qry() {
     argument.push('');//CopyID
     argument.push('');//CurrencyQID
     argument.push('');//CurrentDate
-    argument.push('');//Top
+    let top = 'Top 100';
+    argument.push(top);//Top
     argument.push('');//Where
     argument.push('');//Keyword
     argument.push('');//OrderBy
