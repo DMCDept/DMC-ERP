@@ -6,3 +6,4 @@ DMC System/bin
 /.vs/DMC System/v17/.suo
 /DMC System/obj/Debug/DesignTimeResolveAssemblyReferencesInput.cache
 /DMC System/obj/Debug/DMC System.csproj.AssemblyReference.cache
+/.vs/DMC System/config/applicationhost.config

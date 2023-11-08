@@ -954,6 +954,7 @@ namespace DMC_System.iServices.Core.Wrm
 
 
             JavaScriptSerializer Js = new JavaScriptSerializer();
+            Js.MaxJsonLength = Int32.MaxValue;
             List<Dictionary<string, string>> rows = new List<Dictionary<string, string>>();
             Dictionary<string, string> row;
 
@@ -1067,7 +1068,7 @@ namespace DMC_System.iServices.Core.Wrm
 
 
             #endregion
-
+           
 
             result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\",\n";
             result += "\"iData\":";
