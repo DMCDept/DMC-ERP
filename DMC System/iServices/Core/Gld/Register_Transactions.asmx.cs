@@ -979,7 +979,7 @@ namespace DMC_System.iServices.Core.Gld
              iUser,
              ref iMessage,
               ref iMessageText);
-                iMessageText = "Number of effected rows is " + Register_Transactions.Rows.Count.ToString();
+                //iMessageText = "Number of effected rows is " + Register_Transactions.Rows.Count.ToString();
             }
             catch (Exception e)
             {
@@ -987,7 +987,12 @@ namespace DMC_System.iServices.Core.Gld
                 return result;
             }
 
-            result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\",\n";
+            string iClass = "Success";
+
+            if (iMessage != 0)
+                iClass = "Danger";
+
+            result = "{\"iClass\":\"" + iClass + "\", \"iMessage\":\"" + iMessageText + "\",\n";
             result += "\"iData\":";
             result += Get_iGld_Register_Transactions_Qry(ChartQID, iQID);
             result += "\n}";
