@@ -62,7 +62,7 @@ function Collector_Customer_Qry() {
 
             },
             error: function (response, status, err) {
-                AlertDissmissalText(err, "Danger", "#divCollector", "before");
+                AlertDissmissalText(err, "Danger", "#divCollector_Customers_Grid", "before");
             }
         });
 
