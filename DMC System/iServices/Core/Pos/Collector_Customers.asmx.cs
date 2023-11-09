@@ -13,6 +13,7 @@ using System.Net;
 using System.Reflection.Emit;
 using System.Runtime.InteropServices.ComTypes;
 using DMC_System.iServices.Core.Gld;
+using DMC_System.iServices.Core.Wrm;
 
 namespace DMC_System.iServices.Core.Pos
 {
@@ -401,14 +402,14 @@ namespace DMC_System.iServices.Core.Pos
             }
             #endregion
 
-            iCore.Pos.POS_Collector_Customers Collector_Customers = new iCore.Pos.POS_Collector_Customers(Hallmark);
+            iCore.Pos.POS_Collector_Customers collectorCustomers = new iCore.Pos.POS_Collector_Customers(Hallmark);
 
 
             #region Collector_Customers
             try
             {
                 #region POS_Collector_Customers_Sp_Qry  
-                Collector_Customers.POS_Collector_Customers_Sp_Qry(
+                collectorCustomers.POS_Collector_Customers_Sp_Qry(
                                                      ref iAffectedRowsNo,
                                                     iSession,
                                                     iLang,
@@ -436,58 +437,96 @@ namespace DMC_System.iServices.Core.Pos
 
 
             JavaScriptSerializer Js = new JavaScriptSerializer();
+            Js.MaxJsonLength = Int32.MaxValue;
             List<Dictionary<string, string>> rows = new List<Dictionary<string, string>>();
             Dictionary<string, string> row;
 
 
-            foreach (System.Data.DataRow dr in Collector_Customers.Rows)
-            {               
-                    row = new Dictionary<string, string>();
 
-                    foreach (System.Data.DataColumn dc in Collector_Customers.Columns)
+            foreach (System.Data.DataRow dr in collectorCustomers.Rows)
+            {
+                row = new Dictionary<string, string>();
+                byte Dec = 0;
+
+                foreach (System.Data.DataColumn dc in collectorCustomers.Columns)
+                {
+                    if (!Accept(dc.ColumnName))
+                        continue;
+                    object data = dr[dc.ColumnName];
+                    string datastring = "";
+
+                    if (dc.ColumnName == "Decimal")
+                        Dec = System.Convert.ToByte(data);
+
+
+                    if (dc.ColumnName == "DateTime")
                     {
-                        if (!Accept(dc.ColumnName))
-                            continue;
-                        object data = dr[dc.ColumnName];
-                        string datastring = "";
-
-                        if (dc.ColumnName.Contains("QID"))
-                        {
-                            datastring = data.ToString();
-                        }                       
-                        else
-                            datastring = data.ToString();
-                        row.Add(dc.ColumnName, datastring);
-                        //row.Add(dc.ColumnName, dr[dc.ColumnName].ToString());
+                        iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
+                        datastring = formatDataType.GetDateTimeValue(data);
                     }
+                    else if (dc.ColumnName.Contains("Start") || dc.ColumnName.Contains("End"))
+                    {
+                        iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
+                        datastring = formatDataType.GetDateValue(data);
 
+                    }
+                    else
+                        datastring = data.ToString();
+
+                    row.Add(dc.ColumnName, datastring);
+                    //row.Add(dc.ColumnName, dr[dc.ColumnName].ToString());
+                }
                     rows.Add(row);
             }
             #endregion
 
             #region TotalRecordsNo
-            int TotalRecordsNo = Collector_Customers.POS_Collector_Customers_Fn_Count(null,null,null);
-            int? RecordsNo = iAffectedRowsNo;
-            var iAccountName = iAcc["Name"];
+            int TotalRecordsNo = 0;
+
+            try
+            {
+                #region iWrm_Balances_Local_Fn_Count  
+                TotalRecordsNo = collectorCustomers.POS_Collector_Customers_Fn_Count(null, null, null);
+                #endregion
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Danger\", \"iMessage\":\"" + e.Message + "\"}";
+                return result;
+            }
+
             #endregion
 
             #region RecordsNo
+            int? RecordsNo = iAffectedRowsNo;
+            #endregion
+            //var iAccountName = iAcc["Name"];
+
+            #region ResultOfRecords
             int? ResultOfRecords = 0;
-            Collector_Customers.POS_Collector_Customers_Sp_Qry_Count
-            (ref iAffectedRowsNo,
-            iSession,
-            iLang,
-            ref iProcess,
-            CollectorQID,
-            CustomerQID,
-            SID,
-            iAccountQID,
-            iUser,
-            ref iMessage,
-            ref iMessageText,
-            Where,
-            Keyword,
-            ref ResultOfRecords);
+            try {
+                collectorCustomers.POS_Collector_Customers_Sp_Qry_Count
+                    (ref iAffectedRowsNo,
+                    iSession,
+                    iLang,
+                    ref iProcess,
+                    CollectorQID,
+                    CustomerQID,
+                    SID,
+                    iAccountQID,
+                    iUser,
+                    ref iMessage,
+                    ref iMessageText,
+                    Where,
+                    Keyword,
+                    ref ResultOfRecords);
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Danger\", \"iMessage\":\"" + e.Message + "\"}";
+                return result;
+            }
+
             #endregion
 
 
@@ -498,8 +537,6 @@ namespace DMC_System.iServices.Core.Pos
             result += RecordsNo.ToString();
             result += ",\"ResultOfRecords\":";
             result += ResultOfRecords.ToString();
-            result += ",\n\"iAccountName\":\"";
-            result += iAccountName.ToString() + "\"";
             result += ",\n\"iData\":";
             result += Js.Serialize(rows);
             result += "\n}";
