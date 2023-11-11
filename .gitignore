@@ -1,9 +1,0 @@
-.vs
-.git
-DMC System/obj
-DMC System/bin
-/DMC System/bin/DMC System.dll
-/.vs/DMC System/v17/.suo
-/DMC System/obj/Debug/DesignTimeResolveAssemblyReferencesInput.cache
-/DMC System/obj/Debug/DMC System.csproj.AssemblyReference.cache
-/.vs/DMC System/config/applicationhost.config

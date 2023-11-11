@@ -14,6 +14,7 @@ using System.Reflection.Emit;
 using System.Runtime.InteropServices.ComTypes;
 using DMC_System.iServices.Core.Gld;
 using System.Runtime.InteropServices;
+using System.Xml.Linq;
 
 namespace DMC_System.iServices.Core.Pos
 {
@@ -406,6 +407,7 @@ namespace DMC_System.iServices.Core.Pos
             Dictionary<string, string> row;
 
 
+
             foreach (System.Data.DataRow dr in Delivery_Men.Rows)
             {
                 row = new Dictionary<string, string>();
@@ -414,7 +416,21 @@ namespace DMC_System.iServices.Core.Pos
                 {
                     if (!Accept(dc.ColumnName))
                         continue;
-                    row.Add(dc.ColumnName, dr[dc.ColumnName].ToString());
+
+
+                    object data = dr[dc.ColumnName];
+                    string datastring = "";
+
+                    if (dc.ColumnName.Contains("date"))
+                    {
+                        iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
+                        datastring = formatDataType.GetDateValue(data);
+                    }
+
+                    else
+                        datastring = data.ToString();
+                    row.Add(dc.ColumnName, datastring);
+
                 }
 
                 rows.Add(row);
@@ -461,6 +477,376 @@ namespace DMC_System.iServices.Core.Pos
             return result;
         }
 
+        [WebMethod(EnableSession = true)]
+        [WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json, UseHttpGet = false)]
+        public string iPos_Delivery_Men_Sp_Ins(string[] Credential, string[] Data)
+        {
+            string result = "";
+            #region Security
+            string MachineName = HttpContext.Current.Server.MachineName;
+
+            iCore.Encryption.String.Low low = new iCore.Encryption.String.Low();
+
+            string ClientHallmark = Credential[0];
+            string ClientMachineName = Credential[1];
+            string UserName = Credential[2].Trim();
+            iCode.ValidateClient validateClient = new iCode.ValidateClient(ClientHallmark, ClientMachineName, UserName);
+
+            if (!validateClient.IsValidated())
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + ClientHallmark + "\"}";
+                return result;
+            }
+
+
+            try
+            {
+                if (!validateClient.IsUserValidated())
+                {
+                    result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
+                    return result;
+                }
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
+                return result;
+            }
+            #endregion
+
+            languages.ReadCookies(out this.LanguageCode, out this.LanguageDirection);
+            #region Paramater
+            System.Guid? iSession = null;
+            System.String iLang = this.LanguageCode;
+            System.Int32? iProcess = null;
+
+            System.Guid? iQID = null;
+            if (Data[0].Length != 0)
+                iQID = new Guid(Data[0]);
+
+            System.String iUID = null;
+            if (Data[1].Length != 0)
+                iUID = Data[1];
+
+            System.String Name = null;
+            if (Data[2].Length != 0)
+                Name = Data[2];
+
+            System.DateTime? Birthdate = null;
+            if (Data[3] != null && Data[3].Length != 0)
+                Birthdate = Convert.ToDateTime(Data[3]);
+
+
+            System.Boolean? IsActive = null;
+            if (Data[4].Length != 0)
+                IsActive = Convert.ToBoolean(Data[4]);
+
+
+
+
+            System.Guid? iAccountQID = null;
+
+            System.String iEntry = HttpContext.Current.User.Identity.Name;
+
+            System.DateTime? iEntryTime = DateTime.Now;
+
+            System.String iEntrySystem = "DMS-iHrt-week-plans";
+
+            System.String iEntryDevice = HttpContext.Current.Request.ServerVariables["REMOTE_HOST"];
+
+            System.String iUser = UserName;
+
+            System.Int32? iMessage = null;
+            System.String iMessageText = null;
+            System.Data.DataRow iAcc;
+
+            if (HttpContext.Current.Session["iAcc"] == null)
+            {
+                result = "{\"iClass\":\"Warning\", \"iAction\":\"Redirect\", \"iMessage\":\"Please select account first\"}";
+                return result;
+            }
+            else
+            {
+                iAcc = (System.Data.DataRow)HttpContext.Current.Session["iAcc"];
+            }
+            iAccountQID = (Guid)iAcc["iQID"];
+            #endregion
+
+            iCore.Pos.POS_Delivery_Men delivery_Men = new iCore.Pos.POS_Delivery_Men(Hallmark);
+
+            try
+            {
+                #region iPos_Delivery_Mens_Sp_Qry  
+                delivery_Men.POS_Delivery_Men_Sp_Ins(
+
+                                                    iSession,
+                                                    iLang,
+                                                    ref iProcess,
+                                                    ref iQID,
+                                                    iUID,
+                                                    Name,
+                                                    Birthdate,
+                                                    IsActive,
+                                                    iAccountQID,
+                                                    iEntry,
+                                                    iEntryTime,
+                                                    iEntrySystem,
+                                                    iEntryDevice,
+                                                    iUser,
+                                                    ref iMessage,
+                                                    ref iMessageText);
+                #endregion
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Danger\", \"iMessage\":\"" + e.Message + "\"}";
+                return result;
+            }
+            result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\",\n";
+            result += "\"iData\":";
+            result += Get_POS_Att_Delivery_Men_Qry(iQID);
+            result += "\n}";
+            return result;
+        }
+
+
+        [WebMethod(EnableSession = true)]
+        [WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json, UseHttpGet = false)]
+        public string iPos_Delivery_Men_Sp_Upd(string[] Credential, string[] Data)
+        {
+            string result = "";
+            #region Security
+            string MachineName = HttpContext.Current.Server.MachineName;
+
+            iCore.Encryption.String.Low low = new iCore.Encryption.String.Low();
+
+            string ClientHallmark = Credential[0];
+            string ClientMachineName = Credential[1];
+            string UserName = Credential[2].Trim();
+            iCode.ValidateClient validateClient = new iCode.ValidateClient(ClientHallmark, ClientMachineName, UserName);
+
+            if (!validateClient.IsValidated())
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + ClientHallmark + "\"}";
+                return result;
+            }
+
+
+            try
+            {
+                if (!validateClient.IsUserValidated())
+                {
+                    result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
+                    return result;
+                }
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
+                return result;
+            }
+            #endregion
+
+            languages.ReadCookies(out this.LanguageCode, out this.LanguageDirection);
+            #region Paramater
+            System.Guid? iSession = null;
+            System.String iLang = this.LanguageCode;
+            System.Int32? iProcess = null;
+
+            System.Guid? iQID = null;
+            if (Data[0].Length != 0)
+                iQID = new Guid(Data[0]);
+
+            System.String iUID = null;
+            if (Data[1].Length != 0)
+                iUID = Data[1];
+
+            System.String Name = null;
+            if (Data[2].Length != 0)
+                Name = Data[2];
+
+            System.DateTime? Birthdate = null;
+            if (Data[3] != null && Data[3].Length != 0)
+                Birthdate = Convert.ToDateTime(Data[3]);
+
+
+            System.Boolean? IsActive = null;
+            if (Data[4].Length != 0)
+                IsActive = Convert.ToBoolean(Data[4]);
+
+
+
+
+            System.Guid? iAccountQID = null;
+
+            System.String iEntry = HttpContext.Current.User.Identity.Name;
+
+            System.DateTime? iEntryTime = DateTime.Now;
+
+            System.String iEntrySystem = "DMS-iHrt-week-plans";
+
+            System.String iEntryDevice = HttpContext.Current.Request.ServerVariables["REMOTE_HOST"];
+
+            System.String iUser = UserName;
+
+            System.Int32? iMessage = null;
+            System.String iMessageText = null;
+            System.Data.DataRow iAcc;
+
+            if (HttpContext.Current.Session["iAcc"] == null)
+            {
+                result = "{\"iClass\":\"Warning\", \"iAction\":\"Redirect\", \"iMessage\":\"Please select account first\"}";
+                return result;
+            }
+            else
+            {
+                iAcc = (System.Data.DataRow)HttpContext.Current.Session["iAcc"];
+            }
+            iAccountQID = (Guid)iAcc["iQID"];
+            #endregion
+
+
+            iCore.Pos.POS_Delivery_Men delivery_Men = new iCore.Pos.POS_Delivery_Men(Hallmark);
+
+            try
+            {
+                #region iPos_Delivery_Mens_Sp_Qry  
+                delivery_Men.POS_Delivery_Men_Sp_Upd(
+
+
+                                                    iSession,
+                                                    iLang,
+                                                    ref iProcess,
+                                                     iQID,
+                                                     iQID,
+                                                    iUID,
+                                                    Name,
+                                                    Birthdate,
+                                                    IsActive,
+                                                    iAccountQID,
+                                                    iEntry,
+                                                    iEntryTime,
+                                                    iEntrySystem,
+                                                    iEntryDevice,
+                                                    iUser,
+                                                    ref iMessage,
+                                                    ref iMessageText);
+                #endregion
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Danger\", \"iMessage\":\"" + e.Message + "\"}";
+                return result;
+            }
+            result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\",\n";
+            result += "\"iData\":";
+            result += "\n}";
+            return result;
+        }
+
+
+
+        [WebMethod(EnableSession = true)]
+        [WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json, UseHttpGet = false)]
+        public string iPos_Delivery_Men_Sp_Del(string[] Credential, string[] Data)
+        {
+            string result = "";
+            #region Security
+            string MachineName = HttpContext.Current.Server.MachineName;
+
+            iCore.Encryption.String.Low low = new iCore.Encryption.String.Low();
+
+            string ClientHallmark = Credential[0];
+            string ClientMachineName = Credential[1];
+            string UserName = Credential[2].Trim();
+            iCode.ValidateClient validateClient = new iCode.ValidateClient(ClientHallmark, ClientMachineName, UserName);
+
+            if (!validateClient.IsValidated())
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + ClientHallmark + "\"}";
+                return result;
+            }
+
+
+            try
+            {
+                if (!validateClient.IsUserValidated())
+                {
+                    result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
+                    return result;
+                }
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
+                return result;
+            }
+
+            #endregion
+
+            languages.ReadCookies(out this.LanguageCode, out this.LanguageDirection);
+            #region Paramater
+            System.Guid? iSession = null;
+            System.String iLang = this.LanguageCode;
+            System.Int32? iProcess = null;
+
+            System.Guid? iQID = null;
+            if (Data[0].Length != 0)
+                iQID = new Guid(Data[0]);
+
+            System.String iUser = UserName;
+            System.Guid? iAccountQID = null;
+
+            System.Int32? iMessage = null;
+            System.String iMessageText = null;
+            System.Boolean? iDeleteRelatedData = null;
+            System.Int32? iReference = null;
+            System.Data.DataRow iAcc;
+
+            if (HttpContext.Current.Session["iAcc"] == null)
+            {
+                result = "{\"iClass\":\"Warning\", \"iAction\":\"Redirect\", \"iMessage\":\"Please select account first\"}";
+                return result;
+            }
+            else
+            {
+                iAcc = (System.Data.DataRow)HttpContext.Current.Session["iAcc"];
+            }
+            #endregion
+            iAccountQID = (Guid)iAcc["iQID"];
+
+            iCore.Pos.POS_Delivery_Men Delivery_Men = new iCore.Pos.POS_Delivery_Men(Hallmark);
+
+            try
+            {
+                #region iPos_Delivery_Men_Sp_Del  
+                Delivery_Men.POS_Delivery_Men_Sp_Del(
+
+                                                    iSession,
+                                                    iLang,
+                                                    ref iProcess,
+                                                    iQID,
+                                                    iAccountQID,
+                                                    iUser,
+                                                    ref iMessage,
+                                                    ref iMessageText,
+                                                    iDeleteRelatedData,
+                                                    iReference);
+                #endregion
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Danger\", \"iMessage\":\"" + e.Message + "\"}";
+                return result;
+            }
+            result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\",\n";
+            result += "\"iData\":";
+            result += "\n}";
+            return result;
+        }
 
         bool AcceptLocalizations(string name)
         {
@@ -492,38 +878,9 @@ namespace DMC_System.iServices.Core.Pos
             {
                 case "iQID": result = true; break;
                 case "iUID": result = true; break;
-                case "StoreQID": result = true; break;
                 case "Name": result = true; break;
-                case "Nickname": result = true; break;
                 case "Birthdate": result = true; break;
-                case "ShowPriceTier": result = true; break;
-                case "ChangePriceTierID": result = true; break;
-                case "PriceTierQID": result = true; break;
-                case "CreditCard": result = true; break;
-                case "Cheque": result = true; break;
-                case "Coupon": result = true; break;
-                case "Voucher": result = true; break;
-                case "ParkReceipt": result = true; break;
-                case "PrintParkedReceipt": result = true; break;
-                case "ManualDiscount": result = true; break;
-                case "MaxManualDiscount": result = true; break;
-                case "MinManualDiscount": result = true; break;
-                case "ManualTotalDiscount": result = true; break;
-                case "MaxManualTotalDiscount": result = true; break;
-                case "MinManualTotalDiscount": result = true; break;
-                case "Qty": result = true; break;
-                case "RePrintReceipt": result = true; break;
-                case "DeleteReceipt": result = true; break;
-                case "OpenDrawer": result = true; break;
-                case "ItemError": result = true; break;
-                case "AvoidWarehouseBalance": result = true; break;
-                case "ShowWarehouseBalance": result = true; break;
-                case "ItemAdvancedSearch": result = true; break;
-                case "SalePrivilege": result = true; break;
-                case "ReturnPrivilege": result = true; break;
-                case "ExchangePrivilege": result = true; break;
-                case "DefineCustomer": result = true; break;
-                case "Username": result = true; break;
+                case "IsActive": result = true; break;
                 case "iAccountQID": result = true; break;
                 case "iEntry": result = true; break;
                 case "iEntryTime": result = true; break;
@@ -533,8 +890,6 @@ namespace DMC_System.iServices.Core.Pos
                 case "iModifyTime": result = true; break;
                 case "iModifySystem": result = true; break;
                 case "iModifyDevice": result = true; break;
-                case "AccountantQID_Name": result = true; break;
-                case "CurrencyQID_Name": result = true; break;
                 default: result = false; break;
             }
             return result;
@@ -621,5 +976,6 @@ namespace DMC_System.iServices.Core.Pos
             result += Js.Serialize(rows);
             return result;
         }
+
     }
 }
