@@ -45,97 +45,97 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="iCore.Account">
-      <HintPath>..\..\important txt files\DAL\iCore.Account.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Account.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Apps">
-      <HintPath>..\..\important txt files\DAL\iCore.Apps.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Apps.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Arc">
-      <HintPath>..\..\important txt files\DAL\iCore.Arc.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Arc.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Bas">
-      <HintPath>..\..\important txt files\DAL\iCore.Bas.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Bas.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Cnt">
-      <HintPath>..\..\important txt files\DAL\iCore.Cnt.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Cnt.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Crd">
-      <HintPath>..\..\important txt files\DAL\iCore.Crd.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Crd.dll</HintPath>
     </Reference>
     <Reference Include="iCore.DB">
-      <HintPath>..\..\important txt files\DAL\iCore.DB.dll</HintPath>
+      <HintPath>..\..\iCore.Gld\iCore.Gld\bin\Debug\iCore.DB.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Encryption">
-      <HintPath>..\..\important txt files\DAL\iCore.Encryption.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Encryption.dll</HintPath>
     </Reference>
     <Reference Include="iCore.ETA">
-      <HintPath>..\..\important txt files\DAL\iCore.ETA.dll</HintPath>
+      <HintPath>..\..\..\..\iSemiColon\Devperfect\iCore.ETA\bin\Debug\iCore.ETA.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Gld">
-      <HintPath>..\..\important txt files\DAL\iCore.Gld.dll</HintPath>
+      <HintPath>..\..\iCore.Gld.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Gld.LG">
-      <HintPath>..\..\important txt files\DAL\iCore.Gld.LG.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Gld.LG.dll</HintPath>
     </Reference>
     <Reference Include="iCore.HR.Att">
-      <HintPath>..\..\important txt files\DAL\iCore.HR.Att.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.HR.Att.dll</HintPath>
     </Reference>
     <Reference Include="iCore.HR.HrO">
-      <HintPath>..\..\important txt files\DAL\iCore.HR.HrO.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.HR.HrO.dll</HintPath>
     </Reference>
     <Reference Include="iCore.HR.Sal">
-      <HintPath>..\..\important txt files\DAL\iCore.HR.Sal.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.HR.Sal.dll</HintPath>
     </Reference>
     <Reference Include="iCore.HrE">
-      <HintPath>..\..\important txt files\DAL\iCore.HrE.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.HrE.dll</HintPath>
     </Reference>
     <Reference Include="iCore.HrP">
-      <HintPath>..\..\important txt files\DAL\iCore.HrP.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.HrP.dll</HintPath>
     </Reference>
     <Reference Include="iCore.HrS">
-      <HintPath>..\..\important txt files\DAL\iCore.HrS.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.HrS.dll</HintPath>
     </Reference>
     <Reference Include="iCore.HrT">
-      <HintPath>..\..\important txt files\DAL\iCore.HrT.dll</HintPath>
+      <HintPath>..\..\..\..\iSemiColon\Devperfect\iCore.HrT\bin\Debug\iCore.HrT.dll</HintPath>
     </Reference>
     <Reference Include="iCore.iHrP">
-      <HintPath>..\..\important txt files\DAL\iCore.iHrP.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.iHrP.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Pos">
-      <HintPath>..\..\..\..\Semi-ERP\DAL\iCore.Pos\iCore.Pos\bin\Debug\iCore.Pos.dll</HintPath>
+      <HintPath>..\..\iCore.Pos.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Prc">
-      <HintPath>..\..\important txt files\DAL\iCore.Prc.dll</HintPath>
+      <HintPath>..\..\..\..\iSemiColon\Devperfect\iCore.Prc\iCore.Prc\bin\Debug\iCore.Prc.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Sal">
-      <HintPath>..\..\important txt files\DAL\iCore.Sal.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Sal.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Set">
-      <HintPath>..\..\important txt files\DAL\iCore.Set.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Set.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Settings">
-      <HintPath>..\..\important txt files\DAL\iCore.Settings.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\iCore.Settings.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Store">
-      <HintPath>..\..\important txt files\DAL\iCore.Store.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Store.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Sys">
-      <HintPath>..\..\important txt files\DAL\iCore.Sys.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Sys.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Tax">
-      <HintPath>..\..\important txt files\DAL\iCore.Tax.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Tax.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Trg">
-      <HintPath>..\..\important txt files\DAL\iCore.Trg.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Trg.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Web">
-      <HintPath>..\..\important txt files\DAL\iCore.Web.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Web.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Wrm">
-      <HintPath>..\..\important txt files\DAL\iCore.Wrm.dll</HintPath>
+      <HintPath>..\..\..\..\iSemiColon\Devperfect\iCore.Wrm\iCore.Wrm\bin\Debug\iCore.Wrm.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
-      <HintPath>..\..\important txt files\DAL\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
@@ -143,7 +143,7 @@
       <HintPath>..\..\..\..\iSemiColon\Devperfect\iCore.ETA\bin\Debug\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="Pkcs11Interop">
-      <HintPath>..\..\important txt files\DAL\Pkcs11Interop.dll</HintPath>
+      <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\Pkcs11Interop.dll</HintPath>
     </Reference>
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.ServiceModel" />
@@ -891,17 +891,6 @@
     <Content Include="iForms\POS\Cashiers\Design\page-header-fr-fr.html" />
     <Content Include="iForms\POS\Cashiers\Design\page-header.html" />
     <Content Include="iForms\POS\Cashiers\Settings.xml" />
-    <Content Include="iForms\POS\Collectors\Design\global.html" />
-    <Content Include="iForms\POS\Collectors\Design\page-body-ar-eg.html" />
-    <Content Include="iForms\POS\Collectors\Design\page-body-en-us.html" />
-    <Content Include="iForms\POS\Collectors\Design\page-body-fr-fr.html" />
-    <Content Include="iForms\POS\Collectors\Design\page-body.html" />
-    <Content Include="iForms\POS\Collectors\Design\page-footer.html" />
-    <Content Include="iForms\POS\Collectors\Design\page-header-ar-eg.html" />
-    <Content Include="iForms\POS\Collectors\Design\page-header-en-us.html" />
-    <Content Include="iForms\POS\Collectors\Design\page-header-fr-fr.html" />
-    <Content Include="iForms\POS\Collectors\Design\page-header.html" />
-    <Content Include="iForms\POS\Collectors\Settings.xml" />
     <Content Include="iForms\POS\Customers\Design\global.html" />
     <Content Include="iForms\POS\Customers\Design\page-body-ar-eg.html" />
     <Content Include="iForms\POS\Customers\Design\page-body-en-us.html" />
@@ -968,6 +957,17 @@
     <Content Include="iForms\POS\Transaction_Deliveries\Design\page-header-fr-fr.html" />
     <Content Include="iForms\POS\Transaction_Deliveries\Design\page-header.html" />
     <Content Include="iForms\POS\Transaction_Deliveries\Settings.xml" />
+    <Content Include="iForms\POS\Transaction_Salesmen\Design\global.html" />
+    <Content Include="iForms\POS\Transaction_Salesmen\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\POS\Transaction_Salesmen\Design\page-body-en-us.html" />
+    <Content Include="iForms\POS\Transaction_Salesmen\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\POS\Transaction_Salesmen\Design\page-body.html" />
+    <Content Include="iForms\POS\Transaction_Salesmen\Design\page-footer.html" />
+    <Content Include="iForms\POS\Transaction_Salesmen\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\POS\Transaction_Salesmen\Design\page-header-en-us.html" />
+    <Content Include="iForms\POS\Transaction_Salesmen\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\POS\Transaction_Salesmen\Design\page-header.html" />
+    <Content Include="iForms\POS\Transaction_Salesmen\Settings.xml" />
     <Content Include="iForms\POS\Transaction_Uploads\Design\global.html" />
     <Content Include="iForms\POS\Transaction_Uploads\Design\page-body-ar-eg.html" />
     <Content Include="iForms\POS\Transaction_Uploads\Design\page-body-en-us.html" />
@@ -7781,7 +7781,11 @@
     <Content Include="iServices\Core\Pos\Packages.asmx" />
     <Content Include="iServices\Core\Pos\Price_Tiers.asmx" />
     <Content Include="iServices\Core\Pos\Price_Tiers_History.asmx" />
+    <Content Include="iServices\Core\Pos\Registers.asmx" />
+    <Content Include="iServices\Core\Pos\Salesmen.asmx" />
+    <Content Include="iServices\Core\Pos\Sales_Lines.asmx" />
     <Content Include="iServices\Core\Pos\Transactions.asmx" />
+    <Content Include="iServices\Core\Pos\Transaction_Salesmen.asmx" />
     <Content Include="iServices\Core\Pos\Transaction_Upload.asmx" />
     <Content Include="iServices\Core\Pos\Transaction_Delivery.asmx" />
     <Content Include="iServices\Core\Pos\Units_Of_Measure.asmx" />
@@ -8627,8 +8631,24 @@
       <DependentUpon>Price_Tiers_History.asmx</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="iServices\Core\Pos\Registers.asmx.cs">
+      <DependentUpon>Registers.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Pos\Salesmen.asmx.cs">
+      <DependentUpon>Salesmen.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Pos\Sales_Lines.asmx.cs">
+      <DependentUpon>Sales_Lines.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="iServices\Core\Pos\Transactions.asmx.cs">
       <DependentUpon>Transactions.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Pos\Transaction_Salesmen.asmx.cs">
+      <DependentUpon>Transaction_Salesmen.asmx</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="iServices\Core\Pos\Transaction_Upload.asmx.cs">
@@ -9540,6 +9560,9 @@
     <Folder Include="iForms\Archive\Files\" />
     <Folder Include="iForms\GLD-FT\Banking_statment\Files\" />
     <Folder Include="iForms\POS\Price_Tiers_History\Files\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
