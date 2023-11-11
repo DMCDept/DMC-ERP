@@ -397,7 +397,7 @@ namespace DMC_System.iServices.Core.Wrm
 
             #region Transaction_Product_Extra_Costs
             try
-            {               
+            {
 
                 #region iWrm_Transaction_Product_Extra_Costs_Sp_Qry  
                 transaction_product.iWrm_Transaction_Product_Extra_Costs_Sp_Qry(
@@ -407,7 +407,7 @@ namespace DMC_System.iServices.Core.Wrm
              ref iProcess,
              WarehouseQID,
              TransactionQID,
-             SID,           
+             SID,
              iAccountQID,
              iUser,
              ref iMessage,
@@ -455,22 +455,24 @@ namespace DMC_System.iServices.Core.Wrm
                     if (dc.ColumnName.Contains("CustomPct") ||
                         dc.ColumnName == "Custom" ||
                         dc.ColumnName.Contains("TransactionPct") ||
-                        dc.ColumnName.Contains("ClearanceShipping") || 
-                        dc.ColumnName.Contains("ClearanceInsurance") || 
+                        dc.ColumnName.Contains("ClearanceShipping") ||
+                        dc.ColumnName.Contains("ClearanceInsurance") ||
                         dc.ColumnName.Contains("ClearanceQC") ||
                         dc.ColumnName.Contains("ClearanceFreight") ||
                         dc.ColumnName.Contains("ClearanceValue") ||
-                        dc.ColumnName.Contains("Value") || 
+                        dc.ColumnName.Contains("Value") ||
                         dc.ColumnName.Contains("VerificationFees") ||
                         dc.ColumnName.Contains("Expenses") ||
                         dc.ColumnName.Contains("OtherValues") ||
                         dc.ColumnName.Contains("ProductExpenses") ||
                         dc.ColumnName.Contains("ProductFees") ||
                         dc.ColumnName.Contains("ProductOtherValues") ||
+                        dc.ColumnName.Contains("TaxWithHolding") ||
+                        dc.ColumnName.Contains("TaxVAT") ||
                         dc.ColumnName.Contains("ExtraCost"))
                     {
                         iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
-                        Dec = 2;
+                        Dec = 3;
                         datastring = formatDataType.GetDecimalValue(data, Dec);
                     }
                     else if (dc.ColumnName.Contains("TotalQuantity"))
@@ -829,7 +831,7 @@ namespace DMC_System.iServices.Core.Wrm
                    ref iProcess,
                     WarehouseQID,
                    TransactionQID,
-                   SID, 
+                   SID,
                    TotalQuantity,
                    HSCode,
                    CustomPct,
@@ -850,7 +852,7 @@ namespace DMC_System.iServices.Core.Wrm
                    ProductFees,
                    ProductOtherValues,
                    ExtraCost,
-                   Notes,                 
+                   Notes,
                    iAccountQID,
                    iEntry,
                    iEntryTime,
@@ -1028,7 +1030,7 @@ namespace DMC_System.iServices.Core.Wrm
 
             System.Decimal? CustomeValue = null;
             if (Data[18] != null && Data[18].Length != 0)
-                CustomeValue = Convert.ToDecimal(Data[19]);
+                CustomeValue = Convert.ToDecimal(Data[18]);
 
             System.Decimal? ForeignValue = null;
             if (Data[19] != null && Data[19].Length != 0)
@@ -1403,10 +1405,12 @@ namespace DMC_System.iServices.Core.Wrm
                         dc.ColumnName.Contains("ProductExpenses") ||
                         dc.ColumnName.Contains("ProductFees") ||
                         dc.ColumnName.Contains("ProductOtherValues") ||
+                        dc.ColumnName.Contains("TaxVAT") ||
+                        dc.ColumnName.Contains("TaxWithHolding") ||
                         dc.ColumnName.Contains("ExtraCost"))
                     {
                         iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
-                        Dec = 2;
+                        Dec = 3;
                         datastring = formatDataType.GetDecimalValue(data, Dec);
                     }
                     else

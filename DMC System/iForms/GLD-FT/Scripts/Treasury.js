@@ -189,8 +189,7 @@ function OnClick_Add() {
     }
 
 
-    if (inout === 'C' && valueplus > ClosingValue)
-    {
+    if (inout === 'C' && valueplus > ClosingValue) {
         alert('There is not enough balance.');
         return;
     }
@@ -339,7 +338,7 @@ function RegisterTransactionsCheck_Qry() {
     let ChartQID = $('#inputhiddenChartQID').val();
     argument.push(ChartQID);//ChartQID
     argument.push('');//iQID
-    
+
     let AccountQID = $('#selectAccountTreasury  option:selected').val();//AccountQID
 
     if (faltyValue(AccountQID) || AccountQID === 'Select') {
@@ -419,7 +418,7 @@ function Entries_Detail_Qry() {
     argument.push('');//Where
     argument.push('');//Keyword
     argument.push('');//Order
-    
+
     let data = { Credential: arr, Data: argument };
     let datastr = JSON.stringify(data);
     let srv = "/iServices/Core/Gld/Entry_Details.asmx/iGld_Entry_Details_Qry";
@@ -448,7 +447,7 @@ function Entries_Print() {
     let EntryQID = $('#inputhiddenTreasuryEntryQID').val();
     let ChartQID = $('#inputhiddenChartQID').val();
     let url = '/GLD-Entries/Entry_Print/' + ChartQID + '/' + EntryQID;
-     window.open(url, '_blank');
+    window.open(url, '_blank');
 }
 
 
@@ -556,42 +555,43 @@ function Transactions_Finish() {
 
     let TreasuryEntryQID = $('#inputhiddenTreasuryEntryQID').val();
 
-        var argument = [];
-        argument.push(ChartQID);////ChartQID
+    var argument = [];
+    argument.push(ChartQID);////ChartQID
     argument.push(TreasuryEntryQID);////iQID
-        argument.push('');////iEntry
-        argument.push('');////iEntryTime
-        argument.push('');////iEntrySystem
-        argument.push('');////iEntryDevice
+    argument.push('');////iEntry
+    argument.push('');////iEntryTime
+    argument.push('');////iEntrySystem
+    argument.push('');////iEntryDevice
+    let data = { Credential: arr, Data: argument };
+    let datastr = JSON.stringify(data);
+    let srv = "/iServices/Core/Gld/Register_Transactions.asmx/iGld_Register_Transactions_Finish";
 
-        let data = { Credential: arr, Data: argument };
-        let datastr = JSON.stringify(data);
-        let srv = "/iServices/Core/Gld/Register_Transactions.asmx/iGld_Register_Transactions_Finish";
-    
-        $.ajax(
-            {
-                type: "POST",
-                url: srv,
-                data: datastr,
-                contentType: "application/json; charset=utf-8",
-                dataType: "json",
-                //async: "true",
-                //cache: "false",
-                success: function (response)
-                {
-                    
-                    $('#inputhiddenTreasuryiQID').val($('#inputhiddenChartQID').val());
-                    window.open('/GLD-FT/Receipt_in_out/' + ChartQID + '/' + iQID, '_blank');
-                    FinishCheck_Qry();
-                    ClearAllfeilds();
-                    jQuery('#labelEIUID').val('');
-                },
-                error: function (response, status, err) {
-                    AlertDissmissalText(err.responseJSON.Message, "Danger", "#divPreloader", "after");
-                }
-            });
+    $.ajax(
+        {
+            type: "POST",
+            url: srv,
+            data: datastr,
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            //async: "true",
+            //cache: "false",
+            success: function (response) {
 
-    }
+                $('#inputhiddenTreasuryiQID').val($('#inputhiddenChartQID').val());
+                var message = JSON.parse(response.d);
+                alert(message.iMessage, "Success", "#divPreloader", "after");
+                window.open('/GLD-FT/Receipt_in_out/' + ChartQID + '/' + iQID, '_blank');
+                FinishCheck_Qry();
+                ClearAllfeilds();
+                jQuery('#labelEIUID').val('');
+
+            },
+            error: function (response, status, err) {
+                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divPreloader", "after");
+            }
+        });
+
+}
 function Entries_Analytical_Save() {
 
     let arg = $('#inputhiddenTreasuryiQID').val();
@@ -787,7 +787,7 @@ function ShowRegisterTransactionsCheck(result) {
         let ChartQID = row.ChartQID;
         let iQID = row.iQID;
         let iUID = row.iUID;
-        let EntryUID=row.EntryUID
+        let EntryUID = row.EntryUID
         var IsFinished = row.IsFinished;
         jQuery('#labelIUID').val(iUID);
         jQuery('#labelEIUID').val(EntryUID);
@@ -911,9 +911,13 @@ function ShowFiscal_Year_Period_TrialBalance(result) {
 
     if (rows.iData.length === 0) {
         $('#labelOpeningValue').val('0.0');
+        $('#labelOpeningLocalValue').val('0.0');
         $('#labelDebitValue').val('0.0');
+        $('#labelDebitLocalValue').val('0.0');
         $('#labelCreditValue').val('0.0');
+        $('#labelCreditLocalValue').val('0.0');
         $('#labelClosingValue').val('0.0');
+        $('#labelClosingLocalValue').val('0.0');
         return;
     };
 
@@ -996,9 +1000,13 @@ function ShowFiscal_Year_Period_TrialBalance(result) {
     let LocalOpeningDebit = row.LocalOpeningDebit;
     let LocalOpeningCredit = row.LocalOpeningCredit;
     $('#labelOpeningValue').val(OpeningValue + " " + OpeningImpact);
+    $('#labelOpeningLocalValue').val(OpeningLocalValue + " " + OpeningImpact);
     $('#labelDebitValue').val(DebitValue);
+    $('#labelDebitLocalValue').val(DebitLocalValue);
     $('#labelCreditValue').val(CreditValue);
+    $('#labelCreditLocalValue').val(CreditLocalValue);
     $('#labelClosingValue').val(ClosingValue + " " + ClosingImpact);
+    $('#labelClosingLocalValue').val(ClosingLocalValue + " " + ClosingLocalImpact);
 
 
 }
@@ -1029,7 +1037,7 @@ function GetAccountnts(result) {
     if (CurrentAccountantQID === '')
         $('#inputhiddenAccountents').val(iQID);
 
-    
+
     //Account_DetailTreasury_Qry();
     initChartCommands();
     initCurrentChart();
@@ -1058,7 +1066,7 @@ function ShowEntriesAnalytical(result) {
         AlertDissmissalText(msg, cls, "#divPreloader", "after");
         return;
     }
-    
+
     var htmlrow = '';
     for (i = 0; i < rows.iData.length; ++i) {
 
@@ -1216,7 +1224,7 @@ function Entries_Insert() {
         argument.push('');
         return;
     }
-    
+
     argument.push(AccountQID);
     argument.push('');//AnalyticalQID
     argument.push('');//AUnitQID
@@ -1324,7 +1332,7 @@ function Entries_Detail_Ins() {
     arr.push(Entrycred.m);
     arr.push(Entrycred.u);
 
-    
+
     //alert('ChartQID = ' + argu[0] + ', iQID = ' + argu[1]);
     let arg = $('#inputhiddenTreasuryiQID').val();
     let argu = arg.split(';');
@@ -1341,7 +1349,7 @@ function Entries_Detail_Ins() {
     argument.push('');//PeriodQID
 
     let ImpactSort = $('input[name="inlineTreasuryOptions"]:checked').val();
-        argument.push('1');//Sort
+    argument.push('1');//Sort
 
     //let AccountentsiQID = $('#inputhiddenAccountents').val();
     argument.push('');//AccountantQID
@@ -1402,7 +1410,7 @@ function Entries_Detail_Ins() {
     argument.push('');//ValuePCT
 
     //let Description = $('#textareaDescriptionEntry').val() + " - " +  $('#textareaDescriptionTreasury').val();
-    let Description =  $('#textareaDescriptionTreasury').val();
+    let Description = $('#textareaDescriptionTreasury').val();
     if (Description === null || Description === "" || Description === "undefined") {
         argument.push('');
     }
@@ -1441,7 +1449,7 @@ function Entries_Detail_Ins() {
             },
             error: function (response, status, err) {
                 AlertDissmissalText(err.responseJSON.Message, "Danger", "#divPreloader", "after");
-                
+
             }
         });
 }
@@ -1512,15 +1520,15 @@ function Entries_Update() {
             success: function (response) {
 
                 ShowEntries(response.d);
-                
-                
+
+
             },
             error: function (response, status, err) {
                 AlertDissmissalText(err.responseJSON.Message, "Danger", "#divPreloader", "after");
             }
         });
 }
-function RegisterTransactions_Update(){
+function RegisterTransactions_Update() {
     jQuery('#divMessage').remove();
     jQuery('#divShowProgress').remove();
 
@@ -1579,7 +1587,7 @@ function RegisterTransactions_Update(){
             success: function (response) {
                 RegisterTransactionsCheck_Qry();
                 ShowRegisterTransactions(response.d);
-                
+
             },
             error: function (response, status, err) {
                 AlertDissmissalText(err.responseJSON.Message, "Danger", "#divPreloader", "after");
@@ -1809,7 +1817,7 @@ function Account_DetailTreasury_Qry() {
             success: function (response) {
                 ShowAccount_DetailTreasury(response.d);
                 Analyticals_Qry();
-                
+
                 jQuery('#divShowProgress').remove();
             },
             error: function (response, status, err) {
@@ -1918,7 +1926,7 @@ function Analyticals_Qry() {
             //async: "true",
             //cache: "false",
             success: function (response) {
-                    ShowAnalyticals(response.d);
+                ShowAnalyticals(response.d);
             },
             error: function (response, status, err) {
                 AlertDissmissalText(err.responseJSON.Message, "Danger", "#divPreloader", "after");
@@ -1994,7 +2002,7 @@ function Analytical_Units_Qry(AnalyticalQID) {
             //async: "true",
             //cache: "false",
             success: function (response) {
-                    ShowAnalyticalUnits(response.d);
+                ShowAnalyticalUnits(response.d);
             },
             error: function (response, status, err) {
                 AlertDissmissalText(err.responseJSON.Message, "Danger", "#divPreloader", "after");
@@ -2046,21 +2054,21 @@ function CheckMandatoryFields(Treasury, TreasuryValue) {
     else
         TreasuryValue = parseFloat(TreasuryValue);
 
-    if (Treasury === '') { 
+    if (Treasury === '') {
         Treasury = $('#selectAccount_DetailTreasury  option:selected').val();
     }
-    if (Treasury !== '' && TreasuryValue !== 0) { 
+    if (Treasury !== '' && TreasuryValue !== 0) {
         $("#saveTreasury").removeAttr("disabled");
         $("#finishbutton").removeAttr("disabled");
     }
-    if (Treasury !== '' && TreasuryValue !== 0) { 
+    if (Treasury !== '' && TreasuryValue !== 0) {
         $("#saveTreasury").removeAttr("disabled");
         $("#finishbutton").removeAttr("disabled");
     }
-    if (Treasury === '' || TreasuryValue === 0) { 
+    if (Treasury === '' || TreasuryValue === 0) {
         $("#saveTreasury").attr("disabled", "true");
     }
-    if (Treasury === '' || TreasuryValue === 0) { 
+    if (Treasury === '' || TreasuryValue === 0) {
         $("#saveTreasury").attr("disabled", "true");
 
     }
@@ -2079,16 +2087,16 @@ function ClearAllfeilds() {
     $("#selectAnalyticalUnits").val($("#selectAnalyticalUnits option:first").val());
 
     //$("#selectCurrency").val($("#selectCurrency option:first").val());
-    
+
 
     jQuery('#textareaDescriptionTreasury').val('');
     jQuery('#textareaDescriptionEntry').val('');
     jQuery('#tbodyEntries_detail_Treasury').html('');
     jQuery('#tbodyEntriesAnalytical').html('');
-    $('input[name=inlineTreasuryOptions][value=D]').attr('checked', true); 
-    $('#checkboxApplyAnalyticalEntry').attr('checked', false); 
+    $('input[name=inlineTreasuryOptions][value=D]').attr('checked', true);
+    $('#checkboxApplyAnalyticalEntry').attr('checked', false);
 
-    
+
     jQuery('#inputExchangeValue').val('1');
 
 }
@@ -2103,7 +2111,7 @@ function ClearSave() {
     $('#textareaDescriptionEntry').val('');
 
 
-    
+
 }
 
 function InitEntries() {

@@ -35,7 +35,7 @@ namespace DMC_System.iServices.Core.Pos
         {
             languages = new iCore.Settings.Languages(Hallmark);
         }
-        
+
         [WebMethod(EnableSession = true)]
         [WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json, UseHttpGet = false)]
@@ -77,10 +77,10 @@ namespace DMC_System.iServices.Core.Pos
 
 
             languages.ReadCookies(out this.LanguageCode, out this.LanguageDirection);
-       
+
             #region Paramater
             System.Guid? iQID = null;
-            if(Data[0].Length != 0)
+            if (Data[0].Length != 0)
                 iQID = new Guid(Data[0]);
 
             System.Guid? StoreQID = null;
@@ -104,7 +104,7 @@ namespace DMC_System.iServices.Core.Pos
             System.Guid? iAccountQID = null;
             if (Data[5].Length != 0)
                 iAccountQID = new Guid(Data[5]);
-            
+
             System.Data.DataRow iAcc;
 
             if (HttpContext.Current.Session["iAcc"] == null)
@@ -120,7 +120,7 @@ namespace DMC_System.iServices.Core.Pos
             #endregion
 
             iCore.Pos.POS_Customers Customers = new iCore.Pos.POS_Customers(Hallmark);
-            
+
             string iMessageText = "";
             System.Data.DataTable dataTable = null;
 
@@ -131,9 +131,9 @@ namespace DMC_System.iServices.Core.Pos
                     StoreQID,
                     PriceTierQID,
                     TaxQID,
-                    CurrencyQID, 
+                    CurrencyQID,
                     iAccountQID);
-                    iMessageText = "Number of effected rows is " + dataTable.Rows.Count.ToString();
+                iMessageText = "Number of effected rows is " + dataTable.Rows.Count.ToString();
             }
             catch (Exception e)
             {
@@ -503,7 +503,7 @@ namespace DMC_System.iServices.Core.Pos
             PriceTierQID,
             TaxQID,
             CurrencyQID,
-            
+
             iAccountQID,
             iUser,
             ref iMessage,
@@ -530,7 +530,7 @@ namespace DMC_System.iServices.Core.Pos
             return result;
         }
 
-       
+
         [WebMethod(EnableSession = true)]
         [WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json, UseHttpGet = false)]
@@ -757,7 +757,7 @@ namespace DMC_System.iServices.Core.Pos
 
             iCore.Pos.POS_Customers Customers = new iCore.Pos.POS_Customers(Hallmark);
 
-           try
+            try
             {
                 #region POS_Customers_Sp_Ins  
                 Customers.POS_Customers_Sp_Ins(
@@ -817,7 +817,7 @@ namespace DMC_System.iServices.Core.Pos
             }
             result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\",\n";
             result += "\"iData\":";
-            result += Get_POS_Att_Customers_Qry(iQID,StoreQID,PriceTierQID,TaxQID,CurrencyQID);
+            result += Get_POS_Att_Customers_Qry(iQID, StoreQID, PriceTierQID, TaxQID, CurrencyQID);
             result += "\n}";
             return result;
         }
@@ -1093,7 +1093,7 @@ namespace DMC_System.iServices.Core.Pos
                                                     Notes,
                                                     TaxRegistration,
                                                     CommercialRegistration,
-                                                    CurrencyQID,                                                
+                                                    CurrencyQID,
                                                     iAccountQID,
                                                     iEntry,
                                                     iEntryTime,
@@ -1164,6 +1164,8 @@ namespace DMC_System.iServices.Core.Pos
             if (Data[0].Length != 0)
                 iQID = new Guid(Data[0]);
 
+            System.Guid? iAccountQID = null;
+
 
             System.String iUser = UserName;
 
@@ -1183,6 +1185,7 @@ namespace DMC_System.iServices.Core.Pos
                 iAcc = (System.Data.DataRow)HttpContext.Current.Session["iAcc"];
             }
             #endregion
+            iAccountQID = (Guid)iAcc["iQID"];
 
             iCore.Pos.POS_Customers Customers = new iCore.Pos.POS_Customers(Hallmark);
 
@@ -1195,6 +1198,7 @@ namespace DMC_System.iServices.Core.Pos
                                                     iLang,
                                                     ref iProcess,
                                                     iQID,
+                                                    iAccountQID,
                                                     iUser,
                                                     ref iMessage,
                                                     ref iMessageText,

@@ -102,7 +102,7 @@
       <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.iHrP.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Pos">
-      <HintPath>..\..\iCore.Pos.dll</HintPath>
+      <HintPath>..\..\..\..\iSemiColon\Devperfect\iCore.Pos\iCore.Pos\iCore.Pos\bin\Debug\iCore.Pos.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Prc">
       <HintPath>..\..\..\..\iSemiColon\Devperfect\iCore.Prc\iCore.Prc\bin\Debug\iCore.Prc.dll</HintPath>
