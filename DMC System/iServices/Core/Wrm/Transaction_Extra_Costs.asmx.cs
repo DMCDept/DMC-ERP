@@ -520,6 +520,8 @@ namespace DMC_System.iServices.Core.Wrm
                         dc.ColumnName.Contains("LocalTradeValue") ||
                         dc.ColumnName.Contains("VendorValue") ||
                         dc.ColumnName.Contains("CustomeValue") ||
+                        dc.ColumnName.Contains("ExchangeValue") ||
+                        dc.ColumnName.Contains("ExchangeCustom") ||
                         dc.ColumnName.Contains("ForeignValue") ||
                         dc.ColumnName.Contains("LocalValue") ||
                         dc.ColumnName.Contains("TransactionValue") ||
@@ -541,7 +543,7 @@ namespace DMC_System.iServices.Core.Wrm
                         )
                     {
                         iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
-                        Dec = 2;
+                        Dec = 4;
                         datastring = formatDataType.GetDecimalValue(data, Dec);
                     }
                     else
@@ -1844,6 +1846,7 @@ namespace DMC_System.iServices.Core.Wrm
                         dc.ColumnName.Contains("Value") ||
                         dc.ColumnName.Contains("VendorValue") ||
                         dc.ColumnName.Contains("CustomeValue") ||
+                        dc.ColumnName.Contains("ExchangeCustom") ||
                         dc.ColumnName.Contains("ForeignValue") ||
                         dc.ColumnName.Contains("LocalValue") ||
                         dc.ColumnName.Contains("TransactionValue") ||
@@ -1864,7 +1867,7 @@ namespace DMC_System.iServices.Core.Wrm
                         dc.ColumnName.Contains("TaxWithHolding"))
                     {
                         iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
-                        Dec = 2;
+                        Dec = 4;
                         datastring = formatDataType.GetDecimalValue(data, Dec);
                     }
                     else

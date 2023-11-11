@@ -467,10 +467,12 @@ namespace DMC_System.iServices.Core.Wrm
                         dc.ColumnName.Contains("ProductExpenses") ||
                         dc.ColumnName.Contains("ProductFees") ||
                         dc.ColumnName.Contains("ProductOtherValues") ||
+                        dc.ColumnName.Contains("TaxWithHolding") ||
+                        dc.ColumnName.Contains("TaxVAT") ||
                         dc.ColumnName.Contains("ExtraCost"))
                     {
                         iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
-                        Dec = 2;
+                        Dec = 3;
                         datastring = formatDataType.GetDecimalValue(data, Dec);
                     }
                     else if (dc.ColumnName.Contains("TotalQuantity"))
@@ -1028,7 +1030,7 @@ namespace DMC_System.iServices.Core.Wrm
 
             System.Decimal? CustomeValue = null;
             if (Data[18] != null && Data[18].Length != 0)
-                CustomeValue = Convert.ToDecimal(Data[19]);
+                CustomeValue = Convert.ToDecimal(Data[18]);
 
             System.Decimal? ForeignValue = null;
             if (Data[19] != null && Data[19].Length != 0)
@@ -1403,10 +1405,12 @@ namespace DMC_System.iServices.Core.Wrm
                         dc.ColumnName.Contains("ProductExpenses") ||
                         dc.ColumnName.Contains("ProductFees") ||
                         dc.ColumnName.Contains("ProductOtherValues") ||
+                        dc.ColumnName.Contains("TaxVAT") ||
+                        dc.ColumnName.Contains("TaxWithHolding") ||
                         dc.ColumnName.Contains("ExtraCost"))
                     {
                         iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
-                        Dec = 2;
+                        Dec = 3;
                         datastring = formatDataType.GetDecimalValue(data, Dec);
                     }
                     else
