@@ -520,6 +520,7 @@ namespace DMC_System.iServices.Core.Wrm
                         dc.ColumnName.Contains("LocalTradeValue") ||
                         dc.ColumnName.Contains("VendorValue") ||
                         dc.ColumnName.Contains("CustomeValue") ||
+                        dc.ColumnName.Contains("Custom") ||
                         dc.ColumnName.Contains("ExchangeValue") ||
                         dc.ColumnName.Contains("ExchangeCustom") ||
                         dc.ColumnName.Contains("ForeignValue") ||
@@ -1846,6 +1847,7 @@ namespace DMC_System.iServices.Core.Wrm
                         dc.ColumnName.Contains("Value") ||
                         dc.ColumnName.Contains("VendorValue") ||
                         dc.ColumnName.Contains("CustomeValue") ||
+                        dc.ColumnName.Contains("Custom") ||
                         dc.ColumnName.Contains("ExchangeCustom") ||
                         dc.ColumnName.Contains("ForeignValue") ||
                         dc.ColumnName.Contains("LocalValue") ||
@@ -1920,6 +1922,7 @@ namespace DMC_System.iServices.Core.Wrm
                 case "Exchange": result = true; break;
                 case "ExchangeValue": result = true; break;
                 case "ExchangeCustome": result = true; break;
+                case "Custom": result = true; break;
                 case "LocalValue": result = true; break;
                 case "TransactionValue": result = true; break;
                 case "ClearanceCurrencyQID": result = true; break;
