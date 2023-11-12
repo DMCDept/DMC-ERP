@@ -1,0 +1,172 @@
+﻿<!-- ============================================================== -->
+<!-- Bread crumb and right sidebar toggle -->
+<!-- ============================================================== -->
+<div class="page-breadcrumb">
+    <div class="row">
+        <div class="col-lg-3 col-md-4 col-xs-12 align-self-center row">
+            <h5 class="font-medium text-uppercase mb-0">Confirm Transactions</h5>
+        </div>
+        <div class="col-lg-9 col-md-8 col-xs-12 align-self-center">
+            <nav aria-label="breadcrumb" class="mt-2 float-md-right float-left">
+                <ol class="breadcrumb mb-0 justify-content-end p-0">
+                    <li class="breadcrumb-item"><a href="/Warehouses">Warehouses</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Confirm Transactions</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+</div>
+<!-- ============================================================== -->
+<!-- End Bread crumb and right sidebar toggle -->
+<!-- ============================================================== -->
+<!-- ============================================================== -->
+<!-- Container fluid  -->
+<!-- ============================================================== -->
+<div id="divTransactions" class="page-content container-fluid">
+    <!-- ============================================================== -->
+    <!-- Start Page Content -->
+    <!-- ============================================================== -->
+    <!--Filter-->
+    <div class="row printableArea">
+        <div class="col-12">
+            <div id="cardTransactions" class="card d-none">
+                <div class="card-body">
+                    <h5 class="font-medium text-uppercase m-3">Transaction Details</h5>
+                    <div class="m-3">
+                        <button type="button" class="btn btn-success" onclick="$('#ConfirmModal').modal('show');">Confirm</button>
+                        <button id="print" type="button" class="btn btn-primary" onclick="Transaction_Print();"><span><i class="fa fa-print"></i> Print</span> </button>
+                    </div>
+                    <div id="TransactionLoad" class="card d-none">
+                        <div class="card-body text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                            <div class="spinner-border text-secondary" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                            <div class="spinner-border text-success" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                            <div class="spinner-border text-danger" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                            <div class="spinner-border text-warning" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                            <div class="spinner-border text-info" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="divTransactionStatus" class="row m-3 d-none">
+                        <div class="col-2">
+                            <label id="labelExtraCost" class="text-secondary text-center border border-secondary rounded p-1 w-100">Extra Cost</label>
+                        </div>
+                        <div class="col-2">
+                            <label id="labelUnitCost" class="text-secondary text-center border border-secondary rounded p-1" style="width:100%">Unit Cost</label>
+                        </div>
+                        <div class="col-2">
+                            <label id="labelChangeDateTime" class="text-secondary text-center border border-secondary rounded p-1" style="width:100%">Change Date Time</label>
+                        </div>
+                        <div class="col-2">
+                            <label id="labelIsConfirmed" class="text-secondary text-center border border-secondary rounded p-1" style="width:100%">Is Confirmed</label>
+                        </div>
+                        <div class="col-2">
+                            <label id="labelIsDeleted" class="text-secondary text-center border border-secondary rounded p-1" style="width:100%">Is Deleted</label>
+                        </div>
+                        <div class="col-2">
+                            <label id="labelIsClosed" class="text-secondary text-center border border-secondary rounded p-1" style="width:100%">Is Closed</label>
+                        </div>
+                    </div>
+                    <div id="rowDetails" class="row m-3 d-none">
+                    </div>
+                </div>
+            </div>
+            <div id="cardProducts" class="card d-none">
+                <div class="card-body">
+                    <h5 class="font-medium text-uppercase m-3">Transaction Products</h5>
+                    <div id="TransactionProductsLoad" class="card d-none">
+                        <div class="card-body text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                            <div class="spinner-border text-secondary" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                            <div class="spinner-border text-success" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                            <div class="spinner-border text-danger" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                            <div class="spinner-border text-warning" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                            <div class="spinner-border text-info" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="tabelTransactionProducts" class="table table-hover table-bordered table-striped d-none" data-paging="true" data-paging-size="10">
+                            <thead>
+                                <tr>
+                                    <th class="text-center" width="50">#</th>
+                                    <th>iUID</th>
+                                    <th>Product</th>
+                                    <th>Batch Lot</th>
+                                    <th class="text-center" width="200">Unit Cost</th>
+                                    <th class="text-center" width="200">Quantity</th>
+                                    <th class="text-center" width="200">Total Quantity</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbodyTransactionDetails"><!--tbodyTransactionDetails--></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade" id="ConfirmModal" role="dialog" aria-labelledby="ConfirmModalLabel1" data-backdrop="static" data-keyboard="false">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header bg-info text-white">
+                            <h4 class="modal-title" id="myModalLabel">Confirm Transaction</h4>
+                        </div>
+                        <div class="modal-body">
+                            <h5>Are You Sure You Want To Confirm This Transaction?</h5>
+                            <a class="btn btn-success waves-effect waves-light" onclick="Transactions_Confirm()">Yes</a>
+                            <a class="btn btn-warning waves-effect waves-light" onclick="$('#ConfirmModal').modal('hide');">No</a>
+                        </div>
+                    </div>
+                    <!-- /.modal-content -->
+                </div>
+            </div>
+            <div class="modal fade" id="statusModal" role="dialog" aria-labelledby="statusModalLabel1" data-backdrop="static" data-keyboard="false">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div id="statusModalHeader" class="modal-header bg-light">
+                            <h4 class="modal-title" id="statusModalLabel"><span id="messageCode"></span>Transaction Status</h4>
+                        </div>
+                        <div class="modal-body">
+                            <p id="messageLbl"></p>
+                        </div>
+                    </div>
+                    <!-- /.modal-content -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ============================================================== -->
+<!-- End PAge Content -->
+<!-- ============================================================== -->
+<!-- ============================================================== -->
+<!-- Right sidebar -->
+<!-- ============================================================== -->
+<!-- .right-sidebar -->
+<!-- ============================================================== -->
+<!-- End Right sidebar -->
+<!-- ============================================================== -->
+<!-- ============================================================== -->
+<!-- End Container fluid  -->
+<!-- ============================================================== -->
+<!-- This select drop JS -->

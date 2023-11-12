@@ -1,0 +1,90 @@
+﻿<input id="inputPeriodQID" type="hidden" />
+<input id="inputAccountQID" type="hidden" />
+
+<!-- ============================================================== -->
+<!-- Container fluid  -->
+<!-- ============================================================== -->
+<div class="page-content container-fluid" id="divDataBoard">
+    <div class="card">
+        <div class="card-body">
+            <div id="PeriodsDiv" class="row button-group">
+                <button id="PeriodBtn" name="<!--PeriodiAccountQID-->" onclick="PeriodVal(this.name); $('#inputAllBtn').addClass('focus');" type="button" class="btn btn-lg btn-inverse"><!--iLangName1--></button>
+            </div>
+            <div id="AccountDiv" class="btn-group" data-toggle="buttons">               
+                <div class="mt-3">
+                    <button id="inputAllBtn" name="AllLbl,undefined" onclick="AccountVal(this.name);$('#inputAllBtn').removeClass('focus');" type="button" class="btn btn-outline-cyan" data-toggle="button" aria-pressed="false" autocomplete="off">All</button>
+                </div>
+            </div>
+
+            <div id="divPolicyData" class="card-body">
+                <div class="d-flex mt-3">
+                    <div class="ml-3">
+                        <h2 class="display-6"><span id="PeriodName"></span> Data</h2>
+                        <!--<h4 class="font-light"></h4>-->
+                    </div>
+                </div>
+                <div id="rowTotalDetails" class="row">
+                    <div class="col-lg-6 col-md-6 col-sm-12">
+                        <ul class="list-style-none">
+                            <li class="py-2 px-4 border-top">
+                                <div class="d-flex align-items-center">
+                                    <a href="#" class="ml-3 font-18 font-light">Planned: <span id="aPlanned"><!--aPlanned--></span></a>
+                                </div>
+                            </li>
+                            <li class="py-2 px-4 border-top">
+                                <div class="d-flex align-items-center">
+                                    <a href="#" class="ml-3 font-18 font-light">Actual: <span id="aActual"><!--aActual--></span></a>
+                                </div>
+                            </li>
+                            <li class="py-2 px-4 border-top">
+                                <div class="d-flex align-items-center">
+                                    <a href="#" class="ml-3 font-18 font-light">Achievement: <span id="aAchievement"><!--aAchievement--></span></a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-6 col-md-6 col-sm-12">
+                        <ul class="list-style-none">
+                            <li class="py-2 px-4 border-top">
+                                <div class="d-flex align-items-center">
+                                    <a href="#" class="ml-3 font-18 font-light">Planned Time Pct: <span id="aPlannedTimePct"><!--aPlannedTimePct--></span></a>
+                                </div>
+                            </li>
+                            <li class="py-2 px-4 border-top">
+                                <div class="d-flex align-items-center">
+                                    <a href="#" class="ml-3 font-18 font-light">Actual Time Pct: <span id="aActualTimePct"><!--aActualTimePct--></span></a>
+                                </div>
+                            </li>
+                            <li class="py-2 px-4 border-top">
+                                <div class="d-flex align-items-center">
+                                    <a href="#" class="ml-3 font-18 font-light">Time Pct: <span id="aTimePct"><!--aTimePct--></span></a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card-body" id="tableDiv">
+                    <table id="TablePolicies" data-toggle="table" data-height="280" data-mobile-responsive="true" data-sort-order="desc" class="table">
+                        <thead>
+                            <tr>
+                                <th data-field="rownumber" data-sortable="true">#</th>
+                                <th data-field="Policy" data-sortable="true">Policy</th>
+                                <th data-field="Planned" data-sortable="true">Planned </th>
+                                <th data-field="Actual" data-sortable="true">Actual</th>
+                                <th data-field="Achievement" data-sortable="true">Achievement</th>
+                                <th data-field="TimePct" data-sortable="true">Time Pct</th>
+                                <th data-field="PlannedTimePct" data-sortable="true">Planned Time ptc</th>
+                                <th data-field="ActualTimePct" data-sortable="true">Actual Time ptc</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyPolicy"><!--tbodyPolicy--></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- ============================================================== -->
+<!-- End Container fluid  -->
+<!-- ============================================================== -->
+</div>
