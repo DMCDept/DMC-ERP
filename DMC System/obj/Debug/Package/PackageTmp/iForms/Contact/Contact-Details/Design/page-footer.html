@@ -1,0 +1,86 @@
+﻿<script src="/iForms/Contact/Scripts/Details.js"></script>
+<script src="/iForms/Contact/Scripts/Contact_Contacts.js"></script>
+<script src="/iForms/Contact/Scripts/Contact_Contacts.selectCommands.js"></script>
+<script src="/iForms/Contact/Scripts/Contact_Addresses.js"></script>
+<script src="/iForms/Contact/Scripts/Contact_Addresses.selectCommands.js"></script>
+<script src="/iForms/Contact/Scripts/Contact_Certificates.js"></script>
+<script src="/iForms/Contact/Scripts/Contact_Certificates.selectCommands.js"></script>
+<script src="/iForms/Contact/Scripts/Contact_Courses.js"></script>
+<script src="/iForms/Contact/Scripts/Contact_Courses.selectCommands.js"></script>
+<script src="/iForms/Contact/Scripts/Contact_Persons.js"></script>
+<script src="/iForms/Contact/Scripts/Contact_Persons.selectCommands.js"></script>
+<script src="/iForms/Contact/Scripts/Contact_Relatives.js"></script>
+<script src="/iForms/Contact/Scripts/Contact_Relatives.selectCommands.js"></script>
+<script src="/iForms/Contact/Scripts/Contact_Reps.js"></script>
+<script src="/iForms/Contact/Scripts/Contact_Reps.selectCommands.js"></script>
+<script src="/iForms/Contact/Scripts/Contact_Skills.js"></script>
+<script src="/iForms/Contact/Scripts/Contact_Skills.selectCommands.js"></script>
+<script src="/iForms/Contact/Scripts/Contact_Social_Links.js"></script>
+
+<script>
+    $('.bs-addContact-modal-lg').on('show.bs.modal', function (e) {
+        $('#addContactModal-tabs li:first-child a').tab('show');
+        $('#divContactLanguageTabs li:first-child a').tab('show');
+    })
+    $('.bs-addContact-modal-lg').on('hidden.bs.modal', function (e) { clearContactForm(); })
+    $('#delContactModal').on('hidden.bs.modal', function (e) { $('#inputhiddenContact_Contacts').val(''); })
+
+
+    $('.bs-addAddress-modal-lg').on('show.bs.modal', function (e) {
+        $('#addAdressModal-tabs li:first-child a').tab('show');
+        $('#divAddressLanguageTabs li:first-child a').tab('show');
+    })
+    $('.bs-addAddress-modal-lg').on('hidden.bs.modal', function (e) { clearAddressForm(); })
+    $('#delAddressModal').on('hidden.bs.modal', function (e) { $('#inputhiddenContact_Address').val(''); })
+
+
+    $('.bs-addCertificate-modal-lg').on('show.bs.modal', function (e) {
+        $('#addCertificatesModal-tabs li:first-child a').tab('show');
+        $('#divCertificateLanguageTabs li:first-child a').tab('show');
+    })
+    $('.bs-addCertificate-modal-lg').on('hidden.bs.modal', function (e) { clearCertificateForm(); })
+    $('#delCertificateModal').on('hidden.bs.modal', function (e) { $('#inputhiddenCertificate').val(''); })
+
+    $('.bs-addCourses-modal-lg').on('show.bs.modal', function (e) {
+        $('#addCoursesModal-tabs li:first-child a').tab('show');
+        $('#divCourseLanguageTabs li:first-child a').tab('show');
+    })
+    $('.bs-addCourses-modal-lg').on('hidden.bs.modal', function (e) { clearCoursesForm(); })
+    $('#delCoursesFormModal').on('hidden.bs.modal', function (e) { $('#inputhiddenContact_Course').val(''); })
+
+    $('.bs-addPersons-modal-lg').on('show.bs.modal', function (e) {
+        $('#addPersonsModal-tabs li:first-child a').tab('show');
+        $('#divPersonLanguageTabs li:first-child a').tab('show');
+    })
+    $('.bs-addPersons-modal-lg').on('hidden.bs.modal', function (e) { clearPersonForm(); })
+    $('#delPersonsModal').on('hidden.bs.modal', function (e) { $('#inputhiddenContact_Person').val(''); })
+
+    $('.bs-addRelatives-modal-lg').on('show.bs.modal', function (e) {
+        $('#addRelativesModal-tabs li:first-child a').tab('show');
+        $('#divRelativeLanguageTabs li:first-child a').tab('show');
+    })
+    $('.bs-addRelatives-modal-lg').on('hidden.bs.modal', function (e) { clearRelativeForm(); })
+    $('#delRelativesModal').on('hidden.bs.modal', function (e) { $('#inputhiddenContact_Relative').val(''); })
+
+    $('.bs-addReps-modal-lg').on('show.bs.modal', function (e) {
+        $('#addRepsModal-tabs li:first-child a').tab('show');
+        $('#divRepLanguageTabs li:first-child a').tab('show');
+    })
+    $('.bs-addReps-modal-lg').on('hidden.bs.modal', function (e) { clearRepForm(); })
+    $('#delRepsModal').on('hidden.bs.modal', function (e) { $('#inputhiddenContact_Rep').val(''); })
+
+    $('.bs-addSkill-modal-lg').on('show.bs.modal', function (e) {
+        $('#addSkillModal-tabs li:first-child a').tab('show');
+        $('#divSkillLanguageTabs li:first-child a').tab('show');
+    })
+    $('.bs-addSkill-modal-lg').on('hidden.bs.modal', function (e) { clearSkillForm(); })
+    $('#delSkillModal').on('hidden.bs.modal', function (e) { $('#inputhiddenContact_Skill').val(''); })
+
+    $('.bs-addSocial_Links-modal-lg').on('show.bs.modal', function (e) {
+        $('#addSocial_LinksModal-tabs li:first-child a').tab('show');
+        $('#divSocial_LinkLanguageTabs li:first-child a').tab('show');
+    })
+    $('.bs-addSocial_Links-modal-lg').on('hidden.bs.modal', function (e) { clearSocial_LinkForm(); })
+    $('#delSocial_LinkModal').on('hidden.bs.modal', function (e) { $('#inputhiddenContact_Social_Link').val(''); })
+
+</script>
