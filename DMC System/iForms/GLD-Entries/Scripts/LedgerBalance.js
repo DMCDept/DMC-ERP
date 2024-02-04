@@ -82,16 +82,102 @@ function Entries_Qry() {
             }
         });
 }
+function iGld_Ledger_Sp_Calculate() {
+    jQuery('#divMessage').remove();
+    jQuery('#divShowProgress').remove();
+
+    var Entrycred;
+
+    Entrycred = jQuery('#inputhiddenCredential').val();
+
+    Entrycred = JSON.parse(Entrycred);
+    var arr = [];
+    arr.push(Entrycred.h);
+    arr.push(Entrycred.m);
+    arr.push(Entrycred.u);
+
+    $("#EntryLoad").removeClass(["d-none"]);
+
+    var argument = [];
+    let ChartQID = $('#inputhiddenChartQID').val();
+    argument.push(ChartQID);//ChartQID
+
+    let AccountQID = $('#selectAccountLedger  option:selected').val()//CurrencyQID
+    if (AccountQID == null || AccountQID == "undefined" || AccountQID == 'Select')
+        argument.push('');
+    else
+        argument.push(AccountQID);
+
+
+    let CurrencyQID = $('#selectCurancyLedger  option:selected').val()//CurrencyQID
+    if (CurrencyQID == null || CurrencyQID == "undefined" || CurrencyQID == 'Select')
+        argument.push('');
+    else
+        argument.push(CurrencyQID);
+
+    argument.push('');//AnalyticalQID
+    argument.push('');//AUnitQID
+    argument.push('');//BankAccountQID
+
+
+
+
+
+
+    var data = { Credential: arr, Data: argument };
+    var datastr = JSON.stringify(data);
+
+    let includeClosedTransactions = $("#checkboxClosedTransactions").is(':checked');
+    var srv = "";
+    if (!includeClosedTransactions) {
+        srv = "/iServices/Core/Gld/Entries.asmx/iGld_Ledger_Sp_Calculate";
+    }
+    else {
+        srv = "/iServices/Core/Gld/Entry_Details.asmx/iGld_Entry_Details_Closed_Qry";
+    }
+
+    ShowProgressSmall("#divEntryDetail");
+    $.ajax(
+        {
+            type: "POST",
+            url: srv,
+            data: datastr,
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            //async: "true",
+            //cache: "false",
+            success: function (response) {
+                var message = JSON.parse(response.d);
+                alert(message.iMessage, message.iClass, "#divDetailsForm", "before");
+                Entries_Qry();
+                jQuery('#divShowProgress').remove();
+            },
+            error: function (response, status, err) {
+                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divPreloader", "after");
+                jQuery('#divShowProgress').remove();
+            }
+        });
+}
 function ShowEntries(result) {
     var rows = jQuery.parseJSON(result);
 
 
     var msg = rows.iMessage;
     var cls = rows.iClass;
+
     if (cls !== "Success") {
         AlertDissmissalText(msg, cls, "#divPreloader", "after");
         return;
     }
+
+    var headtext = "Account: <strong>" + jQuery('#selectAccountLedger').find(':selected').text() +
+        '</strong> <br/>' +
+        "Currency: " + jQuery('#selectCurancyLedger').find(':selected').text() +
+        '<br/>' +
+        "From Date: " + jQuery('#inputDatefromLedger').val() + '<br/>' +
+        "To Date: " + jQuery('#inputDateToLedger').val() + '<br/>' +
+        "Printed By: " + jQuery('#lbliContactName').text(); + '<br/>';
+
     var row = rows.iData;
     $('#file_export').dataTable({
         destroy: true,
@@ -100,7 +186,6 @@ function ShowEntries(result) {
         scrollY: "400px",
         pageLength: 100,
         lengthMenu: [[100, 150, 200, -1], ['100 rows', '150 rows', '200 rows', 'Show all']],
-
         columns: [
             {
                 'data': 'EntryQID_iUID',
@@ -111,37 +196,224 @@ function ShowEntries(result) {
                 }
             },
             { 'data': 'Date' },
-            { 'data': 'DebitValue' },
-            { 'data': 'CraidetValue' },
-            { 'data': 'DebitBalance' },
-            { 'data': 'CraidetBalance' },
+            {
+                'data': 'Value',
+                render: function (data, type, row) {
+                    return row.Value + " " + row.Impact;
+
+                }
+            },
+            {
+                'data': 'Balance',
+                render: function (data, type, row) {
+                    return row.Balance + " " + row.BalanceImpact;
+
+                }
+            },
+            {
+                'data': 'ExchangeValue',
+                render: function (data, type, row) {
+                    return row.ExchangeValue;
+                }
+            },
+            {
+                'data': 'LocalValue',
+                render: function (data, type, row) {
+                    return row.LocalValue + " " + row.Impact;
+
+                }
+            },
+            {
+                'data': 'LocalBalance',
+                render: function (data, type, row) {
+                    return row.LocalBalance + " " + row.LocalBalanceImpact;
+                }
+            },
+            { 'data': 'ReferanceID' },
             { 'data': 'Description' },
+            { 'data': 'SystemDescription' },
+
+
             //EntryQID_SystemDescription
 
         ],
         drawCallback: function () {
             var api = this.api();
-            $(api.column(2).footer()).html(
-                api.column(2).data().sum().toLocaleString()
+            $(api.column(2).footer()).attr('name', "Total").html(
+                api.column(2).data().sum().toFixed(2)
             );
-            $(api.column(3).footer()).html(
-                api.column(3).data().sum().toLocaleString()
+            $(api.column(3).footer()).attr('name', "Total").html(
+                api.column(3).data().sum().toFixed(2)
             );
             $(api.column(4).footer()).html(
-                api.column(4).data().sum().toLocaleString()
+                GetDebitValue(api.column(2).data().sum(), api.column(3).data().sum())
             );
             $(api.column(5).footer()).html(
-                api.column(5).data().sum().toLocaleString()
+                GetCreditValue(api.column(2).data().sum(), api.column(3).data().sum())
             );
         },
         dom: 'Bfrtip',
         buttons: [
-            'copy', 'csv', 'excel', {
-                'extend': 'pdfHtml5'
-            }, 'print', 'pageLength'
-        ]
+            {
+                extend: 'print',
+                title: jQuery('#selectAccountLedger').find(':selected').text(),
+                messageTop: function () {
+                    return headtext;
+
+                }
+            },
+
+            {
+                extend: 'excel',
+                title: jQuery('#selectAccountLedger').find(':selected').text(),
+                messageTop: function () {
+                    return GetHeadText()
+
+                }
+            },
+            {
+                extend: 'copy',
+                title: jQuery('#selectAccountLedger').find(':selected').text(),
+                messageTop: function () {
+                    return GetHeadText()
+
+                }
+            },
+            {
+                extend: 'csv',
+                title: jQuery('#selectAccountLedger').find(':selected').text(),
+                messageTop: function () {
+                    return headtext;
+
+                }
+            },
+            {
+                extend: 'pageLength'
+            }
+
+
+        ],
+        select: {
+            style: 'single'
+        }
     });
 
+}
+function GetHeadText() {
+    var headtext = "Account:" + jQuery('#selectAccountLedger').find(':selected').text() +
+
+        "'\n'Currency: " + jQuery('#selectCurancyLedger').find(':selected').text() +
+
+        "'\n'From Date: " + jQuery('#inputDatefromLedger').val() +
+        "'\n'To Date: " + jQuery('#inputDateToLedger').val() +
+        "'\n'Printed By: " + jQuery('#lbliContactName').text() + "\n";
+    return headtext;
+}
+
+function GetDebitValue(DebitValue, CreditValue) {
+    let result;
+
+    result = DebitValue - CreditValue;
+    if (result > 0)
+        return result.toFixed(2);
+    else
+        return 0.0;
+}
+
+function GetCreditValue(DebitValue, CreditValue) {
+    let result;
+
+    result = DebitValue - CreditValue;
+    if (result < 0)
+        return result.toFixed(2) * -1;
+    else
+        return 0.0;
+}
+
+
+function Exchange_Evaluations_Ins() {
+    jQuery('#divMessage').remove();
+    jQuery('#divShowProgress').remove();
+
+    var Entrycred;
+
+    Entrycred = jQuery('#inputhiddenCredential').val();
+
+    Entrycred = JSON.parse(Entrycred);
+    var arr = [];
+    arr.push(Entrycred.h);
+    arr.push(Entrycred.m);
+    arr.push(Entrycred.u);
+    var argument = [];
+
+    let ChartQID = $('#inputhiddenChartQID').val();
+    argument.push(ChartQID);//ChartQID
+
+    argument.push('');////iQID
+
+    argument.push('test');//iUID
+    argument.push('');//YearQID
+    argument.push('');//PeriodQID
+    argument.push('');//Date
+
+    argument.push('');//Description 
+    argument.push('');//ExchangeAccountQID
+
+    let OriginEntryQID = $('#labelQID').text();
+    argument.push('');//OriginEntryQID
+
+    let OriginDetailID = $('#inputhiddenDetailID').val();//AccountQID
+    argument.push('');//OriginEntryQID
+
+    var AccountantQID = $('#inputhiddenAccountantsQID').val();
+    argument.push('');//Value
+    var isConfirmed = true
+    argument.push(isConfirmed);//IsConfirmed
+    let CurrencyQID = $('#selectCurancyLedger  option:selected').val()//CurrencyQID
+    if (CurrencyQID == null || CurrencyQID == "undefined" || CurrencyQID == 'Select')
+        argument.push('');
+    else
+        argument.push(CurrencyQID);    argument.push('1');//Exchange
+
+    let ExchangeRate = jQuery('#inputExchangeRate').val();
+    argument.push(ExchangeRate); //iUID
+
+
+    let AccountQID = $('#selectAccountLedger  option:selected').val()//CurrencyQID
+    if (AccountQID == null || AccountQID == "undefined" || AccountQID == 'Select')
+        argument.push('');
+    else
+        argument.push(AccountQID);
+
+    argument.push('');//AnalyticalQID
+
+    argument.push('');//AUnitQID
+
+    argument.push('');//BankAccountQID
+    argument.push('');//NewEntryQID
+
+
+    var data = { Credential: arr, Data: argument };
+    var datastr = JSON.stringify(data);
+    var srv = "/iServices/Core/Gld/Exchange_Evaluations.asmx/iGld_Exchange_Evaluations_Sp_Ins";
+    $.ajax(
+        {
+            type: "POST",
+            url: srv,
+            data: datastr,
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            //async: "true",
+            //cache: "false",
+            success: function (response) {
+                Entries_Qry();
+                var message = JSON.parse(response.d);
+                alert(message.iMessage, message.iClass, "#divDetailsForm", "before");
+            },
+            error: function (response, status, err) {
+                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntries", "before");
+            }
+        });
 }
 
 //Details

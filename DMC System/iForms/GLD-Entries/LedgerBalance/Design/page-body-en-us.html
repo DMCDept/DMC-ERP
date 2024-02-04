@@ -58,9 +58,21 @@
                                 </select>
                             </div>
                         </div>
+                    </div>
+                    <div class="row">
+
                         <div class="col-md-2 pt-3">
                             <button id="inputKeywordsearch" type="button" class="btn waves-effect waves-light btn-primary" onclick="Entries_Qry()" style="width:100%; height:36px;"><i class="fas fa-search"></i></button>
                         </div>
+                        <div class="col-md-2 pt-3">
+                            <button id="inputReevaluate" type="button" class="btn waves-effect waves-light btn-primary" onclick="" style="width:100%; height:36px;" data-toggle="modal" data-target="#exampleModal" data-whatever="@fat"><i class="fas fa-dollar-sign"></i></button>
+                        </div>
+                        <div class="col-md-2 pt-3">
+                            <button id="inputRecalculate" type="button" class="btn waves-effect waves-light btn-primary" onclick="iGld_Ledger_Sp_Calculate()" style="width:100%; height:36px;"><i class="fas fa-calculator"></i></button>
+                        </div>
+                    </div>
+                    <div class="row">
+
                         <div class="col-md-3 pt-3">
                             <div class="form-check form-check-inline">
                                 <div class="custom-control custom-checkbox">
@@ -104,11 +116,14 @@
                                             <tr>
                                                 <th>Entry iUID</th>
                                                 <th>Date</th>
-                                                <th>Debit Value</th>
-                                                <th>Credit Value</th>
-                                                <th>Debit Balance</th>
-                                                <th>Credit Balance</th>
-                                                <th>Description</th>
+                                                <th>Value</th>
+                                                <th>Balance</th>
+                                                <th>Exchange Value</th>
+                                                <th>Local Value</th>
+                                                <th>Local Balance</th>
+                                                <th id="thReference">Reference</th>
+                                                <th id="thDescription">Description</th>
+                                                <th id="thSystemDescription">ٍٍٍSystem Description</th>
                                             </tr>
                                         </thead>
                                         <tfoot>
@@ -129,8 +144,8 @@
                     </div>
                 </div>
             </div>
-            
-            
+
+
             <div class="modal bs-showDetail-modal-lg ps-active-x" role="dialog" aria-labelledby="DefModalLabel" aria-hidden="true" style="display: none;">
                 <div class="modal-dialog modal-xl modal-dialog-centered">
                     <div class="scrollable modal-content ps-container ps-theme-default ps-active-y" style="height: 700px;overflow-y: scroll;">
@@ -190,6 +205,101 @@
                 </div>
                 <!-- /.modal-dialog -->
             </div>
+            <div class="modal bs-example-modal-lg" id="exampleModal" role="dialog" aria-labelledby="myLargeModalLabel">
+                <div class="modal-dialog modal-xl modal-dialog-centered">
+                    <div class="scrollable modal-content ps-container ps-theme-default ps-active-y" style="height: 750px;overflow-y: scroll;">
+                        <div class="modal-header">
+
+                            <div class="col-md-12">
+                                <div class="pull-left text-left align-self-center">
+                                    <h5 id="h6iuid" class="font-medium text-uppercase">
+                                        ---
+                                    </h5>
+                                    <h5 id="h6date" class="font-medium text-uppercase">
+                                        ---
+                                    </h5>
+                                    <!-- <h4 id="h4AccountName" class="card-title">Account Name</h4>-->
+
+
+                                </div>
+                                <div class="pull-right text-right">
+
+
+                                    <button type="button" class="close float-right" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button><br />
+                                    <h6 id="ChartQID_Name" class="font-medium text-uppercase">
+                                        ---
+                                    </h6>
+                                    <h6 id="iAccountQID_Name" class="font-medium text-uppercase">
+                                        ---
+                                    </h6>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="modal-body">
+                            <ul class="nav nav-tabs nav-tabs-classic" id="TabsEntries" role="tablist">
+
+                                <li class="nav-item "><a class="nav-link active show" href="#ExchangeEvaluation" data-toggle="tab" role="tab" aria-selected="false">Evaluation</a></li>
+                              
+                                <li class="nav-item"><a class="nav-link active" id="labelTotalCredit">####</a></li>
+                                <li class="nav-item"><a class="nav-link active" id="labelTotalDebit">####</a></li>
+
+                            </ul>
+                            <div class="tab-content tabcontent-border">
+                                <div class="tab-pane in active" id="ExchangeEvaluation" role="tabpanel">
+                                    <div class="col-md-12">
+                                        <div class="card">
+                                            <div class="card-body">
+
+
+                                                <div class="row">
+                                                    <div class="col-md-8">
+                                                        <div class="form-group">
+                                                            <label for="inputExchangeRate">Exchange Rate</label>
+                                                            <input id="inputExchangeRate" type="text" class="form-control" placeholder="ExchangeRate">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <button type="button" onclick="Exchange_Evaluations_Ins()" style="position:absolute; top:30px;" class="btn btn-sm btn-info">Save</button>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <div class="button-group">
+                                <button type="button" id="buttonDeleteForm" class="btn btn-sm btn-danger" data-dismiss="modal" data-toggle="modal" data-target="#delDefModal">Delete</button>
+                                <button type="button" onclick="ClearAllfeilds()" class="btn waves-effect waves-light btn-sm btn-info">New</button>
+                                <button type="button" id="buttonSaveForm" onclick="Entries_Save()" class="btn btn-sm btn-success">Save</button>
+                                <button type="button" id="buttonConfirmForm" onclick="Entries_Confirm();" class="btn btn-sm btn-warning">Confirm</button>
+                                <button type="button" id="buttonRebalanceForm" onclick="Entries_Rebalance();" class="btn btn-sm btn-primary">Rebalance</button>
+                                <button type="button" onclick="Entries_Print()" class="btn btn-sm btn-outline-info">Print</button>
+                                <div class="btn-group">
+                                    <button type="button" class="btn btn-sm btn-outline-primary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        More Actions
+                                    </button>
+                                    <div class="dropdown-menu">
+                                        <a class="dropdown-item" onclick="Entries_Acquire()">Acquire</a>
+                                        <a class="dropdown-item" onclick="Entries_Archive()">Archive</a>
+                                        <a class="dropdown-item" onclick="Entries_Reverse()">Reverse</a>
+                                        <a class="dropdown-item" onclick="Entries_PrintInForm()">Print Recipt</a>
+                                        <a class="dropdown-item" onclick="Entries_Copy()">Copy</a>
+                                        <a class="dropdown-item" onclick="Entries_Unconfirm()">Unconfirm</a>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn btn-sm btn-secondary" id="closeform" data-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
         <!-- ============================================================== -->
         <!-- End Container fluid  -->

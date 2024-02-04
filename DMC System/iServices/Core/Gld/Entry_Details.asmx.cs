@@ -240,7 +240,7 @@ namespace DMC_System.iServices.Core.Gld
                 case "Description": result = true; break;
                 case "SystemDescription": result = true; break;
                 case "SourceDetailID": result = true; break;
-                case "ReferenceID": result = true; break;
+                case "ReferanceID": result = true; break;
 
                    
                 //case "iAccountQID": result = true; break;
