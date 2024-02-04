@@ -865,7 +865,6 @@ function Showinsertingrid(result) {
         htmlrow += '<td>' + ValueDiff + '</td>';
         htmlrow += '<td>' + Description + '</td>';
         htmlrow += '<td>' + ReferenceID + '</td>';
-
         if (IsConfirmedD !== "False" || IsConfirmedD !== false) {
             htmlrow += '<td>';
             htmlrow += '<button type="button" data-toggle="modal" data-target="#exampleModal" class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name="' + ChartQID + ';' + iQID + '"onclick="Entries_Qry_form(' + "''" + ', this.name)" ><i class="ti-pencil-alt"></i></button>';
@@ -1469,7 +1468,7 @@ function Exchange_Evaluations_Ins() {
                 ClearAllfeilds_EntryDetail();
                 Entries_Qry_form_AfterinsertDetail();
                 var message = JSON.parse(response.d);
-                AlertDissmissalText(message.iMessage, message.iClass, "#divDetailsForm", "before");
+                alert(message.iMessage, message.iClass, "#divDetailsForm", "before");
             },
             error: function (response, status, err) {
                 AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntries", "before");
@@ -2564,10 +2563,11 @@ function ShowEntriesDetail(result) {
 
 
         if (IsConfirmedD === "False" && (checkAccountantQID === ByAccountantQID || checkAccountantQID === AccountantQID)) {
-            htmlrow += '<td><button type="button" name="' + ChartQID + ';' + EntryQID + ';' + DetailID + '" onclick="DeletEntrieDetail(this.name)" class="btn btn-danger btn-sm waves-effect waves-light btn-circle m-2" ><i class="ti-trash"></i></button></td>';
+            htmlrow += '<td><button type="button" name="' + ChartQID + ';' + EntryQID + ';' + DetailID + '" onclick="DeletEntrieDetail(this.name)" class="bi bi-currency-dollar" ><i class="ti-trash"></i></button></td>';
         }
         else {
-            htmlrow += '<td><button type="button" name="' + ChartQID + ';' + EntryQID + ';' + DetailID + '"  onclick="Entries_DetailS_Qry(this.name)" class="btn btn-danger btn-sm waves-effect waves-light btn-circle m-2" ><i class="bi-currency-dollar"></i></button></td>';
+            htmlrow += '<td><button type="button" name="' + ChartQID + ';' + EntryQID + ';' + DetailID + '"  onclick="Entries_DetailS_Qry(this.name)" ><img src="/iResources/assets/images/currency.png" width="30" height="30"></img></button></td>';
+
         }
         htmlrow += '</tr>';
 

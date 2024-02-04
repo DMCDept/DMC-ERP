@@ -1,1 +1,1 @@
-﻿<%@ WebService Language="C#" CodeBehind="Teams.asmx.cs" Class="Semi_ERP.iServices.Core.Prj.Teams" %>
+﻿<%@ WebService Language="C#" CodeBehind="Teams.asmx.cs" Class="DMC_System.iServices.Core.Prj.Teams" %>
