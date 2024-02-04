@@ -40,28 +40,33 @@ function Tasks_Qry() {
     let CreatedByQID = '';
     let InChargeQID = '';
     let ManagerQID = '';
+    if (filterByQID === '' || filterByQID === null) {
+        return;
+    }
+    else {
 
-    if (ownerFilter === 1) {//My Tasks
-        InChargeQID = filterByQID;
-    }
-    else if (ownerFilter === 2) {//My Team Tasks
-        ManagerQID = filterByQID;
-    }
-    else if (ownerFilter === 3) {//Task To Follow
-        CreatedByQID = filterByQID;
-    }
 
-    if (toDoFilter === 1) {//To Do
-        where = `([Start] IS NULL AND [End] IS NULL AND [Canceled] = 0 AND [Finished] = 0) or ([Start] IS NOT NULL AND [End] IS NULL AND [Canceled] = 0 AND [Finished] = 0)`;
-    }
-    else if (toDoFilter === 2) {//Finished
-        where = `[Start] IS NOT NULL AND [End] IS NOT NULL AND [Canceled] = 0 AND [Finished] = 1`;
-    }
-    else if (toDoFilter === 3) {//Not Finished
-        where = `[Start] IS NOT NULL AND [End] IS NOT NULL AND [Canceled] = 0 AND [Finished] = 0 `;
-    }
-    else { where = ''; }
+        if (ownerFilter === 1) {//My Tasks
+            InChargeQID = filterByQID;
+        }
+        else if (ownerFilter === 2) {//My Team Tasks
+            ManagerQID = filterByQID;
+        }
+        else if (ownerFilter === 3) {//Task To Follow
+            CreatedByQID = filterByQID;
+        }
 
+        if (toDoFilter === 1) {//To Do
+            where = `([Start] IS NULL AND [End] IS NULL AND [Canceled] = 0 AND [Finished] = 0 or [Start] IS NOT NULL AND [End] IS NULL AND [Canceled] = 0 AND [Finished] = 0)`;
+        }
+        else if (toDoFilter === 2) {//Finished
+            where = `[Start] IS NOT NULL AND [End] IS NOT NULL AND [Canceled] = 0 AND [Finished] = 1`;
+        }
+        else if (toDoFilter === 3) {//Not Finished
+            where = `[Start] IS NOT NULL AND [End] IS NOT NULL AND [Canceled] = 0 AND [Finished] = 0 `;
+        }
+        else { where = ''; }
+    }
     var argument = [];
     argument.push(''); //iQID
     argument.push(''); //TypeQID
@@ -120,15 +125,49 @@ function clear_Qry() {
     arr.push(cred.h);
     arr.push(cred.m);
     arr.push(cred.u);
+    let filterByQID = $('#inputhiddenCreatedByQID').val();
+    let where = '';
+
+    let ownerFilter = +$('#selectTakOwnerFilter').val();
+    let toDoFilter = +$('#selectToDoFilter').val();
+
+    let CreatedByQID = '';
+    let InChargeQID = '';
+    let ManagerQID = '';
+    if (filterByQID === '' || filterByQID === null) {
+        return;
+    }
+    else {
 
 
+        if (ownerFilter === 1) {//My Tasks
+            InChargeQID = filterByQID;
+        }
+        else if (ownerFilter === 2) {//My Team Tasks
+            ManagerQID = filterByQID;
+        }
+        else if (ownerFilter === 3) {//Task To Follow
+            CreatedByQID = filterByQID;
+        }
+
+        if (toDoFilter === 1) {//To Do
+            where = `([Start] IS NULL AND [End] IS NULL AND [Canceled] = 0 AND [Finished] = 0 or [Start] IS NOT NULL AND [End] IS NULL AND [Canceled] = 0 AND [Finished] = 0)`;
+        }
+        else if (toDoFilter === 2) {//Finished
+            where = `[Start] IS NOT NULL AND [End] IS NOT NULL AND [Canceled] = 0 AND [Finished] = 1`;
+        }
+        else if (toDoFilter === 3) {//Not Finished
+            where = `[Start] IS NOT NULL AND [End] IS NOT NULL AND [Canceled] = 0 AND [Finished] = 0 `;
+        }
+        else { where = ''; }
+    }
     var argument = [];
     argument.push(''); //iQID
     argument.push(''); //TypeQID
-    argument.push(''); //CreatedByQID
-    argument.push(''); //InChargeQID
+    argument.push(CreatedByQID); //CreatedByQID
+    argument.push(InChargeQID); //InChargeQID
     argument.push(''); //TeamQID
-    argument.push(''); //ManagerQID
+    argument.push(ManagerQID); //ManagerQID
     argument.push(''); //ProjectQID
     argument.push(''); //StageQID
     argument.push(''); //TaskQID
@@ -136,7 +175,7 @@ function clear_Qry() {
     jQuery('#inputTop').val('100');
     argument.push('');//Top
 
-    argument.push('');//Where
+    argument.push(where);//Where
     jQuery('#inputSearch').val('');
 
     argument.push('');//Keyword
@@ -226,7 +265,7 @@ function ShowTasks(result) {
         rowdetails += '<td class="text-center">';
         //table row Controls
         rowdetails += '<a class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name="' + iQID + '" onclick="Tasks_View(' + "'ViewCick'" + ', this.name); " data-toggle="modal" data-target=".bs-addDef-modal-lg"><i class="ti-pencil-alt"></i></a>';
-        //rowdetails += '<button class="btn btn-danger btn-sm waves-effect waves-light btn-circle m-2" data-toggle="modal" id ="Delete_Button" name="' + iQID + '" onclick="Tasks_View(' + "'DeleteCick'" + ', this.name);" data-target="#delDefModal" data-whatever="@mdo" type="button"><i class="ti-trash"></i></button>';
+        rowdetails += '<button class="btn btn-danger btn-sm waves-effect waves-light btn-circle m-2" data-toggle="modal" id ="Delete_Button" name="' + iQID + '" onclick="Tasks_View(' + "'DeleteCick'" + ', this.name);" data-target="#delDefModal" data-whatever="@mdo" type="button"><i class="ti-trash"></i></button>';
         //  end table row
         rowdetails += '</td>'; 
 
@@ -1074,6 +1113,8 @@ function cleardata() {
     jQuery('#inputManagerNotes').val('');
 
     jQuery('#selectProjectQID').val('');
+    jQuery('#selectInChargeQID').val('');
+    jQuery('#selectManagerQID').val('');
 
     jQuery('#selectStageQID').val('');
 
@@ -1184,6 +1225,11 @@ function initCreatedByCommands(result) {
 
     // #region CreatedByQID
     if (rows.iData.length === 0) {
+        $('#AuthorizationModal').modal('show');
+        return;
+    }
+
+    if (rows.iData.length === 0) {
         jQuery('#optgroupCreatedByQIDoption').append('<label value="">No Data To Provide</label>');
         jQuery('#optgroupCreatedByQIDoption').append('<label value="load">Reload</label>');
         return;
@@ -1196,6 +1242,7 @@ function initCreatedByCommands(result) {
     $('#inputhiddenCreatedByQID').val(iQID);
     jQuery('#optgroupCreatedByQIDoption').append(CreatedByQIDoption);
     $('#inputCreatedByName').html(CreatedByQIDoption);
+    Tasks_Qry();
     // #endregion
 
 }
@@ -1417,8 +1464,8 @@ function InitTasks() {
             //async: "true",
             //cache: "false",
             success: function (response) {
-                Tasks_Qry();
                 CreatedByCommands();
+                Tasks_Qry();
                 initSelectCommands();
             },
             error: function (response, status, err) {
