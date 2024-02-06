@@ -1327,6 +1327,7 @@ namespace DMC_System.iServices.Core.Store
                 case "CouponQID_Description": result = true; break;
                 case "Type": result = true; break;
                 case "ReceiptQID_Name": result = true; break;
+                case "Inspected": result = true; break;
 
 
                 default: result = false; break;

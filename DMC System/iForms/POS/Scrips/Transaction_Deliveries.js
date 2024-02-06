@@ -201,8 +201,12 @@ function Transaction_Delivery_Insert() {
     let ReceivingNotes = jQuery('#textareaReceivingNotes').val();
     argument.push(ReceivingNotes); //12
 
-    let Inspected = jQuery('#inputInspected').val();
-    argument.push(Inspected); //13
+    let Inspected = '';
+    if ($("#checkboxInspected").is(':checked'))
+        Inspected = true;
+    else
+        Inspected = false;
+    argument.push(Inspected);//7
 
     let InspectedBy = jQuery('#inputInspectedBy').val();
     argument.push(InspectedBy); //14
@@ -329,7 +333,10 @@ function ViewTransaction_Delivery(result) {
     $('#inputReceivedBy').val(ReceivedBy);
     $('#inputReceivedDate').val(ReceivedDate);
     $('#textareaReceivingNotes').val(ReceivingNotes);
-    $('#inputInspected').val(Inspected);
+    if (Inspected === true || Inspected === 'True')
+        $("#checkboxInspected").prop("checked", true);
+    else
+        $("#checkboxInspected").prop("checked", false);
     $('#inputInspectedBy').val(InspectedBy);
     $('#inputInspectedDate').val(InspectedDate);
     $('#textareaInspectionNotes').val(InspectionNotes);
