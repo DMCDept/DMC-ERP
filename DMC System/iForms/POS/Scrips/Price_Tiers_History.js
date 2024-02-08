@@ -470,7 +470,6 @@ function ShowPrice_Tires_History(result) {
         dom: 'Bfrtip',
         buttons: [
             { extend: 'copy', footer: true },
-            { extend: 'excel', footer: true },
             { extend: 'csv', footer: true },           
             { extend: 'pdf', footer: true },
             { extend: 'print', footer: true },
@@ -536,7 +535,6 @@ function ShowPrice_Tires_History_Current(result) {
         dom: 'Bfrtip',
         buttons: [
             { extend: 'copy', footer: true },
-            { extend: 'excel', footer: true },
             { extend: 'csv', footer: true },
             { extend: 'pdf', footer: true },
             { extend: 'print', footer: true },
