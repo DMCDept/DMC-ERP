@@ -794,7 +794,7 @@ namespace DMC_System.iServices.Core.Gld
                                                     iUID,
                                                     YearQID,
                                                     PeriodQID,
-                                                    DateTime.Now,
+                                                    Date,
                                                     Description,
                                                     ExchangeAccountQID,
                                                     OriginEntryQID,
