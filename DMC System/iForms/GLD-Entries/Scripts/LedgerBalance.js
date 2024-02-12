@@ -354,7 +354,9 @@ function Exchange_Evaluations_Ins() {
     argument.push('test');//iUID
     argument.push('');//YearQID
     argument.push('');//PeriodQID
-    argument.push('');//Date
+    var Date = $('#inputDate').val();
+
+    argument.push(Date);//Date
 
     argument.push('');//Description 
     argument.push('');//ExchangeAccountQID
@@ -373,7 +375,9 @@ function Exchange_Evaluations_Ins() {
     if (CurrencyQID == null || CurrencyQID == "undefined" || CurrencyQID == 'Select')
         argument.push('');
     else
-        argument.push(CurrencyQID);    argument.push('1');//Exchange
+        argument.push(CurrencyQID);
+
+    argument.push('1');//Exchange
 
     let ExchangeRate = jQuery('#inputExchangeRate').val();
     argument.push(ExchangeRate); //iUID
