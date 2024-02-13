@@ -40,14 +40,13 @@ function Entries_Qry() {
         argument.push('');
     else
         argument.push(AccountQID);
-    argument.push('');//AccountQID
     argument.push('');//AnalyticalQID
     argument.push('');//AUnitQID
     argument.push('');//SourceDetailID
     argument.push('');//Top
     argument.push('');//Where
     argument.push('');//Keyword
-    argument.push('ORDER BY [Date], [Sort], [iEntryTime], [iModifyTime], [DetailID]');//Order
+    argument.push('ORDER BY D.[Date], D.[Sort], D.[iEntryTime], D.[iModifyTime], D.[DetailID], D.[Impact], D.[Value] DESC');//Order
 
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);

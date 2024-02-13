@@ -197,7 +197,7 @@ function ShowEntries(result) {
                     return row.LocalBalance + " " + row.LocalBalanceImpact;
                 }
             },
-            { 'data': 'ReferenceID', 'visible': $('#checkboxShowReference').prop('checked') },
+            { 'data': 'ReferanceID', 'visible': $('#checkboxShowReference').prop('checked') },
             { 'data': 'Description', 'visible': $('#checkboxShowDescription').prop('checked') },
             { 'data': 'SystemDescription', 'visible': $('#checkboxShowSystemDescription').prop('checked') },
 
