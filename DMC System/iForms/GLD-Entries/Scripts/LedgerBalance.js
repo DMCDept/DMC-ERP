@@ -46,8 +46,7 @@ function Entries_Qry() {
     argument.push('');//Top
     argument.push('');//Where
     argument.push('');//Keyword
-    argument.push('ORDER BY D.[Date], D.[Sort], D.[iEntryTime], D.[iModifyTime], D.[DetailID], D.[Impact], D.[Value] DESC');//Order
-
+    argument.push('ORDER BY [Date], [Sort], [iEntryTime], [iModifyTime], [DetailID], [Impact], [Value] DESC');//Order
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);
 
