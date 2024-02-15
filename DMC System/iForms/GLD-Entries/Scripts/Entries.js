@@ -1700,11 +1700,12 @@ function Entries_Detail_Debit_Ins() {
             //async: "true",
             //cache: "false",
             success: function (response) {
+                var message = JSON.parse(response.d);
+                alert(message.iMessage, message.iClass, "#divDetailsForm", "before");
                 ShowEntriesDetail(response.d);
                 ClearAllfeilds_EntryDetail();
                 Entries_Qry_form_AfterinsertDetail();
-                var message = JSON.parse(response.d);
-                AlertDissmissalText(message.iMessage, message.iClass, "#divDetailsForm", "before");
+
             },
             error: function (response, status, err) {
                 AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntries", "before");
