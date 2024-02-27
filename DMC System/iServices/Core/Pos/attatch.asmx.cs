@@ -160,8 +160,7 @@ namespace DMC_System.iServices.Core.Pos
             System.Guid? PriceQID = null;
             System.DateTime? FromDateTime = null;
             System.DateTime? ToDateTime = null;
-            try
-            {
+           
                 string[] csvlines = System.IO.File.ReadAllLines(filename);
                 for (int i = 1; i < csvlines.Length; i++)
                 {
@@ -214,7 +213,12 @@ namespace DMC_System.iServices.Core.Pos
                             int y = Convert.ToInt32(year);
                             FromDateTime = new DateTime(y, m, d);
                         }
-                        catch { continue; }
+                        catch
+                    {
+                        var message = "Your From Date Format is Wrong";
+                        result = "{\"iClass\":\"Failure\", \"iMessage\":\"" + message + "\",\n";
+                        
+                    }
                     }
 
 
@@ -233,7 +237,11 @@ namespace DMC_System.iServices.Core.Pos
                             int y = Convert.ToInt32(year);
                             ToDateTime = new DateTime(y, m, d);
                         }
-                        catch { continue; }
+                        catch
+                    {
+                        var message = "Your To Date Format is Wrong";
+                        result = "{\"iClass\":\"Failure\", \"iMessage\":\"" + message + "\",\n";
+                    }
                     }
 
                     System.String CurrencyQID_Name = null;
@@ -356,8 +364,7 @@ namespace DMC_System.iServices.Core.Pos
                     System.String iUser = UserName;
 
                     var POS_Price_Tiers_History_Exists = CheckIfPOS_Price_Tiers_History_Exists_Qry(ItemQID, PriceQID, FromDateTime, ToDateTime, iAccountQID);
-                    if (!POS_Price_Tiers_History_Exists)
-                    {
+                    
                         try
                         {
                             Price_Tiers_History.POS_Price_Tiers_History_Sp_Ins(
@@ -396,27 +403,12 @@ namespace DMC_System.iServices.Core.Pos
                             return result;
 
                         }
-                    }
-                    else
-                    {
-                        string message = "The Records you're inserting already exist";
-                        result = "{\"iClass\":\"Warning\", \"iMessage\":\"" + message + "\"}";
-                        return result;
-                    }
-
-
-
-
-                }
-
-                iMessageText = "Number of effected rows is " + Price_Tiers_History.Rows.Count.ToString();
+                    
             }
-            catch(Exception e) {
-                result = "{\"iClass\":\"Danger\", \"iMessage\":\" + error + \"}";
-                return result;
-
-            }
-            result = Get_POS_Price_Tiers_History_Qry(ItemQID, PriceQID, FromDateTime, ToDateTime, iAccountQID);
+            result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\",\n";
+            result += "\"iData\":";
+            result += Get_POS_Price_Tiers_History_Qry(ItemQID, PriceQID, FromDateTime, ToDateTime, iAccountQID);
+            result += "\n}";
             return result;
 
 
