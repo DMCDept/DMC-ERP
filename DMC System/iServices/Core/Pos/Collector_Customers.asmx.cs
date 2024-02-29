@@ -935,6 +935,8 @@ namespace DMC_System.iServices.Core.Pos
             if (Data[2].Length != 0)
                 SID = Convert.ToInt32(Data[2]);
 
+            System.Guid? iAccountQID = null;
+
 
             System.String iUser = UserName;
 
@@ -954,6 +956,7 @@ namespace DMC_System.iServices.Core.Pos
                 iAcc = (System.Data.DataRow)HttpContext.Current.Session["iAcc"];
             }
             #endregion
+            iAccountQID = (Guid)iAcc["iQID"];
 
             iCore.Pos.POS_Collector_Customers Collector_Customers = new iCore.Pos.POS_Collector_Customers(Hallmark);
 
@@ -968,6 +971,7 @@ namespace DMC_System.iServices.Core.Pos
                                                     CollectorQID,
                                                     CustomerQID,
                                                     SID,
+                                                    iAccountQID,
                                                     iUser,
                                                     ref iMessage,
                                                     ref iMessageText,
