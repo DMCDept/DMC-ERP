@@ -3099,15 +3099,69 @@ function Entries_Reverse() {
     let iQID = $('#labelQID').text();
     argument.push(iQID);////iQID
 
+    argument.push('');////NewQID
+
     var AccountantQID = $('#inputhiddenAccountantsQID').val();
     argument.push(AccountantQID);////AccountantQID
 
-    argument.push('');////NewQID
     argument.push('');////Date
 
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);
     var srv = "/iServices/Core/Gld/Entries.asmx/iGld_Entries_Sp_Reverse";
+
+    $.ajax(
+        {
+            type: "POST",
+            url: srv,
+            data: datastr,
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            //async: "true",
+            //cache: "false",
+            success: function (response) {
+                let message = JSON.parse(response.d);
+                jQuery('#trEntry_' + iQID).remove();
+                AlertDissmissalText(message.iMessage, "Success", "#divEntries", "before");
+                //Showinsertingrid(response.d);
+            },
+            error: function (response, status, err) {
+                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntries", "before");
+            }
+        });
+
+}
+
+function Entries_Copy() {
+    jQuery('#divMessage').remove();
+    jQuery('#divShowProgress').remove();
+
+    var Entrycred;
+
+    Entrycred = jQuery('#inputhiddenCredential').val();
+
+    Entrycred = JSON.parse(Entrycred);
+    var arr = [];
+    arr.push(Entrycred.h);
+    arr.push(Entrycred.m);
+    arr.push(Entrycred.u);
+
+    var argument = [];
+
+    let ChartQID = $('#inputhiddenChartQID').val();
+    argument.push(ChartQID);////ChartQID
+    let iQID = $('#labelQID').text();
+    argument.push(iQID);////iQID
+
+    argument.push('');////iQID
+
+    var AccountantQID = $('#inputhiddenAccountantsQID').val();
+    argument.push(AccountantQID);////AccountantQID
+
+
+    var data = { Credential: arr, Data: argument };
+    var datastr = JSON.stringify(data);
+    var srv = "/iServices/Core/Gld/Entries.asmx/iGld_Entries_Sp_Copy";
 
     $.ajax(
         {
