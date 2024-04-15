@@ -1,0 +1,23 @@
+﻿<!-- ============================================================== -->
+<!-- All Jquery -->
+<!-- ============================================================== -->
+<script src="/iForms/GLD-FT/Scripts/Receipt_in_out.js"></script>
+
+<script src="/iScripts/Utilities/progress.js"></script>
+<script src="/iScripts/Credentials/Credential.js"></script>
+<script src="/iScripts/Message/notification.js"></script>
+
+<script src="/iResources/dist/js/pages/samplepages/jquery.PrintArea.js"></script>
+<script>
+    $(function () {
+        $("#print").click(function () {
+            var mode = 'iframe'; //popup
+            var close = mode == "popup";
+            var options = {
+                mode: mode,
+                popClose: close
+            };
+            $("div.printableArea").printArea(options);
+        });
+    });
+</script>

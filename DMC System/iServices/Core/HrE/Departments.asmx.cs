@@ -374,9 +374,9 @@ namespace DMC_System.iServices.Core.HrE
             else
             {
                 iAcc = (System.Data.DataRow)HttpContext.Current.Session["iAcc"];
-                //iAccountQID = (Guid)iAcc["iQID"];
             }
             #endregion
+            iAccountQID = (Guid)iAcc["iQID"];
 
             iCore.HrE.iHrE_Departments departments = new iCore.HrE.iHrE_Departments(Hallmark);
 

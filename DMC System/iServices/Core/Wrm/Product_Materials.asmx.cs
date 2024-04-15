@@ -368,6 +368,7 @@ namespace DMC_System.iServices.Core.Wrm
                                                     iLang,
                                                     ref iProcess,
                                                     iQID,
+                                                    iAccountQID,
                                                     iUser,
                                                     ref iMessage,
                                                     ref iMessageText,
@@ -1020,7 +1021,7 @@ namespace DMC_System.iServices.Core.Wrm
             System.Guid? iSession = null;
             System.String iLang = null;
             System.Int32? iProcess = null;
-            //System.Guid? iAccountQID = null;
+            System.Guid? iAccountQID = null;
             System.String iUser = null;
             System.Int32? iMessage = null;
             System.String iMessageText = null;
@@ -1030,6 +1031,8 @@ namespace DMC_System.iServices.Core.Wrm
             System.String Order = null;
             System.Data.DataRow iAcc;
             iAcc = (System.Data.DataRow)HttpContext.Current.Session["iAcc"];
+            iAccountQID = (Guid)iAcc["iQID"];
+
             #endregion
 
             iCore.Wrm.iWrm_Product_Materials product_Materials = new iCore.Wrm.iWrm_Product_Materials(Hallmark);
@@ -1040,6 +1043,7 @@ namespace DMC_System.iServices.Core.Wrm
                                                     iLang,
                                                     ref iProcess,
                                                     iQID,
+                                                    iAccountQID,
                                                     iUser,
                                                     ref iMessage,
                                                     ref iMessageText,

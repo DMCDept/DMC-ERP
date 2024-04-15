@@ -18,7 +18,7 @@ namespace DMC_System.iServices.Core.Wrm
     [WebServiceBinding(ConformsTo = WsiProfiles.BasicProfile1_1)]
     [System.ComponentModel.ToolboxItem(false)]
     // To allow this Web Service to be called from script, using ASP.NET AJAX, uncomment the following line. 
-     [System.Web.Script.Services.ScriptService]
+    [System.Web.Script.Services.ScriptService]
     public class Transaction_Extra_Costs : System.Web.Services.WebService
     {
 
@@ -75,14 +75,14 @@ namespace DMC_System.iServices.Core.Wrm
             languages.ReadCookies(out this.LanguageCode, out this.LanguageDirection);
             #region Paramater
 
-               
+
             System.Guid? WarehouseQID = null;
             if (Data[0].Length != 0)
                 WarehouseQID = new Guid(Data[0]);
 
             System.Guid? TransactionQID = null;
             if (Data[1].Length != 0)
-                TransactionQID = new Guid(Data[1]);           
+                TransactionQID = new Guid(Data[1]);
 
             System.Guid? ShippingCurrencyQID = null;
             if (Data[2].Length != 0)
@@ -131,7 +131,7 @@ namespace DMC_System.iServices.Core.Wrm
             {
                 #region GetOrigin
                 dataTable = transactions.GetOrigin(WarehouseQID,
-                                                    TransactionQID, ShippingCurrencyQID, InsuranceCurrencyQID, QCCurrencyQID, FreightCurrencyQID, CurrencyQID,  iAccountQID);
+                                                    TransactionQID, ShippingCurrencyQID, InsuranceCurrencyQID, QCCurrencyQID, FreightCurrencyQID, CurrencyQID, iAccountQID);
                 #endregion
                 iMessageText = "Number of effected rows is " + dataTable.Rows.Count.ToString();
             }
@@ -398,7 +398,7 @@ namespace DMC_System.iServices.Core.Wrm
             System.Guid? FreightCurrencyQID = null;
             if (Data[5].Length != 0)
                 FreightCurrencyQID = new Guid(Data[5]);
-            
+
             System.Guid? CurrencyQID = null;
             if (Data[6].Length != 0)
                 CurrencyQID = new Guid(Data[6]);
@@ -446,7 +446,7 @@ namespace DMC_System.iServices.Core.Wrm
             #region Transaction_Extra_Costs
             try
             {
-               
+
                 #region iWrm_Transaction_Extra_Costs_Sp_Qry  
                 transactions.iWrm_Transaction_Extra_Costs_Sp_Qry(
              ref iAffectedRowsNo,
@@ -454,7 +454,7 @@ namespace DMC_System.iServices.Core.Wrm
              iLang,
              ref iProcess,
              WarehouseQID,
-            TransactionQID, 
+            TransactionQID,
             ShippingCurrencyQID,
             InsuranceCurrencyQID,
             QCCurrencyQID,
@@ -520,6 +520,9 @@ namespace DMC_System.iServices.Core.Wrm
                         dc.ColumnName.Contains("LocalTradeValue") ||
                         dc.ColumnName.Contains("VendorValue") ||
                         dc.ColumnName.Contains("CustomeValue") ||
+                        dc.ColumnName.Contains("Custom") ||
+                        dc.ColumnName.Contains("ExchangeValue") ||
+                        dc.ColumnName.Contains("ExchangeCustom") ||
                         dc.ColumnName.Contains("ForeignValue") ||
                         dc.ColumnName.Contains("LocalValue") ||
                         dc.ColumnName.Contains("TransactionValue") ||
@@ -537,11 +540,11 @@ namespace DMC_System.iServices.Core.Wrm
                         dc.ColumnName.Contains("Expenses") ||
                         dc.ColumnName.Contains("OtherValues") ||
                         dc.ColumnName.Contains("TaxVAT") ||
-                        dc.ColumnName.Contains("TaxWithHolding") 
+                        dc.ColumnName.Contains("TaxWithHolding")
                         )
                     {
                         iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
-                        Dec = 2;
+                        Dec = 4;
                         datastring = formatDataType.GetDecimalValue(data, Dec);
                     }
                     else
@@ -589,9 +592,9 @@ namespace DMC_System.iServices.Core.Wrm
                                      iLang,
                                      ref iProcess,
                                      WarehouseQID,
-                                    TransactionQID, 
+                                    TransactionQID,
                                     ShippingCurrencyQID,
-                                    InsuranceCurrencyQID, 
+                                    InsuranceCurrencyQID,
                                     QCCurrencyQID,
                                     FreightCurrencyQID,
                                     CurrencyQID,
@@ -885,7 +888,7 @@ namespace DMC_System.iServices.Core.Wrm
             System.String Notes = null;
             if (Data[45] != null && Data[45].Length != 0)
                 Notes = Data[45];
-            
+
             System.Guid? iAccountQID = null;
 
             System.String iEntry = HttpContext.Current.User.Identity.Name;
@@ -934,15 +937,15 @@ namespace DMC_System.iServices.Core.Wrm
                     Method,
                     ShippingCurrencyQID,
                     ShippingValue,
-                    ShippingExchange, 
+                    ShippingExchange,
                     ShippingExchangeValue,
-                    LocalShippingValue, 
+                    LocalShippingValue,
                     InsuranceCurrencyQID,
                     InsuranceValue,
                     InsuranceExchange,
                     InsuranceExchangeValue,
                     LocalInsuranceValue,
-                    QCCurrencyQID, 
+                    QCCurrencyQID,
                     QCValue,
                     QCExchange,
                     QCExchangeValue,
@@ -1304,7 +1307,7 @@ namespace DMC_System.iServices.Core.Wrm
 
             System.String Method = null;
             if (Data[5] != null && Data[5].Length != 0)
-                Method = Data[5];           
+                Method = Data[5];
 
             System.Guid? ShippingCurrencyQID = null;
             if (Data[6].Length != 0)
@@ -1413,11 +1416,11 @@ namespace DMC_System.iServices.Core.Wrm
             System.Decimal? ExchangeValue = null;
             if (Data[32] != null && Data[32].Length != 0)
                 ExchangeValue = Convert.ToDecimal(Data[32]);
-            
+
             System.Decimal? ExchangeCustome = null;
             if (Data[33] != null && Data[33].Length != 0)
                 ExchangeCustome = Convert.ToDecimal(Data[33]);
-            
+
             System.Decimal? LocalValue = null;
             if (Data[34] != null && Data[34].Length != 0)
                 LocalValue = Convert.ToDecimal(Data[34]);
@@ -1560,7 +1563,7 @@ namespace DMC_System.iServices.Core.Wrm
                     FreightExchangeValue,
                     LocalFreightValue,
                     LocalTradeValue,
-                    Value,  
+                    Value,
                     VendorValue,
                     CustomeValue,
                     CurrencyQID,
@@ -1749,7 +1752,7 @@ namespace DMC_System.iServices.Core.Wrm
             return result;
 
         }
-       
+
         string GetTransaction_Extra_Costs(System.Guid? WarehouseQID, System.Guid? TransactionQID)
         {
             string result = "";
@@ -1765,7 +1768,7 @@ namespace DMC_System.iServices.Core.Wrm
             System.Guid? InsuranceCurrencyQID = null;
             System.Guid? QCCurrencyQID = null;
             System.Guid? FreightCurrencyQID = null;
-            System.Guid? CurrencyQID = null;           
+            System.Guid? CurrencyQID = null;
             System.Guid? iAccountQID = null;
             System.String iUser = null;
             System.Int32? iMessage = null;
@@ -1787,12 +1790,12 @@ namespace DMC_System.iServices.Core.Wrm
              iLang,
              ref iProcess,
              WarehouseQID,
-             TransactionQID, 
+             TransactionQID,
              ShippingCurrencyQID,
              InsuranceCurrencyQID,
              QCCurrencyQID,
              FreightCurrencyQID,
-             CurrencyQID,            
+             CurrencyQID,
              iAccountQID,
              iUser,
              ref iMessage,
@@ -1844,6 +1847,8 @@ namespace DMC_System.iServices.Core.Wrm
                         dc.ColumnName.Contains("Value") ||
                         dc.ColumnName.Contains("VendorValue") ||
                         dc.ColumnName.Contains("CustomeValue") ||
+                        dc.ColumnName.Contains("Custom") ||
+                        dc.ColumnName.Contains("ExchangeCustom") ||
                         dc.ColumnName.Contains("ForeignValue") ||
                         dc.ColumnName.Contains("LocalValue") ||
                         dc.ColumnName.Contains("TransactionValue") ||
@@ -1864,7 +1869,7 @@ namespace DMC_System.iServices.Core.Wrm
                         dc.ColumnName.Contains("TaxWithHolding"))
                     {
                         iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
-                        Dec = 2;
+                        Dec = 4;
                         datastring = formatDataType.GetDecimalValue(data, Dec);
                     }
                     else
@@ -1917,6 +1922,7 @@ namespace DMC_System.iServices.Core.Wrm
                 case "Exchange": result = true; break;
                 case "ExchangeValue": result = true; break;
                 case "ExchangeCustome": result = true; break;
+                case "Custom": result = true; break;
                 case "LocalValue": result = true; break;
                 case "TransactionValue": result = true; break;
                 case "ClearanceCurrencyQID": result = true; break;
@@ -1949,12 +1955,12 @@ namespace DMC_System.iServices.Core.Wrm
                 case "WarehouseQID_Name": result = true; break;
                 case "TransactionQID_Description": result = true; break;
                 case "CurrencyQID_Name": result = true; break;
-                case "ShippingCurrencyQID_Name": result = true; break;                
-                case "InsuranceCurrencyQID_Name": result = true; break;                
-                case "FreightCurrencyQID_Name": result = true; break;                
-                case "QCCurrencyQID_Name": result = true; break;                
-                              
-               
+                case "ShippingCurrencyQID_Name": result = true; break;
+                case "InsuranceCurrencyQID_Name": result = true; break;
+                case "FreightCurrencyQID_Name": result = true; break;
+                case "QCCurrencyQID_Name": result = true; break;
+
+
 
                 default: result = false; break;
             }
@@ -1984,6 +1990,6 @@ namespace DMC_System.iServices.Core.Wrm
             return result;
         }
 
-       
+
     }
 }

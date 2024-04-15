@@ -1,0 +1,653 @@
+﻿<!-- ============================================================== -->
+<!-- Bread crumb and right sidebar toggle -->
+<!-- ============================================================== -->
+<div class="page-breadcrumb">
+    <div class="row">
+        <div class="col-lg-3 col-md-4 col-xs-12 align-self-center row">
+            <h5 class="font-medium text-uppercase mb-0">Batches</h5>
+        </div>
+        <div class="col-lg-9 col-md-8 col-xs-12 align-self-center">
+            <nav aria-label="breadcrumb" class="mt-2 float-md-right float-left">
+                <ol class="breadcrumb mb-0 justify-content-end p-0">
+                    <li class="breadcrumb-item"><a href="/Warehouses">Warehouses</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Batches</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+</div>
+<!-- ============================================================== -->
+<!-- End Bread crumb and right sidebar toggle -->
+<!-- ============================================================== -->
+<!-- ============================================================== -->
+<!-- Container fluid  -->
+<!-- ============================================================== -->
+<div id="divBatches" class="page-content container-fluid">
+    <!-- ============================================================== -->
+    <!-- Start Page Content -->
+    <!-- ============================================================== -->
+    <!--Filter-->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="row mt-3">
+                        <div class="col-lg-3 col-md-12">
+                            <div class="row button-group">
+                                <div class="col-md-4">
+                                    <a id="btnTotalRecordsNo" class="btn btn-block btn-outline-secondary" href="#">
+                                        <!--Total#ofRec-->0
+                                    </a>
+                                </div>
+                                <div class="col-md-4">
+                                    <label id="btnResultOfRecords" class="btn btn-block btn-outline-success disabled">
+                                        <!--GridRecords-->0
+                                    </label>
+                                </div>
+                                <div class="col-md-4">
+                                    <a id="btnRecordsNo" class="btn btn-block btn-outline-warning" href="#">
+                                        <!--Tota#ofResult-->0
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group col-md-12 col-lg-6">
+                            <form action="Batches_Qry('Search')">
+                                <div class="form-body">
+                                    <div class="row">
+                                        <div class="col-md-8">
+                                            <div class="form-group">
+                                                <input id="inputSearch" type="text" class="form-control" placeholder="Search..." onchange="Batches_Qry('Search')" value="">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2 button-group">
+                                            <button type="button" class="btn btn-info" onclick="Batches_Qry('Search')"><i class="fas fa-search"></i></button>
+                                            <!--<button type="button" class="btn btn-info" onclick="clearFilters(); Batches_Qry('Search')"><i class="fas fa-times"></i></button>-->
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="col-lg-3 col-md-12">
+                            <form class="form-check-inline" action="Batches_Qry('Search')">
+                                <input id="inputTop" type="text" class="form-control text-center" placeholder="100" value="100">
+                                <button type="button" class="btn btn-success" onclick="Batches_Qry('Search')"><i class="fas fa-redo-alt"></i> </button>
+                            </form>
+                            <button id="addBtn" type="button" class="btn btn-primary" data-toggle="modal"
+                                    data-target=".bs-addDef-modal-lg" onclick="$('#FormLbl').text('Insert'); clearForm();">
+                                <i class="fas fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="card-body">
+                    <!-- Grid -->
+                    <div id="divBatches" class="row">
+                        <div class="col-md-12">
+                            <div class="panel">
+                                <div class="table-responsive">
+                                    <div id="BatchLoad" class="card d-none">
+                                        <div class="card-body text-center">
+                                            <div class="spinner-border text-primary" role="status">
+                                                <span class="sr-only">Loading...</span>
+                                            </div>
+                                            <div class="spinner-border text-secondary" role="status">
+                                                <span class="sr-only">Loading...</span>
+                                            </div>
+                                            <div class="spinner-border text-success" role="status">
+                                                <span class="sr-only">Loading...</span>
+                                            </div>
+                                            <div class="spinner-border text-danger" role="status">
+                                                <span class="sr-only">Loading...</span>
+                                            </div>
+                                            <div class="spinner-border text-warning" role="status">
+                                                <span class="sr-only">Loading...</span>
+                                            </div>
+                                            <div class="spinner-border text-info" role="status">
+                                                <span class="sr-only">Loading...</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <table id="demo-foo-pagination" class="table table-hover table-bordered table-striped" data-paging="true" data-paging-size="10">
+                                        <thead>
+                                            <tr>
+                                                <th class="text-center" width="50">#</th>
+                                                <th width="200">iUID</th>
+                                                <th>iVID</th>
+                                                <th>Description</th>
+                                                <th>ReceivingDate</th>
+                                                <th>Warehouse</th>
+                                                <th class="text-center" width="200">Edit/Delete</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tbodyBatches"><!--tbodyBatches--></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer" id="divForm">
+                    <div class="modal bs-addDef-modal-lg ps-active-x" role="dialog" aria-labelledby="DefModalLabel" aria-hidden="true" style="display: none;">
+                        <div class="modal-dialog modal-xl modal-dialog-centered">
+                            <div class="scrollable modal-content ps-container ps-theme-default ps-active-y" style="height: 700px;overflow-y: scroll;">
+                                <div class="modal-header">
+                                    <h4 class="modal-title mr-2" id="FormLbl"></h4>
+                                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true" onclick ="clearForm();">×</button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="card">
+                                        <ul id="addDefModal-tabs" class="nav nav-tabs customtab" role="tablist">
+                                            <li class="nav-item"> <a class="nav-link active" data-toggle="tab" href="#basictab" role="tab"><span class="hidden-sm-up"><span class="hidden-xs-down">Basics</span></a> </li>
+                                            <li class="nav-item"> <a id="detailTab" class="nav-link disabled" data-toggle="tab" href="#productstab" role="tab"><span class="hidden-sm-up"><span class="hidden-xs-down">Products</span></a> </li>
+                                            <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#systemtab" role="tab"><span class="hidden-xs-down">System Unique ID</span></a> </li>
+
+                                        </ul>
+                                        <!-- Tab panes -->
+                                        <div class="tab-content tabcontent-border">
+                                            <div class="tab-pane p-4 active" id="basictab" role="tabpanel">
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div id="div-labeliUID">
+                                                            <p><label id="labeliUID" class="text-secondary border border-secondary rounded p-1 btn-block text-center">iUID</label></p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div id="div-labeliVID">
+                                                            <input id="inputiVID" type="text" class="form-control" placeholder="iVID">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <input id="inputReceivingDate" type="datetime-local" class="form-control pickadate-monyear-dropdown" placeholder="Receiving Date" value="" onchange="jQuery('#inputReceivingDateLbl').addClass(['d-none']);">
+                                                            <small id="inputReceivingDateLbl" class="badge badge-default badge-danger form-text text-white float-right mb-2">Receiving Date is Required</small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <select id="SelectWarehouse" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="selectWarehouseCommands();">
+                                                                <option value="">Select Warehouse</option>
+                                                                <option id="loadWarehouseOption" value="Load">Load</option>
+                                                            </select>
+                                                            <div id="loadWarehouse" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                                <span class="sr-only">Loading...</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <select id="SelectVendor" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="selectVendorCommands();">
+                                                                <option value="">Select Vendor</option>
+                                                                <option id="loadVendorOption" value="Load">Load</option>
+                                                            </select>
+                                                            <div id="loadVendor" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                                <span class="sr-only">Loading...</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div id="divLanguageTabs">
+                                                    <ul class="nav nav-tabs customtab" role="tablist" id="ulLanguages">
+                                                        <li class="nav-item" id="langLbl"> <a id="langdefLbl" class="nav-link" data-toggle="tab" href="#DataTabStandard" role="tab"><i class="languageClass"></i> <span class="hidden-xs-down">Standard</span></a> </li>
+                                                    </ul>
+                                                    <!--Lang Tab panes -->
+                                                    <div id="langtabContent" class="tab-content">
+                                                        <div class="tab-pane p-3" id="DataTabStandard" role="tabpanel">
+                                                            <div class="row">
+                                                                <div class="col-lg-6 col-md-12">
+                                                                    <div class="form-group">
+                                                                        <textarea id="textareaDescription" class="form-control" rows="5" placeholder="Description..."></textarea>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="tab-pane p-4" id="productstab" role="tabpanel">
+                                                <div class="row">
+                                                    <div class="col-lg-4 col-md-3">
+                                                        <div class="row button-group">
+                                                            <div class="col-md-6">
+                                                                <label id="btnResultOfRecordsdetail" class="btn btn-block btn-outline-info disabled">
+                                                                    <!--detailGridRecords-->
+                                                                    <div class="spinner-border text-info spinner-border-sm" role="status">
+                                                                        <span class="sr-only">Loading...</span>
+                                                                    </div>
+                                                                </label>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <a id="btnRecordsNodetail" class="btn btn-block btn-outline-success">
+                                                                    <!--detailTotal#ofResult-->
+                                                                    <div class="spinner-border text-success spinner-border-sm" role="status">
+                                                                        <span class="sr-only">Loading...</span>
+                                                                    </div>
+                                                                </a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group col-md-12 col-lg-7">
+                                                        <form action="">
+                                                            <div class="form-body">
+                                                                <div class="row">
+                                                                    <div class="col-md-9">
+                                                                        <div class="form-group">
+                                                                            <input id="inputSearchDetail" type="text" class="form-control" placeholder="Search..." value="">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-3 button-group">
+                                                                        <button id="buttonAddDef-keyword" type="button" class="btn btn-info" data-toggle="modal" data-target=".bs-addDetail-modal-lg" onclick="initProductBarCode();$('#detailFormLbl').text('Insert Product');"><i class="fas fa-plus"></i></button>
+                                                                        <button type="button" class="btn btn-info" onclick="Batch_Products_Qry('Search')"><i class="fas fa-search"></i></button>
+                                                                        <button type="button" class="btn btn-info" onclick="$('#inputSearchDetail').val(''); Batch_Products_Qry('Search')"><i class="fas fa-times"></i></button>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </form>
+                                                    </div>
+                                                    <div class="col-lg-1 col-md-12">
+                                                        <button id="buttonAddDef" type="button" class="btn btn-success" data-toggle="modal" data-target=".bs-addDetail-modal-lg" onclick="$('#detailFormLbl').text('Insert');"><i class="fas fas fa-plus"></i></button>
+                                                    </div>
+                                                </div>
+                                                <div id="divBatch_Products" class="row">
+                                                    <div class="col-md-12">
+                                                        <div class="panel">
+                                                            <div class="table-responsive">
+                                                                <table id="demo-foo-pagination" class="table table-hover table-bordered table-striped" data-paging="true" data-paging-size="10">
+                                                                    <thead>
+                                                                        <tr>
+                                                                            <th class="text-center" width="50">#</th>
+                                                                            <th>Product</th>
+                                                                            <th class="text-center" width="200">Notes</th>
+                                                                            <th class="text-center" width="200">Quantity</th>
+                                                                            <th class="text-center" width="200">Edit/Delete</th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody id="tbodyBatchDetails"><!--tbodyBatchDetails--></tbody>
+                                                                </table>
+                                                                <div id="BatchDetailsLoad" class="card d-none">
+                                                                    <div class="card-body text-center">
+                                                                        <div class="spinner-border text-primary" role="status">
+                                                                            <span class="sr-only">Loading...</span>
+                                                                        </div>
+                                                                        <div class="spinner-border text-success" role="status">
+                                                                            <span class="sr-only">Loading...</span>
+                                                                        </div>
+                                                                        <div class="spinner-border text-danger" role="status">
+                                                                            <span class="sr-only">Loading...</span>
+                                                                        </div>
+                                                                        <div class="spinner-border text-warning" role="status">
+                                                                            <span class="sr-only">Loading...</span>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="tab-pane p-4" id="systemtab" role="tabpanel">
+                                                <div class="row">
+                                                    <div class="col-lg-6 col-sm-12" id="div-labelWarehouseQID">
+                                                        <p>WarehouseQID: <label id="labelWarehouseQID" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labelVendorQID">
+                                                        <p>VendorQID: <label id="labelVendorQID" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                </div>
+                                                <b>Account Data:</b>
+                                                <div class="row">
+                                                    <div class="col-lg-6 col-md-12">
+                                                        <p>iAccountQID: <label id="labeliAccountQID" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                </div>
+                                                <b>Security Data:</b>
+                                                <div class="row">
+                                                    <div class="col-lg-6 col-sm-12" id="div-labeliEntry">
+                                                        <p>iEntry: <label id="labeliEntry" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labeliEntryTime">
+                                                        <p>iEntryTime: <label id="labeliEntryTime" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labeliEntrySystem">
+                                                        <p>iEntrySystem: <label id="labeliEntrySystem" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labeliEntryDevice">
+                                                        <p>iEntryDevice: <label id="labeliEntryDevice" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labeliModify">
+                                                        <p>iModify: <label id="labeliModify" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labeliModifyTime">
+                                                        <p>iModifyTime: <label id="labeliModifyTime" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labeliModifySystem">
+                                                        <p>iModifySystem: <label id="labeliModifySystem" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labeliModifyDevice">
+                                                        <p>iModifyDevice: <label id="labeliModifyDevice" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <div class="button-group">
+                                        <button id="btnSave" type="button" class="btn btn-success" onclick="Batches_Save(); ">Save</button>
+                                        <button id="btnSaveContinue" type="button" class="btn btn-warning" onclick="Batches_Save_Continue();">Save and Continue</button>
+                                        <button id="btnNew" type="button" class="btn waves-effect waves-light btn-outline-info" onclick="clearForm();$('#FormLbl').text('Insert');">New</button>
+                                        <button id="btnDelete" class="btn btn-danger" type="button" data-dismiss="modal" data-toggle="modal" data-target="#delDefModal" data-whatever="@mdo" onclick="Batches_Delete();">Delete</button>
+                                        <button id="btnCancel" type="button" class="btn btn-primary waves-effect text-left" data-dismiss="modal">Cancel</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- /.modal-content -->
+                        </div>
+                        <!-- /.modal-dialog -->
+                    </div>
+                    <!--Table Detail-->
+                    <div class="modal bs-addDetail-modal-lg ps-active-x" role="dialog" aria-labelledby="DetailModalLabel" aria-hidden="true" style="display: none;">
+                        <div class="modal-dialog modal-lg modal-dialog-centered">
+                            <div class="scrollable modal-content ps-container ps-theme-default ps-active-y" style="height: 700px;overflow-y: scroll;">
+                                <div class="modal-header bg-info text-white">
+                                    <h4 class="modal-title mr-2" id="detailFormLbl"></h4>
+                                    <a class="text white" data-dismiss="modal" aria-hidden="true" onclick="clearDetailForm();"><i class="fas fa-times"></i></a>
+                                </div>
+                                <div class="modal-body mb-0">
+                                    <div class="card">
+                                        <ul id="addDetailModal-tabs" class="nav nav-tabs customtab" role="tablist">
+                                            <li class="nav-item"> <a class="nav-link active" data-toggle="tab" href="#basictab-detail" role="tab"><span class="hidden-sm-up"><span class="hidden-xs-down">Basic Data</span></a> </li>
+                                            <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#production-detail" role="tab"><span class="hidden-xs-down">Production Data</span></a> </li>
+                                            <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#systemtab-detail" role="tab"><span class="hidden-xs-down">System Unique ID</span></a> </li>
+                                            <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#trackingtab-detail" role="tab"><span class="hidden-xs-down">Tracking Data</span></a> </li>
+                                        </ul>
+                                        <!-- Tab panes -->
+                                        <div class="tab-content tabcontent-border mb-0">
+                                            <div class="tab-pane p-4 active" id="basictab-detail" role="tabpanel">
+                                                <div class="row">
+                                                    <div class="col-lg-8 col-md-12">
+                                                        <div class="form-group">
+                                                            <select id="SelectProduct" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="selectProductCommands();">
+                                                                <option value="">Select Product</option>
+                                                                <option id="loadProductOption" value="Load">Load</option>
+                                                            </select>
+                                                            <div id="loadProduct" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                                <span class="sr-only">Loading...</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4 col-md-4">
+                                                        <div class="form-group">
+                                                            <input id="inputBarcode" type="text"  class="form-control" placeholder="BarCode">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4 col-md-4">
+                                                        <div class="form-group">
+                                                            <input id="inputQuantity" type="number" step="0.01" class="form-control text-center" placeholder="Quantity" value="1">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="form-group">
+                                                            <input id="inputExpiredDate" type="datetime-local" class="form-control pickadate-monyear-dropdown" placeholder="Expired Date" value="" onchange="jQuery('#inputExpiredDateLbl').addClass(['d-none']);">
+                                                            <small id="inputExpiredDateLbl" class="badge badge-default badge-danger form-text text-white float-right mb-2">Expired Date is Required</small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="form-group">
+                                                            <input id="inputLotnumber" type="text" class="form-control text-center" placeholder="Lot Number" value="" onchange="jQuery('#inputLotnumberLbl').addClass(['d-none']);">
+                                                            <small id="inputLotnumberLbl" class="badge badge-default badge-danger form-text text-white float-right mb-2">Lot Number is Required</small>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <!--<div class="row d-none" id="divCheckOrginNo">
+                                                    <div class="col-lg-6 col-md-12">
+                                                        <div class="form-group">
+                                                            <select id="SelectCopy" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="selectCopyCommands(); getOriginNumber(this.value);">
+                                                                <option value="">Select Copy</option>
+                                                                <option id="loadCopyOption" value="Load">Load</option>
+                                                            </select>
+                                                            <div id="loadCopy" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                                <span class="sr-only">Loading...</span>
+                                                            </div>
+                                                            <small id="reqCopySIDLbl" class="badge badge-default badge-danger form-text text-white float-right mb-2">CopySID and Origin Number Are Required</small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-6 col-md-6">
+                                                        <div class="form-group">
+                                                            <input id="inputOriginNumber" type="text" class="form-control" placeholder="OriginNumber" disabled>
+                                                        </div>
+                                                    </div>
+                                                </div>-->
+                                                <!--<div class="row d-none" id="divCheckExtention">
+                                                    <div class="col-lg-6 col-md-12">
+                                                        <div class="form-group">
+                                                            <select id="SelectValue" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="selectValueCommands(); getSeries(this.value);">
+                                                                <option value="">Select Value</option>
+                                                                <option id="loadValueOption" value="Load">Load</option>
+                                                            </select>
+                                                            <div id="loadValue" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                                <span class="sr-only">Loading...</span>
+                                                            </div>
+                                                            <small id="reqValueQIDLbl" class="badge badge-default badge-danger form-text text-white float-right mb-2">ValueQID & Value Series Are Required</small>
+                                                        </div>
+                                                    </div>-->
+                                                <!--<div class="col-lg-6 col-md-6">
+                                                    <div class="form-group">
+                                                        <input id="inputValueSeries" type="text" class="form-control" placeholder="Value Series" disabled>
+                                                    </div>
+                                                </div>-->
+                                                <!--</div>-->
+                                                <!--<div class="row d-none" id="divCheckBatch">
+                                                    <div class="col-md-4">
+                                                        <div class="form-group">
+                                                            <input id="inputExpiredDate" type="datetime-local" class="form-control pickadate-monyear-dropdown" placeholder="Expired Date" value="" onchange="jQuery('#inputExpiredDateLbl').addClass(['d-none']);">
+                                                            <small id="inputExpiredDateLbl" class="badge badge-default badge-danger form-text text-white float-right mb-2" >Expired Date is Required</small>
+                                                        </div>
+                                                    </div>
+                                                </div>-->
+
+                                            </div>
+                                            <div class="tab-pane p-4" id="production-detail" role="tabpanel">
+                                                <div class="row">
+                                                    <div class="col-lg-8 col-md-12">
+                                                        <div class="form-group">
+                                                            <select id="SelectCountry" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="selectCountryCommands();">
+                                                                <option value="">Select Country</option>
+                                                                <option id="loadCountryOption" value="Load">Load</option>
+                                                            </select>
+                                                            <div id="loadCountry" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                                <span class="sr-only">Loading...</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="form-group">
+                                                            <input id="inputProductionDate" type="datetime-local" class="form-control pickadate-monyear-dropdown" placeholder="Production Date" value="" onchange="jQuery('#inputProductionDateLbl').addClass(['d-none']);">
+                                                            <small id="inputProductionDateLbl" class="badge badge-default badge-danger form-text text-white float-right mb-2">Production Date is Required</small>
+                                                        </div>
+                                                    </div>
+                                                    <div id="divLanguageTabs-detail mb-0">
+                                                        <ul class="nav nav-tabs customtab" role="tablist" id="ulLanguagesdetail">
+                                                            <li class="nav-item" id="langLbldetail"> <a id="langdefLbldetail" class="nav-link" data-toggle="tab" href="#DataTabStandarddetail" role="tab"><i class="languageClassdetail"></i> <span class="hidden-xs-down">Standard<!----></span></a> </li>
+                                                        </ul>
+                                                        <!--Lang Tab panes -->
+                                                        <div id="langtabContentdetail" class="tab-content">
+                                                            <div class="tab-pane p-3" id="DataTabStandarddetail" role="tabpanel">
+                                                                <div class="row">
+                                                                    <div class="col-lg-6 col-md-12">
+                                                                        <div class="form-group">
+                                                                            <textarea id="textareaNotes" class="form-control" rows="5" placeholder="Notes..."></textarea>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="tab-pane p-4" id="systemtab-detail" role="tabpanel">
+                                                <div class="row">
+                                                    <div class="col-lg-6 col-sm-12" id="div-labelBatchQIDdetail">
+                                                        <p>BatchQID: <label id="labelBatchQIDdetail" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labelSIDdetail">
+                                                        <p>SID: <label id="labelSIDdetail" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labelProductQIDdetail">
+                                                        <p>ProductQID: <label id="labelProductQIDdetail" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labelCopySIDdetail">
+                                                        <p>CopySID: <label id="labelCopySIDdetail" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labelUomQIDdetail">
+                                                        <p>UomQID: <label id="labelUomQIDdetail" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labelPackageQIDdetail">
+                                                        <p>PackageQID: <label id="labelPackageQIDdetail" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labelExtensionQIDdetail">
+                                                        <p>ExtensionQID: <label id="labelExtensionQIDdetail" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labelValueQIDdetail">
+                                                        <p>ValueQID: <label id="labelValueQIDdetail" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labelWarehouseQIDdetail">
+                                                        <p>WarehouseQID: <label id="labelWarehouseQIDdetail" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labelVendorQIDdetail">
+                                                        <p>VendorQID: <label id="labelVendorQIDdetail" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labelCountryQIDdetail">
+                                                        <p>CountryQID: <label id="labelCountryQIDdetail" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labelTransactionQIDdetail">
+                                                        <p>TransactionQID: <label id="labelTransactionQIDdetail" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labelDetailIDdetail">
+                                                        <p>DetailID: <label id="labelDetailIDdetail" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                            <div class="tab-pane p-4" id="trackingtab-detail" role="tabpanel">
+                                                <b>Account Data:</b>
+                                                <div class="row">
+                                                    <div class="col-lg-6 col-md-12">
+                                                        <p>iAccountQID: <label id="labeliAccountQIDdetail" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                </div>
+                                                <b>Security Data:</b>
+                                                <div class="row">
+                                                    <div class="col-lg-6 col-sm-12" id="div-labeliEntry">
+                                                        <p>iEntry: <label id="labeliEntry" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labeliEntryTime">
+                                                        <p>iEntryTime: <label id="labeliEntryTime" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labeliEntrySystem">
+                                                        <p>iEntrySystem: <label id="labeliEntrySystem" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labeliEntryDevice">
+                                                        <p>iEntryDevice: <label id="labeliEntryDevice" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labeliModify">
+                                                        <p>iModify: <label id="labeliModify" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labeliModifyTime">
+                                                        <p>iModifyTime: <label id="labeliModifyTime" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labeliModifySystem">
+                                                        <p>iModifySystem: <label id="labeliModifySystem" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labeliModifyDevice">
+                                                        <p>iModifyDevice: <label id="labeliModifyDevice" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="modal-footer-detail" class="modal-footer">
+                                    <div class="button-group">
+                                        <button id="btnSave-detail" type="button" class="btn btn-success" data-dismiss="modal" aria-hidden="true" onclick="Batch_Products_Save();" data-toggle="modal" data-target=".bs-message-modal-message">Save</button>
+                                        <button id="btnSaveContinue-detail" type="button" class="btn btn-warning" onclick="Batch_Products_Save_Continue();">Save and Continue</button>
+                                        <button id="btnNew-detail" type="button" class="btn waves-effect waves-light btn-outline-info" onclick="clearDetailForm();$('#detailFormLbl').text('Insert');">New</button>
+                                        <button id="btnSave-New-detail" type="button" class="btn waves-effect waves-light btn-outline-secondary" data-target=".bs-message-modal-message" onclick="Batch_Products_Save_New();">Save and New</button>
+                                        <button id="btnDelete-detail" class="btn btn-danger" type="button" data-dismiss="modal" onclick="BatchProduts_Delete();" data-toggle="modal" data-target="#delDetailModal" data-whatever="@mdo">Delete</button>
+                                        <button id="btnCancel-detail" type="button" class="btn btn-primary waves-effect text-left" data-dismiss="modal" onclick="clearDetailForm();">Cancel</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- /.modal-content -->
+                        </div>
+                        <!-- /.modal-dialog -->
+                    </div>
+                    <!--Del Def-->
+                    <div class="modal fade" id="delDefModal" role="dialog" aria-labelledby="delDefModalLabel1">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h4 class="modal-title" id="myModalLabel">Delete</h4>
+                                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true" clearForm();>×</button>
+                                </div>
+                                <div class="modal-body">
+                                    <h5>Are you sure you want to delete this Batch?</h5>
+                                    <a class="btn btn-danger waves-effect waves-light" data-dismiss="modal" aria-hidden="true" onclick="Batches_Delete();">Yes</a>
+                                    <button type="button" class="btn btn-success waves-effect waves-light" data-dismiss="modal" aria-hidden="true">No</button>
+                                </div>
+                            </div>
+                            <!-- /.modal-content -->
+                        </div>
+                    </div>
+                    <!--Del Detail-->
+                    <div class="modal fade" id="delDetailModal" role="dialog" aria-labelledby="delDefModalLabel1">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h4 class="modal-title" id="myModalLabel">Delete</h4>
+                                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true" onclick="clearDetailForm();">×</button>
+                                </div>
+                                <div class="modal-body">
+                                    <h5>Are you sure you want to delete this Product?</h5>
+                                    <a class="btn btn-danger waves-effect waves-light" data-dismiss="modal" aria-hidden="true" onclick="BatchProduts_Delete();">Yes</a>
+                                    <button type="button" class="btn btn-success waves-effect waves-light" data-dismiss="modal" aria-hidden="true">No</button>
+                                </div>
+                            </div>
+                            <!-- /.modal-content -->
+                        </div>
+                    </div>
+                    <!--Authorization Error-->
+                    <div class="modal fade" id="AuthorizationModal" role="dialog" aria-labelledby="AuthorizationModalLabel1" data-backdrop="static" data-keyboard="false">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <div class="modal-header bg-warning text-white">
+                                    <h4 class="modal-title" id="myModalLabel">Authorization Error!</h4>
+                                </div>
+                                <div class="modal-body">
+                                    <h5>Sorry, You are not allowed to view Warehouse Batches!</h5>
+                                    <a class="btn btn-dark waves-effect waves-light" href="/Center">Return</a>
+                                </div>
+                            </div>
+                            <!-- /.modal-content -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- ============================================================== -->
+    <!-- End PAge Content -->
+    <!-- ============================================================== -->
+    <!-- ============================================================== -->
+    <!-- Right sidebar -->
+    <!-- ============================================================== -->
+    <!-- .right-sidebar -->
+    <!-- ============================================================== -->
+    <!-- End Right sidebar -->
+    <!-- ============================================================== -->
+</div>
+<!-- ============================================================== -->
+<!-- End Container fluid  -->
+<!-- ============================================================== -->
+<!-- This select drop JS -->

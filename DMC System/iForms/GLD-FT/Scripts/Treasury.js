@@ -563,7 +563,6 @@ function Transactions_Finish() {
         argument.push('');////iEntryTime
         argument.push('');////iEntrySystem
         argument.push('');////iEntryDevice
-
         let data = { Credential: arr, Data: argument };
         let datastr = JSON.stringify(data);
         let srv = "/iServices/Core/Gld/Register_Transactions.asmx/iGld_Register_Transactions_Finish";
@@ -581,10 +580,13 @@ function Transactions_Finish() {
                 {
                     
                     $('#inputhiddenTreasuryiQID').val($('#inputhiddenChartQID').val());
+                    var message = JSON.parse(response.d);
+                    alert(message.iMessage, "Success", "#divPreloader", "after");
                     window.open('/GLD-FT/Receipt_in_out/' + ChartQID + '/' + iQID, '_blank');
                     FinishCheck_Qry();
                     ClearAllfeilds();
                     jQuery('#labelEIUID').val('');
+
                 },
                 error: function (response, status, err) {
                     AlertDissmissalText(err.responseJSON.Message, "Danger", "#divPreloader", "after");
@@ -911,9 +913,13 @@ function ShowFiscal_Year_Period_TrialBalance(result) {
 
     if (rows.iData.length === 0) {
         $('#labelOpeningValue').val('0.0');
+        $('#labelOpeningLocalValue').val('0.0');
         $('#labelDebitValue').val('0.0');
+        $('#labelDebitLocalValue').val('0.0');
         $('#labelCreditValue').val('0.0');
+        $('#labelCreditLocalValue').val('0.0');
         $('#labelClosingValue').val('0.0');
+        $('#labelClosingLocalValue').val('0.0');
         return;
     };
 
@@ -996,9 +1002,13 @@ function ShowFiscal_Year_Period_TrialBalance(result) {
     let LocalOpeningDebit = row.LocalOpeningDebit;
     let LocalOpeningCredit = row.LocalOpeningCredit;
     $('#labelOpeningValue').val(OpeningValue + " " + OpeningImpact);
+    $('#labelOpeningLocalValue').val(OpeningLocalValue + " " + OpeningImpact);
     $('#labelDebitValue').val(DebitValue);
+    $('#labelDebitLocalValue').val(DebitLocalValue);
     $('#labelCreditValue').val(CreditValue);
+    $('#labelCreditLocalValue').val(CreditLocalValue);
     $('#labelClosingValue').val(ClosingValue + " " + ClosingImpact);
+    $('#labelClosingLocalValue').val(ClosingLocalValue + " " + ClosingLocalImpact);
 
 
 }

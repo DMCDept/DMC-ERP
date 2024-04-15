@@ -988,6 +988,7 @@ function ViewTransaction_Extra_Costs(result) {
     let Exchange = row["Exchange"];
     let ExchangeValue = row["ExchangeValue"];
     let ExchangeCustome = row["ExchangeCustome"];
+    let Custom = row["Custom"];
     let LocalValue = row["LocalValue"];
     let TransactionValue = row["TransactionValue"];
     let ClearanceCurrencyQID = row["ClearanceCurrencyQID"];
@@ -1061,6 +1062,7 @@ function ViewTransaction_Extra_Costs(result) {
         VendorValue = VendorValue.replace(',', '');
         CustomeValue = CustomeValue.replace(',', '');
         ExchangeCustome = ExchangeCustome.replace(',', '');
+        Custom = Custom.replace(',', '');
         LocalValue = LocalValue.replace(',', '');
         TransactionValue = TransactionValue.replace(',', '');
         ClearanceQC = ClearanceQC.replace(',', '');
@@ -1106,6 +1108,7 @@ function ViewTransaction_Extra_Costs(result) {
     $('#inputVendorValue').val(VendorValue);
     $('#inputCustomeValue').val(CustomeValue);
     $('#inputExchangeCustome').val(ExchangeCustome);
+    $('#inputSumCustomeValue').val(Custom);
     $('#inputTaxVAT').val(TaxVAT);
     $('#inputTaxWithHolding').val(TaxWithHolding);
     //$('#selectCurrencyQID  option:selected').val(CurrencyQID);

@@ -617,9 +617,9 @@ namespace DMC_System.iServices.Core.Pos
             if (Data[12].Length != 0)
                 ReceivingNotes = Data[12];
 
-            System.Byte? Inspected = null;
+            System.Boolean? Inspected = null;
             if (Data[13].Length != 0)
-                Inspected = Convert.ToByte(Data[13]);
+                Inspected = Convert.ToBoolean(Data[13]);
 
             System.String InspectedBy = null;
             if (Data[14].Length != 0)
@@ -812,9 +812,9 @@ namespace DMC_System.iServices.Core.Pos
             if (Data[12].Length != 0)
                 ReceivingNotes = Data[12];
 
-            System.Byte? Inspected = null;
+            System.Boolean? Inspected = null;
             if (Data[13].Length != 0)
-                Inspected = Convert.ToByte(Data[13]);
+                Inspected = Convert.ToBoolean(Data[13]);
 
             System.String InspectedBy = null;
             if (Data[14].Length != 0)
@@ -910,6 +910,135 @@ namespace DMC_System.iServices.Core.Pos
             result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\",\n";
             result += "\"iData\":";
             result += "\n}";
+            return result;
+        }
+
+
+
+        [WebMethod(EnableSession = true)]
+        [WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json, UseHttpGet = false)]
+        public string POS_Transactions_SP_Inspected_Upd(string[] Credential, string[] Data)
+        {
+            string result = "";
+            #region Security
+            string MachineName = HttpContext.Current.Server.MachineName;
+
+            iCore.Encryption.String.Low low = new iCore.Encryption.String.Low();
+
+            string ClientHallmark = Credential[0];
+            string ClientMachineName = Credential[1];
+            string UserName = Credential[2].Trim();
+            iCode.ValidateClient validateClient = new iCode.ValidateClient(ClientHallmark, ClientMachineName, UserName);
+
+            if (!validateClient.IsValidated())
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + ClientHallmark + "\"}";
+                return result;
+            }
+
+
+            try
+            {
+                if (!validateClient.IsUserValidated())
+                {
+                    result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
+                    return result;
+                }
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
+                return result;
+            }
+            #endregion
+
+            languages.ReadCookies(out this.LanguageCode, out this.LanguageDirection);
+            #region Paramater
+            System.Guid? iSession = null;
+            System.String iLang = this.LanguageCode;
+            System.Int32? iProcess = null;
+            System.Guid? RegisterQID = null;
+            if (Data[0].Length != 0)
+                RegisterQID = new Guid(Data[0]);
+
+
+            System.Guid? TransactionQID = null;
+            if (Data[1].Length != 0)
+                TransactionQID = new Guid(Data[1]);
+
+            System.Int32? SID = null;
+            if (Data[2].Length != 0)
+                SID = Convert.ToInt32(Data[2]);
+
+            System.Boolean? Inspected = null;
+            if (Data[3].Length != 0)
+                Inspected = Convert.ToBoolean(Data[3]);
+
+
+
+            System.Guid? iAccountQID = null;
+
+            System.String iEntry = HttpContext.Current.User.Identity.Name;
+
+            System.DateTime? iEntryTime = DateTime.Now;
+
+            System.String iEntrySystem = "DMS-iHrt-week-plans";
+
+            System.String iEntryDevice = HttpContext.Current.Request.ServerVariables["REMOTE_HOST"];
+
+            System.String iUser = UserName;
+
+            System.Int32? iMessage = null;
+            System.String iMessageText = null;
+            System.Data.DataRow iAcc;
+
+            if (HttpContext.Current.Session["iAcc"] == null)
+            {
+                result = "{\"iClass\":\"Warning\", \"iAction\":\"Redirect\", \"iMessage\":\"Please select account first\"}";
+                return result;
+            }
+            else
+            {
+                iAcc = (System.Data.DataRow)HttpContext.Current.Session["iAcc"];
+            }
+            iAccountQID = (Guid)iAcc["iQID"];
+            #endregion
+
+            iCore.Pos.POS_Transaction_Deliveries Transaction_Deliveries = new iCore.Pos.POS_Transaction_Deliveries(Hallmark);
+
+            try
+            {
+                #region iPos_Transaction_Deliveries_Sp_Upd  
+                Transaction_Deliveries.POS_Transactions_SP_Inspected_Upd(
+                                                    RegisterQID,
+                                                    TransactionQID,
+                                                    SID,
+                                                    Inspected,
+                                                    iAccountQID,
+                                                    iEntry,
+                                                    iEntryTime,
+                                                    iEntrySystem,
+                                                    iEntryDevice,
+                                                    iUser,
+                                                    ref iMessage,
+                                                    ref iMessageText);
+                #endregion
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Danger\", \"iMessage\":\"" + e.Message + "\"}";
+                return result;
+            }
+
+            string msg = "";
+
+            if (!string.IsNullOrEmpty(iMessageText))
+            {
+                msg = iMessageText.Replace("\r", " ").Replace("\n", " ");
+            }
+            result = "{\"iClass\":\"Success\", \"iMessage\":\"" + msg + "\"}";
+
             return result;
         }
 

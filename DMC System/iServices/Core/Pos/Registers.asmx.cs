@@ -8,14 +8,15 @@ using System.Web.Services;
 using System.ServiceModel.Web;
 using System.Web.Script.Serialization;
 using System.Drawing;
-using Semi_ERP.iServices.Core.Pos;
+using DMC_System.iServices.Core.Pos;
 using System.Net;
 using System.Reflection.Emit;
 using System.Runtime.InteropServices.ComTypes;
-using Semi_ERP.iServices.Core.Gld;
+using DMC_System.iServices.Core.Gld;
 using System.Runtime.InteropServices;
+using System.Xml.Linq;
 
-namespace Semi_ERP.iServices.Core.Pos
+namespace DMC_System.iServices.Core.Pos
 {
     /// <summary>
     /// Summary description for Registers
@@ -29,14 +30,14 @@ namespace Semi_ERP.iServices.Core.Pos
     {
         string LanguageCode = "en-us";
         string LanguageDirection = "ltr";
-        string Hallmark = Semi_ERP.Properties.Settings.Default.Hallmark;
+        string Hallmark = DMC_System.Properties.Settings.Default.Hallmark;
         iCore.Settings.Languages languages;
 
         public Registers()
         {
             languages = new iCore.Settings.Languages(Hallmark);
         }
-        
+
         [WebMethod(EnableSession = true)]
         [WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json, UseHttpGet = false)]
@@ -125,7 +126,7 @@ namespace Semi_ERP.iServices.Core.Pos
             #endregion
 
             iCore.Pos.iPos_Registers Registers = new iCore.Pos.iPos_Registers(Hallmark);
-            
+
             string iMessageText = "";
             System.Data.DataTable dataTable = null;
 
@@ -547,7 +548,7 @@ namespace Semi_ERP.iServices.Core.Pos
             return result;
         }
 
-       
+
         [WebMethod(EnableSession = true)]
         [WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json, UseHttpGet = false)]
@@ -623,19 +624,19 @@ namespace Semi_ERP.iServices.Core.Pos
             System.Boolean? InTestingMode = null;
             if (Data[7].Length != 0)
                 InTestingMode = Convert.ToBoolean(Data[7]);
-            
+
             System.Boolean? AutoPay = null;
             if (Data[8].Length != 0)
                 AutoPay = Convert.ToBoolean(Data[8]);
-            
+
             System.Boolean? KeepTaxes = null;
             if (Data[9].Length != 0)
                 KeepTaxes = Convert.ToBoolean(Data[9]);
-            
+
             System.Boolean? ShowPriceTier = null;
             if (Data[10].Length != 0)
                 ShowPriceTier = Convert.ToBoolean(Data[10]);
-            
+
             System.Boolean? ChangePriceTierID = null;
             if (Data[11].Length != 0)
                 ChangePriceTierID = Convert.ToBoolean(Data[11]);
@@ -647,27 +648,27 @@ namespace Semi_ERP.iServices.Core.Pos
             System.Boolean? CreditCard = null;
             if (Data[13].Length != 0)
                 CreditCard = Convert.ToBoolean(Data[13]);
-            
+
             System.Boolean? Cheque = null;
             if (Data[14].Length != 0)
                 Cheque = Convert.ToBoolean(Data[14]);
-            
+
             System.Boolean? Coupon = null;
             if (Data[15].Length != 0)
                 Coupon = Convert.ToBoolean(Data[15]);
-            
+
             System.Boolean? Voucher = null;
             if (Data[16].Length != 0)
                 Voucher = Convert.ToBoolean(Data[16]);
-            
+
             System.Boolean? ParkReceipt = null;
             if (Data[17].Length != 0)
                 ParkReceipt = Convert.ToBoolean(Data[17]);
-            
+
             System.Boolean? PrintParkedReceipt = null;
             if (Data[18].Length != 0)
                 PrintParkedReceipt = Convert.ToBoolean(Data[18]);
-            
+
             System.Boolean? ManualDiscount = null;
             if (Data[19].Length != 0)
                 ManualDiscount = Convert.ToBoolean(Data[19]);
@@ -699,55 +700,55 @@ namespace Semi_ERP.iServices.Core.Pos
             System.Boolean? DefineCustomer = null;
             if (Data[26].Length != 0)
                 DefineCustomer = Convert.ToBoolean(Data[26]);
-            
+
             System.Boolean? AllowNegativeBalance = null;
             if (Data[27].Length != 0)
                 AllowNegativeBalance = Convert.ToBoolean(Data[27]);
-            
+
             System.Boolean? Qty = null;
             if (Data[28].Length != 0)
                 Qty = Convert.ToBoolean(Data[28]);
-            
+
             System.Boolean? RePrintReceipt = null;
             if (Data[29].Length != 0)
                 RePrintReceipt = Convert.ToBoolean(Data[29]);
-            
+
             System.Boolean? DeleteReceipt = null;
             if (Data[30].Length != 0)
                 DeleteReceipt = Convert.ToBoolean(Data[30]);
-            
+
             System.Boolean? OpenDrawer = null;
             if (Data[31].Length != 0)
                 OpenDrawer = Convert.ToBoolean(Data[31]);
-            
+
             System.Boolean? ItemError = null;
             if (Data[32].Length != 0)
                 ItemError = Convert.ToBoolean(Data[32]);
-            
+
             System.Boolean? StopZeroItemPrice = null;
             if (Data[33].Length != 0)
                 StopZeroItemPrice = Convert.ToBoolean(Data[33]);
-            
+
             System.Boolean? CheckWarehouseBalance = null;
             if (Data[34].Length != 0)
                 CheckWarehouseBalance = Convert.ToBoolean(Data[34]);
-            
+
             System.Boolean? ShowWarehouseBalance = null;
             if (Data[35].Length != 0)
                 ShowWarehouseBalance = Convert.ToBoolean(Data[35]);
-            
+
             System.Boolean? ItemAdvancedSearch = null;
             if (Data[36].Length != 0)
                 ItemAdvancedSearch = Convert.ToBoolean(Data[36]);
-            
+
             System.Boolean? SalePrivilege = null;
             if (Data[37].Length != 0)
                 SalePrivilege = Convert.ToBoolean(Data[37]);
-            
+
             System.Boolean? ReturnPrivilege = null;
             if (Data[38].Length != 0)
                 ReturnPrivilege = Convert.ToBoolean(Data[38]);
-            
+
             System.Boolean? ExchangePrivilege = null;
             if (Data[39].Length != 0)
                 ExchangePrivilege = Convert.ToBoolean(Data[39]);
@@ -776,11 +777,11 @@ namespace Semi_ERP.iServices.Core.Pos
             System.Guid? DeviceQID = null;
             if (Data[45].Length != 0)
                 DeviceQID = new Guid(Data[45]);
-            
+
             System.Guid? CurrencyQID = null;
             if (Data[46].Length != 0)
                 CurrencyQID = new Guid(Data[46]);
-           
+
 
             System.Guid? iAccountQID = null;
 
@@ -812,7 +813,7 @@ namespace Semi_ERP.iServices.Core.Pos
 
             iCore.Pos.iPos_Registers Registers = new iCore.Pos.iPos_Registers(Hallmark);
 
-           try
+            try
             {
                 #region iPos_Registers_Sp_Ins  
                 Registers.POS_Registers_Sp_Ins(
@@ -883,7 +884,7 @@ namespace Semi_ERP.iServices.Core.Pos
             }
             result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\",\n";
             result += "\"iData\":";
-            result += Get_POS_Att_Registers_Qry( iQID, StoreQID,  PriceTierQID,  DefaultCustomerQID, DeviceQID,  CurrencyQID);
+            result += Get_POS_Att_Registers_Qry(iQID, StoreQID, PriceTierQID, DefaultCustomerQID, DeviceQID, CurrencyQID);
             result += "\n}";
             return result;
         }
@@ -1280,6 +1281,7 @@ namespace Semi_ERP.iServices.Core.Pos
             if (Data[0].Length != 0)
                 iQID = new Guid(Data[0]);
 
+            System.Guid? iAccountQID = null;
 
             System.String iUser = UserName;
 
@@ -1299,6 +1301,7 @@ namespace Semi_ERP.iServices.Core.Pos
                 iAcc = (System.Data.DataRow)HttpContext.Current.Session["iAcc"];
             }
             #endregion
+            iAccountQID = (Guid)iAcc["iQID"];
 
             iCore.Pos.iPos_Registers Registers = new iCore.Pos.iPos_Registers(Hallmark);
 
@@ -1311,6 +1314,7 @@ namespace Semi_ERP.iServices.Core.Pos
                                                     iLang,
                                                     ref iProcess,
                                                     iQID,
+                                                    iAccountQID,
                                                     iUser,
                                                     ref iMessage,
                                                     ref iMessageText,

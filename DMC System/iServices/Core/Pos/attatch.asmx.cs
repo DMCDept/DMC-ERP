@@ -107,7 +107,7 @@ namespace DMC_System.iServices.Core.Pos
             System.String iEntry = HttpContext.Current.User.Identity.Name;
             System.DateTime? iEntryTime = DateTime.Now;
             System.String iEntrySystem = "iPos-Price-Tiers-History";
-            System.String iEntryDevice = HttpContext.Current.Request.ServerVariables["REMOTE_HOST"];           
+            System.String iEntryDevice = HttpContext.Current.Request.ServerVariables["REMOTE_HOST"];
             System.Int32? iMessage = null;
             System.String iMessageText = null;
             System.String orignalVirtualPath = "/iForms/POS/Price_Tiers_History/Files";
@@ -116,7 +116,7 @@ namespace DMC_System.iServices.Core.Pos
 
             HttpFileCollection files = HttpContext.Current.Request.Files;
             iCore.Pos.POS_Price_Tiers_History Price_Tiers_History = new iCore.Pos.POS_Price_Tiers_History(Hallmark);
-          
+
             VirtualPath = HttpContext.Current.Server.MapPath(VirtualPath);
 
             System.IO.DirectoryInfo directoryInfo = new DirectoryInfo(VirtualPath);
@@ -141,7 +141,7 @@ namespace DMC_System.iServices.Core.Pos
 
 
             // Get the complete folder path and store the file inside it.
-            System.IO.FileInfo info = new System.IO.FileInfo(fname);           
+            System.IO.FileInfo info = new System.IO.FileInfo(fname);
 
             string filename = directoryInfo + ".csv";
 
@@ -160,243 +160,255 @@ namespace DMC_System.iServices.Core.Pos
             System.Guid? PriceQID = null;
             System.DateTime? FromDateTime = null;
             System.DateTime? ToDateTime = null;
-
-            string[] csvlines = System.IO.File.ReadAllLines(filename);
-            for (int i = 1; i < csvlines.Length; i++)
-            {
-                string[] rowData = csvlines[i].Split(',');
-
-                System.String Item_iUID = null;
-                if (rowData[0].Length != 0)
+           
+                string[] csvlines = System.IO.File.ReadAllLines(filename);
+                for (int i = 1; i < csvlines.Length; i++)
                 {
-                    Item_iUID = rowData[0];
-                }
+                    string[] rowData = csvlines[i].Split(',');
 
-                System.String ItemQID_Name = null;
-                if (rowData[1].Length != 0)
-                {
-                    ItemQID_Name = rowData[1];
-                }
-
-                ItemQID = GetItemQID(Item_iUID, ItemQID_Name);
-
-                System.String Price_iUID = null;
-                if (rowData[2].Length != 0)
-                {
-                    Price_iUID = rowData[2];
-                }
-
-                System.String PriceQID_Description = null;
-                if (rowData[3].Length != 0)
-                {
-                    PriceQID_Description = rowData[3];
-                }
-
-                PriceQID = GetPriceQID(Price_iUID,PriceQID_Description);
-
-                FromDateTime = null;
-                if (rowData[4].Length != 0)
-                {
-                    string[] date = rowData[4].Split('-');
-                    try
+                    System.String Item_iUID = null;
+                    if (rowData[0].Length != 0)
                     {
-                        //03-10-23
-                        //2023-10-03
-                        int d = Convert.ToInt32(date[0]);
-                        int m = Convert.ToInt32(date[1]);
-                        string year = "20" + date[2];
-                        int y = Convert.ToInt32(year);
-                        FromDateTime = new DateTime(y, m, d);
+                        Item_iUID = rowData[0];
                     }
-                    catch { continue; }
-                }
 
-
-                ToDateTime = null;
-                if (rowData[5].Length != 0)
-                {
-                    //string[] date = rowData[6].Split('/');
-                    string[] date = rowData[5].Split('-');
-                    try
+                    System.String ItemQID_Name = null;
+                    if (rowData[1].Length != 0)
                     {
-                        //25-10-23
-                        //2023-10-25
-                        int d = Convert.ToInt32(date[0]);
-                        int m = Convert.ToInt32(date[1]);
-                        string year = "20" + date[2];
-                        int y = Convert.ToInt32(year);                        
-                        ToDateTime = new DateTime(y, m, d);
+                        ItemQID_Name = rowData[1];
                     }
-                    catch { continue; }
-                }
-                
-                System.String CurrencyQID_Name = null;
-                if (rowData[6].Length != 0)
-                {
-                    CurrencyQID_Name = rowData[6];
-                }
 
-                System.Decimal? OldPrice = null;
-                if (rowData[7].Length != 0)
-                    OldPrice = Convert.ToDecimal(rowData[7]);
+                    ItemQID = GetItemQID(Item_iUID, ItemQID_Name);
 
-
-                System.Decimal? Price = null;
-                if (rowData[8].Length != 0)
-                    Price = Convert.ToDecimal(rowData[8]);
-
-
-                System.Decimal? LocalPrice = null;
-                if (rowData[9].Length != 0)
-                    LocalPrice = Convert.ToDecimal(rowData[9]);
-
-
-                System.Decimal? MinimumPrice = null;
-                if (rowData[10].Length != 0)
-                    MinimumPrice = Convert.ToDecimal(rowData[10]);
-
-
-                System.Decimal? MaximumPrice = null;
-                if (rowData[11].Length != 0)
-                    MaximumPrice = Convert.ToDecimal(rowData[11]);
-
-
-                System.Decimal? MaximumDiscount = null;
-                if (rowData[12].Length != 0)
-                    MaximumDiscount = Convert.ToDecimal(rowData[12]);
-
-                System.String BarCode_BarCode = null;
-                if (rowData[13].Length != 0)
-                {
-                    BarCode_BarCode = rowData[13];
-                }
-                System.String ExtensionQID_Name = null;
-                if (rowData[14].Length != 0)
-                {
-                    ExtensionQID_Name = rowData[14];
-                }
-                System.String ValueQID_Name = null;
-                if (rowData[15].Length != 0)
-                {
-                    ValueQID_Name = rowData[15];
-                }
-                System.String ValueQID_iEntryTime = null;
-                if (rowData[16].Length != 0)
-                {
-                    ValueQID_iEntryTime = rowData[16];
-                }
-                System.String PackageQID_Name = null;
-                if (rowData[17].Length != 0)
-                {
-                    PackageQID_Name = rowData[17];
-                }
-                System.String PackageQID_iEntryTime = null;
-                if (rowData[18].Length != 0)
-                {
-                    PackageQID_iEntryTime = rowData[18];
-                }
-                System.String UomQID_Name = null;
-                if (rowData[19].Length != 0)
-                {
-                    UomQID_Name = rowData[19];
-                }
-                System.String UomQID_iEntryTime = null;
-                if (rowData[20].Length != 0)
-                {
-                    UomQID_iEntryTime = rowData[20];
-                }
-
-                System.String CopyID_OriginNumber = null;
-                if (rowData[21].Length != 0)
-                {
-                    CopyID_OriginNumber = rowData[21];
-                }
-
-                //System.Guid? ItemQID = null;
-                //ItemQID = null;
-                //if (rowData[22] != null && rowData[22].Length != 0)
-                //    ItemQID = new Guid(rowData[22]);
-
-                ////System.Guid? PriceQID = null;
-                //PriceQID = null;
-                //if (rowData[23] != null && rowData[23].Length != 0)
-                //    PriceQID = new Guid(rowData[23]);
-
-                System.Data.DataRow iAcc;
-                if (HttpContext.Current.Session["iAcc"] == null)
-                {
-                    result = "{\"iClass\":\"Warning\", \"iAction\":\"Redirect\", \"iMessage\":\"Please select account first\"}";
-                    return result;
-                }
-                else
-                {
-                    iAcc = (System.Data.DataRow)HttpContext.Current.Session["iAcc"];
-                }
-                iAccountQID = (Guid)iAcc["iQID"];
-
-                System.String BarCode = null;
-                System.Guid? UomQID = null;
-                System.Guid? PackageQID = null;
-                System.Guid? ExtensionQID = null;
-                System.Guid? ValueQID = null;
-                System.Int32? CopyID = null;
-                System.Guid? CurrencyQID = null;
-                System.String iUser = UserName;
-
-                var POS_Price_Tiers_History_Exists = CheckIfPOS_Price_Tiers_History_Exists_Qry(ItemQID, PriceQID, FromDateTime, ToDateTime, iAccountQID);
-                if (!POS_Price_Tiers_History_Exists) {
-                    try
+                    System.String Price_iUID = null;
+                    if (rowData[2].Length != 0)
                     {
-                        Price_Tiers_History.POS_Price_Tiers_History_Sp_Ins(
-                           iSession,
-                           iLang,
-                           ref iProcess,
-                             ItemQID,
-                            PriceQID,
-                            FromDateTime,
-                            ToDateTime,
-                            BarCode,
-                            UomQID,
-                            PackageQID,
-                            ExtensionQID,
-                            ValueQID,
-                            CopyID,
-                            CurrencyQID,
-                            OldPrice,
-                            Price,
-                            LocalPrice,
-                            MinimumPrice,
-                            MaximumPrice,
-                            MaximumDiscount,
-                           iAccountQID,
-                           iEntry,
-                           iEntryTime,
-                           iEntrySystem,
-                           iEntryDevice,
-                           iUser,
-                           ref iMessage,
-                           ref iMessageText);
+                        System.String Price_iUID_Bef = rowData[2];
+                        int Prices_iUID = Convert.ToInt32(Price_iUID_Bef);
+                        if (Prices_iUID < 10)
+                            Price_iUID = "0" + Prices_iUID;
+                        else
+                            Price_iUID = Convert.ToString(Prices_iUID);
                     }
-                    catch (Exception e)
+
+                    System.String PriceQID_Description = null;
+                    if (rowData[3].Length != 0)
                     {
-                        result = "{\"iClass\":\"Danger\", \"iMessage\":\"" + e.Message + "\"}";
+                        PriceQID_Description = rowData[3];
+                    }
+
+                    PriceQID = GetPriceQID(Price_iUID, PriceQID_Description);
+
+                    FromDateTime = null;
+                    if (rowData[4].Length != 0)
+                    {
+                        string[] date = rowData[4].Split('-');
+                        try
+                        {
+                            //03-10-23
+                            //2023-10-03
+                            int d = Convert.ToInt32(date[2]);
+                            int m = Convert.ToInt32(date[1]);
+                            string year = date[0];
+                            int y = Convert.ToInt32(year);
+                            FromDateTime = new DateTime(y, m, d);
+                        }
+                        catch
+                    {
+                        var message = "Your From Date Format is Wrong";
+                        result = "{\"iClass\":\"Failure\", \"iMessage\":\"" + message + "\",\n";
+                        
+                    }
+                    }
+
+
+                    ToDateTime = null;
+                    if (rowData[5].Length != 0)
+                    {
+                        //string[] date = rowData[6].Split('/');
+                        string[] date = rowData[5].Split('-');
+                        try
+                        {
+                            //25-10-23
+                            //2023-10-25
+                            int d = Convert.ToInt32(date[2]);
+                            int m = Convert.ToInt32(date[1]);
+                            string year =  date[0];
+                            int y = Convert.ToInt32(year);
+                            ToDateTime = new DateTime(y, m, d);
+                        }
+                        catch
+                    {
+                        var message = "Your To Date Format is Wrong";
+                        result = "{\"iClass\":\"Failure\", \"iMessage\":\"" + message + "\",\n";
+                    }
+                    }
+
+                    System.String CurrencyQID_Name = null;
+                    if (rowData[6].Length != 0)
+                    {
+                        CurrencyQID_Name = rowData[6];
+                    }
+
+                    System.Decimal? OldPrice = null;
+                    if (rowData[7].Length != 0)
+                        OldPrice = Convert.ToDecimal(rowData[7]);
+
+
+                    System.Decimal? Price = null;
+                    if (rowData[8].Length != 0)
+                        Price = Convert.ToDecimal(rowData[8]);
+
+
+                    System.Decimal? LocalPrice = null;
+                    if (rowData[9].Length != 0)
+                        LocalPrice = Convert.ToDecimal(rowData[9]);
+
+
+                    System.Decimal? MinimumPrice = null;
+                    if (rowData[10].Length != 0)
+                        MinimumPrice = Convert.ToDecimal(rowData[10]);
+
+
+                    System.Decimal? MaximumPrice = null;
+                    if (rowData[11].Length != 0)
+                        MaximumPrice = Convert.ToDecimal(rowData[11]);
+
+
+                    System.Decimal? MaximumDiscount = null;
+                    if (rowData[12].Length != 0)
+                        MaximumDiscount = Convert.ToDecimal(rowData[12]);
+
+                    System.String View = null;
+                    if (rowData[13].Length != 0)
+                    {
+                        View = rowData[13];
+                    }
+
+                    //System.String BarCode_BarCode = null;
+                    //if (rowData[13].Length != 0)
+                    //{
+                    //    BarCode_BarCode = rowData[13];
+                    //}
+                    //System.String ExtensionQID_Name = null;
+                    //if (rowData[14].Length != 0)
+                    //{
+                    //    ExtensionQID_Name = rowData[14];
+                    //}
+                    //System.String ValueQID_Name = null;
+                    //if (rowData[15].Length != 0)
+                    //{
+                    //    ValueQID_Name = rowData[15];
+                    //}
+                    //System.String ValueQID_iEntryTime = null;
+                    //if (rowData[16].Length != 0)
+                    //{
+                    //    ValueQID_iEntryTime = rowData[16];
+                    //}
+                    //System.String PackageQID_Name = null;
+                    //if (rowData[17].Length != 0)
+                    //{
+                    //    PackageQID_Name = rowData[17];
+                    //}
+                    //System.String PackageQID_iEntryTime = null;
+                    //if (rowData[18].Length != 0)
+                    //{
+                    //    PackageQID_iEntryTime = rowData[18];
+                    //}
+                    //System.String UomQID_Name = null;
+                    //if (rowData[19].Length != 0)
+                    //{
+                    //    UomQID_Name = rowData[19];
+                    //}
+                    //System.String UomQID_iEntryTime = null;
+                    //if (rowData[20].Length != 0)
+                    //{
+                    //    UomQID_iEntryTime = rowData[20];
+                    //}
+
+                    //System.String CopyID_OriginNumber = null;
+                    //if (rowData[21].Length != 0)
+                    //{
+                    //    CopyID_OriginNumber = rowData[21];
+                    //}
+
+                    //System.Guid? ItemQID = null;
+                    //ItemQID = null;
+                    //if (rowData[22] != null && rowData[22].Length != 0)
+                    //    ItemQID = new Guid(rowData[22]);
+
+                    ////System.Guid? PriceQID = null;
+                    //PriceQID = null;
+                    //if (rowData[23] != null && rowData[23].Length != 0)
+                    //    PriceQID = new Guid(rowData[23]);
+
+                    System.Data.DataRow iAcc;
+                    if (HttpContext.Current.Session["iAcc"] == null)
+                    {
+                        result = "{\"iClass\":\"Warning\", \"iAction\":\"Redirect\", \"iMessage\":\"Please select account first\"}";
                         return result;
-
                     }
-                }
-                else
-                {
-                    string message = "The Records you're inserting already exist";
-                    result = "{\"iClass\":\"Warning\", \"iMessage\":\"" + message + "\"}";
-                    return result;
-                }
-                
-                
+                    else
+                    {
+                        iAcc = (System.Data.DataRow)HttpContext.Current.Session["iAcc"];
+                    }
+                    iAccountQID = (Guid)iAcc["iQID"];
 
+                    System.String BarCode = null;
+                    System.Guid? UomQID = null;
+                    System.Guid? PackageQID = null;
+                    System.Guid? ExtensionQID = null;
+                    System.Guid? ValueQID = null;
+                    System.Int32? CopyID = null;
+                    System.Guid? CurrencyQID = null;
+                    System.String iUser = UserName;
+
+                    var POS_Price_Tiers_History_Exists = CheckIfPOS_Price_Tiers_History_Exists_Qry(ItemQID, PriceQID, FromDateTime, ToDateTime, iAccountQID);
+                    
+                        try
+                        {
+                            Price_Tiers_History.POS_Price_Tiers_History_Sp_Ins(
+                               iSession,
+                               iLang,
+                               ref iProcess,
+                                 ItemQID,
+                                PriceQID,
+                                FromDateTime,
+                                ToDateTime,
+                                BarCode,
+                                UomQID,
+                                PackageQID,
+                                ExtensionQID,
+                                ValueQID,
+                                CopyID,
+                                CurrencyQID,
+                                OldPrice,
+                                Price,
+                                LocalPrice,
+                                MinimumPrice,
+                                MaximumPrice,
+                                MaximumDiscount,
+                               iAccountQID,
+                               iEntry,
+                               iEntryTime,
+                               iEntrySystem,
+                               iEntryDevice,
+                               iUser,
+                               ref iMessage,
+                               ref iMessageText);
+                        }
+                        catch (Exception e)
+                        {
+                            result = "{\"iClass\":\"Danger\", \"iMessage\":\"" + e.Message + "\"}";
+                            return result;
+
+                        }
+                    
             }
-
-            iMessageText = "Number of effected rows is " + Price_Tiers_History.Rows.Count.ToString();
-            result = Get_POS_Price_Tiers_History_Qry(ItemQID, PriceQID, FromDateTime, ToDateTime, iAccountQID);
+            result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\",\n";
+            result += "\"iData\":";
+            result += Get_POS_Price_Tiers_History_Qry(ItemQID, PriceQID, FromDateTime, ToDateTime, iAccountQID);
+            result += "\n}";
             return result;
 
 
@@ -405,11 +417,16 @@ namespace DMC_System.iServices.Core.Pos
         private System.Guid? GetPriceQID(System.String iUID, System.String Description)
         {
             iCore.Pos.POS_Price_Tiers_History Price_Tiers_History = new iCore.Pos.POS_Price_Tiers_History(Hallmark);
+            System.Data.DataRow iAcc;
             System.Guid? PriceQID = null;
+            System.Guid? iAccountQID = null;
+            iAcc = (System.Data.DataRow)HttpContext.Current.Session["iAcc"];
+            iAccountQID = (Guid)iAcc["iQID"];
             try { 
             PriceQID = Price_Tiers_History.dbo_GetPriceQID(
                                                             iUID,
-                                                            Description);
+                                                            Description,
+                                                            iAccountQID);
 
             return PriceQID;
             }
@@ -424,13 +441,18 @@ namespace DMC_System.iServices.Core.Pos
         private System.Guid? GetItemQID(System.String iUID, System.String Name)
         {
             iCore.Pos.POS_Price_Tiers_History Price_Tiers_History = new iCore.Pos.POS_Price_Tiers_History(Hallmark);
+            System.Data.DataRow iAcc;
             System.Guid? ItemQID = null;
-           
+            System.Guid? iAccountQID = null;
+            iAcc = (System.Data.DataRow)HttpContext.Current.Session["iAcc"];
+            iAccountQID = (Guid)iAcc["iQID"];
+
             try
             {
                 ItemQID = Price_Tiers_History.dbo_GetItemQID(
                                                                 iUID,
-                                                                Name);
+                                                                Name,
+                                                                iAccountQID);
                 return ItemQID;
             }
             catch (Exception e)
@@ -707,7 +729,9 @@ namespace DMC_System.iServices.Core.Pos
             }
 
 
+
             JavaScriptSerializer Js = new JavaScriptSerializer();
+            Js.MaxJsonLength = Int32.MaxValue;
             List<Dictionary<string, string>> rows = new List<Dictionary<string, string>>();
             Dictionary<string, string> row;
 

@@ -240,7 +240,7 @@ namespace DMC_System.iServices.Core.Gld
                 case "Description": result = true; break;
                 case "SystemDescription": result = true; break;
                 case "SourceDetailID": result = true; break;
-                case "ReferenceID": result = true; break;
+                case "ReferanceID": result = true; break;
 
                    
                 //case "iAccountQID": result = true; break;
@@ -1397,14 +1397,16 @@ namespace DMC_System.iServices.Core.Gld
              iUser,
             ref iMessage,
             ref iMessageText);
-                iMessageText = "Number of effected rows is " + Entry_Details.Rows.Count.ToString();
             }
             catch (Exception e)
             {
                 result = "{\"iClass\":\"Danger\", \"iMessage\":\"" + e.Message + "\"}";
                 return result;
             }
-
+            if(iMessageText==null)
+            {
+                iMessageText = "Number of effected rows is " + Entry_Details.Rows.Count.ToString();
+            }
 
             result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\",\n";
             result += "\"iData\":";

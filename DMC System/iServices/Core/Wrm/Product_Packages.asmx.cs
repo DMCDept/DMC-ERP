@@ -336,7 +336,7 @@ namespace DMC_System.iServices.Core.Wrm
             if (Data[1].Length != 0)
                 PackageQID = new Guid(Data[1]);
 
-            //System.Guid? iAccountQID = null;
+            System.Guid? iAccountQID = null;
 
             System.String iUser = UserName;
             System.Int32? iMessage = null;
@@ -372,6 +372,8 @@ namespace DMC_System.iServices.Core.Wrm
             }
             #endregion
 
+            iAccountQID = (Guid)iAcc["iQID"];
+
             iCore.Wrm.iWrm_Product_Packages product_Packages = new iCore.Wrm.iWrm_Product_Packages(Hallmark);
 
 
@@ -386,6 +388,7 @@ namespace DMC_System.iServices.Core.Wrm
                                                     ref iProcess,
                                                     ProductQID,
                                                     PackageQID,
+                                                    iAccountQID,
                                                     iUser,
                                                     ref iMessage,
                                                     ref iMessageText,
@@ -1078,6 +1081,7 @@ namespace DMC_System.iServices.Core.Wrm
                                                     ref iProcess,
                                                     ProductQID,
                                                     PackageQID,
+                                                    iAccountQID,
                                                     iUser,
                                                     ref iMessage,
                                                     ref iMessageText,
