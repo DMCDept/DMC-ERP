@@ -307,8 +307,7 @@ function Recall_Systems_Qry() {
 
 
     var argument = [];
-    let WarehouseQID = jQuery('#FilterByWarehouse').val();
-        argument.push(WarehouseQID);//WarehouseQID
+        argument.push('');//WarehouseQID
     let ProductQID = jQuery('#FilterByProduct').val();
     argument.push(ProductQID);//ProductQID       
      argument.push('');//ValueQID  
@@ -554,7 +553,7 @@ function InitRecall_Systems() {
             //cache: "false",
             success: function (response) {
                 jQuery('#inputhiddenCredential').val(response.d);
-                filterWarehouseCommands();
+                //filterWarehouseCommands();
                 filterProductCommands();
                 jQuery('#divShowProgress').remove();
             },
