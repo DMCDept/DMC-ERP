@@ -309,7 +309,11 @@ function Emp_Act_Bal_main() {
     var argument = [];
     let EmployeeQID = $('#inputhiddenEmployee').val();
     argument.push(EmployeeQID);//,
-    argument.push('');//ActivityQID
+    let ActivityQID = jQuery('#FilterActivityQID').val();
+    if (!faltyValue(ActivityQID))
+        argument.push(ActivityQID);//ActivityQID
+    else
+        argument.push('');//ActivityQID
     argument.push('');//ElementQID
     argument.push('');//SID 
     if (jQuery('#SelectYearQID').val() !== '') {
@@ -796,6 +800,7 @@ function InitEmployee_Activity_Balance() {
                 jQuery('#inputhiddenCredential').val(response.d);
                 jQuery('#Employee_Activity_BalanceLoad').removeClass(["d-none"]);
                 SelectYearCommands();
+                FilterActivity();
             },
             error: function (response, status, err) {
                 AlertDissmissalText(err, "Danger", "#loginform", "after");
