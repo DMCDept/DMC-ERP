@@ -1101,9 +1101,11 @@ function Entries_Qry() {
 
     argument.push('');//CurrencyQID
     let AccountQID = jQuery('#FilterByAccount').val();
-    if (AccountQID === 'Load')
-        AccountQID = '';
-    argument.push(AccountQID);//AccountQID
+    //if (AccountQID === 'Load')
+    if (faltyValue(AccountQID))
+        argument.push('');//AccountQID
+    else
+        argument.push(AccountQID);//AccountQID
 
     let AnalyticalsQID = jQuery('#selectAnalyticalsFilter').val();
     if (faltyValue(AnalyticalsQID))
