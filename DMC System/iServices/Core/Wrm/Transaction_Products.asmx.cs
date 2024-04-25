@@ -4321,6 +4321,461 @@ namespace DMC_System.iServices.Core.Wrm
             return result;
         }
 
+
+        [WebMethod(EnableSession = true)]
+        [WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json, UseHttpGet = false)]
+        public string iWrm_Recall_Systems(string[] Credential, string[] Data)
+        {
+            string result = "";
+
+            #region Security
+            string MachineName = HttpContext.Current.Server.MachineName;
+            iCore.Encryption.String.Low low = new iCore.Encryption.String.Low();
+
+            string ClientHallmark = Credential[0];
+            string ClientMachineName = Credential[1];
+            string UserName = Credential[2].Trim();
+            iCode.ValidateClient validateClient = new iCode.ValidateClient(ClientHallmark, ClientMachineName, UserName);
+
+            if (!validateClient.IsValidated())
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + ClientHallmark + "\"}";
+                return result;
+            }
+
+
+            try
+            {
+                if (!validateClient.IsUserValidated())
+                {
+                    result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
+                    return result;
+                }
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
+                return result;
+            }
+
+            try
+            {
+                ClientMachineName = low.Decrypt(ClientMachineName, Hallmark);
+                ClientHallmark = low.Decrypt(ClientHallmark, Hallmark);
+                UserName = Credential[2].Trim();
+                UserName = low.Decrypt(UserName, Hallmark);
+
+                if (UserName != HttpContext.Current.User.Identity.Name)
+                {
+                    result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
+                    return result;
+                }
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
+                return result;
+            }
+            #endregion
+
+
+            languages.ReadCookies(out this.LanguageCode, out this.LanguageDirection);
+
+            #region Paramater
+            System.Guid? iSession = null;
+
+            System.String iLang = this.LanguageCode;
+
+            System.Int32? iProcess = null;
+
+
+            System.Guid? WarehouseQID = null;
+            if (Data[0].Length != 0)
+                WarehouseQID = new Guid(Data[0]);
+
+            System.Guid? ProductQID = null;
+            if (Data[1] != null && Data[1].Length != 0)
+                ProductQID = new Guid(Data[1]);
+
+            System.Guid? ValueQID = null;
+            if (Data[2] != null && Data[2].Length != 0)
+                ValueQID = new Guid(Data[2]);
+
+            System.Guid? BatchQID = null;
+            if (Data[3] != null && Data[3].Length != 0)
+                BatchQID = new Guid(Data[3]);
+
+            System.Int32? BatchSID = null;
+            if (Data[4] != null && Data[4].Length != 0)
+                BatchSID = Convert.ToInt32(Data[4]);
+
+            System.Boolean? IsConfirmed = null;
+            if (Data[5] != null && Data[5].Length != 0)
+                IsConfirmed = Convert.ToBoolean(Data[5]);
+
+            System.Guid? iAccountQID = null;
+
+            System.String iEntry = HttpContext.Current.User.Identity.Name;
+
+            System.DateTime? iEntryTime = DateTime.Now;
+
+
+            System.String iEntrySystem = "DMS-iWrm-Transaction-Products";
+
+            System.Data.DataRow iAcc;
+            if (HttpContext.Current.Session["iAcc"] == null)
+            {
+                result = "{\"iClass\":\"Warning\", \"iAction\":\"Redirect\", \"iMessage\":\"Please select account first\"}";
+                return result;
+            }
+            else
+            {
+                iAcc = (System.Data.DataRow)HttpContext.Current.Session["iAcc"];
+                iAccountQID = (Guid)iAcc["iQID"];
+            }
+
+            System.String iEntryDevice = HttpContext.Current.Request.ServerVariables["REMOTE_HOST"];
+            System.String iUser = UserName;
+
+            System.Int32? iMessage = null;
+            System.String iMessageText = null;
+
+
+
+            #endregion
+
+            iCore.Wrm.iWrm_Transaction_Products transaction_Products = new iCore.Wrm.iWrm_Transaction_Products(Hallmark);
+            System.Data.DataTable dtProduct;
+
+            #region Life_Path
+            try
+            {
+                #region iWrm_Recall_Systems
+                dtProduct = new System.Data.DataTable();
+                dtProduct = transaction_Products.iWrm_Recall_Systems(
+                   iSession,
+                   iLang,
+                   ref iProcess,
+                   WarehouseQID,
+                   ProductQID,
+                   ValueQID,
+                   BatchQID,
+                   BatchSID,
+                   IsConfirmed,
+                   iAccountQID,
+                   iEntry,
+                   iEntryTime,
+                   iEntrySystem,
+                   iEntryDevice,
+                   iUser,
+                   ref iMessage,
+                   ref iMessageText);
+                #endregion
+                iMessageText = "Number of effected rows is " + dtProduct.Rows.Count.ToString();
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Danger\", \"iMessage\":\"" + e.Message + "\"}";
+                return result;
+            }
+
+            JavaScriptSerializer Js = new JavaScriptSerializer();
+            List<Dictionary<string, string>> rows = new List<Dictionary<string, string>>();
+            Dictionary<string, string> row;
+
+
+            foreach (System.Data.DataRow dr in dtProduct.Rows)
+            {
+                row = new Dictionary<string, string>();
+
+                byte Dec = 0;
+                foreach (System.Data.DataColumn dc in dtProduct.Columns)
+                {
+                    if (!AcceptLifePath(dc.ColumnName))
+                        continue;
+
+                    object data = dr[dc.ColumnName];
+                    string datastring = "";
+
+
+                    if (dc.ColumnName == "Decimal")
+                        Dec = System.Convert.ToByte(data);
+                    if (dc.ColumnName.Contains("QID"))
+                    {
+                        datastring = data.ToString();
+                    }
+                    else if (
+                        dc.ColumnName.Contains("Balance") ||
+                        dc.ColumnName.Contains("Quantity") ||
+                        dc.ColumnName.Contains("OnHand") ||
+                        dc.ColumnName.Contains("Value") ||
+                        dc.ColumnName.Contains("Cost")
+                        )
+                    {
+                        iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
+                        datastring = formatDataType.GetDecimalValue(data, Dec);
+                    }
+                    else if (dc.ColumnName.Contains("Date"))
+                    {
+                        if (dc.ColumnName == "DateTime")
+                        {
+                            datastring = System.Convert.ToDateTime(data).ToString("yy-MM-dd hh:mm");
+                        }
+                        else if (dc.ColumnName == "BatchExpiredDate")
+                        {
+                            datastring = data.ToString();
+                            if (datastring != "")
+                                datastring = DateTime.Parse(data.ToString()).ToString("yy-MM-dd");
+
+
+
+                        }
+                    }
+                    else
+                        datastring = data.ToString();
+
+
+                    row.Add(dc.ColumnName, datastring);
+                }
+
+                rows.Add(row);
+            }
+            #endregion
+
+            result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\",\n";
+            result += "\"iData\":";
+            result += Js.Serialize(rows);
+            result += "\n}";
+
+            return result;
+        }
+
+
+        [WebMethod(EnableSession = true)]
+        [WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json, UseHttpGet = false)]
+        public string iWrm_Recall_Systems_Closed(string[] Credential, string[] Data)
+        {
+            string result = "";
+
+            #region Security
+            string MachineName = HttpContext.Current.Server.MachineName;
+            iCore.Encryption.String.Low low = new iCore.Encryption.String.Low();
+
+            string ClientHallmark = Credential[0];
+            string ClientMachineName = Credential[1];
+            string UserName = Credential[2].Trim();
+            iCode.ValidateClient validateClient = new iCode.ValidateClient(ClientHallmark, ClientMachineName, UserName);
+
+            if (!validateClient.IsValidated())
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + ClientHallmark + "\"}";
+                return result;
+            }
+
+
+            try
+            {
+                if (!validateClient.IsUserValidated())
+                {
+                    result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
+                    return result;
+                }
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
+                return result;
+            }
+
+            try
+            {
+                ClientMachineName = low.Decrypt(ClientMachineName, Hallmark);
+                ClientHallmark = low.Decrypt(ClientHallmark, Hallmark);
+                UserName = Credential[2].Trim();
+                UserName = low.Decrypt(UserName, Hallmark);
+
+                if (UserName != HttpContext.Current.User.Identity.Name)
+                {
+                    result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
+                    return result;
+                }
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
+                return result;
+            }
+            #endregion
+
+
+            languages.ReadCookies(out this.LanguageCode, out this.LanguageDirection);
+
+            #region Paramater
+            System.Guid? iSession = null;
+
+            System.String iLang = this.LanguageCode;
+
+            System.Int32? iProcess = null;
+
+
+            System.Guid? WarehouseQID = null;
+            if (Data[0].Length != 0)
+                WarehouseQID = new Guid(Data[0]);
+
+            System.Guid? ProductQID = null;
+            if (Data[1] != null && Data[1].Length != 0)
+                ProductQID = new Guid(Data[1]);
+
+            System.Guid? ValueQID = null;
+            if (Data[2] != null && Data[2].Length != 0)
+                ValueQID = new Guid(Data[2]);
+
+            System.Guid? BatchQID = null;
+            if (Data[3] != null && Data[3].Length != 0)
+                BatchQID = new Guid(Data[3]);
+
+            System.Int32? BatchSID = null;
+            if (Data[4] != null && Data[4].Length != 0)
+                BatchSID = Convert.ToInt32(Data[4]);
+
+            System.Boolean? IsConfirmed = null;
+            if (Data[5] != null && Data[5].Length != 0)
+                IsConfirmed = Convert.ToBoolean(Data[5]);
+
+            System.Guid? iAccountQID = null;
+
+            System.String iEntry = HttpContext.Current.User.Identity.Name;
+
+            System.DateTime? iEntryTime = DateTime.Now;
+
+
+            System.String iEntrySystem = "DMS-iWrm-Transaction-Products";
+
+            System.Data.DataRow iAcc;
+            if (HttpContext.Current.Session["iAcc"] == null)
+            {
+                result = "{\"iClass\":\"Warning\", \"iAction\":\"Redirect\", \"iMessage\":\"Please select account first\"}";
+                return result;
+            }
+            else
+            {
+                iAcc = (System.Data.DataRow)HttpContext.Current.Session["iAcc"];
+                iAccountQID = (Guid)iAcc["iQID"];
+            }
+
+            System.String iEntryDevice = HttpContext.Current.Request.ServerVariables["REMOTE_HOST"];
+            System.String iUser = UserName;
+
+            System.Int32? iMessage = null;
+            System.String iMessageText = null;
+
+
+
+            #endregion
+
+            iCore.Wrm.iWrm_Transaction_Products transaction_Products = new iCore.Wrm.iWrm_Transaction_Products(Hallmark);
+            System.Data.DataTable dtProduct;
+
+            #region Life_Path
+            try
+            {
+                #region iWrm_Recall_Systems
+                dtProduct = new System.Data.DataTable();
+                dtProduct = transaction_Products.iWrm_Recall_Systems_Closed(
+                   iSession,
+                   iLang,
+                   ref iProcess,
+                   WarehouseQID,
+                   ProductQID,
+                   ValueQID,
+                   BatchQID,
+                   BatchSID,
+                   IsConfirmed,
+                   iAccountQID,
+                   iEntry,
+                   iEntryTime,
+                   iEntrySystem,
+                   iEntryDevice,
+                   iUser,
+                   ref iMessage,
+                   ref iMessageText);
+                #endregion
+                iMessageText = "Number of effected rows is " + dtProduct.Rows.Count.ToString();
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Danger\", \"iMessage\":\"" + e.Message + "\"}";
+                return result;
+            }
+
+            JavaScriptSerializer Js = new JavaScriptSerializer();
+            List<Dictionary<string, string>> rows = new List<Dictionary<string, string>>();
+            Dictionary<string, string> row;
+
+
+            foreach (System.Data.DataRow dr in dtProduct.Rows)
+            {
+                row = new Dictionary<string, string>();
+
+                byte Dec = 0;
+                foreach (System.Data.DataColumn dc in dtProduct.Columns)
+                {
+                    if (!AcceptLifePath(dc.ColumnName))
+                        continue;
+
+                    object data = dr[dc.ColumnName];
+                    string datastring = "";
+
+
+                    if (dc.ColumnName == "Decimal")
+                        Dec = System.Convert.ToByte(data);
+                    if (dc.ColumnName.Contains("QID"))
+                    {
+                        datastring = data.ToString();
+                    }
+                    else if (dc.ColumnName.Contains("Balance") ||
+                        dc.ColumnName.Contains("Quantity") ||
+                        dc.ColumnName.Contains("OnHand") ||
+                        dc.ColumnName.Contains("Value") ||
+                        dc.ColumnName.Contains("Cost"))
+                    {
+                        iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
+                        datastring = formatDataType.GetDecimalValue(data, Dec);
+                    }
+                    else if (dc.ColumnName.Contains("Date"))
+                    {
+                        if (dc.ColumnName == "DateTime")
+                        {
+                            datastring = System.Convert.ToDateTime(data).ToString("yy-MM-dd hh:mm");
+                        }
+                        else if (dc.ColumnName == "BatchExpiredDate")
+                        {
+                            datastring = System.Convert.ToDateTime(data).ToString("yy-MM-dd");
+                        }
+                    }
+                    else
+                        datastring = data.ToString();
+
+
+                    row.Add(dc.ColumnName, datastring);
+                }
+
+                rows.Add(row);
+            }
+            #endregion
+
+            result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\",\n";
+            result += "\"iData\":";
+            result += Js.Serialize(rows);
+            result += "\n}";
+
+            return result;
+        }
+
+
+
         [WebMethod(EnableSession = true)]
         [WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json, UseHttpGet = false)]
@@ -5451,6 +5906,7 @@ namespace DMC_System.iServices.Core.Wrm
                 case "iLangUomQID_Name": result = true; break;
                 case "WarehouseQID_iUID": result = true; break;
                 case "WarehouseQID_Name": result = true; break;
+                case "WarehouseQID_Description": result = true; break;
                 case "iLangWarehouseQID_Name": result = true; break;
                 case "KitQID_Name": result = true; break;
                 case "iLangKitQID_Name": result = true; break;
@@ -5577,6 +6033,7 @@ namespace DMC_System.iServices.Core.Wrm
                 case "iLangUomQID_Name": result = true; break;
                 case "WarehouseQID_iUID": result = true; break;
                 case "WarehouseQID_Name": result = true; break;
+                case "WarehouseQID_Description": result = true; break;
                 case "iLangWarehouseQID_Name": result = true; break;
                 case "KitQID_Name": result = true; break;
                 case "iLangKitQID_Name": result = true; break;
@@ -5638,6 +6095,7 @@ namespace DMC_System.iServices.Core.Wrm
                 case "TotalQuantity": result = true; break;
                 case "WarehouseQID": result = true; break;
                 case "WarehouseQID_Name": result = true; break;
+                case "WarehouseQID_Description": result = true; break;
                 case "ProductQID_Name": result = true; break;
                 case "ProductQID_iUID": result = true; break;
                 case "BatchLot": result = true; break;
@@ -5689,6 +6147,7 @@ namespace DMC_System.iServices.Core.Wrm
                 //case "ImpactWarehouseQID_Name": result = true; break;
                 case "WarehouseQID": result = true; break;
                 case "WarehouseQID_Name": result = true; break;
+                case "WarehouseQID_Description": result = true; break;
                 case "ImpactWarehouseQID": result = true; break;
                 case "GranteeQID_Name": result = true; break;
                 case "TransactionQID": result = true; break;
