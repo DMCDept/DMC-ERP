@@ -1842,11 +1842,17 @@ namespace DMC_System.iServices.Core.Wrm
             }
 
             iCore.Sys.iSys_TableLocalizations TableLocalizations = new iCore.Sys.iSys_TableLocalizations(Hallmark);
+            try
+            {
+                TableLocalizations.iSys_TableLocalizations_Sp_Delete(iSession, null, ref iProcess, iQID, "[iWrm].[Products]",null, null, null, null,
+                                                                                  null,null, ref iMessage, ref iMessageText);
 
-            TableLocalizations.iSys_TableLocalizations_Sp_Delete(iSession, null, ref iProcess, null, "[iWrm].[Products]", iQID, null, null, null, null,
-                                                                              null, ref iMessage, ref iMessageText);
-
-
+            }
+            catch(Exception e)
+            {
+                result = "{\"iClass\":\"Danger\", \"iMessage\":\"" + e.Message + "\"}";
+                return result;
+            }
 
 
             result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\"}";
