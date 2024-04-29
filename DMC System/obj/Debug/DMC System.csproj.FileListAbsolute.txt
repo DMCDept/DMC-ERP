@@ -94,3 +94,66 @@ G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\vbc.exe.config
 G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\vbc.rsp
 G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\VBCSCompiler.exe
 G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\VBCSCompiler.exe.config
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\DMC System.dll.config
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\DMC System.dll
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\DMC System.pdb
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\roslyn\csc.exe
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\roslyn\csc.exe.config
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\roslyn\csc.rsp
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\roslyn\csi.exe
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\roslyn\csi.exe.config
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\roslyn\csi.rsp
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\roslyn\Microsoft.CodeAnalysis.dll
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\roslyn\Microsoft.CSharp.Core.targets
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\roslyn\Microsoft.Managed.Core.targets
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\roslyn\Microsoft.VisualBasic.Core.targets
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\roslyn\System.Buffers.dll
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\roslyn\System.Collections.Immutable.dll
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\roslyn\System.Memory.dll
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\roslyn\System.Numerics.Vectors.dll
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\roslyn\System.Reflection.Metadata.dll
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\roslyn\System.Runtime.CompilerServices.Unsafe.dll
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\roslyn\System.Text.Encoding.CodePages.dll
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\roslyn\System.Threading.Tasks.Extensions.dll
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\roslyn\vbc.exe
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\roslyn\vbc.exe.config
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\roslyn\vbc.rsp
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\roslyn\VBCSCompiler.exe
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\roslyn\VBCSCompiler.exe.config
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\Newtonsoft.Json.dll
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\System.Threading.Tasks.Extensions.dll
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\RestSharp.dll
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\BouncyCastle.Crypto.dll
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\Microsoft.Bcl.AsyncInterfaces.dll
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\System.Text.Json.dll
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\System.Memory.dll
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\System.ValueTuple.dll
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\System.Text.Encodings.Web.dll
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\System.Numerics.Vectors.dll
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\System.Buffers.dll
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\iCore.ETA.pdb
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\iCore.ETA.dll.config
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\iCore.HrT.pdb
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\iCore.Pos.pdb
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\iCore.Prc.pdb
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\iCore.Wrm.pdb
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\RestSharp.xml
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\Microsoft.Bcl.AsyncInterfaces.xml
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\System.Text.Json.xml
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\System.Memory.xml
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\System.ValueTuple.xml
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\System.Text.Encodings.Web.xml
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\System.Numerics.Vectors.xml
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\bin\System.Buffers.xml
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\obj\Debug\DMC System.csproj.AssemblyReference.cache
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\obj\Debug\DMC System.csproj.CoreCompileInputs.cache
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\obj\Debug\DMC System.csproj.CopyComplete
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\obj\Debug\DMC System.dll
+F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\DMC System 25-04\DMC System\obj\Debug\DMC System.pdb
