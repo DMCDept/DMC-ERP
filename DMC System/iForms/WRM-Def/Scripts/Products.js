@@ -508,7 +508,7 @@ function Products_Delete() {
 
     var argument = [];
 
-    iQID = $('#inputhiddenProduct').val();
+    let iQID = $('#inputhiddenProduct').val();
 
     argument.push(iQID);//iQID     
     argument.push('');//iDeleteRelatedData
