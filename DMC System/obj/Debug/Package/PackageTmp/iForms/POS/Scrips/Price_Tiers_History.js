@@ -81,12 +81,11 @@ function UploadSingleAttachment() {
             //async: "true",
             //cache: "false",
             success: function (response) {
-                alert("Attachments has been uploaded successfully.");
-                var result = response.documentElement.innerHTML;
+               var result = response.documentElement.innerHTML;
                 var res = JSON.parse(result);
                 var msg = res.iMessage;
                 var cls = res.iClass;
-                AlertDissmissalText(msg, cls, "#divPrice_Tiers_History", "before");
+                alert(msg, cls, "#divPrice_Tiers_History", "before");
                 Price_Tiers_History_Current_Qry();
                 $("#Price_Tiers_HistoryLoad").addClass(["d-none"]);
 
@@ -311,7 +310,7 @@ function Price_Tiers_History_Current_Qry() {
     argument.push('');//CurrencyQID
     argument.push('');//CurrentDate
     let top = 'Top 100';
-    argument.push(top);//Top
+    argument.push('');//Top
     argument.push('');//Where
     argument.push('');//Keyword
     argument.push('');//OrderBy
@@ -470,7 +469,6 @@ function ShowPrice_Tires_History(result) {
         dom: 'Bfrtip',
         buttons: [
             { extend: 'copy', footer: true },
-            { extend: 'excel', footer: true },
             { extend: 'csv', footer: true },           
             { extend: 'pdf', footer: true },
             { extend: 'print', footer: true },
@@ -536,7 +534,6 @@ function ShowPrice_Tires_History_Current(result) {
         dom: 'Bfrtip',
         buttons: [
             { extend: 'copy', footer: true },
-            { extend: 'excel', footer: true },
             { extend: 'csv', footer: true },
             { extend: 'pdf', footer: true },
             { extend: 'print', footer: true },
@@ -582,7 +579,7 @@ function Price_Tiers_HistoryView(args) {
     argument.push('');//CopyID
     argument.push('');//CurrencyQID
     let top = 'Top 100';
-    argument.push(top);//Top
+    argument.push('');//Top
     argument.push('');//Where
     argument.push('');//Keyword
     argument.push('');//OrderBy
@@ -649,7 +646,7 @@ function Price_Tiers_HistoryCurrentView(args) {
     argument.push('');//CopyID
     argument.push('');//CurrencyQID
     let top = 'Top 100';
-    argument.push(top);//Top
+    argument.push('');//Top
     argument.push('');//Where
     argument.push('');//Keyword
     argument.push('');//OrderBy
@@ -1000,7 +997,7 @@ function clear_Qry() {
     argument.push('');//CurrencyQID
     argument.push('');//CurrentDate
     let top = 'Top 100';
-    argument.push(top);//Top
+    argument.push('');//Top
     argument.push('');//Where
     argument.push('');//Keyword
     argument.push('');//OrderBy
