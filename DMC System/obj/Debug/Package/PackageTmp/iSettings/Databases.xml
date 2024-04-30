@@ -1,7 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Connections>
   <Connection Name="BusinessCn" Tech="SqlServer" Lib="SqlClient" Enable="true">
-    <String>Data Source=pbi.dmc-eg.org;Initial Catalog=DMCProd;Persist Security Info=True;User ID=dev1;Password=Dev1@Pass;Application Name=Dev-Test</String>
+	  <!--<String>Data Source=172.16.1.13;Initial Catalog=DMC;Persist Security Info=True;User ID=auth;Password=123</String>-->
+	  <String>Data Source=172.16.1.15;Initial Catalog=DMCProd;Persist Security Info=True;User ID=sa;Password=Sa@123</String>
 	  <!-- <String>Data Source=pbi.dmc-eg.org;Initial Catalog=DMCSales;Persist Security Info=True;User ID=dev1;Password=Dev1@Pass;Application Name=Dev-Test</String>-->
     <!--<String>Data Source=15.236.52.247;Initial Catalog=DevAccess;Persist Security Info=True;User ID=m.samir;Password=123456789</String>-->
   </Connection>

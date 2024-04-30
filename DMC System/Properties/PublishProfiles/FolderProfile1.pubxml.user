@@ -5,6 +5,8 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
 <Project>
   <PropertyGroup>
     <_PublishTargetUrl>G:\Development\DMC\Publish</_PublishTargetUrl>
+    <History>True|2024-04-15T14:21:05.1451536Z;True|2023-11-12T19:55:48.5547244+02:00;</History>
+    <LastFailureDetails />
   </PropertyGroup>
   <ItemGroup>
     <File Include="App.Master">
@@ -14,10 +16,10 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>09/10/2023 17:11:05</publishTime>
     </File>
     <File Include="bin/DMC System.dll">
-      <publishTime>11/11/2023 16:47:52</publishTime>
+      <publishTime>04/15/2024 16:00:15</publishTime>
     </File>
     <File Include="bin/DMC System.pdb">
-      <publishTime>11/11/2023 16:47:52</publishTime>
+      <publishTime>04/15/2024 16:00:15</publishTime>
     </File>
     <File Include="bin/iCore.Account.dll">
       <publishTime>06/04/2023 20:01:05</publishTime>
@@ -38,7 +40,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>06/04/2023 20:01:40</publishTime>
     </File>
     <File Include="bin/iCore.DB.dll">
-      <publishTime>06/12/2023 18:33:22</publishTime>
+      <publishTime>07/24/2023 11:30:52</publishTime>
     </File>
     <File Include="bin/iCore.Encryption.dll">
       <publishTime>06/04/2023 20:01:50</publishTime>
@@ -53,7 +55,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>09/10/2023 17:45:29</publishTime>
     </File>
     <File Include="bin/iCore.Gld.dll">
-      <publishTime>11/09/2023 00:15:19</publishTime>
+      <publishTime>02/08/2024 16:58:33</publishTime>
     </File>
     <File Include="bin/iCore.Gld.LG.dll">
       <publishTime>06/04/2023 20:02:07</publishTime>
@@ -86,16 +88,19 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>06/04/2023 20:02:52</publishTime>
     </File>
     <File Include="bin/iCore.Pos.dll">
-      <publishTime>11/11/2023 16:08:24</publishTime>
+      <publishTime>02/29/2024 15:44:42</publishTime>
     </File>
     <File Include="bin/iCore.Pos.pdb">
-      <publishTime>11/11/2023 16:08:24</publishTime>
+      <publishTime>02/29/2024 15:44:42</publishTime>
     </File>
     <File Include="bin/iCore.Prc.dll">
       <publishTime>10/09/2023 11:46:24</publishTime>
     </File>
     <File Include="bin/iCore.Prc.pdb">
       <publishTime>10/09/2023 11:46:24</publishTime>
+    </File>
+    <File Include="bin/ICore.Prj.dll">
+      <publishTime>01/15/2024 15:09:09</publishTime>
     </File>
     <File Include="bin/iCore.Sal.dll">
       <publishTime>08/09/2023 11:40:32</publishTime>
@@ -122,10 +127,10 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>06/04/2023 20:03:44</publishTime>
     </File>
     <File Include="bin/iCore.Wrm.dll">
-      <publishTime>09/10/2023 12:53:21</publishTime>
+      <publishTime>04/15/2024 12:20:40</publishTime>
     </File>
     <File Include="bin/iCore.Wrm.pdb">
-      <publishTime>09/10/2023 12:53:21</publishTime>
+      <publishTime>04/15/2024 12:20:40</publishTime>
     </File>
     <File Include="bin/Microsoft.Bcl.AsyncInterfaces.dll">
       <publishTime>09/10/2023 17:11:05</publishTime>
@@ -1751,10 +1756,10 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>11/11/2023 15:28:40</publishTime>
     </File>
     <File Include="iForms/ETA/Scripts/Receivers.js">
-      <publishTime>11/11/2023 15:28:40</publishTime>
+      <publishTime>09/21/2023 09:52:45</publishTime>
     </File>
     <File Include="iForms/ETA/Scripts/Receivers.selectCommands.js">
-      <publishTime>11/11/2023 15:28:40</publishTime>
+      <publishTime>09/21/2023 09:46:26</publishTime>
     </File>
     <File Include="iForms/ETA/Scripts/TaxSubtypes.json">
       <publishTime>11/11/2023 15:28:40</publishTime>
@@ -1853,7 +1858,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>11/11/2023 15:28:40</publishTime>
     </File>
     <File Include="iForms/GLD-Entries/Entries/Design/page-body-en-us.html">
-      <publishTime>11/11/2023 15:28:40</publishTime>
+      <publishTime>01/09/2024 23:13:32</publishTime>
     </File>
     <File Include="iForms/GLD-Entries/Entries/Design/page-body-fr-fr.html">
       <publishTime>11/11/2023 15:28:40</publishTime>
@@ -1919,7 +1924,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>11/11/2023 15:28:40</publishTime>
     </File>
     <File Include="iForms/GLD-Entries/LedgerBalance/Design/page-body-en-us.html">
-      <publishTime>11/11/2023 15:28:40</publishTime>
+      <publishTime>02/12/2024 12:29:13</publishTime>
     </File>
     <File Include="iForms/GLD-Entries/LedgerBalance/Design/page-body-fr-fr.html">
       <publishTime>11/11/2023 15:28:40</publishTime>
@@ -1952,7 +1957,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>11/11/2023 15:28:40</publishTime>
     </File>
     <File Include="iForms/GLD-Entries/Ledger_Entries/Design/page-body-en-us.html">
-      <publishTime>11/11/2023 15:28:40</publishTime>
+      <publishTime>02/01/2024 13:31:24</publishTime>
     </File>
     <File Include="iForms/GLD-Entries/Ledger_Entries/Design/page-body-fr-fr.html">
       <publishTime>11/11/2023 15:28:40</publishTime>
@@ -2051,7 +2056,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>11/11/2023 15:28:40</publishTime>
     </File>
     <File Include="iForms/GLD-Entries/Scripts/Entries.js">
-      <publishTime>11/11/2023 15:28:40</publishTime>
+      <publishTime>03/24/2024 23:35:00</publishTime>
     </File>
     <File Include="iForms/GLD-Entries/Scripts/Entries.selectCommands.js">
       <publishTime>11/11/2023 15:28:40</publishTime>
@@ -2060,13 +2065,13 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>11/11/2023 15:28:40</publishTime>
     </File>
     <File Include="iForms/GLD-Entries/Scripts/LedgerBalance.js">
-      <publishTime>11/11/2023 15:28:40</publishTime>
+      <publishTime>02/14/2024 13:44:02</publishTime>
     </File>
     <File Include="iForms/GLD-Entries/Scripts/Ledger_Entries.js">
-      <publishTime>11/11/2023 15:28:40</publishTime>
+      <publishTime>02/08/2024 11:48:14</publishTime>
     </File>
     <File Include="iForms/GLD-Entries/Scripts/Ledger_Entries_Currencies.js">
-      <publishTime>11/11/2023 15:28:40</publishTime>
+      <publishTime>02/13/2024 19:29:04</publishTime>
     </File>
     <File Include="iForms/GLD-Entries/Scripts/Ledger_Entries_Daily.js">
       <publishTime>11/11/2023 15:28:40</publishTime>
@@ -2521,6 +2526,48 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
     <File Include="iForms/GLD-FT/Treasury/Settings.xml">
       <publishTime>11/11/2023 15:28:40</publishTime>
     </File>
+    <File Include="iForms/GLD-Setting/Contact_Accounts/Design/footer.html">
+      <publishTime>01/15/2024 15:09:10</publishTime>
+    </File>
+    <File Include="iForms/GLD-Setting/Contact_Accounts/Design/global.html">
+      <publishTime>01/15/2024 15:09:10</publishTime>
+    </File>
+    <File Include="iForms/GLD-Setting/Contact_Accounts/Design/page-body-ar-eg.html">
+      <publishTime>01/15/2024 15:09:10</publishTime>
+    </File>
+    <File Include="iForms/GLD-Setting/Contact_Accounts/Design/page-body-en-us.html">
+      <publishTime>01/15/2024 15:09:10</publishTime>
+    </File>
+    <File Include="iForms/GLD-Setting/Contact_Accounts/Design/page-body-fr-fr.html">
+      <publishTime>01/15/2024 15:09:10</publishTime>
+    </File>
+    <File Include="iForms/GLD-Setting/Contact_Accounts/Design/page-body.html">
+      <publishTime>01/15/2024 15:09:10</publishTime>
+    </File>
+    <File Include="iForms/GLD-Setting/Contact_Accounts/Design/page-header-ar-eg.html">
+      <publishTime>01/15/2024 15:09:10</publishTime>
+    </File>
+    <File Include="iForms/GLD-Setting/Contact_Accounts/Design/page-header-en-us.html">
+      <publishTime>01/15/2024 15:09:10</publishTime>
+    </File>
+    <File Include="iForms/GLD-Setting/Contact_Accounts/Design/page-header-fr-fr.html">
+      <publishTime>01/15/2024 15:09:10</publishTime>
+    </File>
+    <File Include="iForms/GLD-Setting/Contact_Accounts/Design/page-header.html">
+      <publishTime>01/15/2024 15:09:10</publishTime>
+    </File>
+    <File Include="iForms/GLD-Setting/Contact_Accounts/Settings.xml">
+      <publishTime>01/15/2024 15:09:10</publishTime>
+    </File>
+    <File Include="iForms/GLD-Setting/Scripts/Contact_Accounts.js">
+      <publishTime>01/15/2024 15:09:10</publishTime>
+    </File>
+    <File Include="iForms/GLD-Setting/Scripts/Contact_Accounts.selectCommands.js">
+      <publishTime>01/15/2024 15:09:10</publishTime>
+    </File>
+    <File Include="iForms/GLD-Setting/Settings.xml">
+      <publishTime>01/15/2024 15:09:10</publishTime>
+    </File>
     <File Include="iForms/GLD-WRM/Balance-Cost/Design/global.html">
       <publishTime>11/11/2023 15:28:40</publishTime>
     </File>
@@ -2633,7 +2680,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>11/11/2023 15:28:40</publishTime>
     </File>
     <File Include="iForms/GLD-WRM/Scripts/Transaction_Extra_Costs.js">
-      <publishTime>11/11/2023 15:28:40</publishTime>
+      <publishTime>11/12/2023 19:25:34</publishTime>
     </File>
     <File Include="iForms/GLD-WRM/Scripts/Transaction_Extra_Costs.selectCommands.js">
       <publishTime>11/11/2023 15:28:40</publishTime>
@@ -2645,7 +2692,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>11/11/2023 15:28:40</publishTime>
     </File>
     <File Include="iForms/GLD-WRM/Transactions_Extra_Costs/Design/page-body-en-us.html">
-      <publishTime>11/11/2023 16:34:05</publishTime>
+      <publishTime>11/12/2023 19:34:48</publishTime>
     </File>
     <File Include="iForms/GLD-WRM/Transactions_Extra_Costs/Design/page-footer.html">
       <publishTime>11/11/2023 15:28:40</publishTime>
@@ -2942,7 +2989,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>11/11/2023 15:28:40</publishTime>
     </File>
     <File Include="iForms/GLD/Scripts/Analytics-Units.js">
-      <publishTime>11/11/2023 15:28:40</publishTime>
+      <publishTime>02/27/2024 21:45:49</publishTime>
     </File>
     <File Include="iForms/GLD/Scripts/Analytics.js">
       <publishTime>11/11/2023 15:28:40</publishTime>
@@ -4735,6 +4782,39 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
     <File Include="iForms/iEmployee/PayrollSlips/Settings.xml">
       <publishTime>11/11/2023 15:28:41</publishTime>
     </File>
+    <File Include="iForms/iEmployee/POSTransaction_Approvals/Design/global.html">
+      <publishTime>01/25/2024 14:15:59</publishTime>
+    </File>
+    <File Include="iForms/iEmployee/POSTransaction_Approvals/Design/page-body-ar-eg.html">
+      <publishTime>01/25/2024 14:15:59</publishTime>
+    </File>
+    <File Include="iForms/iEmployee/POSTransaction_Approvals/Design/page-body-en-us.html">
+      <publishTime>02/04/2024 13:11:38</publishTime>
+    </File>
+    <File Include="iForms/iEmployee/POSTransaction_Approvals/Design/page-body-fr-fr.html">
+      <publishTime>01/25/2024 14:15:59</publishTime>
+    </File>
+    <File Include="iForms/iEmployee/POSTransaction_Approvals/Design/page-body.html">
+      <publishTime>01/25/2024 14:15:59</publishTime>
+    </File>
+    <File Include="iForms/iEmployee/POSTransaction_Approvals/Design/page-footer.html">
+      <publishTime>02/04/2024 14:02:25</publishTime>
+    </File>
+    <File Include="iForms/iEmployee/POSTransaction_Approvals/Design/page-header-ar-eg.html">
+      <publishTime>01/25/2024 14:15:59</publishTime>
+    </File>
+    <File Include="iForms/iEmployee/POSTransaction_Approvals/Design/page-header-en-us.html">
+      <publishTime>01/25/2024 14:15:59</publishTime>
+    </File>
+    <File Include="iForms/iEmployee/POSTransaction_Approvals/Design/page-header-fr-fr.html">
+      <publishTime>01/25/2024 14:15:59</publishTime>
+    </File>
+    <File Include="iForms/iEmployee/POSTransaction_Approvals/Design/page-header.html">
+      <publishTime>01/25/2024 14:15:59</publishTime>
+    </File>
+    <File Include="iForms/iEmployee/POSTransaction_Approvals/Settings.xml">
+      <publishTime>02/04/2024 13:45:37</publishTime>
+    </File>
     <File Include="iForms/iEmployee/Requests/Design/global.html">
       <publishTime>11/11/2023 15:28:41</publishTime>
     </File>
@@ -4816,6 +4896,9 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
     <File Include="iForms/iEmployee/Scripts/PayrollSlips.js">
       <publishTime>11/11/2023 15:28:41</publishTime>
     </File>
+    <File Include="iForms/iEmployee/Scripts/POSTransaction_Approvals.js">
+      <publishTime>02/04/2024 13:16:09</publishTime>
+    </File>
     <File Include="iForms/iEmployee/Scripts/Requests.js">
       <publishTime>11/11/2023 15:28:41</publishTime>
     </File>
@@ -4823,7 +4906,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>11/11/2023 15:28:41</publishTime>
     </File>
     <File Include="iForms/iEmployee/Scripts/Transaction_Approvals.js">
-      <publishTime>11/11/2023 15:28:41</publishTime>
+      <publishTime>01/25/2024 16:37:59</publishTime>
     </File>
     <File Include="iForms/iEmployee/Settings.xml">
       <publishTime>11/11/2023 15:28:41</publishTime>
@@ -4835,7 +4918,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>11/11/2023 15:28:41</publishTime>
     </File>
     <File Include="iForms/iEmployee/Transaction_Approvals/Design/page-body-en-us.html">
-      <publishTime>11/11/2023 15:28:41</publishTime>
+      <publishTime>01/25/2024 14:50:19</publishTime>
     </File>
     <File Include="iForms/iEmployee/Transaction_Approvals/Design/page-body-fr-fr.html">
       <publishTime>11/11/2023 15:28:41</publishTime>
@@ -4973,7 +5056,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>11/11/2023 15:28:41</publishTime>
     </File>
     <File Include="iForms/iSecurity/Scripts/Users.js">
-      <publishTime>11/11/2023 15:28:41</publishTime>
+      <publishTime>02/01/2024 13:22:06</publishTime>
     </File>
     <File Include="iForms/iSecurity/Settings.xml">
       <publishTime>11/11/2023 15:28:41</publishTime>
@@ -5012,7 +5095,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>11/11/2023 15:28:41</publishTime>
     </File>
     <File Include="iForms/iStore/Scripts/Transactions.js">
-      <publishTime>11/11/2023 15:28:41</publishTime>
+      <publishTime>02/06/2024 14:57:53</publishTime>
     </File>
     <File Include="iForms/iStore/Settings.xml">
       <publishTime>11/11/2023 15:28:41</publishTime>
@@ -5024,7 +5107,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>11/11/2023 15:28:41</publishTime>
     </File>
     <File Include="iForms/iStore/Transactions/Design/page-body-en-us.html">
-      <publishTime>11/11/2023 15:28:41</publishTime>
+      <publishTime>02/05/2024 16:29:53</publishTime>
     </File>
     <File Include="iForms/iStore/Transactions/Design/page-body-fr-fr.html">
       <publishTime>11/11/2023 15:28:41</publishTime>
@@ -5083,6 +5166,39 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
     <File Include="iForms/POS/Cashiers/Settings.xml">
       <publishTime>11/11/2023 15:28:40</publishTime>
     </File>
+    <File Include="iForms/POS/Collectors/Design/global.html">
+      <publishTime>11/11/2023 15:28:40</publishTime>
+    </File>
+    <File Include="iForms/POS/Collectors/Design/page-body-ar-eg.html">
+      <publishTime>11/11/2023 15:28:40</publishTime>
+    </File>
+    <File Include="iForms/POS/Collectors/Design/page-body-en-us.html">
+      <publishTime>11/11/2023 15:28:40</publishTime>
+    </File>
+    <File Include="iForms/POS/Collectors/Design/page-body-fr-fr.html">
+      <publishTime>11/11/2023 15:28:40</publishTime>
+    </File>
+    <File Include="iForms/POS/Collectors/Design/page-body.html">
+      <publishTime>11/11/2023 15:28:40</publishTime>
+    </File>
+    <File Include="iForms/POS/Collectors/Design/page-footer.html">
+      <publishTime>11/11/2023 15:28:40</publishTime>
+    </File>
+    <File Include="iForms/POS/Collectors/Design/page-header-ar-eg.html">
+      <publishTime>11/11/2023 15:28:40</publishTime>
+    </File>
+    <File Include="iForms/POS/Collectors/Design/page-header-en-us.html">
+      <publishTime>11/11/2023 15:28:40</publishTime>
+    </File>
+    <File Include="iForms/POS/Collectors/Design/page-header-fr-fr.html">
+      <publishTime>11/11/2023 15:28:40</publishTime>
+    </File>
+    <File Include="iForms/POS/Collectors/Design/page-header.html">
+      <publishTime>11/11/2023 15:28:40</publishTime>
+    </File>
+    <File Include="iForms/POS/Collectors/Settings.xml">
+      <publishTime>11/11/2023 15:28:40</publishTime>
+    </File>
     <File Include="iForms/POS/Customers/Design/global.html">
       <publishTime>11/11/2023 15:28:40</publishTime>
     </File>
@@ -5115,6 +5231,39 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
     </File>
     <File Include="iForms/POS/Customers/Settings.xml">
       <publishTime>11/11/2023 15:28:40</publishTime>
+    </File>
+    <File Include="iForms/POS/Delivery_Men/Design/global.html">
+      <publishTime>11/11/2023 16:34:05</publishTime>
+    </File>
+    <File Include="iForms/POS/Delivery_Men/Design/page-body-ar-eg.html">
+      <publishTime>11/11/2023 16:34:05</publishTime>
+    </File>
+    <File Include="iForms/POS/Delivery_Men/Design/page-body-en-us.html">
+      <publishTime>11/11/2023 16:34:06</publishTime>
+    </File>
+    <File Include="iForms/POS/Delivery_Men/Design/page-body-fr-fr.html">
+      <publishTime>11/11/2023 16:34:06</publishTime>
+    </File>
+    <File Include="iForms/POS/Delivery_Men/Design/page-body.html">
+      <publishTime>11/11/2023 16:34:06</publishTime>
+    </File>
+    <File Include="iForms/POS/Delivery_Men/Design/page-footer.html">
+      <publishTime>11/11/2023 16:34:06</publishTime>
+    </File>
+    <File Include="iForms/POS/Delivery_Men/Design/page-header-ar-eg.html">
+      <publishTime>11/11/2023 16:34:06</publishTime>
+    </File>
+    <File Include="iForms/POS/Delivery_Men/Design/page-header-en-us.html">
+      <publishTime>11/11/2023 16:34:06</publishTime>
+    </File>
+    <File Include="iForms/POS/Delivery_Men/Design/page-header-fr-fr.html">
+      <publishTime>11/11/2023 16:34:06</publishTime>
+    </File>
+    <File Include="iForms/POS/Delivery_Men/Design/page-header.html">
+      <publishTime>11/11/2023 16:34:06</publishTime>
+    </File>
+    <File Include="iForms/POS/Delivery_Men/Settings.xml">
+      <publishTime>11/11/2023 16:34:06</publishTime>
     </File>
     <File Include="iForms/POS/Items/Design/global.html">
       <publishTime>11/11/2023 15:28:40</publishTime>
@@ -5180,7 +5329,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>11/11/2023 15:28:40</publishTime>
     </File>
     <File Include="iForms/POS/Price_Tiers_History/Files.csv">
-      <publishTime>11/11/2023 15:28:40</publishTime>
+      <publishTime>02/27/2024 19:29:22</publishTime>
     </File>
     <File Include="iForms/POS/Price_Tiers_History/Settings.xml">
       <publishTime>11/11/2023 15:28:40</publishTime>
@@ -5230,11 +5379,14 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
     <File Include="iForms/POS/Scrips/Customers.js">
       <publishTime>11/11/2023 15:28:40</publishTime>
     </File>
+    <File Include="iForms/POS/Scrips/Delivery_Men.js">
+      <publishTime>11/11/2023 16:34:06</publishTime>
+    </File>
     <File Include="iForms/POS/Scrips/Items.js">
-      <publishTime>11/11/2023 15:28:40</publishTime>
+      <publishTime>02/27/2024 15:47:14</publishTime>
     </File>
     <File Include="iForms/POS/Scrips/Price_Tiers_History.js">
-      <publishTime>11/11/2023 15:28:40</publishTime>
+      <publishTime>02/27/2024 20:34:23</publishTime>
     </File>
     <File Include="iForms/POS/Scrips/Price_Tiers_History_select_command.js">
       <publishTime>11/11/2023 15:28:40</publishTime>
@@ -5243,6 +5395,9 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>11/11/2023 15:28:40</publishTime>
     </File>
     <File Include="iForms/POS/Scrips/Transaction_Deliveries.js">
+      <publishTime>02/05/2024 15:41:52</publishTime>
+    </File>
+    <File Include="iForms/POS/Scrips/Transaction_Salesmen.js">
       <publishTime>11/11/2023 15:28:40</publishTime>
     </File>
     <File Include="iForms/POS/Scrips/Transaction_Uploads.js">
@@ -5258,7 +5413,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>11/11/2023 15:28:40</publishTime>
     </File>
     <File Include="iForms/POS/Transaction_Deliveries/Design/page-body-en-us.html">
-      <publishTime>11/11/2023 15:28:40</publishTime>
+      <publishTime>02/05/2024 15:37:36</publishTime>
     </File>
     <File Include="iForms/POS/Transaction_Deliveries/Design/page-body-fr-fr.html">
       <publishTime>11/11/2023 15:28:40</publishTime>
@@ -5349,6 +5504,267 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
     </File>
     <File Include="iForms/POS/Transaction_Uploads/Settings.xml">
       <publishTime>11/11/2023 15:28:40</publishTime>
+    </File>
+    <File Include="iForms/Prj/Projects/Design/global.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Projects/Design/page-body-ar-eg.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Projects/Design/page-body-en-us.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Projects/Design/page-body-fr-fr.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Projects/Design/page-body.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Projects/Design/page-footer.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Projects/Design/page-header-ar-eg.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Projects/Design/page-header-en-us.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Projects/Design/page-header-fr-fr.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Projects/Design/page-header.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Projects/Settings.xml">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/ProjectStages/Design/global.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/ProjectStages/Design/page-body-ar-eg.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/ProjectStages/Design/page-body-en-us.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/ProjectStages/Design/page-body-fr-fr.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/ProjectStages/Design/page-body.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/ProjectStages/Design/page-footer.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/ProjectStages/Design/page-header-ar-eg.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/ProjectStages/Design/page-header-en-us.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/ProjectStages/Design/page-header-fr-fr.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/ProjectStages/Design/page-header.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/ProjectStages/Settings.xml">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Scripts/Projects.js">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Scripts/ProjectStages.js">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Scripts/Roll.js">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Scripts/Stakeholders.js">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Scripts/Tasks.js">
+      <publishTime>01/31/2024 16:23:21</publishTime>
+    </File>
+    <File Include="iForms/Prj/Scripts/Tasks.selectCommands.js">
+      <publishTime>01/21/2024 15:02:48</publishTime>
+    </File>
+    <File Include="iForms/Prj/Scripts/TaskTypes.js">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Scripts/Teams.js">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Scripts/Team_Members.js">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Settings.xml">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Stakeholders/Design/global.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Stakeholders/Design/page-body-ar-eg.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Stakeholders/Design/page-body-en-us.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Stakeholders/Design/page-body-fr-fr.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Stakeholders/Design/page-body.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Stakeholders/Design/page-footer.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Stakeholders/Design/page-header-ar-eg.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Stakeholders/Design/page-header-en-us.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Stakeholders/Design/page-header-fr-fr.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Stakeholders/Design/page-header.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Stakeholders/Settings.xml">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Tasks/Design/global.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Tasks/Design/page-body-ar-eg.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Tasks/Design/page-body-en-us.html">
+      <publishTime>01/31/2024 16:46:13</publishTime>
+    </File>
+    <File Include="iForms/Prj/Tasks/Design/page-body-fr-fr.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Tasks/Design/page-body.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Tasks/Design/page-footer.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Tasks/Design/page-header-ar-eg.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Tasks/Design/page-header-en-us.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Tasks/Design/page-header-fr-fr.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Tasks/Design/page-header.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Tasks/Settings.xml">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/TaskTypes/Design/global.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/TaskTypes/Design/page-body-ar-eg.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/TaskTypes/Design/page-body-en-us.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/TaskTypes/Design/page-body-fr-fr.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/TaskTypes/Design/page-body.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/TaskTypes/Design/page-footer.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/TaskTypes/Design/page-header-ar-eg.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/TaskTypes/Design/page-header-en-us.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/TaskTypes/Design/page-header-fr-fr.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/TaskTypes/Design/page-header.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/TaskTypes/Settings.xml">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Teams/Design/global.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Teams/Design/page-body-ar-eg.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Teams/Design/page-body-en-us.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Teams/Design/page-body-fr-fr.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Teams/Design/page-body.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Teams/Design/page-footer.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Teams/Design/page-header-ar-eg.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Teams/Design/page-header-en-us.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Teams/Design/page-header-fr-fr.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Teams/Design/page-header.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Teams/Settings.xml">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Team_Members/Design/global.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Team_Members/Design/page-body-ar-eg.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Team_Members/Design/page-body-en-us.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Team_Members/Design/page-body-fr-fr.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Team_Members/Design/page-body.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Team_Members/Design/page-footer.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Team_Members/Design/page-header-ar-eg.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Team_Members/Design/page-header-en-us.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Team_Members/Design/page-header-fr-fr.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Team_Members/Design/page-header.html">
+      <publishTime>01/15/2024 15:09:11</publishTime>
+    </File>
+    <File Include="iForms/Prj/Team_Members/Settings.xml">
+      <publishTime>01/15/2024 15:09:11</publishTime>
     </File>
     <File Include="iForms/SalesRep/coordinator_check/Design/global.html">
       <publishTime>11/11/2023 15:28:40</publishTime>
@@ -7039,6 +7455,39 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
     <File Include="iForms/WRM/Product_Taxes/Settings.xml">
       <publishTime>11/11/2023 15:28:41</publishTime>
     </File>
+    <File Include="iForms/WRM/Recall_Systems/Design/global.html">
+      <publishTime>04/15/2024 11:51:30</publishTime>
+    </File>
+    <File Include="iForms/WRM/Recall_Systems/Design/page-body-ar-eg.html">
+      <publishTime>04/15/2024 11:51:30</publishTime>
+    </File>
+    <File Include="iForms/WRM/Recall_Systems/Design/page-body-en-us.html">
+      <publishTime>04/15/2024 12:30:12</publishTime>
+    </File>
+    <File Include="iForms/WRM/Recall_Systems/Design/page-body-fr-fr.html">
+      <publishTime>04/15/2024 11:51:30</publishTime>
+    </File>
+    <File Include="iForms/WRM/Recall_Systems/Design/page-body.html">
+      <publishTime>04/15/2024 11:51:30</publishTime>
+    </File>
+    <File Include="iForms/WRM/Recall_Systems/Design/page-footer.html">
+      <publishTime>04/15/2024 11:55:06</publishTime>
+    </File>
+    <File Include="iForms/WRM/Recall_Systems/Design/page-header-ar-eg.html">
+      <publishTime>04/15/2024 11:51:30</publishTime>
+    </File>
+    <File Include="iForms/WRM/Recall_Systems/Design/page-header-en-us.html">
+      <publishTime>04/15/2024 11:51:30</publishTime>
+    </File>
+    <File Include="iForms/WRM/Recall_Systems/Design/page-header-fr-fr.html">
+      <publishTime>04/15/2024 11:51:30</publishTime>
+    </File>
+    <File Include="iForms/WRM/Recall_Systems/Design/page-header.html">
+      <publishTime>04/15/2024 11:51:30</publishTime>
+    </File>
+    <File Include="iForms/WRM/Recall_Systems/Settings.xml">
+      <publishTime>04/15/2024 11:55:05</publishTime>
+    </File>
     <File Include="iForms/WRM/Scripts/BarCode.js">
       <publishTime>11/11/2023 15:28:41</publishTime>
     </File>
@@ -7071,6 +7520,9 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
     </File>
     <File Include="iForms/WRM/Scripts/Product_Taxes.selectCommands.js">
       <publishTime>11/11/2023 15:28:41</publishTime>
+    </File>
+    <File Include="iForms/WRM/Scripts/Recall_Systems.js">
+      <publishTime>04/15/2024 12:08:03</publishTime>
     </File>
     <File Include="iForms/WRM/Scripts/TransactionProducts.js">
       <publishTime>11/11/2023 15:28:41</publishTime>
@@ -21653,7 +22105,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>11/11/2023 15:28:41</publishTime>
     </File>
     <File Include="iResources/File/en/LeftSidebar.html">
-      <publishTime>11/11/2023 16:34:06</publishTime>
+      <publishTime>04/15/2024 12:10:02</publishTime>
     </File>
     <File Include="iResources/File/en/page-breadcrumb.html">
       <publishTime>11/11/2023 15:28:41</publishTime>
@@ -21716,7 +22168,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>11/11/2023 15:28:41</publishTime>
     </File>
     <File Include="iResources/File/LeftSidebar.html">
-      <publishTime>11/11/2023 15:28:41</publishTime>
+      <publishTime>04/15/2024 12:10:30</publishTime>
     </File>
     <File Include="iResources/File/page-breadcrumb.html">
       <publishTime>11/11/2023 15:28:41</publishTime>
@@ -23983,6 +24435,9 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
     <File Include="iServices/Core/Gld/Cheques_Status.asmx">
       <publishTime>11/11/2023 15:28:48</publishTime>
     </File>
+    <File Include="iServices/Core/Gld/Contact_Accounts.asmx">
+      <publishTime>02/08/2024 17:31:39</publishTime>
+    </File>
     <File Include="iServices/Core/Gld/Currencies.asmx">
       <publishTime>11/11/2023 15:28:48</publishTime>
     </File>
@@ -24030,6 +24485,12 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
     </File>
     <File Include="iServices/Core/Gld/Entry_Version_Details.asmx">
       <publishTime>11/11/2023 15:28:48</publishTime>
+    </File>
+    <File Include="iServices/Core/Gld/Exchange_Evaluations.asmx">
+      <publishTime>01/09/2024 17:04:59</publishTime>
+    </File>
+    <File Include="iServices/Core/Gld/Exchange_Evaluation_Currencies.asmx">
+      <publishTime>01/09/2024 18:36:27</publishTime>
     </File>
     <File Include="iServices/Core/Gld/Fiscal_Years.asmx">
       <publishTime>11/11/2023 15:28:48</publishTime>
@@ -24301,6 +24762,9 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
     <File Include="iServices/Core/Pos/Transactions.asmx">
       <publishTime>11/11/2023 15:28:48</publishTime>
     </File>
+    <File Include="iServices/Core/Pos/Transaction_Approvals.asmx">
+      <publishTime>01/25/2024 13:43:09</publishTime>
+    </File>
     <File Include="iServices/Core/Pos/Transaction_Delivery.asmx">
       <publishTime>11/11/2023 15:28:48</publishTime>
     </File>
@@ -24321,6 +24785,27 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
     </File>
     <File Include="iServices/Core/Prc/Wrm/Wrm_Process_Steps.asmx">
       <publishTime>11/11/2023 15:28:48</publishTime>
+    </File>
+    <File Include="iServices/Core/Prj/Projects.asmx">
+      <publishTime>01/23/2024 15:16:19</publishTime>
+    </File>
+    <File Include="iServices/Core/Prj/ProjectStages.asmx">
+      <publishTime>01/23/2024 15:21:34</publishTime>
+    </File>
+    <File Include="iServices/Core/Prj/Stakeholders.asmx">
+      <publishTime>01/23/2024 15:21:54</publishTime>
+    </File>
+    <File Include="iServices/Core/Prj/Tasks.asmx">
+      <publishTime>01/23/2024 15:22:21</publishTime>
+    </File>
+    <File Include="iServices/Core/Prj/TaskTypes.asmx">
+      <publishTime>01/23/2024 15:22:49</publishTime>
+    </File>
+    <File Include="iServices/Core/Prj/TeamMembers.asmx">
+      <publishTime>01/23/2024 15:23:16</publishTime>
+    </File>
+    <File Include="iServices/Core/Prj/Teams.asmx">
+      <publishTime>01/31/2024 15:13:33</publishTime>
     </File>
     <File Include="iServices/Core/Sal/Contact_Departments.asmx">
       <publishTime>11/11/2023 15:28:48</publishTime>
@@ -24560,7 +25045,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>11/11/2023 15:28:48</publishTime>
     </File>
     <File Include="iSettings/Databases.xml">
-      <publishTime>11/11/2023 16:38:36</publishTime>
+      <publishTime>03/24/2024 22:40:36</publishTime>
     </File>
     <File Include="iSettings/Defaults.xml">
       <publishTime>11/11/2023 15:28:48</publishTime>
@@ -24601,6 +25086,9 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
     <File Include="iSettings/ModuleDesign/GLD-FT.xml">
       <publishTime>11/11/2023 15:28:48</publishTime>
     </File>
+    <File Include="iSettings/ModuleDesign/GLD-Setting.xml">
+      <publishTime>01/15/2024 15:09:18</publishTime>
+    </File>
     <File Include="iSettings/ModuleDesign/GLD-WRM.xml">
       <publishTime>11/11/2023 15:28:48</publishTime>
     </File>
@@ -24627,6 +25115,9 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
     </File>
     <File Include="iSettings/ModuleDesign/POS.xml">
       <publishTime>11/11/2023 15:28:48</publishTime>
+    </File>
+    <File Include="iSettings/ModuleDesign/Prj.xml">
+      <publishTime>01/15/2024 15:09:18</publishTime>
     </File>
     <File Include="iSettings/ModuleDesign/SalesRep.xml">
       <publishTime>11/11/2023 15:28:48</publishTime>
@@ -24662,7 +25153,7 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>11/11/2023 15:28:48</publishTime>
     </File>
     <File Include="Web.config">
-      <publishTime>11/11/2023 16:48:00</publishTime>
+      <publishTime>04/15/2024 16:19:42</publishTime>
     </File>
   </ItemGroup>
 </Project>
