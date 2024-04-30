@@ -143,7 +143,8 @@ function Transactions_Qry() {
         argument.push('');//Where
 
     let Keyword = jQuery('#inputSearch').val();
-    if (Keyword !== '' && Keyword !== undefined && Keyword !== 'undefined') Keyword = '%' + Keyword + '%';
+    if (Keyword !== '' && Keyword !== undefined && Keyword !== 'undefined')
+    Keyword = '%' + Keyword + '%';
     else Keyword = '';
     argument.push(Keyword);//Keyword
     argument.push('ORDER BY [DateTime] DESC');//Order
@@ -223,6 +224,7 @@ function ShowTransactions(result) {
         let RegisterQID = row["RegisterQID"];
         let RegisterQID_Name = row["RegisterQID_Name"];
         let TransactionQID = row["TransactionQID"];
+        let iSID = row["iSID"];
         let DateTime = row["DateTime"];
         let CashierQID = row["CashierQID"];
         let CashierQID_Name = row["CashierQID_Name"];
@@ -238,15 +240,26 @@ function ShowTransactions(result) {
         let Type = row["Type"];
         let Total = row["Total"];
         let Fund = row["Fund"];
+        let Inspected = row["Inspected"];
 
 
         rowdetails += '<tr class="align-content-center" id="' + RegisterQID + '-' + TransactionQID + '-tr">';
         rowdetails += '<td class="align-middle" id ="' + RegisterQID + '-' + TransactionQID + '-DateTimeField">' + DateTime + '</td>';
-        rowdetails += '<td class="align-middle" id ="' + RegisterQID + '-' + TransactionQID + '-RegisterQIDField">' + RegisterQID_Name + '</td>';
+        rowdetails += '<td class="align-middle" id ="' + RegisterQID + '-' + TransactionQID + '-iSIDField">' + iSID + '</td>';
         rowdetails += '<td class="align-middle" id ="' + RegisterQID + '-' + TransactionQID + '-CashierQIDField">' + CashierQID_Name + '</td>';
         rowdetails += '<td class="align-middle" id ="' + RegisterQID + '-' + TransactionQID + '-WarehouseQIDField">' + WarehouseQID_Name + '</td>';
         rowdetails += '<td class="align-middle" id ="' + RegisterQID + '-' + TransactionQID + '-TotalField">' + Total + '</td>';
         rowdetails += '<td class="align-middle" id ="' + RegisterQID + '-' + TransactionQID + '-FundField">' + Fund + '</td>';
+
+
+        rowdetails += '<td class="pl-3"><div class="custom-control custom-checkbox text-center">';
+        if (Inspected==='1'||Inspected===true||Inspected==='true')
+
+            rowdetails += '<input type="checkbox" class="custom-control-input" name="' + RegisterQID + '|' + TransactionQID + '" id="' + RegisterQID + '-' + TransactionQID + '-IsInspectedField" onclick="POS_Transactions_SP_Inspected_Upd(this.name)" checked >';
+        else 
+            rowdetails += '<input type="checkbox" class="custom-control-input" name="' + RegisterQID + '|' + TransactionQID + '" id="' + RegisterQID + '-' + TransactionQID + '-IsInspectedField" onclick="POS_Transactions_SP_Inspected_Upd(this.name)"  >';
+
+        rowdetails += '<label class="custom-control-label" for="' + RegisterQID + '-' + TransactionQID + '-IsInspectedField">&nbsp;</label>';
 
         rowdetails += '<td class="pl-3"><div class="custom-control custom-checkbox text-center">';
         if (IsFinished === 'True')
@@ -254,6 +267,7 @@ function ShowTransactions(result) {
         else
             rowdetails += '<input type="checkbox" class="custom-control-input" id="' + RegisterQID + '-' + TransactionQID + '-IsFinishedField" disabled="">';
         rowdetails += '<label class="custom-control-label" for="' + RegisterQID + '-' + TransactionQID + '-IsFinishedField">&nbsp;</label>';
+
         rowdetails += '</div></td>';
 
         rowdetails += '<td class="text-center">';
@@ -264,10 +278,77 @@ function ShowTransactions(result) {
 
         //rownumber++;
         rowdetails += '</tr>';
+
     }
+
     $('#tbodyTransactions').append(rowdetails);
 
 }
+
+
+
+function POS_Transactions_SP_Inspected_Upd(argu) {
+    jQuery('#divMessage').remove();
+    jQuery('#divShowProgress').remove();
+
+    var cred;
+
+    cred = jQuery('#inputhiddenCredential').val();
+
+    cred = JSON.parse(cred);
+    var arr = [];
+    arr.push(cred.h);
+    arr.push(cred.m);
+    arr.push(cred.u);
+
+    var argument = [];
+
+    let PKs = argu.split('|');
+    let RegisterQID = PKs[0];
+    let TransactionQID = PKs[1];
+
+    argument.push(RegisterQID); //iQID 0
+    argument.push(TransactionQID); //iQID 1
+    let SID = 0;
+    argument.push(SID); //2
+
+    let isChecked = document.getElementById( RegisterQID + '-' + TransactionQID + '-IsInspectedField').checked;
+
+    let Inspected = '';
+    if (isChecked)
+        Inspected = true;
+    else
+        Inspected = false;
+    argument.push(Inspected); //13
+
+
+    var data = { Credential: arr, Data: argument };
+    var datastr = JSON.stringify(data);
+    var srv = "/iServices/Core/Pos/Transaction_Delivery.asmx/POS_Transactions_SP_Inspected_Upd";
+    $.ajax(
+        {
+            type: "POST",
+            url: srv,
+            data: datastr,
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            //async: "true",
+            //cache: "false",
+            success: function (response) {
+                var req = JSON.parse(response.d);
+                alert(req.iMessage, req.iClass);
+                Transactions_Qry();
+
+            },
+            error: function (response, status, err) {
+                AlertDissmissalText(err, "Danger", "#divTransaction_Delivery", "before");
+            }
+        });
+    
+
+}
+
+
 
 //View
 function TransactionDetails_Qry(argu) {
@@ -453,11 +534,23 @@ function ViewTransaction_Details(result) {
     let ReceiptQID_Name = row["ReceiptQID_Name"];
     let RegisterQID_Name = row["RegisterQID_Name"];
     let WarehouseQID_Name = row["WarehouseQID_Name"];
+    let Date = row.iEntryTime;
+
 
     jQuery('#headerSIDLbl').html(iSID);
     jQuery('#headerVIDLbl').html(iVID);
 
     checkBoolean(IsDeleted, IsParked, IsFinished, InShift);
+
+    $('#fileUploadContianer').html('');
+    let path = window.location.href.split('/');
+    let _Module = 'iStore' + '-' + path[path.length - 1];
+    let cred = jQuery('#inputhiddenCredential').val().replaceAll('"', "|");
+
+    let uploadIfame = `<iframe src="/iComponents/File_Upload?parmams=ReferenceID:|${iSID}|,ReferenceModule:|${_Module}|,SourceQID1:|${RegisterQID}|,SourceQID2:|${TransactionQID}|,SourceQID3:null,SourceSID:null,SourceID:null,iAccountQID:|${iAccountQID}|&cred=${cred}&ReferenceDate=${Date}"
+                            width="100%" height="750px"
+                        ></iframe>`;
+    $('#fileUploadContianer').append(uploadIfame);
 
     const array =  [
         //{ id: "lblRegisterQID", lblTxt: "RegisterQID", result: RegisterQID },
@@ -1599,3 +1692,4 @@ function initReceiptFilterCommands(result) {
     jQuery('#FilterByReceipt').append(Receiptption);
 
 }
+

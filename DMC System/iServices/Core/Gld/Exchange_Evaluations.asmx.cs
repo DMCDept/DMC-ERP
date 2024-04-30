@@ -673,7 +673,7 @@ namespace DMC_System.iServices.Core.Gld
             if (Data[1].Length != 0)
                 iQID = new Guid(Data[1]);
 
-            System.String iUID = null;
+            System.String iUID = "0";
             if (Data[2].Length != 0)
                 iUID = Data[2];
 
@@ -1221,6 +1221,7 @@ namespace DMC_System.iServices.Core.Gld
             }
 
             JavaScriptSerializer Js = new JavaScriptSerializer();
+            Js.MaxJsonLength = Int32.MaxValue;
             List<Dictionary<string, string>> rows = new List<Dictionary<string, string>>();
             Dictionary<string, string> row;
 

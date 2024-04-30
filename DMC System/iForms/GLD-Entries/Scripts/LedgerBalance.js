@@ -349,12 +349,14 @@ function Exchange_Evaluations_Ins() {
 
     argument.push('');////iQID
 
-    argument.push('test');//iUID
+    //argument.push('test');//iUID
+    let iUID = $('#inputiUID').val();
+    argument.push(iUID);//iUID
     argument.push('');//YearQID
     argument.push('');//PeriodQID
-    var Date = $('#inputDate').val();
+    var GLDate = $('#inputDate').val();
 
-    argument.push(Date);//Date
+    argument.push(GLDate);//Date
 
     argument.push('');//Description 
     argument.push('');//ExchangeAccountQID
@@ -366,7 +368,7 @@ function Exchange_Evaluations_Ins() {
     argument.push('');//OriginEntryQID
 
     var AccountantQID = $('#inputhiddenAccountantsQID').val();
-    argument.push('');//Value
+    argument.push('');//AccountantQID
     var isConfirmed = true
     argument.push(isConfirmed);//IsConfirmed
     let CurrencyQID = $('#selectCurancyLedger  option:selected').val()//CurrencyQID
@@ -410,10 +412,10 @@ function Exchange_Evaluations_Ins() {
             success: function (response) {
                 Entries_Qry();
                 var message = JSON.parse(response.d);
-                alert(message.iMessage, message.iClass, "#divDetailsForm", "before");
+                AlertDissmissalText(message.iMessage, message.iClass, "#divEntries", "before");
             },
             error: function (response, status, err) {
-                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntries", "before");
+                AlertDissmissalText(err, "Danger", "#divEntries", "before");
             }
         });
 }

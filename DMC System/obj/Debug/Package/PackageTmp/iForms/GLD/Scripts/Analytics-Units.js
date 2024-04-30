@@ -295,7 +295,7 @@ function ViewAnalatycalUnit(result) {
 
     jQuery('#inputUBudget').val(parseInt(Budget).toFixed(2));
     jQuery('#inputULocalBudget').val(parseInt(LocalBudget).toFixed(2));
-    jQuery('#inputUExchange').val(parseInt(Exchange).toFixed(2));
+    jQuery('#inputUExchange').val(parseInt(Exchange).toFixed(0));
     jQuery('#inputUExchangeValue').val(parseInt(ExchangeValue).toFixed(2));
    
 }
