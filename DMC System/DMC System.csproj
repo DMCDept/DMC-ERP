@@ -704,6 +704,20 @@
     <Content Include="iForms\GLD-Entry-Record\Scripts\Entry_Record.js" />
     <Content Include="iForms\GLD-Entry-Record\Scripts\Entry_Record.selectCommands.js" />
     <Content Include="iForms\GLD-Entry-Record\Settings.xml" />
+    <Content Include="iForms\GLD-Setting\Contact_Accounts\Design\footer.html" />
+    <Content Include="iForms\GLD-Setting\Contact_Accounts\Design\global.html" />
+    <Content Include="iForms\GLD-Setting\Contact_Accounts\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\GLD-Setting\Contact_Accounts\Design\page-body-en-us.html" />
+    <Content Include="iForms\GLD-Setting\Contact_Accounts\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\GLD-Setting\Contact_Accounts\Design\page-body.html" />
+    <Content Include="iForms\GLD-Setting\Contact_Accounts\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\GLD-Setting\Contact_Accounts\Design\page-header-en-us.html" />
+    <Content Include="iForms\GLD-Setting\Contact_Accounts\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\GLD-Setting\Contact_Accounts\Design\page-header.html" />
+    <Content Include="iForms\GLD-Setting\Contact_Accounts\Settings.xml" />
+    <Content Include="iForms\GLD-Setting\Scripts\Contact_Accounts.js" />
+    <Content Include="iForms\GLD-Setting\Scripts\Contact_Accounts.selectCommands.js" />
+    <Content Include="iForms\GLD-Setting\Settings.xml" />
     <Content Include="iForms\GLD-WRM\Closing_Periods\Design\global.html" />
     <Content Include="iForms\GLD-WRM\Closing_Periods\Design\page-body-ar-eg.html" />
     <Content Include="iForms\GLD-WRM\Closing_Periods\Design\page-body-en-us.html" />
@@ -891,6 +905,17 @@
     <Content Include="iForms\POS\Cashiers\Design\page-header-fr-fr.html" />
     <Content Include="iForms\POS\Cashiers\Design\page-header.html" />
     <Content Include="iForms\POS\Cashiers\Settings.xml" />
+    <Content Include="iForms\POS\Collectors\Design\global.html" />
+    <Content Include="iForms\POS\Collectors\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\POS\Collectors\Design\page-body-en-us.html" />
+    <Content Include="iForms\POS\Collectors\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\POS\Collectors\Design\page-body.html" />
+    <Content Include="iForms\POS\Collectors\Design\page-footer.html" />
+    <Content Include="iForms\POS\Collectors\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\POS\Collectors\Design\page-header-en-us.html" />
+    <Content Include="iForms\POS\Collectors\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\POS\Collectors\Design\page-header.html" />
+    <Content Include="iForms\POS\Collectors\Settings.xml" />
     <Content Include="iForms\POS\Customers\Design\global.html" />
     <Content Include="iForms\POS\Customers\Design\page-body-ar-eg.html" />
     <Content Include="iForms\POS\Customers\Design\page-body-en-us.html" />
@@ -902,6 +927,17 @@
     <Content Include="iForms\POS\Customers\Design\page-header-fr-fr.html" />
     <Content Include="iForms\POS\Customers\Design\page-header.html" />
     <Content Include="iForms\POS\Customers\Settings.xml" />
+    <Content Include="iForms\POS\Delivery_Men\Design\global.html" />
+    <Content Include="iForms\POS\Delivery_Men\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\POS\Delivery_Men\Design\page-body-en-us.html" />
+    <Content Include="iForms\POS\Delivery_Men\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\POS\Delivery_Men\Design\page-body.html" />
+    <Content Include="iForms\POS\Delivery_Men\Design\page-footer.html" />
+    <Content Include="iForms\POS\Delivery_Men\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\POS\Delivery_Men\Design\page-header-en-us.html" />
+    <Content Include="iForms\POS\Delivery_Men\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\POS\Delivery_Men\Design\page-header.html" />
+    <Content Include="iForms\POS\Delivery_Men\Settings.xml" />
     <Content Include="iForms\POS\Items\Design\global.html" />
     <Content Include="iForms\POS\Items\Design\page-body-ar-eg.html" />
     <Content Include="iForms\POS\Items\Design\page-body-en-us.html" />
@@ -979,6 +1015,93 @@
     <Content Include="iForms\POS\Transaction_Uploads\Design\page-header-fr-fr.html" />
     <Content Include="iForms\POS\Transaction_Uploads\Design\page-header.html" />
     <Content Include="iForms\POS\Transaction_Uploads\Settings.xml" />
+    <Content Include="iForms\Prj\ProjectStages\Design\global.html" />
+    <Content Include="iForms\Prj\ProjectStages\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\Prj\ProjectStages\Design\page-body-en-us.html" />
+    <Content Include="iForms\Prj\ProjectStages\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\Prj\ProjectStages\Design\page-body.html" />
+    <Content Include="iForms\Prj\ProjectStages\Design\page-footer.html" />
+    <Content Include="iForms\Prj\ProjectStages\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\Prj\ProjectStages\Design\page-header-en-us.html" />
+    <Content Include="iForms\Prj\ProjectStages\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\Prj\ProjectStages\Design\page-header.html" />
+    <Content Include="iForms\Prj\ProjectStages\Settings.xml" />
+    <Content Include="iForms\Prj\Projects\Design\global.html" />
+    <Content Include="iForms\Prj\Projects\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\Prj\Projects\Design\page-body-en-us.html" />
+    <Content Include="iForms\Prj\Projects\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\Prj\Projects\Design\page-body.html" />
+    <Content Include="iForms\Prj\Projects\Design\page-footer.html" />
+    <Content Include="iForms\Prj\Projects\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\Prj\Projects\Design\page-header-en-us.html" />
+    <Content Include="iForms\Prj\Projects\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\Prj\Projects\Design\page-header.html" />
+    <Content Include="iForms\Prj\Projects\Settings.xml" />
+    <Content Include="iForms\Prj\Scripts\Projects.js" />
+    <Content Include="iForms\Prj\Scripts\ProjectStages.js" />
+    <Content Include="iForms\Prj\Scripts\Roll.js" />
+    <Content Include="iForms\Prj\Scripts\Stakeholders.js" />
+    <Content Include="iForms\Prj\Scripts\Tasks.js" />
+    <Content Include="iForms\Prj\Scripts\Tasks.selectCommands.js" />
+    <Content Include="iForms\Prj\Scripts\TaskTypes.js" />
+    <Content Include="iForms\Prj\Scripts\Teams.js" />
+    <Content Include="iForms\Prj\Scripts\Team_Members.js" />
+    <Content Include="iForms\Prj\Settings.xml" />
+    <Content Include="iForms\Prj\Stakeholders\Design\global.html" />
+    <Content Include="iForms\Prj\Stakeholders\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\Prj\Stakeholders\Design\page-body-en-us.html" />
+    <Content Include="iForms\Prj\Stakeholders\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\Prj\Stakeholders\Design\page-body.html" />
+    <Content Include="iForms\Prj\Stakeholders\Design\page-footer.html" />
+    <Content Include="iForms\Prj\Stakeholders\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\Prj\Stakeholders\Design\page-header-en-us.html" />
+    <Content Include="iForms\Prj\Stakeholders\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\Prj\Stakeholders\Design\page-header.html" />
+    <Content Include="iForms\Prj\Stakeholders\Settings.xml" />
+    <Content Include="iForms\Prj\Tasks\Design\global.html" />
+    <Content Include="iForms\Prj\Tasks\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\Prj\Tasks\Design\page-body-en-us.html" />
+    <Content Include="iForms\Prj\Tasks\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\Prj\Tasks\Design\page-body.html" />
+    <Content Include="iForms\Prj\Tasks\Design\page-footer.html" />
+    <Content Include="iForms\Prj\Tasks\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\Prj\Tasks\Design\page-header-en-us.html" />
+    <Content Include="iForms\Prj\Tasks\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\Prj\Tasks\Design\page-header.html" />
+    <Content Include="iForms\Prj\Tasks\Settings.xml" />
+    <Content Include="iForms\Prj\TaskTypes\Design\global.html" />
+    <Content Include="iForms\Prj\TaskTypes\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\Prj\TaskTypes\Design\page-body-en-us.html" />
+    <Content Include="iForms\Prj\TaskTypes\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\Prj\TaskTypes\Design\page-body.html" />
+    <Content Include="iForms\Prj\TaskTypes\Design\page-footer.html" />
+    <Content Include="iForms\Prj\TaskTypes\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\Prj\TaskTypes\Design\page-header-en-us.html" />
+    <Content Include="iForms\Prj\TaskTypes\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\Prj\TaskTypes\Design\page-header.html" />
+    <Content Include="iForms\Prj\TaskTypes\Settings.xml" />
+    <Content Include="iForms\Prj\Teams\Design\global.html" />
+    <Content Include="iForms\Prj\Teams\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\Prj\Teams\Design\page-body-en-us.html" />
+    <Content Include="iForms\Prj\Teams\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\Prj\Teams\Design\page-body.html" />
+    <Content Include="iForms\Prj\Teams\Design\page-footer.html" />
+    <Content Include="iForms\Prj\Teams\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\Prj\Teams\Design\page-header-en-us.html" />
+    <Content Include="iForms\Prj\Teams\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\Prj\Teams\Design\page-header.html" />
+    <Content Include="iForms\Prj\Teams\Settings.xml" />
+    <Content Include="iForms\Prj\Team_Members\Design\global.html" />
+    <Content Include="iForms\Prj\Team_Members\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\Prj\Team_Members\Design\page-body-en-us.html" />
+    <Content Include="iForms\Prj\Team_Members\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\Prj\Team_Members\Design\page-body.html" />
+    <Content Include="iForms\Prj\Team_Members\Design\page-footer.html" />
+    <Content Include="iForms\Prj\Team_Members\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\Prj\Team_Members\Design\page-header-en-us.html" />
+    <Content Include="iForms\Prj\Team_Members\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\Prj\Team_Members\Design\page-header.html" />
+    <Content Include="iForms\Prj\Team_Members\Settings.xml" />
     <Content Include="iForms\WRM\MOH-Report\Design\global.html" />
     <Content Include="iForms\WRM\MOH-Report\Design\page-body-ar-eg.html" />
     <Content Include="iForms\WRM\MOH-Report\Design\page-body-en-us.html" />
@@ -1014,6 +1137,17 @@
     <Content Include="iForms\ETA\Document-Submissions\Settings.xml" />
     <Content Include="iForms\ETA\Scripts\Items.js" />
     <Content Include="iForms\ETA\Scripts\Items.selectCommands.js" />
+    <Content Include="iForms\WRM\Recall_Systems\Design\global.html" />
+    <Content Include="iForms\WRM\Recall_Systems\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\WRM\Recall_Systems\Design\page-body-en-us.html" />
+    <Content Include="iForms\WRM\Recall_Systems\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\WRM\Recall_Systems\Design\page-body.html" />
+    <Content Include="iForms\WRM\Recall_Systems\Design\page-footer.html" />
+    <Content Include="iForms\WRM\Recall_Systems\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\WRM\Recall_Systems\Design\page-header-en-us.html" />
+    <Content Include="iForms\WRM\Recall_Systems\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\WRM\Recall_Systems\Design\page-header.html" />
+    <Content Include="iForms\WRM\Recall_Systems\Settings.xml" />
     <Content Include="iForms\WRM\Scripts\MOH-Report.js" />
     <Content Include="iForms\ETA\Scripts\Receivers.selectCommands.js" />
     <Content Include="iForms\ETA\Scripts\Receivers.js" />
@@ -7616,11 +7750,14 @@
     <Content Include="iServices\Core\Gld\Account_Aging.asmx" />
     <Content Include="iServices\Core\Gld\Age_Profiles.asmx" />
     <Content Include="iServices\Core\Gld\Age_Profile_Accounts.asmx" />
+    <Content Include="iServices\Core\Gld\Contact_Accounts.asmx" />
     <Content Include="iServices\Core\Gld\Entry_Record.asmx" />
     <Content Include="iServices\Core\Gld\Entry_Record_Accountants.asmx" />
     <Content Include="iServices\Core\Gld\Entry_Record_Analytical.asmx" />
     <Content Include="iServices\Core\Gld\Entry_Record_Details.asmx" />
     <Content Include="iServices\Core\Gld\Entry_Record_Detail_Analytical.asmx" />
+    <Content Include="iServices\Core\Gld\Exchange_Evaluations.asmx" />
+    <Content Include="iServices\Core\Gld\Exchange_Evaluation_Currencies.asmx" />
     <Content Include="iServices\Core\Gld\LG\attatch.asmx" />
     <Content Include="iServices\Core\Arc\File_Upload.asmx" />
     <Content Include="iServices\Core\Arc\Folders.asmx" />
@@ -7785,6 +7922,7 @@
     <Content Include="iServices\Core\Pos\Salesmen.asmx" />
     <Content Include="iServices\Core\Pos\Sales_Lines.asmx" />
     <Content Include="iServices\Core\Pos\Transactions.asmx" />
+    <Content Include="iServices\Core\Pos\Transaction_Approvals.asmx" />
     <Content Include="iServices\Core\Pos\Transaction_Salesmen.asmx" />
     <Content Include="iServices\Core\Pos\Transaction_Upload.asmx" />
     <Content Include="iServices\Core\Pos\Transaction_Delivery.asmx" />
@@ -7792,6 +7930,13 @@
     <Content Include="iServices\Core\Prc\Wrm\Wrm_Processes.asmx" />
     <Content Include="iServices\Core\Prc\Wrm\Wrm_Process_Arguments.asmx" />
     <Content Include="iServices\Core\Prc\Wrm\Wrm_Process_Steps.asmx" />
+    <Content Include="iServices\Core\Prj\Projects.asmx" />
+    <Content Include="iServices\Core\Prj\ProjectStages.asmx" />
+    <Content Include="iServices\Core\Prj\Stakeholders.asmx" />
+    <Content Include="iServices\Core\Prj\Tasks.asmx" />
+    <Content Include="iServices\Core\Prj\TaskTypes.asmx" />
+    <Content Include="iServices\Core\Prj\TeamMembers.asmx" />
+    <Content Include="iServices\Core\Prj\Teams.asmx" />
     <Content Include="iServices\Core\Sal\Contact_Departments.asmx" />
     <Content Include="iServices\Core\Sal\Coordinators.asmx" />
     <Content Include="iServices\Core\Sal\Customers.asmx" />
@@ -7971,6 +8116,10 @@
       <DependentUpon>Age_Profile_Accounts.asmx</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="iServices\Core\Gld\Contact_Accounts.asmx.cs">
+      <DependentUpon>Contact_Accounts.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="iServices\Core\Gld\Entry_Record.asmx.cs">
       <DependentUpon>Entry_Record.asmx</DependentUpon>
       <SubType>Component</SubType>
@@ -7989,6 +8138,14 @@
     </Compile>
     <Compile Include="iServices\Core\Gld\Entry_Record_Detail_Analytical.asmx.cs">
       <DependentUpon>Entry_Record_Detail_Analytical.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Gld\Exchange_Evaluations.asmx.cs">
+      <DependentUpon>Exchange_Evaluations.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Gld\Exchange_Evaluation_Currencies.asmx.cs">
+      <DependentUpon>Exchange_Evaluation_Currencies.asmx</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="iServices\Core\Gld\LG\attatch.asmx.cs">
@@ -8647,6 +8804,10 @@
       <DependentUpon>Transactions.asmx</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="iServices\Core\Pos\Transaction_Approvals.asmx.cs">
+      <DependentUpon>Transaction_Approvals.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="iServices\Core\Pos\Transaction_Salesmen.asmx.cs">
       <DependentUpon>Transaction_Salesmen.asmx</DependentUpon>
       <SubType>Component</SubType>
@@ -8673,6 +8834,34 @@
     </Compile>
     <Compile Include="iServices\Core\Prc\Wrm\Wrm_Process_Steps.asmx.cs">
       <DependentUpon>Wrm_Process_Steps.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Prj\Projects.asmx.cs">
+      <DependentUpon>Projects.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Prj\ProjectStages.asmx.cs">
+      <DependentUpon>ProjectStages.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Prj\Stakeholders.asmx.cs">
+      <DependentUpon>Stakeholders.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Prj\Tasks.asmx.cs">
+      <DependentUpon>Tasks.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Prj\TaskTypes.asmx.cs">
+      <DependentUpon>TaskTypes.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Prj\TeamMembers.asmx.cs">
+      <DependentUpon>TeamMembers.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Prj\Teams.asmx.cs">
+      <DependentUpon>Teams.asmx</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="iServices\Core\Sal\Contact_Departments.asmx.cs">

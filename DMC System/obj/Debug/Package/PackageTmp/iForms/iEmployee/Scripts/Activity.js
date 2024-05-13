@@ -486,6 +486,8 @@ function ShowDetails(result) {
         let End = row["End"];
         let BeforeOvertime = row["BeforeOvertime"];
         let AfterOvertime = row["AfterOvertime"];
+        let CheckIn = row["In"];
+        let CheckOut = row["Out"];
 
         let before = moment.duration(BeforeOvertime, ['h', 'm']);
         let after = moment.duration(AfterOvertime, ['h', 'm']);
@@ -514,6 +516,8 @@ function ShowDetails(result) {
         rowdetails += '<td class="align-middle">' + moment(EndTime).format('hh:mm A')+ '</td>';
         rowdetails += '<td class="align-middle">' + End + '</td>';
         rowdetails += '<td class="align-middle">' + totalOvertime + '</td>';
+        rowdetails += '<td class="align-middle">' + CheckIn + '</td>';
+        rowdetails += '<td class="align-middle">' + CheckOut + '</td>';
         rownumber++;
         rowdetails += '</tr>';
 
