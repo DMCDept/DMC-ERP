@@ -156,7 +156,8 @@ function ShowTransactionsPrint(result) {
     jQuery('#pISConfirmed').removeClass(["d-none"]);
     if (IsConfirmed === 'True' || IsConfirmed === 'true' || IsConfirmed === true) jQuery('#spanISConfirmed').removeClass(["d-none"]);
     else jQuery('#spanISUnconfirmed').removeClass(["d-none"]);
-    jQuery('#h4Keeper_Note').html(KeeperQID_Note);
+    //jQuery('#h4Keeper_Note').html(KeeperQID_Note);
+    jQuery('#h4Keeper_Note').html(ConfirmKeeperQID_Note);
 }
 
 
