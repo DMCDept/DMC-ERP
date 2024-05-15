@@ -5,6 +5,7 @@
         $(".logo-text").text("Employee");
         $(".dt-button").addClass("btn btn-info");
         CheckEmployee();
+       
     }
 );
 
@@ -24,6 +25,7 @@ function CheckEmployee() {
             success: function (response) {
                 jQuery('#inputhiddenCredential').val(response.d);
                 GetCurrentEmployee();
+                FilterEmployee();
 
             },
             error: function (response, status, err) {
@@ -121,6 +123,95 @@ function GetEmployee(result) {
     GetReasons();
 }
 
+
+function FilterEmployee() {
+    jQuery('#divMessage').remove();
+    jQuery('#divShowProgress').remove();
+
+    var cred;
+
+    cred = jQuery('#inputhiddenCredential').val();
+
+    cred = JSON.parse(cred);
+    var arr = [];
+    arr.push(cred.h);
+    arr.push(cred.m);
+    arr.push(cred.u);
+
+    var argument = [];
+    argument.push(''); //iQID
+    argument.push(''); //ContactQID
+    argument.push(''); //JobQID
+    argument.push(''); //LocationQID
+    argument.push(''); //DepartmentQID
+    argument.push(''); //CurrencyQID
+    argument.push(''); //ClassQID
+    argument.push(''); //CategoryQID
+    argument.push(''); //DivisionQID
+    argument.push(''); //SectorQID
+    argument.push(''); //SectionQID
+    argument.push(''); //GroupQID
+    argument.push(''); //iAccountQID
+    argument.push(''); //iUser
+    argument.push(''); //iMessage
+    argument.push(''); //iMessageText
+    argument.push(''); //Top
+    argument.push(''); //Where
+    argument.push(''); //Keyword
+    argument.push(''); //Order
+
+    var data = { Credential: arr, Data: argument };
+    var datastr = JSON.stringify(data);
+    var srv = "/iServices/Core/HrE/Employees.asmx/iHrE_Employees_Sp_Qry";
+
+    $.ajax(
+        {
+            type: "POST",
+            url: srv,
+            data: datastr,
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            //async: "true",
+            //cache: "false",
+            success: function (response) {
+                ShowEmployeesFilter(response.d);
+                jQuery('#loadEmployees').remove();
+            },
+            error: function (response, status, err) {
+                AlertDissmissalText(err, "Danger", "#divRequest", "before");
+            }
+        });
+}
+
+function ShowEmployeesFilter(result) {
+    var rows = JSON.parse(result);
+
+    var msg = rows.iMessage;
+    var cls = rows.iClass;
+
+    if (cls !== "Success") {
+        AlertDissmissalText(msg, cls, "#FilterEmployeeQID", "before");
+        return;
+    }
+
+
+    let empfilter = '<optgroup id="optgroupempfilter" label="Employee List">\n';
+
+    if (rows.iData.length === 0) {
+        empfilter += '<option value=""> No Data To Provide</option>\n';
+    }
+
+    for (z = 0; z < rows.iData.length; ++z) {
+        let row = rows.iData[z];
+        var iQID = row["iQID"];
+        var ContactQID = row["ContactQID"];
+        var ContactQID_Name = row["ContactQID_Name"];
+        empfilter += '<option value="' + iQID + '">' + ContactQID_Name + '</option>\n';
+    }
+    empfilter += '</optgroup>';
+    jQuery('#FilterEmployeeQID').append(empfilter);
+}
+
 //Reuest
 function Requests_Qry() {
     jQuery('#divMessage').remove();
@@ -140,7 +231,11 @@ function Requests_Qry() {
     var argument = [];
     argument.push(''); //Step
     argument.push(''); //iQID
-    argument.push(''); //EmployeeQID
+    let EmployeeQID = $('#FilterEmployeeQID').val();
+    if (!faltyValue(EmployeeQID))
+        argument.push(EmployeeQID); //EmployeeQID
+    else
+        argument.push(''); //EmployeeQID
     let ManagerQID = $('#inputhiddenEmployee').val();
     argument.push(ManagerQID); //ManagerQID
     argument.push(''); //CauseQID

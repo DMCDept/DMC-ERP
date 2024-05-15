@@ -71,7 +71,7 @@
                             <form action="Employee_Activity_Balance_Qry()">
                                 <div class="form-body">
                                     <div class="row">
-                                        <div class="col-md-4">
+                                        <div class="col-md-12">
                                             <div class="form-group">
                                                 <div class="input-group">
                                                     <input id="inputSearch" type="text" class="form-control" placeholder="Search..." onchange="" value="">
@@ -81,31 +81,9 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                <div class="form-group">
-                                                    <select id="SelectYearQID" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="Emp_Act_Bal_main();SelectYearPeriodCommands();">
-                                                        <option value="">Select Year</option>
-                                                    </select>
-                                                    <div id="loadYearQID" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
-                                                        <span class="sr-only">Loading...</span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
+                                        
 
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                <div class="form-group">
-                                                    <select id="SelectPeriodQID" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="Emp_Act_Bal_main();">
-                                                            <option value="">Select Period</option>
-                                                    </select>
-                                                    <div id="loadPeriodQID" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
-                                                        <span class="sr-only">Loading...</span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
+                                       
                                     </div>
                                 </div>
                             </form>
@@ -118,6 +96,45 @@
                                 <button type="button" class="btn btn-primary" data-toggle="modal" data-target=".bs-addDef-modal-lg" onclick="$('#FormLbl').text('Insert');"><i class="fas fas fa-plus"></i></button>
                             </form>
                         </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <div class="form-group">
+                                    <select id="SelectYearQID" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="Emp_Act_Bal_main();SelectYearPeriodCommands();">
+                                        <option value="">Select Year</option>
+                                    </select>
+                                    <div id="loadYearQID" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                        <span class="sr-only">Loading...</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <div class="form-group">
+                                    <select id="SelectPeriodQID" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="Emp_Act_Bal_main();">
+                                        <option value="">Select Period</option>
+                                    </select>
+                                    <div id="loadPeriodQID" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                        <span class="sr-only">Loading...</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <div class="form-group">
+                                    <select id="FilterActivityQID" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="Emp_Act_Bal_main();">
+                                        <option value="">Select Activity</option>
+                                    </select>
+                                    <div id="loadActivityQID" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                        <span class="sr-only">Loading...</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
 
