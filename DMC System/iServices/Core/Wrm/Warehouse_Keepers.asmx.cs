@@ -1074,10 +1074,16 @@ namespace DMC_System.iServices.Core.Wrm
 
             iCore.Sys.iSys_TableLocalizations TableLocalizations = new iCore.Sys.iSys_TableLocalizations(Hallmark);
 
-            TableLocalizations.iSys_TableLocalizations_Sp_Delete(iSession, null, ref iProcess, null, "[iWrm].[Warehouse_Keepers]", WarehouseQID, KeeperQID, null, null, null,
-                                                                              null, ref iMessage, ref iMessageText);
-
-
+            try
+            {
+                TableLocalizations.iSys_TableLocalizations_Sp_Delete(iSession, null, ref iProcess, null, "[iWrm].[Warehouse_Keepers]", WarehouseQID, KeeperQID, null, null, null,
+                                                                                  null, ref iMessage, ref iMessageText);
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Danger\", \"iMessage\":\"" + e.Message + "\"}";
+                return result;
+            }
 
 
             result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\"}";

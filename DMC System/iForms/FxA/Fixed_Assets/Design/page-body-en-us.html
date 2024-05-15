@@ -1,0 +1,500 @@
+﻿<style>
+    .modal-xl {
+        max-width: 1400px
+    }
+
+    .modal-lg {
+        max-width: 960px;
+    }
+</style>
+<div class="page-breadcrumb">
+    <div class="row">
+        <div class="col-lg-3 col-md-4 col-xs-12 align-self-center">
+            <h5 class="font-medium text-uppercase mb-0">Fixed Assets</h5>
+        </div>
+        <div class="col-lg-9 col-md-8 col-xs-12 align-self-center">
+            <nav aria-label="breadcrumb" class="mt-2 float-md-right float-left">
+                <ol class="breadcrumb mb-0 justify-content-end p-0">
+                    <li class="breadcrumb-item"><a href="/FxA/Fixed_Assets">FxA-Fixed Assets</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Fixed Assets</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+</div>
+<div id="divFixedAsset" class="page-content container-fluid">
+    <div class="card">
+        <div class="card-body">
+            <button type="button" class="btn btn-info" data-toggle="modal" data-target=".bs-addDef-modal-lg">
+                Search Fixed Assets
+                <i class="fas fa-search"></i>
+            </button>
+            <ul class="nav nav-tabs customtab pt-3" role="tablist">
+                <li class="nav-item"> <a class="nav-link active" data-toggle="tab" href="#BasicsTab" role="tab"><span class="hidden-sm-up"><i class="ti-user"></i></span> <span class="hidden-xs-down">Basics</span></a> </li>
+                <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#ValuesTab" role="tab"><span class="hidden-sm-up"><i class="ti-hand-open"></i></span> <span class="hidden-xs-down">Values</span></a> </li>
+                <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#ImagesTab" role="tab"><span class="hidden-sm-up"><i class="far fa-building"></i></span> <span class="hidden-xs-down">Images</span></a> </li>
+                <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#AttachmentsTab" role="tab"><span class="hidden-sm-up"><i class="far fa-building"></i></span> <span class="hidden-xs-down">Attachments</span></a> </li>
+                <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#MoreinfoTab" role="tab"><span class="hidden-sm-up"><i class="far fa-building"></i></span> <span class="hidden-xs-down">More info</span></a> </li>
+                <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#DisposedTab" role="tab"><span class="hidden-sm-up"><i class="far fa-building"></i></span> <span class="hidden-xs-down">Disposed</span></a> </li>
+                <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#TTrackingTab" role="tab"><span class="hidden-sm-up"><i class="far fa-building"></i></span> <span class="hidden-xs-down">Tracking</span></a> </li>
+                <li class="nav-item pt-2">
+                    <button type="button" onclick="insert_Fixed_Assets(); clearForm();" class="btn waves-effect waves-light btn-outline-info">Save</button>
+                    <button type="button" onclick="insert_Fixed_Assets();" class="btn waves-effect waves-light btn-outline-info">Save & Continue</button>
+                    <button type="button" onclick="clearForm();" class="btn waves-effect waves-light btn-outline-info">New</button>
+                </li>
+            </ul>
+            <!-- Tab panes -->
+            <div class="tab-content">
+                <div class="tab-pane active" id="BasicsTab" role="tabpanel">
+                    <div class="row p-4 col-9 slideInLeft">
+
+                        <div class="col-12 col-md-4">
+                            <div class="input-group mb-3">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" id="lbliUID">iUID</span>
+                                </div>
+                                <input id="inputiUID" type="text" class="form-control" placeholder="iUID" aria-label="iUID" aria-describedby="lbliUID">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="inputName">Name</label>
+                                <input id="inputName" type="text" class="form-control" placeholder="Name">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="inputMethod">Method</label>
+                                <input id="inputMethod" type="text" class="form-control" placeholder="Method">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="inputDatePart">Date Part</label>
+                                <input id="inputDatePart" type="text" class="form-control" placeholder="Date Part">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="inputTimes">Times</label>
+                                <input id="inputTimes" type="number" class="form-control" placeholder="Times">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="inputDescription">Description</label>
+                                <input id="inputDescription" type="text" class="form-control" placeholder="Description">
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <div class="d-flex input-group my-2">
+                                <div class="input-group-prepend" id="alertMethod">
+                                    <span class="px-3 pt-1" id="lblSelectMethod">Method</span>
+                                </div>
+                                <select id="SelectMethod" class="select2 form-control custom-select" style="width: 81%; height: 36px;">
+                                    <option value="">Select Method</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <div class="d-flex input-group my-2">
+                                <div class="input-group-prepend">
+                                    <span class="px-3 pt-1" id="lblSelectParent">Parent</span>
+                                </div>
+                                <select id="SelectParent" class="select2 form-control custom-select" style="width: 85%; height: 36px;">
+                                    <option value="">Select Parent</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row p-4 col-3 slideInRight">
+                            
+                                <img id="vimages" src="" alt="image" class="img-thumbnail" width="200">
+                           
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane p-4" id="ValuesTab" role="tabpanel">
+                    <div class="row p-4">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="inputValue">Value</label>
+                                    <input id="inputValue" type="number" class="form-control" placeholder="Value">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="inputResidualValue">Residual Value</label>
+                                    <input id="inputResidualValue" type="number" class="form-control" placeholder="Residual Value">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="inputDepreciableValue">Depreciable Value</label>
+                                    <input id="inputDepreciableValue" type="number" class="form-control" placeholder="Depreciable Value">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="inputBookValue">Book Value</label>
+                                    <input id="inputBookValue" type="number" class="form-control" placeholder="Book Value">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="inputDepreciatedValue">Depreciated Value</label>
+                                    <input id="inputDepreciatedValue" type="number" class="form-control" placeholder="Depreciated Value">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="inputDepreciated">Depreciated</label>
+                                    <input id="inputDepreciated" type="number" class="form-control" placeholder="Depreciated">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="text-secondary">First Date: </label>
+                                    <div class="input-group">
+                                        <input id="inputFirstDate" type="datetime-local" class="form-control pickadate-monyear-dropdown" placeholder="First Date">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane p-4" id="ImagesTab" role="tabpanel">
+                    <div class="row">
+                        <div class="col-12 col-md-12">
+                            <div class="input-group py-2">
+                                <div class="custom-file">
+                                    <input type="file" class="custom-file-input" id="inputImage" accept="image/*">
+                                    <label class="custom-file-label" for="inputImage" id="inputImageLbl">Choose file(s)</label>
+                                </div>
+                                <div class="input-group-append">
+                                    <a href="" id="DLINK" download>Download link</a>
+                                    <button type="button" id="btnUploadImage" class="btn waves-effect waves-light btn-success" onclick="UploadImage();">ADD</button>
+                                    <button type="button" class="btn waves-effect waves-light btn-success" onclick="UploadImage_table();">Save</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane p-4" id="AttachmentsTab" role="tabpanel">
+                    <div class="row">
+                        <div class="col-12 col-md-12">
+                            <div class="input-group py-2">
+                                <div class="custom-file">
+                                    <input type="file" class="custom-file-input" id="inputAttachment" accept="Attachment/*">
+                                    <label class="custom-file-label" for="inputAttachment" id="inputAttachmentLbl">Choose file(s)</label>
+                                </div>
+                                <div class="input-group-append">
+                                    <a href="" id="DLINK_ATT" download>Download link</a>
+                                    <button type="button" id="btnUploadAttachment" class="btn waves-effect waves-light btn-success" onclick="UploadAttachment()">ADD</button>
+                                    <button type="button" class="btn waves-effect waves-light btn-success" onclick="UploadAttachment_table();">Save</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane p-4" id="MoreinfoTab" role="tabpanel">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="text-secondary">Buy Date: </label>
+                                <div class="input-group">
+                                    <input id="inputBuyDate" type="datetime-local" class="form-control pickadate-monyear-dropdown" placeholder="Buy Date">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="inputSerialNumber">Serial Number</label>
+                                <input id="inputSerialNumber" type="text" class="form-control" placeholder="Serial Number">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="inputChassisNumber">Chassis Number</label>
+                                <input id="inputChassisNumber" type="text" class="form-control" placeholder="Chassis Number">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="inputQuantity">Quantity</label>
+                                <input id="inputQuantity" type="number" class="form-control" placeholder="Quantity">
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <div class="d-flex input-group my-2">
+                                <div class="input-group-prepend">
+                                    <span class="px-3 pt-1" id="lblSelectEmployee">Employee</span>
+                                </div>
+                                <select id="SelectEmployee" class="select2 form-control custom-select" style="width: 80%; height: 36px;">
+                                    <option value="">Select Employee</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <div class="d-flex input-group my-2">
+                                <div class="input-group-prepend">
+                                    <span class="px-3 pt-1" id="lblSelectLocation">Location</span>
+                                </div>
+                                <select id="SelectLocation" class="select2 form-control custom-select" style="width: 80%; height: 36px;">
+                                    <option value="">Select Location</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <div class="d-flex input-group my-2">
+                                <div class="input-group-prepend">
+                                    <span class="px-3 pt-1" id="lblSelectDepartment">Department</span>
+                                </div>
+                                <select id="SelectDepartment" class="select2 form-control custom-select" style="width: 80%; height: 36px;">
+                                    <option value="">Select Department</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <div class="d-flex input-group my-2">
+                                <div class="input-group-prepend">
+                                    <span class="px-3 pt-1" id="lblSelectCategory">Category</span>
+                                </div>
+                                <select id="SelectCategory" class="select2 form-control custom-select" style="width: 80%; height: 36px;">
+                                    <option value="">Select Category</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <div class="d-flex input-group my-2">
+                                <div class="input-group-prepend">
+                                    <span class="px-3 pt-1" id="lblSelectGroup">Group</span>
+                                </div>
+                                <select id="SelectGroup" class="select2 form-control custom-select" style="width: 80%; height: 36px;">
+                                    <option value="">Select Group</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane p-4" id="DisposedTab" role="tabpanel">
+                    <div class="row">
+                        <div class="col-12 col-md-4">
+                            <div class="d-flex input-group my-2">
+                                <div class="input-group-prepend">
+                                    <span class="px-3 pt-1" id="lblSelectDisposedReason">Disposed Reason</span>
+                                </div>
+                                <select id="SelectDisposedReason" class="select2 form-control custom-select" style="width: 80%; height: 36px;">
+                                    <option value="">Select Disposed Reason</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="text-secondary">Disposed Date: </label>
+                                <div class="input-group">
+                                    <input id="inputDisposedDate" type="datetime-local" class="form-control pickadate-monyear-dropdown" placeholder="Disposed Date">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="inputDisposed">Disposed</label>
+                                <input id="inputDisposed" type="text" class="form-control" placeholder="Disposed">
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="tab-pane p-4" id="TTrackingTab" role="tabpanel">
+                    <b>System Unique ID</b>
+                    <div class="row">
+                        <div class="col-lg-6 col-sm-12" id="div-labeliQID">
+                            <p>iQID: <label id="labeliQID" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                        </div>
+
+                    </div>
+                    <b>Account Data:</b>
+                    <div class="row">
+                        <div class="col-lg-6 col-md-12">
+                            <p>iAccountQID: <label id="labeliAccountQID" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                        </div>
+                    </div>
+                    <b>Security Data:</b>
+                    <div class="row">
+                        <div class="col-lg-6 col-sm-12" id="div-labeliEntry">
+                            <p>iEntry: <label id="labeliEntry" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                        </div>
+                        <div class="col-lg-6 col-sm-12" id="div-labeliEntryTime">
+                            <p>iEntryTime: <label id="labeliEntryTime" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                        </div>
+                        <div class="col-lg-6 col-sm-12" id="div-labeliEntrySystem">
+                            <p>iEntrySystem: <label id="labeliEntrySystem" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                        </div>
+                        <div class="col-lg-6 col-sm-12" id="div-labeliEntryDevice">
+                            <p>iEntryDevice: <label id="labeliEntryDevice" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                        </div>
+                        <div class="col-lg-6 col-sm-12" id="div-labeliModify">
+                            <p>iModify: <label id="labeliModify" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                        </div>
+                        <div class="col-lg-6 col-sm-12" id="div-labeliModifyTime">
+                            <p>iModifyTime: <label id="labeliModifyTime" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                        </div>
+                        <div class="col-lg-6 col-sm-12" id="div-labeliModifySystem">
+                            <p>iModifySystem: <label id="labeliModifySystem" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                        </div>
+                        <div class="col-lg-6 col-sm-12" id="div-labeliModifyDevice">
+                            <p>iModifyDevice: <label id="labeliModifyDevice" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div id="Depreciations_Load" class="card d-none ">
+                        <div class="card-body text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                            <div class="spinner-border text-secondary" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                            <div class="spinner-border text-success" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                            <div class="spinner-border text-danger" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                            <div class="spinner-border text-warning" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                            <div class="spinner-border text-info" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="divDepreciations_Grid" class="row">
+                <div class="col-md-12">
+                    <div class="panel">
+                        <div class="table-responsive">
+                            <table id="demo-foo-pagination" class="table table-hover table-bordered table-striped" data-paging="true" data-paging-size="10">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center" width="50">#</th>
+                                        <th>Date</th>
+                                        <th>Date Part</th>
+                                        <th>Value</th>
+                                        <th>Depreciation Value</th>
+                                        <th>Depreciable Value</th>
+                                        <th>Residual Value</th>
+                                        <th>Book Value</th>
+                                        <th width="200" class="text-center">Edit/Delete</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodyDepreciations"> </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="modal bs-addDef-modal-lg ps-active-x" role="dialog" aria-labelledby="DefModalLabel" aria-hidden="true" style="display: none;">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="scrollable modal-content ps-container ps-theme-default ps-active-y" style="height: 800px;overflow-y: scroll;">
+                <div class="modal-header">
+                    <h4 class="modal-title mr-2" id="FormLbl">Search Fixed Assets</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                </div>
+                <div class="modal-body m-3">
+                    <div class="row pb-3">
+                        <div class="col-12 col-md-6">
+                            <div class="input-group" id="addmesModal">
+                                <input id="inputSearch" type="text" class="form-control" placeholder="Search..." value="">
+                                <button type="button" class="btn btn-info" onclick="Fixed_Assets_Qry();"><i class="fas fa-search"></i></button>
+                                <button type="button" class="btn btn-info" onclick=""><i class="fas fa-times"></i></button>
+                                <input id="inputTop" type="text" class="form-control text-center" placeholder="100" value="100">
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div id="Fixed_AssetsLoad" class="card d-none ">
+                                <div class="card-body text-center">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="sr-only">Loading...</span>
+                                    </div>
+                                    <div class="spinner-border text-secondary" role="status">
+                                        <span class="sr-only">Loading...</span>
+                                    </div>
+                                    <div class="spinner-border text-success" role="status">
+                                        <span class="sr-only">Loading...</span>
+                                    </div>
+                                    <div class="spinner-border text-danger" role="status">
+                                        <span class="sr-only">Loading...</span>
+                                    </div>
+                                    <div class="spinner-border text-warning" role="status">
+                                        <span class="sr-only">Loading...</span>
+                                    </div>
+                                    <div class="spinner-border text-info" role="status">
+                                        <span class="sr-only">Loading...</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="divFixedAssets_Grid" class="row">
+                        <div class="col-md-12">
+                            <div class="panel">
+                                <div class="table-responsive">
+                                    <table id="demo-foo-pagination" class="table table-hover table-bordered table-striped" data-paging="true" data-paging-size="10">
+                                        <thead>
+                                            <tr>
+                                                <th class="text-center" width="50">#</th>
+                                                <th>iUID</th>
+                                                <th>Name</th>
+                                                <th>Method</th>
+                                                <th>Value</th>
+                                                <th>First Date</th>
+                                                <th width="200" class="text-center">Edit/Delete/Depreciate</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tbodyFixedAssets"><!--tbodyGovernorates--></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- /.modal-content -->
+        </div>
+        <!-- /.modal-dialog -->
+    </div>
+
+    <div class="modal fade" id="delDefModal" role="dialog" aria-labelledby="delDefModalLabel1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title" id="myModalLabel">Delete</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                </div>
+                <div class="modal-body">
+                    <h5>Are you sure you want to delete this Fixed Assets?</h5>
+                    <a class="btn btn-danger waves-effect waves-light" data-dismiss="modal" aria-hidden="true" onclick="Fixed_Assets_Delete();">Yes</a>
+                    <button type="button" class="btn btn-success waves-effect waves-light" data-dismiss="modal" aria-hidden="true">No</button>
+                </div>
+            </div>
+            <!-- /.modal-content -->
+        </div>
+    </div>
+</div>
+
+

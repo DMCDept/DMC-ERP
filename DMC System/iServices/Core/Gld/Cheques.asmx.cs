@@ -518,6 +518,7 @@ namespace DMC_System.iServices.Core.Gld
 
 
             JavaScriptSerializer Js = new JavaScriptSerializer();
+            Js.MaxJsonLength = Int32.MaxValue;
             List<Dictionary<string, string>> rows = new List<Dictionary<string, string>>();
             Dictionary<string, string> row;
 
@@ -875,6 +876,7 @@ namespace DMC_System.iServices.Core.Gld
 
 
             JavaScriptSerializer Js = new JavaScriptSerializer();
+            Js.MaxJsonLength = Int32.MaxValue;
             List<Dictionary<string, string>> rows = new List<Dictionary<string, string>>();
             Dictionary<string, string> row;
 
@@ -1911,6 +1913,7 @@ namespace DMC_System.iServices.Core.Gld
                                                     Order);
             #endregion
             JavaScriptSerializer Js = new JavaScriptSerializer();
+            Js.MaxJsonLength = Int32.MaxValue;
             List<Dictionary<string, string>> rows = new List<Dictionary<string, string>>();
             Dictionary<string, string> row;
 
