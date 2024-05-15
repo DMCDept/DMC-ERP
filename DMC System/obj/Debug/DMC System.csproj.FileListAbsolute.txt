@@ -64,6 +64,7 @@ G:\Development\DMC\Dmc%20System\DMC System\bin\System.Buffers.xml
 G:\Development\DMC\Dmc%20System\DMC System\obj\Debug\DMC System.csproj.CopyComplete
 G:\Development\DMC\Dmc%20System\DMC System\obj\Debug\DMC System.dll
 G:\Development\DMC\Dmc%20System\DMC System\obj\Debug\DMC System.pdb
+G:\Development\DMC\Dmc%20System\DMC System\bin\ICore.Prj.dll
 G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\csc.exe
 G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\csc.exe.config
 G:\Development\DMC\Dmc%20System\DMC System\bin\roslyn\csc.rsp
