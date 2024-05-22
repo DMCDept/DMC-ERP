@@ -63,7 +63,7 @@
       <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Crd.dll</HintPath>
     </Reference>
     <Reference Include="iCore.DB">
-      <HintPath>..\..\iCore.Gld\iCore.Gld\bin\Debug\iCore.DB.dll</HintPath>
+      <HintPath>..\..\iCore.Pos\iCore.Pos\bin\Debug\iCore.DB.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Encryption">
       <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Encryption.dll</HintPath>
@@ -102,10 +102,13 @@
       <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.iHrP.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Pos">
-      <HintPath>..\..\..\..\iSemiColon\Devperfect\iCore.Pos\iCore.Pos\iCore.Pos\bin\Debug\iCore.Pos.dll</HintPath>
+      <HintPath>..\..\iCore.Pos\iCore.Pos\bin\Debug\iCore.Pos.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Prc">
       <HintPath>..\..\..\..\iSemiColon\Devperfect\iCore.Prc\iCore.Prc\bin\Debug\iCore.Prc.dll</HintPath>
+    </Reference>
+    <Reference Include="ICore.Prj">
+      <HintPath>..\..\ICore.Prj.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Sal">
       <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Sal.dll</HintPath>
@@ -132,7 +135,7 @@
       <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\iCore.Web.dll</HintPath>
     </Reference>
     <Reference Include="iCore.Wrm">
-      <HintPath>..\..\..\..\iSemiColon\Devperfect\iCore.Wrm\iCore.Wrm\bin\Debug\iCore.Wrm.dll</HintPath>
+      <HintPath>..\..\icore.wrm.dmc\iCore.Wrm\bin\Debug\iCore.Wrm.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
       <HintPath>C:\Users\Abdelrahman Ahmed\Downloads\DMC\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
@@ -975,13 +978,27 @@
     <Content Include="iForms\POS\Scrips\Collectors.js" />
     <Content Include="iForms\POS\Scrips\Collector_Customers.js" />
     <Content Include="iForms\POS\Scrips\Customers.js" />
+    <Content Include="iForms\POS\Scrips\Delivery_Men.js" />
     <Content Include="iForms\POS\Scrips\Items.js" />
     <Content Include="iForms\POS\Scrips\Price_Tiers_History.js" />
     <Content Include="iForms\POS\Scrips\Price_Tiers_History_select_command.js" />
     <Content Include="iForms\POS\Scrips\Registers.js" />
+    <Content Include="iForms\iEmployee\Scripts\POSTransaction_Approvals.js" />
     <Content Include="iForms\POS\Scrips\Transaction_Deliveries.js" />
+    <Content Include="iForms\POS\Scrips\Transaction_Salesmen.js" />
     <Content Include="iForms\POS\Scrips\Transaction_Uploads.js" />
     <Content Include="iForms\POS\Settings.xml" />
+    <Content Include="iForms\iEmployee\POSTransaction_Approvals\Design\global.html" />
+    <Content Include="iForms\iEmployee\POSTransaction_Approvals\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\iEmployee\POSTransaction_Approvals\Design\page-body-en-us.html" />
+    <Content Include="iForms\iEmployee\POSTransaction_Approvals\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\iEmployee\POSTransaction_Approvals\Design\page-body.html" />
+    <Content Include="iForms\iEmployee\POSTransaction_Approvals\Design\page-footer.html" />
+    <Content Include="iForms\iEmployee\POSTransaction_Approvals\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\iEmployee\POSTransaction_Approvals\Design\page-header-en-us.html" />
+    <Content Include="iForms\iEmployee\POSTransaction_Approvals\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\iEmployee\POSTransaction_Approvals\Design\page-header.html" />
+    <Content Include="iForms\iEmployee\POSTransaction_Approvals\Settings.xml" />
     <Content Include="iForms\POS\Transaction_Deliveries\Design\global.html" />
     <Content Include="iForms\POS\Transaction_Deliveries\Design\page-body-ar-eg.html" />
     <Content Include="iForms\POS\Transaction_Deliveries\Design\page-body-en-us.html" />
@@ -1147,7 +1164,9 @@
     <Content Include="iForms\WRM\Recall_Systems\Design\page-header-en-us.html" />
     <Content Include="iForms\WRM\Recall_Systems\Design\page-header-fr-fr.html" />
     <Content Include="iForms\WRM\Recall_Systems\Design\page-header.html" />
-    <Content Include="iForms\WRM\Recall_Systems\Settings.xml" />
+    <Content Include="iForms\WRM\Recall_Systems\Settings.xml">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="iForms\WRM\Scripts\MOH-Report.js" />
     <Content Include="iForms\ETA\Scripts\Receivers.selectCommands.js" />
     <Content Include="iForms\ETA\Scripts\Receivers.js" />
@@ -2291,6 +2310,7 @@
     <Content Include="iForms\WRM\Scripts\BarCode.js" />
     <Content Include="iForms\WRM\Scripts\BarCode.selectCommands.js" />
     <Content Include="iForms\WRM\Scripts\LocalBalances_Date.js" />
+    <Content Include="iForms\WRM\Scripts\Recall_Systems.js" />
     <Content Include="iForms\WRM\Scripts\Product_Life_Path.js" />
     <Content Include="iForms\WRM\Scripts\Transactions_Confirm.js" />
     <Content Include="iForms\WRM\Scripts\Transactions_Print.js" />
@@ -7751,13 +7771,13 @@
     <Content Include="iServices\Core\Gld\Age_Profiles.asmx" />
     <Content Include="iServices\Core\Gld\Age_Profile_Accounts.asmx" />
     <Content Include="iServices\Core\Gld\Contact_Accounts.asmx" />
+    <Content Include="iServices\Core\Gld\Exchange_Evaluation_Currencies.asmx" />
+    <Content Include="iServices\Core\Gld\Exchange_Evaluations.asmx" />
     <Content Include="iServices\Core\Gld\Entry_Record.asmx" />
     <Content Include="iServices\Core\Gld\Entry_Record_Accountants.asmx" />
     <Content Include="iServices\Core\Gld\Entry_Record_Analytical.asmx" />
     <Content Include="iServices\Core\Gld\Entry_Record_Details.asmx" />
     <Content Include="iServices\Core\Gld\Entry_Record_Detail_Analytical.asmx" />
-    <Content Include="iServices\Core\Gld\Exchange_Evaluations.asmx" />
-    <Content Include="iServices\Core\Gld\Exchange_Evaluation_Currencies.asmx" />
     <Content Include="iServices\Core\Gld\LG\attatch.asmx" />
     <Content Include="iServices\Core\Arc\File_Upload.asmx" />
     <Content Include="iServices\Core\Arc\Folders.asmx" />
@@ -8019,6 +8039,7 @@
     <Content Include="iSettings\ModuleDesign\Basics.xml" />
     <Content Include="iSettings\ModuleDesign\ETA.xml" />
     <Content Include="iSettings\ModuleDesign\GLD-Entry-Record.xml" />
+    <Content Include="iSettings\ModuleDesign\GLD-Setting.xml" />
     <Content Include="iSettings\ModuleDesign\POS.xml" />
     <Content Include="iSettings\ModuleDesign\GLD.xml" />
     <Content Include="iSettings\ModuleDesign\HrO.xml" />
@@ -8029,6 +8050,7 @@
     <Content Include="iSettings\ModuleDesign\HR.xml" />
     <Content Include="iSettings\ModuleDesign\GLD-Entries.xml" />
     <Content Include="iSettings\ModuleDesign\iSecurity.xml" />
+    <Content Include="iSettings\ModuleDesign\Prj.xml" />
     <Content Include="iSettings\ModuleDesign\SalesRep.xml" />
     <Content Include="iSettings\ModuleDesign\GLD-WRM.xml" />
     <Content Include="iSettings\ModuleDesign\WRM-Transaction-Approvals.xml" />
@@ -8120,6 +8142,14 @@
       <DependentUpon>Contact_Accounts.asmx</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="iServices\Core\Gld\Exchange_Evaluation_Currencies.asmx.cs">
+      <DependentUpon>Exchange_Evaluation_Currencies.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\Gld\Exchange_Evaluations.asmx.cs">
+      <DependentUpon>Exchange_Evaluations.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="iServices\Core\Gld\Entry_Record.asmx.cs">
       <DependentUpon>Entry_Record.asmx</DependentUpon>
       <SubType>Component</SubType>
@@ -8138,14 +8168,6 @@
     </Compile>
     <Compile Include="iServices\Core\Gld\Entry_Record_Detail_Analytical.asmx.cs">
       <DependentUpon>Entry_Record_Detail_Analytical.asmx</DependentUpon>
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="iServices\Core\Gld\Exchange_Evaluations.asmx.cs">
-      <DependentUpon>Exchange_Evaluations.asmx</DependentUpon>
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="iServices\Core\Gld\Exchange_Evaluation_Currencies.asmx.cs">
-      <DependentUpon>Exchange_Evaluation_Currencies.asmx</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="iServices\Core\Gld\LG\attatch.asmx.cs">
