@@ -71,6 +71,9 @@
     <Reference Include="iCore.ETA">
       <HintPath>..\..\..\..\iSemiColon\Devperfect\iCore.ETA\bin\Debug\iCore.ETA.dll</HintPath>
     </Reference>
+    <Reference Include="iCore.FxA">
+      <HintPath>..\..\..\..\iSemiColon\iCore.FxA\bin\Debug\iCore.FxA.dll</HintPath>
+    </Reference>
     <Reference Include="iCore.Gld">
       <HintPath>..\..\iCore.Gld.dll</HintPath>
     </Reference>
@@ -666,6 +669,86 @@
     <Content Include="iForms\ETA\Items\Design\page-header-fr-fr.html" />
     <Content Include="iForms\ETA\Items\Design\page-header.html" />
     <Content Include="iForms\ETA\Items\Settings.xml" />
+    <Content Include="iForms\FxA\Depreciation_Methods\Design\global.html" />
+    <Content Include="iForms\FxA\Depreciation_Methods\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\FxA\Depreciation_Methods\Design\page-body-en-us.html" />
+    <Content Include="iForms\FxA\Depreciation_Methods\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\FxA\Depreciation_Methods\Design\page-body.html" />
+    <Content Include="iForms\FxA\Depreciation_Methods\Design\page-footer.html" />
+    <Content Include="iForms\FxA\Depreciation_Methods\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\FxA\Depreciation_Methods\Design\page-header-en-us.html" />
+    <Content Include="iForms\FxA\Depreciation_Methods\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\FxA\Depreciation_Methods\Design\page-header.html" />
+    <Content Include="iForms\FxA\Depreciation_Methods\Settings.xml" />
+    <Content Include="iForms\FxA\Disposed_Reasons\Design\global.html" />
+    <Content Include="iForms\FxA\Disposed_Reasons\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\FxA\Disposed_Reasons\Design\page-body-en-us.html" />
+    <Content Include="iForms\FxA\Disposed_Reasons\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\FxA\Disposed_Reasons\Design\page-body.html" />
+    <Content Include="iForms\FxA\Disposed_Reasons\Design\page-footer.html" />
+    <Content Include="iForms\FxA\Disposed_Reasons\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\FxA\Disposed_Reasons\Design\page-header-en-us.html" />
+    <Content Include="iForms\FxA\Disposed_Reasons\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\FxA\Disposed_Reasons\Design\page-header.html" />
+    <Content Include="iForms\FxA\Disposed_Reasons\Settings.xml" />
+    <Content Include="iForms\FxA\Fixed_Assets\Attachment\b4e35cfc-54bd-4103-954c-c5d7b155c347.jpg" />
+    <Content Include="iForms\FxA\Fixed_Assets\Attachment\b4e35cfc-54bd-4103-954c-c5d7b155c347.png" />
+    <Content Include="iForms\FxA\Fixed_Assets\Attachment\DefultImage.jpg" />
+    <Content Include="iForms\FxA\Fixed_Assets\Design\global.html" />
+    <Content Include="iForms\FxA\Fixed_Assets\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\FxA\Fixed_Assets\Design\page-body-en-us.html" />
+    <Content Include="iForms\FxA\Fixed_Assets\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\FxA\Fixed_Assets\Design\page-body.html" />
+    <Content Include="iForms\FxA\Fixed_Assets\Design\page-footer.html" />
+    <Content Include="iForms\FxA\Fixed_Assets\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\FxA\Fixed_Assets\Design\page-header-en-us.html" />
+    <Content Include="iForms\FxA\Fixed_Assets\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\FxA\Fixed_Assets\Design\page-header.html" />
+    <Content Include="iForms\FxA\Fixed_Assets\Images\16454f05-7069-46ec-8e95-3fbe371be6b7.png" />
+    <Content Include="iForms\FxA\Fixed_Assets\Images\b4e35cfc-54bd-4103-954c-c5d7b155c347.jpg" />
+    <Content Include="iForms\FxA\Fixed_Assets\Images\b4e35cfc-54bd-4103-954c-c5d7b155c347.png" />
+    <Content Include="iForms\FxA\Fixed_Assets\Images\DefultImage.jpg" />
+    <Content Include="iForms\FxA\Fixed_Assets\Settings.xml" />
+    <Content Include="iForms\FxA\Fixed_Asset_Categories\Design\global.html" />
+    <Content Include="iForms\FxA\Fixed_Asset_Categories\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\FxA\Fixed_Asset_Categories\Design\page-body-en-us.html" />
+    <Content Include="iForms\FxA\Fixed_Asset_Categories\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\FxA\Fixed_Asset_Categories\Design\page-body.html" />
+    <Content Include="iForms\FxA\Fixed_Asset_Categories\Design\page-footer.html" />
+    <Content Include="iForms\FxA\Fixed_Asset_Categories\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\FxA\Fixed_Asset_Categories\Design\page-header-en-us.html" />
+    <Content Include="iForms\FxA\Fixed_Asset_Categories\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\FxA\Fixed_Asset_Categories\Design\page-header.html" />
+    <Content Include="iForms\FxA\Fixed_Asset_Categories\Settings.xml" />
+    <Content Include="iForms\FxA\Fixed_Asset_Groups\Design\global.html" />
+    <Content Include="iForms\FxA\Fixed_Asset_Groups\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\FxA\Fixed_Asset_Groups\Design\page-body-en-us.html" />
+    <Content Include="iForms\FxA\Fixed_Asset_Groups\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\FxA\Fixed_Asset_Groups\Design\page-body.html" />
+    <Content Include="iForms\FxA\Fixed_Asset_Groups\Design\page-footer.html" />
+    <Content Include="iForms\FxA\Fixed_Asset_Groups\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\FxA\Fixed_Asset_Groups\Design\page-header-en-us.html" />
+    <Content Include="iForms\FxA\Fixed_Asset_Groups\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\FxA\Fixed_Asset_Groups\Design\page-header.html" />
+    <Content Include="iForms\FxA\Fixed_Asset_Groups\Settings.xml" />
+    <Content Include="iForms\FxA\Fixed_Asset_N\Design\global.html" />
+    <Content Include="iForms\FxA\Fixed_Asset_N\Design\page-body-ar-eg.html" />
+    <Content Include="iForms\FxA\Fixed_Asset_N\Design\page-body-en-us.html" />
+    <Content Include="iForms\FxA\Fixed_Asset_N\Design\page-body-fr-fr.html" />
+    <Content Include="iForms\FxA\Fixed_Asset_N\Design\page-body.html" />
+    <Content Include="iForms\FxA\Fixed_Asset_N\Design\page-footer.html" />
+    <Content Include="iForms\FxA\Fixed_Asset_N\Design\page-header-ar-eg.html" />
+    <Content Include="iForms\FxA\Fixed_Asset_N\Design\page-header-en-us.html" />
+    <Content Include="iForms\FxA\Fixed_Asset_N\Design\page-header-fr-fr.html" />
+    <Content Include="iForms\FxA\Fixed_Asset_N\Design\page-header.html" />
+    <Content Include="iForms\FxA\Fixed_Asset_N\Settings.xml" />
+    <Content Include="iForms\FxA\Scripts\Depreciation_Methods.js" />
+    <Content Include="iForms\FxA\Scripts\Disposed_Reasons.js" />
+    <Content Include="iForms\FxA\Scripts\FixedAssetsCommands.js" />
+    <Content Include="iForms\FxA\Scripts\Fixed_Assets.js" />
+    <Content Include="iForms\FxA\Scripts\Fixed_Asset_Categories.js" />
+    <Content Include="iForms\FxA\Scripts\Fixed_Asset_Groups.js" />
+    <Content Include="iForms\FxA\Settings.xml" />
     <Content Include="iForms\GLD-Entries\Ledger_Entries_Currencies\Design\footer.html" />
     <Content Include="iForms\GLD-Entries\Ledger_Entries_Currencies\Design\global.html" />
     <Content Include="iForms\GLD-Entries\Ledger_Entries_Currencies\Design\page-body-ar-eg.html" />
@@ -7767,6 +7850,14 @@
     <Content Include="iServices\Core\Arc\Categories.asmx" />
     <Content Include="iServices\Core\Arc\Classes.asmx" />
     <Content Include="iServices\Core\Arc\Files.asmx" />
+    <Content Include="iServices\Core\FxA\Depreciation_Methods.asmx" />
+    <Content Include="iServices\Core\FxA\Disposed_Reasons.asmx" />
+    <Content Include="iServices\Core\FxA\Fixed_Assets.asmx" />
+    <Content Include="iServices\Core\FxA\Fixed_Asset_Attachments.asmx" />
+    <Content Include="iServices\Core\FxA\Fixed_Asset_Categories.asmx" />
+    <Content Include="iServices\Core\FxA\Fixed_Asset_Depreciations.asmx" />
+    <Content Include="iServices\Core\FxA\Fixed_Asset_Groups.asmx" />
+    <Content Include="iServices\Core\FxA\Fixed_Asset_Images.asmx" />
     <Content Include="iServices\Core\Gld\Account_Aging.asmx" />
     <Content Include="iServices\Core\Gld\Age_Profiles.asmx" />
     <Content Include="iServices\Core\Gld\Age_Profile_Accounts.asmx" />
@@ -8038,6 +8129,7 @@
     <Content Include="iSettings\ModuleDesign\Administration.xml" />
     <Content Include="iSettings\ModuleDesign\Basics.xml" />
     <Content Include="iSettings\ModuleDesign\ETA.xml" />
+    <Content Include="iSettings\ModuleDesign\FxA.xml" />
     <Content Include="iSettings\ModuleDesign\GLD-Entry-Record.xml" />
     <Content Include="iSettings\ModuleDesign\GLD-Setting.xml" />
     <Content Include="iSettings\ModuleDesign\POS.xml" />
@@ -8124,6 +8216,38 @@
     </Compile>
     <Compile Include="iServices\Core\Arc\Files.asmx.cs">
       <DependentUpon>Files.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\FxA\Depreciation_Methods.asmx.cs">
+      <DependentUpon>Depreciation_Methods.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\FxA\Disposed_Reasons.asmx.cs">
+      <DependentUpon>Disposed_Reasons.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\FxA\Fixed_Assets.asmx.cs">
+      <DependentUpon>Fixed_Assets.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\FxA\Fixed_Asset_Attachments.asmx.cs">
+      <DependentUpon>Fixed_Asset_Attachments.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\FxA\Fixed_Asset_Categories.asmx.cs">
+      <DependentUpon>Fixed_Asset_Categories.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\FxA\Fixed_Asset_Depreciations.asmx.cs">
+      <DependentUpon>Fixed_Asset_Depreciations.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\FxA\Fixed_Asset_Groups.asmx.cs">
+      <DependentUpon>Fixed_Asset_Groups.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="iServices\Core\FxA\Fixed_Asset_Images.asmx.cs">
+      <DependentUpon>Fixed_Asset_Images.asmx</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="iServices\Core\Gld\Account_Aging.asmx.cs">
