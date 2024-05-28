@@ -2525,9 +2525,28 @@ namespace DMC_System.iServices.Core.Gld
             if (Data[5] != null && Data[5].Length != 0)
                 CurrencyQID = new Guid(Data[5]);
 
+            //System.DateTime? eDate = DateTime.Now;
             System.DateTime? eDate = DateTime.Now;
-            //if (Data[6] != null && Data[6].Length != 0)
-                //eDate = Convert.ToDateTime(Data[6]);
+            if (Data[6] != null && Data[6].Length != 0)             
+                {
+                    string[] date = Data[6].Split('/');
+                    try
+                    {
+                     
+                        int d = Convert.ToInt32(date[1]);
+                        int m = Convert.ToInt32(date[0]);
+                        string year = date[2];
+                        int y = Convert.ToInt32(year);
+                    eDate = new DateTime(y, m, d);
+                    }
+                    catch
+                    {
+                        var message = "Your Date Format is Wrong";
+                        result = "{\"iClass\":\"Failure\", \"iMessage\":\"" + message + "\",\n";
+
+                    }
+                }
+            //eDate = Convert.ToDateTime(Data[6]);
 
             System.String Description = null;
             if (Data[7] != null && Data[7].Length != 0)
