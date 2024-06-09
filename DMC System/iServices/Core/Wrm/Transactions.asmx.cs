@@ -927,7 +927,7 @@ namespace DMC_System.iServices.Core.Wrm
                     if (dc.ColumnName == "DateTime")
                     {
                         iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
-                        datastring = formatDataType.GetDateTimeValue(data);
+                        datastring = System.Convert.ToDateTime(data).ToString("yyyy-MM-dd");
                     }
                     if (dc.ColumnName.Contains("Value") || dc.ColumnName.Contains("Balance") || dc.ColumnName.Contains("Quantity") || dc.ColumnName.Contains("OnHand"))
                     {
