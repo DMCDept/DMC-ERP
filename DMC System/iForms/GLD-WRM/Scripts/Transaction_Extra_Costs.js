@@ -266,6 +266,7 @@ function GetTransactionQID() {
     arr.push(cred.u);
 
     let TransactioniUID = jQuery('#inputTransactioniUID').val();
+    let TransactionDate = jQuery('#InputTransactionDatetime').val();
 
     var argument = [];
     argument.push('');//WarehouseQID
@@ -278,7 +279,7 @@ function GetTransactionQID() {
     argument.push('');//KeeperQID
     argument.push('');//ConfirmKeeperQID
     argument.push('');//Top
-    argument.push('[iUID] = \'' + TransactioniUID + '\'');//Where
+    argument.push('[iUID] = \'' + TransactioniUID + '\'AND CAST([DateTime] as [Date]) = \'' +TransactionDate+'\'');//Where
     argument.push('');//Keyword
     argument.push('');//Order
 
