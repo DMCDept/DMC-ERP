@@ -177,6 +177,9 @@ function ShowAccount(result) {
         $('#selectAccountCredit').append(op);
     }
 
+    $('#selectAccount').val($('#selectAccount option:first').val()).trigger('change');
+    $('#selectAccountDebit').val($('#selectAccountDebit option:first').val()).trigger('change');
+    $('#selectAccountCredit').val($('#selectAccountCredit option:first').val()).trigger('change');
 
 }
 

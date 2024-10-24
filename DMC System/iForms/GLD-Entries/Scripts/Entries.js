@@ -2,8 +2,65 @@
     function () {
         $('#tableEntries').DataTable();
         InitEntries();
+        $('#selectAccountCredit').select2({
+            dropdownParent: $('#exampleModal')
+        });
+
+        $('#selectAccountDebit').select2({
+            dropdownParent: $('#exampleModal')
+        });
+
+        $('#selectCurrancy').select2({
+            dropdownParent: $('#exampleModal')
+        });
+
+        $('#selectAnalyticals').select2({
+            dropdownParent: $('#exampleModal')
+        });
+
+        $('#selectAnalyticalUnits').select2({
+            dropdownParent: $('#exampleModal')
+        });
+
+        $('#selectBank').select2({
+            dropdownParent: $('#exampleModal')
+        });
+
+        $('#selectClass').select2({
+            dropdownParent: $('#exampleModal')
+        });
+
+        $('#selectCategory').select2({
+            dropdownParent: $('#exampleModal')
+        });
+
+        $('#selectDebitAnalyticals').select2({
+            dropdownParent: $('#exampleModal')
+        });
+
+
+        $('#selectDebitAnalyticalUnits').select2({
+            dropdownParent: $('#exampleModal')
+        });
+
+        $('#selectCreditAnalyticals').select2({
+            dropdownParent: $('#exampleModal')
+        });
+
+
+        $('#selectCreditAnalyticalUnits').select2({
+            dropdownParent: $('#exampleModal')
+        });
+
+        $('#selectCurrencyCredit').select2({
+            dropdownParent: $('#exampleModal')
+        });
+
     }
 );
+
+
+
 
 function InitEntries() {
 
