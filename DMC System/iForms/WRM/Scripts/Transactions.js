@@ -2,8 +2,21 @@
     function () {
         //$('#SelectGrantee').prop('disabled', true);
         InitTransactions();
+        $('#SelectWarehouse').select2({
+            dropdownParent: $('#exampleModal')
+        });
+
+        $('#SelectImpactQID').select2({
+            dropdownParent: $('#exampleModal')
+        });
+
+        $('#SelectGrantee').select2({
+            dropdownParent: $('#exampleModal')
+        });
+
     }
 );
+
 
 //Qry
 function Transactions_Qry(event, WarehouseQID, ImpactQID, KeeperQID) {
