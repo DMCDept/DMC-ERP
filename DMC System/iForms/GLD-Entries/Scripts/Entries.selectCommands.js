@@ -109,7 +109,7 @@ function Account_Qry() {
     argument.push('');//CategoryQID 
     argument.push('');//ClosingAccountQID
     argument.push('');//Top
-    argument.push('iSub = 0');//Where
+    argument.push('iSub = 0 and isActive=1');//Where
     //BankAccountQID IS NULL
     argument.push('');//Keyword
     argument.push('ORDER BY IUID');//Order
@@ -117,7 +117,7 @@ function Account_Qry() {
 
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);
-    var srv = "/iServices/Core/Gld/Accounts.asmx/iGld_Accounts_Qry";
+    var srv = "/iServices/Core/Gld/Accounts.asmx/iGld_Accounts_Qry_Select_Commend";
     ShowProgressSmall("#divselectCurrancy");
     ShowProgressSmall("#divselectAccountDebit");
     ShowProgressSmall("#divselectAccountCredit");
@@ -177,6 +177,9 @@ function ShowAccount(result) {
         $('#selectAccountCredit').append(op);
     }
 
+    $('#selectAccount').val($('#selectAccount option:first').val()).trigger('change');
+    $('#selectAccountDebit').val($('#selectAccountDebit option:first').val()).trigger('change');
+    $('#selectAccountCredit').val($('#selectAccountCredit option:first').val()).trigger('change');
 
 }
 
@@ -210,14 +213,14 @@ function filterAccountsCommands() {
     argument.push(''); //CategoryQID
     argument.push('');//ClosingAccountQID
     argument.push('');//Top
-    argument.push('iSub = 0'); //Where
+    argument.push('iSub = 0 and isActive=1'); //Where
     argument.push(''); //Keyword
     argument.push('ORDER BY iUID');//Order
 
 
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);
-    var srv = "/iServices/Core/Gld/Accounts.asmx/iGld_Accounts_Qry";
+    var srv = "/iServices/Core/Gld/Accounts.asmx/iGld_Accounts_Qry_Select_Commend";
     $.ajax(
         {
             type: "POST",

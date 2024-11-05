@@ -554,14 +554,14 @@ function Account_Qry() {
     argument.push('');//CategoryQID 
     argument.push('');//ClosingAccountQID
     argument.push('');//Top
-    argument.push('');//Where
+    argument.push('iSub = 0 and isActive=1');//Where
     argument.push('');//Keyword
     argument.push('ORDER BY iUID ASC');//Order
 
 
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);
-    var srv = "/iServices/Core/Gld/Accounts.asmx/iGld_Accounts_Qry";
+    var srv = "/iServices/Core/Gld/Accounts.asmx/iGld_Accounts_Qry_Select_Commend";
     //ShowProgressSmall("#divselectCurrancy");
 
     $.ajax(
