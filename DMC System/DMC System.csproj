@@ -9926,7 +9926,9 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>49426</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:49426/</IISUrl>
+          <IISUrl>http://localhost:49436/</IISUrl>
+          <OverrideIISAppRootUrl>True</OverrideIISAppRootUrl>
+          <IISAppRootUrl>http://localhost:49436/</IISAppRootUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
