@@ -533,6 +533,8 @@ function Entries_Insert() {
             success: function (response) {
                 Showinsertingrid(response.d);
                 GetEntriesform(response.d);
+                clearCreditAccount();
+                clearDebitAccount();
             },
             error: function (response, status, err) {
                 AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntries", "before");
@@ -1774,9 +1776,10 @@ function Entries_Detail_value_update(param) {
             //cache: "false",
             success: function (response) {
                 ShowEntriesDetail(response.d);
-                GetEntriesform(result);
+                GetEntriesform(response.d);
+                Entries_Detail_Qry(ChartQID, EntryQID);
                 //ClearAllfeilds_EntryDetail();
-              //  Entries_Qry_form_AfterinsertDetail();
+               // Entry_Analytical_Qry(arg);
                 var message = JSON.parse(response.d);
                 AlertDissmissalText(message.iMessage, message.iClass, "#divDetailsForm", "before");
             },
