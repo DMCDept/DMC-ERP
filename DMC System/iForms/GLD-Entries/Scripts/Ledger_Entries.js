@@ -307,7 +307,7 @@ function Account_Qry() {
     argument.push('');//CategoryQID 
     argument.push('');//ClosingAccountQID
     argument.push('');//Top
-    argument.push('iSub = 0 and isActive=1');//Where
+    argument.push('isActive=1');//Where
     argument.push('');//Keyword
     argument.push('Order by iuid');//Order
 

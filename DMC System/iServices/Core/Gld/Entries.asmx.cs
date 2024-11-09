@@ -2435,6 +2435,204 @@ namespace DMC_System.iServices.Core.Gld
             return result;
         }
 
+
+        [WebMethod(EnableSession = true)]
+        [WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json, UseHttpGet = false)]
+        public string iGld_Entry_Details_Sp_Upd_Value(string[] Credential, string[] Data)
+        {
+            string result = "";
+
+            #region Security
+            string MachineName = HttpContext.Current.Server.MachineName;
+
+            iCore.Encryption.String.Low low = new iCore.Encryption.String.Low();
+
+            string ClientHallmark = Credential[0];
+            string ClientMachineName = Credential[1];
+            string UserName = Credential[2].Trim();
+            iCode.ValidateClient validateClient = new iCode.ValidateClient(ClientHallmark, ClientMachineName, UserName);
+
+            if (!validateClient.IsValidated())
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + ClientHallmark + "\"}";
+                return result;
+            }
+
+
+            try
+            {
+                if (!validateClient.IsUserValidated())
+                {
+                    result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
+                    return result;
+                }
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
+                return result;
+            }
+            try
+            {
+                ClientMachineName = low.Decrypt(ClientMachineName, Hallmark);
+                ClientHallmark = low.Decrypt(ClientHallmark, Hallmark);
+                UserName = Credential[2].Trim();
+                UserName = low.Decrypt(UserName, Hallmark);
+
+                if (UserName != HttpContext.Current.User.Identity.Name)
+                {
+                    result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
+                    return result;
+                }
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
+                return result;
+            }
+            // UserName = low.Decrypt(UserName);
+            #endregion
+
+
+            languages.ReadCookies(out this.LanguageCode, out this.LanguageDirection);
+
+            #region Paramater
+            System.Guid? iSession = null;
+            System.String iLang = this.LanguageCode;
+            System.Int32? iProcess = null;
+
+            System.Guid? ChartQID = null;
+            if (Data[0] != null && Data[0].Length != 0)
+                ChartQID = new Guid(Data[0]);
+
+            System.Guid? ChartQIDOld = null;
+            if (Data[1] != null && Data[1].Length != 0)
+                ChartQIDOld = new Guid(Data[1]);
+
+            System.Guid? EntryQID = null;
+            if (Data[2] != null && Data[2].Length != 0)
+                EntryQID = new Guid(Data[2]);
+
+            System.Guid? EntryQIDOld = null;
+            if (Data[3] != null && Data[3].Length != 0)
+                EntryQIDOld = new Guid(Data[3]);
+
+            System.Int32? DetailID = null;
+            if (Data[4] != null && Data[4].Length != 0)
+                DetailID = System.Int32.Parse(Data[4]);
+
+            System.Int32? DetailIDOld = null;
+            if (Data[5] != null && Data[5].Length != 0)
+                DetailIDOld = System.Int32.Parse(Data[5]);
+
+            System.Guid? AccountQID = null;
+            if (Data[6] != null && Data[6].Length != 0)
+                AccountQID = new Guid(Data[6]);
+
+            System.Decimal? Value = null;
+            if (Data[7] != null && Data[7].Length != 0)
+                Value = Convert.ToDecimal(Data[7]);
+
+
+            System.Decimal? LocalValue = null;
+            if (Data[8] != null && Data[8].Length != 0)
+                LocalValue = Convert.ToDecimal(Data[8]);
+
+
+            System.Decimal? ImpactValue = null;
+            if (Data[9] != null && Data[9].Length != 0)
+                ImpactValue = Convert.ToDecimal(Data[9]);
+
+
+            System.Decimal? ImpactLocalValue = null;
+            if (Data[9] != null && Data[9].Length != 0)
+                ImpactLocalValue = Convert.ToDecimal(Data[9]);
+
+
+
+            System.String Description = null;
+
+            if (Data[10] != null && Data[10].Length != 0)
+                Description = Data[10];
+
+            System.String SystemDescription = null;
+            if (Data[11] != null && Data[11].Length != 0)
+                SystemDescription = Data[11];
+
+
+            System.Guid? iAccountQID = null;
+            System.String iUser = UserName;
+            System.Int32? iMessage = null;
+            System.String iMessageText = null;
+
+            System.Data.DataRow iAcc;
+
+
+            if (HttpContext.Current.Session["iAcc"] == null)
+            {
+                result = "{\"iClass\":\"Warning\", \"iAction\":\"Redirect\", \"iMessage\":\"Please select account first\"}";
+                return result;
+            }
+            else
+            {
+                iAcc = (System.Data.DataRow)HttpContext.Current.Session["iAcc"];
+            }
+            iAccountQID = (Guid)iAcc["iQID"];
+            #endregion
+
+            iCore.GLD.iGld_Entries entries = new iCore.GLD.iGld_Entries(Hallmark);
+
+            System.String iModify = UserName;
+            System.DateTime? iModifyTime = DateTime.Now;
+            System.String iModifySystem = "DMS-iGld-Entries";
+            System.String iModifyDevice = HttpContext.Current.Request.ServerVariables["REMOTE_HOST"];
+            try
+            {
+                entries.iGld_Entry_Details_Sp_Upd_Value(
+                    iSession,
+             iLang,
+             ref iProcess,
+             ChartQID,
+             ChartQIDOld,
+             EntryQID,
+             EntryQIDOld,
+             DetailID,
+             DetailIDOld,
+             AccountQID,
+             Value,
+             LocalValue,
+             ImpactValue,
+             ImpactLocalValue,
+             Description,
+             SystemDescription,
+             iAccountQID,
+             iModify,
+             iModifyTime,
+             iModifySystem,
+             iModifyDevice,
+             iUser,
+            ref iMessage,
+            ref iMessageText);
+
+               iMessageText = "Number of effected rows is " + entries.Rows.Count.ToString();
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Danger\", \"iMessage\":\"" + e.Message + "\"}";
+                return result;
+            }
+
+
+
+            result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\",\n";
+            result += "\"iData\":";
+            result += Get_iGld_Entries_Qry(ChartQID, EntryQID);
+            result += "\n}";
+
+            return result;
+        }
+
         [WebMethod(EnableSession = true)]
         [WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json, UseHttpGet = false)]
