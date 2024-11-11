@@ -1684,20 +1684,8 @@ function Entries_Detail_value_update(param) {
     argument.push(EntryQID);
     argument.push(param);//DetailID
     argument.push(param);//DetailID
-    //argument.push('');//YearQID
-    //argument.push('');//PeriodQID
-    //argument.push('1');//Sort
-
     var AccountantQID = $('#inputhiddenAccountantsQID').val();
     argument.push(AccountantQID);//AccountantQID 
-    //argument.push('C');//Impact
-
-    //let AccountCreditQID = $('#selectAccountCredit  option:selected').val();//AccountQID
-    //if (faltyValue(AccountCreditQID)) {
-    //    argument.push('');
-    //}
-    //else
-    //    argument.push(AccountCreditQID);
 
     let ValueGG = $('#inputEntriesDetailValue').val();
 
@@ -1714,40 +1702,6 @@ function Entries_Detail_value_update(param) {
     argument.push(ValueGG);//ImpactValue
     argument.push(ValueGG);//ImpactLocalValue
 
-    //let CurrencyCredit = $('#selectCurrencyCredit  option:selected').val();//CurrencyQID
-    //if (faltyValue(CurrencyCredit))
-    //    argument.push('');
-    //else
-    //    argument.push(CurrencyCredit);
-
-    //argument.push('');//Exchange
-
-    //let ExchangeValue = $('#inputExchangeValueCredit').val();
-    //argument.push(ExchangeValue);//ExchangeValue
-
-    //let AnalyticalQID = $('#selectCreditAnalyticals  option:selected').val();
-    //if (faltyValue(AnalyticalQID))
-    //    argument.push('');
-    //else
-    //    argument.push(AnalyticalQID);//AnalyticalQID 17
-
-    //let AUnitQID = $('#selectCreditAnalyticalUnits  option:selected').val();
-    //if (faltyValue(AUnitQID))
-    //    argument.push('');
-    //else
-    //    argument.push(AUnitQID);//AUnitQID 18
-    //argument.push('');//BankAccountQID
-    //argument.push('');//Balance
-    //argument.push('C');//BalanceImpact
-    //argument.push('');//LocalBalance
-    //argument.push('C');//LocalBalanceImpact
-    //argument.push('');//ValuePCT
-
-    //let Date = $('#inputDate').val();//Date
-    //if (faltyValue(Date))
-    //    argument.push('');
-    //else
-    //    argument.push(Date);
 
     let Description = $('#textareaDescriptionDetail').val();
     if (faltyValue(Description)) {
@@ -1755,11 +1709,9 @@ function Entries_Detail_value_update(param) {
         argument.push(DescriptionEntries);
     }
     else
-        argument.push(Description);//Description
-
+      argument.push(Description);//Description
     argument.push('');//SystemDescription
 
-    //argument.push('');//SourceDetailID
 
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);
@@ -2263,7 +2215,7 @@ function GetEntriesform(result) {
     jQuery('#labelyear').html(YearQID_Name);
     jQuery('#labelperiod').html(PeriodQID_Name);
     jQuery('#labelisClosed').html(IsClosed);
-    jQuery('#textareaDescription').html(Description);
+    jQuery('#textareaDescriptionDetail').html(Description);
     jQuery('#selectAnalyticalUnits').val(AUnitQID).trigger('change');
     jQuery('#selectAnalyticals').val(AnalyticalQID).trigger('change');
     jQuery('#selectBank').val(BankAccountQID).trigger('change');

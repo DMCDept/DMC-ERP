@@ -2546,19 +2546,19 @@ namespace DMC_System.iServices.Core.Gld
 
 
             System.Decimal? ImpactLocalValue = null;
-            if (Data[9] != null && Data[9].Length != 0)
-                ImpactLocalValue = Convert.ToDecimal(Data[9]);
+            if (Data[10] != null && Data[10].Length != 0)
+                ImpactLocalValue = Convert.ToDecimal(Data[10]);
 
 
 
             System.String Description = null;
 
-            if (Data[10] != null && Data[10].Length != 0)
-                Description = Data[10];
+            if (Data[11] != null && Data[11].Length != 0)
+                Description = Data[11];
 
             System.String SystemDescription = null;
-            if (Data[11] != null && Data[11].Length != 0)
-                SystemDescription = Data[11];
+            if (Data[12] != null && Data[12].Length != 0)
+                SystemDescription = Data[12];
 
 
             System.Guid? iAccountQID = null;
