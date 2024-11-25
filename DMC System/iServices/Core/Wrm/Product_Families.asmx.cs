@@ -1109,7 +1109,7 @@ namespace DMC_System.iServices.Core.Wrm
                 case "Name": result = true; break;
                 case "Description": result = true; break;
                 case "HSCode": result = true; break;
-                case "CustomePCT": result = true; break;
+                case "CustomePct": result = true; break;
                 case "iAccountQID": result = true; break;
                 case "iEntry": result = true; break;
                 case "iEntryTime": result = true; break;
