@@ -263,6 +263,27 @@ namespace DMC_System.iServices.Core.Gld
         }
 
 
+
+        bool Accept_Select_commend(string name)
+        {
+            bool result = false;
+            switch (name)
+            {
+                case "ChartQID": result = true; break;
+                case "iQID": result = true; break;
+                case "ID": result = true; break;
+                case "iUID": result = true; break;
+                case "Name": result = true; break;
+               
+
+                default: result = false; break;
+            }
+            return result;
+        }
+
+
+
+
         [WebMethod(EnableSession = true)]
         [WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json, UseHttpGet = false)]
@@ -665,6 +686,212 @@ namespace DMC_System.iServices.Core.Gld
 
             return result;
         }
+
+
+
+
+        [WebMethod(EnableSession = true)]
+        [WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json, UseHttpGet = false)]
+        public string iGld_Accounts_Qry_Select_Commend(string[] Credential, string[] Data)
+        {
+            string result = "";
+
+            #region Security
+            string MachineName = HttpContext.Current.Server.MachineName;
+            iCore.Encryption.String.Low low = new iCore.Encryption.String.Low();
+
+            string ClientHallmark = Credential[0];
+            string ClientMachineName = Credential[1];
+            string UserName = Credential[2].Trim();
+            iCode.ValidateClient validateClient = new iCode.ValidateClient(ClientHallmark, ClientMachineName, UserName);
+
+            if (!validateClient.IsValidated())
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + ClientHallmark + "\"}";
+                return result;
+            }
+
+
+            try
+            {
+                if (!validateClient.IsUserValidated())
+                {
+                    result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
+                    return result;
+                }
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
+                return result;
+            }
+            #endregion
+
+            languages.ReadCookies(out this.LanguageCode, out this.LanguageDirection);
+
+            #region Paramater
+            System.Int32 iAffectedRowsNo = 0;
+            System.Guid? iSession = null;
+            System.String iLang = this.LanguageCode;
+            System.Int32? iProcess = null;
+
+            System.Guid? ChartQID = null;
+            if (Data[0].Length != 0)
+                ChartQID = new Guid(Data[0]);
+
+            System.Guid? iQID = null;
+            if (Data[1].Length != 0)
+                iQID = new Guid(Data[1]);
+
+            System.Guid? ParentAccountQID = null;
+            if (Data[2].Length != 0)
+                ParentAccountQID = new Guid(Data[2]);
+
+            System.Guid? AccountantQID = null;
+            if (Data[3].Length != 0)
+                AccountantQID = new Guid(Data[3]);
+
+            System.Guid? CurrencyQID = null;
+            if (Data[4].Length != 0)
+                CurrencyQID = new Guid(Data[4]);
+
+            System.Guid? AnalyticalQID = null;
+            if (Data[5].Length != 0)
+                AnalyticalQID = new Guid(Data[5]);
+
+            System.Guid? AUnitQID = null;
+            if (Data[6].Length != 0)
+                AUnitQID = new Guid(Data[6]);
+
+            System.Guid? BankAccountQID = null;
+            if (Data[7].Length != 0)
+                BankAccountQID = new Guid(Data[7]);
+
+            System.Guid? ClassQID = null;
+            if (Data[8].Length != 0)
+                ClassQID = new Guid(Data[8]);
+
+            System.Guid? CategoryQID = null;
+            if (Data[9].Length != 0)
+                CategoryQID = new Guid(Data[9]);
+
+            System.Guid? ClosingAccountQID = null;
+            if (Data[10].Length != 0)
+                ClosingAccountQID = new Guid(Data[10]);
+
+            System.Guid? iAccountQID = null;
+            System.String iUser = UserName;
+            System.Int32? iMessage = null;
+            System.String iMessageText = null;
+
+
+            System.String Top = null;
+            if (Data[11].Length != 0)
+                Top = Data[11];
+
+            System.String Where = null;
+            if (Data[12].Length != 0)
+                Where = Data[12];
+
+
+            System.String Keyword = null;
+            if (Data[13].Length != 0)
+                Keyword = Data[13];
+
+
+            System.String Order = null;
+            if (Data[14].Length != 0)
+                Order = Data[14];
+
+            System.Data.DataRow iAcc;
+            if (HttpContext.Current.Session["iAcc"] == null)
+            {
+                result = "{\"iClass\":\"Warning\", \"iAction\":\"Redirect\", \"iMessage\":\"Please select account first\"}";
+                return result;
+            }
+            else
+            {
+                iAcc = (System.Data.DataRow)HttpContext.Current.Session["iAcc"];
+            }
+            iAccountQID = (Guid)iAcc["iQID"];
+            #endregion
+
+            if (Keyword != null && !Keyword.Contains("%"))
+                Keyword += "%";
+
+            iCore.GLD.iGld_Accounts accounts = new iCore.GLD.iGld_Accounts(Hallmark);
+
+            try
+            {
+                accounts.iGld_Accounts_Sp_Qry(
+             ref iAffectedRowsNo,
+             iSession,
+             iLang,
+             ref iProcess,
+             ChartQID,
+             iQID,
+             ParentAccountQID,
+             AccountantQID,
+             CurrencyQID,
+             AnalyticalQID,
+             AUnitQID,
+             BankAccountQID,
+             ClassQID,
+             CategoryQID,
+             ClosingAccountQID,
+             iAccountQID,
+             iUser,
+             ref iMessage,
+             ref iMessageText,
+             Top,
+             Where,
+             Keyword,
+             Order);
+                if (iMessageText != null)
+                    iMessageText = "Number of effected rows is " + iAffectedRowsNo.ToString();
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Danger\", \"iMessage\":\"" + e.Message + "\"}";
+                return result;
+            }
+
+
+            JavaScriptSerializer Js = new JavaScriptSerializer();
+            Js.MaxJsonLength = Int32.MaxValue;
+            List<Dictionary<string, string>> rows = new List<Dictionary<string, string>>();
+            Dictionary<string, string> row;
+
+
+            foreach (System.Data.DataRow dr in accounts.Rows)
+            {
+                row = new Dictionary<string, string>();
+
+                foreach (System.Data.DataColumn dc in accounts.Columns)
+                {
+                    if (!Accept_Select_commend(dc.ColumnName))
+                        continue;
+                    row.Add(dc.ColumnName, dr[dc.ColumnName].ToString());
+                }
+
+                rows.Add(row);
+            }
+
+
+
+
+            result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\"";
+            result += ",\n\"iData\":";
+            result += Js.Serialize(rows);
+            result += "\n}";
+
+            return result;
+        }
+
+
+
+
 
         [WebMethod(EnableSession = true)]
         [WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]

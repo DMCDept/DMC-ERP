@@ -2,8 +2,65 @@
     function () {
         $('#tableEntries').DataTable();
         InitEntries();
+        $('#selectAccountCredit').select2({
+            dropdownParent: $('#exampleModal')
+        });
+
+        $('#selectAccountDebit').select2({
+            dropdownParent: $('#exampleModal')
+        });
+
+        $('#selectCurrancy').select2({
+            dropdownParent: $('#exampleModal')
+        });
+
+        $('#selectAnalyticals').select2({
+            dropdownParent: $('#exampleModal')
+        });
+
+        $('#selectAnalyticalUnits').select2({
+            dropdownParent: $('#exampleModal')
+        });
+
+        $('#selectBank').select2({
+            dropdownParent: $('#exampleModal')
+        });
+
+        $('#selectClass').select2({
+            dropdownParent: $('#exampleModal')
+        });
+
+        $('#selectCategory').select2({
+            dropdownParent: $('#exampleModal')
+        });
+
+        $('#selectDebitAnalyticals').select2({
+            dropdownParent: $('#exampleModal')
+        });
+
+
+        $('#selectDebitAnalyticalUnits').select2({
+            dropdownParent: $('#exampleModal')
+        });
+
+        $('#selectCreditAnalyticals').select2({
+            dropdownParent: $('#exampleModal')
+        });
+
+
+        $('#selectCreditAnalyticalUnits').select2({
+            dropdownParent: $('#exampleModal')
+        });
+
+        $('#selectCurrencyCredit').select2({
+            dropdownParent: $('#exampleModal')
+        });
+
     }
 );
+
+
+
 
 function InitEntries() {
 
@@ -476,6 +533,8 @@ function Entries_Insert() {
             success: function (response) {
                 Showinsertingrid(response.d);
                 GetEntriesform(response.d);
+                clearCreditAccount();
+                clearDebitAccount();
             },
             error: function (response, status, err) {
                 AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntries", "before");
@@ -867,7 +926,7 @@ function Showinsertingrid(result) {
         htmlrow += '<td>' + ReferenceID + '</td>';
         if (IsConfirmedD !== "False" || IsConfirmedD !== false) {
             htmlrow += '<td>';
-            htmlrow += '<button type="button" data-toggle="modal" data-target="#exampleModal" class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name="' + ChartQID + ';' + iQID + '"onclick="Entries_Qry_form(' + "''" + ', this.name)" ><i class="ti-pencil-alt"></i></button>';
+            htmlrow += '<button type="button" data-toggle="modal" data-target="#exampleModal" class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name="' + ChartQID + ';' + iQID + '"onclick="Entries_Qry_form(' + "''" + ', this.name)" ><i class="f"></i></button>';
             htmlrow += '</td>';
         }
         else {
@@ -1596,6 +1655,95 @@ function Entries_Detail_Credit_Ins() {
         });
 }
 
+
+
+
+
+
+function Entries_Detail_value_update(param) {
+    jQuery('#divMessage').remove();
+    jQuery('#divShowProgress').remove();
+
+    var Entrycred;
+
+    Entrycred = jQuery('#inputhiddenCredential').val();
+
+    Entrycred = JSON.parse(Entrycred);
+    var arr = [];
+    arr.push(Entrycred.h);
+    arr.push(Entrycred.m);
+    arr.push(Entrycred.u);
+    var argument = [];
+
+    let ChartQID = $('#labelChart').text();
+    argument.push(ChartQID);////ChartQID
+    argument.push(ChartQID)
+
+    let EntryQID = $('#labelQID').text();
+    argument.push(EntryQID);////EntryQID
+    argument.push(EntryQID);
+    argument.push(param);//DetailID
+    argument.push(param);//DetailID
+    var AccountantQID = $('#inputhiddenAccountantsQID').val();
+    argument.push(AccountantQID);//AccountantQID 
+
+    let ValueGG = $('#inputEntriesDetailValue').val();
+
+    if (ValueGG <= 0)
+    {
+        alert("Please enter vaue greater than Zero(0).");
+        $('#inputEntriesDetailValue').focus();
+        return;
+    }
+
+    argument.push(ValueGG);//Value
+
+    argument.push(ValueGG);//LocalValue
+    argument.push(ValueGG);//ImpactValue
+    argument.push(ValueGG);//ImpactLocalValue
+
+
+    let Description = $('#textareaDescriptionDetail').val();
+    if (faltyValue(Description)) {
+        let DescriptionEntries = $('#textareaDescription').val();
+        argument.push(DescriptionEntries);
+    }
+    else
+      argument.push(Description);//Description
+    argument.push('');//SystemDescription
+
+
+    var data = { Credential: arr, Data: argument };
+    var datastr = JSON.stringify(data);
+    var srv = "/iServices/Core/Gld/Entries.asmx/iGld_Entry_Details_Sp_Upd_Value";
+
+    $.ajax(
+        {
+            type: "POST",
+            url: srv,
+            data: datastr,
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            //async: "true",
+            //cache: "false",
+            success: function (response) {
+                ShowEntriesDetail(response.d);
+                GetEntriesform(response.d);
+                Entries_Detail_Qry(ChartQID, EntryQID);
+                //ClearAllfeilds_EntryDetail();
+               // Entry_Analytical_Qry(arg);
+                var message = JSON.parse(response.d);
+                AlertDissmissalText(message.iMessage, message.iClass, "#divDetailsForm", "before");
+            },
+            error: function (response, status, err) {
+                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntries", "before");
+            }
+        });
+}
+
+
+
+
 function Entries_Detail_Debit_Ins() {
     jQuery('#divMessage').remove();
     jQuery('#divShowProgress').remove();
@@ -2067,7 +2215,7 @@ function GetEntriesform(result) {
     jQuery('#labelyear').html(YearQID_Name);
     jQuery('#labelperiod').html(PeriodQID_Name);
     jQuery('#labelisClosed').html(IsClosed);
-    jQuery('#textareaDescription').html(Description);
+    jQuery('#textareaDescriptionDetail').html(Description);
     jQuery('#selectAnalyticalUnits').val(AUnitQID).trigger('change');
     jQuery('#selectAnalyticals').val(AnalyticalQID).trigger('change');
     jQuery('#selectBank').val(BankAccountQID).trigger('change');
@@ -2566,7 +2714,13 @@ function ShowEntriesDetail(result) {
 
 
         if (IsConfirmedD === "False" && (checkAccountantQID === ByAccountantQID || checkAccountantQID === AccountantQID)) {
-            htmlrow += '<td><button type="button" name="' + ChartQID + ';' + EntryQID + ';' + DetailID + '" onclick="DeletEntrieDetail(this.name)" class="bi bi-currency-dollar" ><i class="ti-trash"></i></button></td>';
+
+            htmlrow += '<td><button  type="button"  class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name="' + DetailID + '" onclick="Entries_Detail_value_update(this.name); "><i class="ti-pencil-alt"></i></button>'; 
+            htmlrow += '<button type="button" name="' + ChartQID + ';' + EntryQID + ';' + DetailID + '" onclick="DeletEntrieDetail(this.name)" class="bi bi-currency-dollar" ><i class="ti-trash"></i></button></td>';
+            
+           
+
+
         }
         else {
             htmlrow += '<td><button type="button" name="' + ChartQID + ';' + EntryQID + ';' + DetailID + '"  onclick="Entries_DetailS_Qry(this.name)" ><img src="/iResources/assets/images/currency.png" width="30" height="30"></img></button></td>';

@@ -135,6 +135,12 @@ function ShowNewProduct_Families(result) {
 
 }
 
+if ($('#inputCustomePCT').attr('aria-hidden') === 'true') {
+    $('#inputCustomePCT').focus();
+}
+
+
+
 function UpdateProduct_FamiliesRow(data) {
 
     let stringifyrow = JSON.stringify(data);
@@ -576,7 +582,7 @@ function ViewProduct_Families(result) {
     var Name = row["Name"];
     var Description = row["Description"];
     var HSCode = row["HSCode"];
-    var CustomePCT = row["CustomePCT"];
+    var CustomePct = row["CustomePct"];
     var iAccountQID = row["iAccountQID"];
     var iEntry = row["iEntry"];
     var iEntryTime = row["iEntryTime"];
@@ -595,9 +601,10 @@ function ViewProduct_Families(result) {
     //basictab    
     basicDiv.find('#inputiUID').val(iUID); 
     standardDiv.find('#inputName').val(Name);
-    standardDiv.find('#textareaDescription').val(Description);
-    standardDiv.find('#inputHSCode').val(HSCode);
-    standardDiv.find('#inputCustomePCT').val(CustomePCT);
+ //  standardDiv.find('#inputHSCode').val(HSCode);
+    jQuery('#inputHSCode').val(HSCode);
+    jQuery('#inputCustomePCT').val(CustomePct);
+   // standardDiv.find('#inputCustomePCT').val(CustomePCT);
 
     //systemtab
     jQuery('#labeliQID').text(iQID);

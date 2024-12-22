@@ -1024,9 +1024,9 @@ function GetAccountnts(result) {
         return;
     }
 
-    if (rows.iData.length === 0) {
-        $('#AuthorizationModal').modal('show');
-    }
+    //if (rows.iData.length === 0) {
+    //    $('#AuthorizationModal').modal('show');
+    //}
 
     let stringRow = JSON.stringify(rows.iData[0]);
     let row = JSON.parse(stringRow);
@@ -1744,7 +1744,7 @@ function Account_Qry() {
 
     let data = { Credential: arr, Data: argument };
     let datastr = JSON.stringify(data);
-    let srv = "/iServices/Core/Gld/Accounts.asmx/iGld_Accounts_Qry";
+    let srv = "/iServices/Core/Gld/Accounts.asmx/iGld_Accounts_Qry_Select_Commend";
     ShowProgressSmall("#divprogressselectAccountTreasury");
 
 
@@ -1797,14 +1797,14 @@ function Account_DetailTreasury_Qry() {
     argument.push('');//CategoryQID 
     argument.push('');//ClosingAccountQID
     argument.push('');//Top
-    argument.push('iSub = 0');//Where
+    argument.push('iSub = 0 and isActive=1');//Where
     argument.push('');//Keyword
     argument.push('ORDER By iUID');//Order
 
 
     let data = { Credential: arr, Data: argument };
     let datastr = JSON.stringify(data);
-    let srv = "/iServices/Core/Gld/Accounts.asmx/iGld_Accounts_Qry";
+    let srv = "/iServices/Core/Gld/Accounts.asmx/iGld_Accounts_Qry_Select_Commend";
     ShowProgressSmall("#divselectAccountDebit");
 
     $.ajax(
@@ -2167,7 +2167,6 @@ function FinishCheck_Qry() {
     let AccountQID = $('#selectAccountTreasury  option:selected').val();//AccountQID
 
     if (faltyValue(AccountQID) || AccountQID === 'Select') {
-        ClearAllfeilds();
         return;
     }
     else
