@@ -81,6 +81,7 @@ function getChart(result) {
 function UpdateChart(ChartName, iQID) {
     jQuery('#aChartsModal').text(ChartName);
     $('#inputhiddenChartQID').val(iQID);
+    //Entries_Detail_Qry(iQID);
     selectPeriodCommands(iQID);
 }
 
@@ -127,15 +128,15 @@ function Entries_Detail_Qry() {
     let where = '[EntryQID] IN (SELECT [iQID] FROM [iGld].[Entries] Where [IsConfirmed] = 1)';
 
     if (!faltyValue(currentDatefrom)) {
-            where += ' AND Date >= \'' + currentDatefrom + '\'';
+        where += ' AND Date >= \'' + currentDatefrom + '\'';
     }
 
     if (!faltyValue(currentDateTo)) {
-            where += ' AND Date <= \'' + currentDateTo + '\'';
+        where += ' AND Date <= \'' + currentDateTo + '\'';
     }
 
 
-    argument.push('Top 100');//Top
+    argument.push('');//Top
     argument.push(where);//Where
     argument.push('');//Keyword
     argument.push('');//Order
@@ -152,7 +153,7 @@ function Entries_Detail_Qry() {
 
     var srv = "";
     srv = "/iServices/Core/Gld/Entry_Details.asmx/iGld_Entry_Details_Pivot_Sp_Qry";
- 
+
 
 
     ShowProgressSmall("#divEntries_detail");
