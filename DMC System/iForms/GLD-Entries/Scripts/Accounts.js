@@ -1248,6 +1248,17 @@ function Accounts_Save() {
     argument.push('');//iSub
     argument.push('');//iPath
 
+    if (CategoryQID === null || CategoryQID === '' || CategoryQID === 'default')
+    {
+        alert("Please Select Account Category!")
+        return;
+    };
+
+    if (ClassQID === null || ClassQID === '' || ClassQID === 'default') {
+        alert("Please Select Account Class!")
+        return;
+    };
+
 
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);
@@ -1274,9 +1285,13 @@ function Accounts_Save() {
                     ShowUbdateingrid(response.d);
                 }
                 ClearAllfeilds();
+                AlertDissmissalText(msg, "Success", "#divEntries", "before");
+
             },
             error: function (response, status, err) {
-                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntries", "before");
+                // AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntries", "before");
+                Alert(err, "Danger", "#divEntries", "before");
+
             }
         });
 }
