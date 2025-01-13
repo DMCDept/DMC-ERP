@@ -570,10 +570,23 @@ function LocalBalances_Qry() {
     argument.push(PeriodQID); //PeriodQID
     let WarehouseQID = jQuery('#FilterByWarehouse').val();
     argument.push(WarehouseQID); //WarehouseQID
+
+    if (faltyValue(WarehouseQID)) {
+
+        jQuery('#FilterByWarehouse').focus();
+        return;
+    }
+
     argument.push(''); //Method
     argument.push(''); //SID
     let ProductQID = jQuery('#FilterByProduct').val();
-    argument.push(ProductQID); //ProductQID   
+    argument.push(ProductQID); //ProductQID
+    if (faltyValue(ProductQID)) {
+
+        jQuery('#FilterByWarehouse').focus();
+        return;
+    }
+
     argument.push(''); //ExtensionQID
     argument.push(''); //ValueQID
 

@@ -4975,7 +4975,7 @@ namespace DMC_System.iServices.Core.Wrm
                         {
                             datastring = System.Convert.ToDateTime(data).ToString("yy-MM-dd hh:mm");
                         }
-                        else if (dc.ColumnName == "BatchExpiredDate")
+                        else if (dc.ColumnName == "BatchExpiredDate" && data !=DBNull.Value)
                         {
                             datastring = System.Convert.ToDateTime(data).ToString("yy-MM-dd");
                         }
