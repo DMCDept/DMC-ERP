@@ -574,7 +574,7 @@ function LocalBalances_Qry() {
     if (faltyValue(WarehouseQID)) {
 
         jQuery('#FilterByWarehouse').focus();
-        return;
+  //      return;
     }
 
     argument.push(''); //Method
@@ -584,7 +584,7 @@ function LocalBalances_Qry() {
     if (faltyValue(ProductQID)) {
 
         jQuery('#FilterByWarehouse').focus();
-        return;
+ //       return;
     }
 
     argument.push(''); //ExtensionQID
