@@ -1,0 +1,231 @@
+﻿<!-- ============================================================== -->
+<!-- Bread crumb and right sidebar toggle -->
+<!-- ============================================================== -->
+<div class="page-breadcrumb">
+    <div class="row">
+        <div class="col-lg-3 col-md-4 col-xs-12 align-self-center row">
+            <h5 class="font-medium text-uppercase mb-0">تكلفة المخزون</h5>
+        </div>
+        <div class="col-lg-9 col-md-8 col-xs-12 align-self-center">
+            <nav aria-label="breadcrumb" class="mt-2 float-md-right float-left">
+                <ol class="breadcrumb mb-0 justify-content-end p-0">
+                    <li class="breadcrumb-item"><a href="/GLD-WRM">الحسبات العامة</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">المخازن</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+</div>
+<!-- ============================================================== -->
+<!-- End Bread crumb and right sidebar toggle -->
+<!-- ============================================================== -->
+<!-- ============================================================== -->
+<!-- Container fluid  -->
+<!-- ============================================================== -->
+<div id="divLocalBalances" class="page-content container-fluid">
+    <!-- ============================================================== -->
+    <!-- Start Page Content -->
+    <!-- ============================================================== -->
+    <!--Filter-->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <!--Filters-->
+                    <ul class="nav nav-tabs" id="myTab" role="tablist">
+                        <li class="nav-item"> <a class="nav-link" id="datetimeFilters-tab" data-toggle="tab" href="#datetimeFilters" role="tab" aria-controls="datetimeFilters" aria-expanded="true"><span class="hidden-sm-up"><i class="ti-alarm-clock"></i></span> <span class="hidden-xs-down">التاريخ والوقت</span></a> </li>
+                        <li class="nav-item"> <a class="nav-link active" id="otherFilters-tab" data-toggle="tab" href="#otherFilters" role="tab" aria-controls="otherFilters"><span class="hidden-sm-up"><i class="ti-filter"></i></span> <span class="hidden-xs-down">اخر</span></a></li>
+                    </ul>
+                    <div class="tab-content p-4" id="myTabContent">
+                        <div role="tabpanel" class="tab-pane fade" id="datetimeFilters" aria-labelledby="datetimeFilters-tab">
+                            <div class="row">
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="input-group m-2">
+                                        <select id="FilterByYear" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="filterPeriodCommands(this.value)">
+                                            <option value="">السنة</option>
+                                        </select>
+                                        <div id="loadYear" class="spinner-border spinner-border-sm text-info float-right" role="status">
+                                            <span class="sr-only">تحميل...</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="input-group m-2">
+                                        <select id="FilterByPeriod" class="select2 form-control custom-select" style="width: 100%; height:36px;">
+                                            <option value="">الفترة</option>
+                                        </select>
+                                        <div id="loadPeriod" class="spinner-border spinner-border-sm text-info float-right" role="status">
+                                            <span class="sr-only">تحميل...</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade show active" id="otherFilters" role="tabpanel" aria-labelledby="otherFilters-tab">
+                            <div class="row">
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="input-group m-2">
+                                        <select id="FilterByWarehouse" class="select2 form-control custom-select" style="width: 100%; height:36px;">
+                                            <option value="">مخزن</option>
+                                        </select>
+                                        <div id="loadWarehouse" class="spinner-border spinner-border-sm text-info float-right" role="status">
+                                            <span class="sr-only">تحميل...</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="input-group m-2">
+                                        <select id="FilterByProductCategory" class="select2 form-control custom-select" style="width: 100%; height:36px;">
+                                            <option value="">فئة المنتج</option>
+                                        </select>
+                                        <div id="loadProductCategory" class="spinner-border spinner-border-sm text-info float-right" role="status">
+                                            <span class="sr-only">تحميل...</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="input-group m-2">
+                                        <select id="FilterByProduct" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange=" Batch_Validation()">
+                                            <option value="">المنتج</option>
+                                        </select>
+                                        <div id="loadProduct" class="spinner-border spinner-border-sm text-info float-right" role="status">
+                                            <span class="sr-only">تحميل...</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="input-group m-2">
+                                        <select id="FilterByBatch" class="select2 form-control custom-select" style="width: 100%; height:36px;">
+                                            <option value="">رقم التشغيلة</option>
+                                        </select>
+                                        <div id="loadBatch" class="spinner-border spinner-border-sm text-info float-right" role="status">
+                                            <span class="sr-only">تحميل...</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row justify-content-end">
+                        <div class="col-lg-2 col-md-4">
+                            <button type="button" class="btn waves-effect waves-light btn-block btn-info mt-2" onclick="LocalBalances_Qry()">عرض</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <!-- Grid -->
+                <div id="divLocalBalances-Grid" class="row">
+                    <div class="col-md-12">
+                        <div class="panel">
+                            <div class="table-responsive">
+                                <div id="t_add_row_wrapper" class="dataTables_wrapper container-fluid dt-bootstrap4">
+                                    <div class="row">
+                                        <table id="tableLocalBalances" class="table table-striped border display dataTable" style="width: 100%;" role="grid">
+                                            <thead>
+                                                <tr>
+                                                    <th style="text-align:center">الشهر</th>
+                                                    <th style="text-align:center">كود المنتج</th>
+                                                    <th style="text-align:center">المنتج</th>
+                                                    <th style="text-align:center">رقم التشغيلة</th>
+                                                    <th style="text-align:center">الرصيد الافتتاحي</th>
+                                                    <th style="text-align:center">تكلفة الوحدة الافتتاحية</th>
+                                                    <th style="text-align:center">التكلفة الافتتاحية</th>
+                                                    <th style="text-align:center">الكمية المضافة</th>
+                                                    <th style="text-align:center">تكلفة الإضافة</th>
+                                                    <th style="text-align:center">الكمية المصروفة</th>
+                                                    <th style="text-align:center">تكلفة الخصم</th>
+                                                    <th style="text-align:center">الكمية الزائدة</th>
+                                                    <th style="text-align:center">تكلفة الزائدة</th>
+                                                    <th style="text-align:center">الكمية المفقودة</th>
+                                                    <th style="text-align:center">تكلفة الفقد</th>
+                                                    <th style="text-align:center">الكمية المحولة إلى الداخل</th>
+                                                    <th style="text-align:center">تكلفة التحويل إلى الداخل</th>
+                                                    <th style="text-align:center">الكمية المحولة إلى الخارج</th>
+                                                    <th style="text-align:center">تكلفة التحويل إلى الخارج</th>
+                                                    <th style="text-align:center">الرصيد</th>
+                                                    <th style="text-align:center">قيمة الرصيد</th>
+                                                    <th style="text-align:center">تكلفة الوحدة </th>
+                                                    <th style="text-align:center">العائلة</th>
+                                                    <th style="text-align:center">المورد</th>
+                                                    <th style="text-align:center">الفئة</th>
+                                                </tr>
+                                            </thead>
+                                            <tfoot>
+                                                <tr>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th>-</th>
+                                                    <th>-</th>
+                                                    <th>-</th>
+                                                    <th>-</th>
+                                                    <th>-</th>
+                                                    <th>-</th>
+                                                    <th>-</th>
+                                                    <th>-</th>
+                                                    <th>-</th>
+                                                    <th>-</th>
+                                                    <th>-</th>
+                                                    <th>-</th>
+                                                    <th>-</th>
+                                                    <th>-</th>
+                                                    <th>-</th>
+                                                    <th>-</th>
+                                                    <th>-</th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                        <div id="LocalBalancesLoad" class="card d-none">
+                                            <div class="card-body text-center">
+                                                <div class="spinner-border text-primary" role="status">
+                                                    <span class="sr-only">تحميل...</span>
+                                                </div>
+                                                <div class="spinner-border text-secondary" role="status">
+                                                    <span class="sr-only">تحميل...</span>
+                                                </div>
+                                                <div class="spinner-border text-success" role="status">
+                                                    <span class="sr-only">تحميل...</span>
+                                                </div>
+                                                <div class="spinner-border text-danger" role="status">
+                                                    <span class="sr-only">تحميل...</span>
+                                                </div>
+                                                <div class="spinner-border text-warning" role="status">
+                                                    <span class="sr-only">تحميل...</span>
+                                                </div>
+                                                <div class="spinner-border text-info" role="status">
+                                                    <span class="sr-only">تحميل...</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ============================================================== -->
+<!-- End PAge Content -->
+<!-- ============================================================== -->
+<!-- ============================================================== -->
+<!-- Right sidebar -->
+<!-- ============================================================== -->
+<!-- .right-sidebar -->
+<!-- ============================================================== -->
+<!-- End Right sidebar -->
+<!-- ============================================================== -->
+</div>
+<!-- ============================================================== -->
+<!-- End Container fluid  -->
+<!-- ============================================================== -->
+<!-- This select drop JS -->

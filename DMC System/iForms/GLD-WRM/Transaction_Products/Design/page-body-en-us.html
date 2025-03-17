@@ -1,0 +1,312 @@
+﻿<!-- ============================================================== -->
+<input type="hidden" id="inputhiddenLangs" name="inputhiddenLangs" value="" />
+<input type="hidden" id="inputhiddenWarehouse" name="inputhiddenKeeper_Transaction" value="" />
+<input type="hidden" id="inputhiddenTransaction" name="inputhiddenTransaction" value="" />
+<input type="hidden" id="inputhiddenSID" name="inputhiddenTransaction" value="" />
+<input type="hidden" id="inputhiddenProductQID" name="inputhiddenTransactionName" value="" />
+<input type="hidden" id="inputhiddenLocalUnitCost" name="inputhiddenLocalUnitCost" value="" />
+
+
+
+<!-- Bread crumb and right sidebar toggle -->
+<!-- ============================================================== -->
+<div class="page-breadcrumb">
+    <div class="row">
+        <div class="col-lg-3 col-md-4 col-xs-12 align-self-center row">
+            <h5 class="font-medium text-uppercase mb-0">Transaction-Products</h5>
+        </div>
+        <div class="col-lg-9 col-md-8 col-xs-12 align-self-center">
+            <nav aria-label="breadcrumb" class="mt-2 float-md-right float-left">
+                <ol class="breadcrumb mb-0 justify-content-end p-0">
+                    <li class="breadcrumb-item"><a href="/GLD-WRM">GLD-WRM</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Transaction Products</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+</div>
+<!-- ============================================================== -->
+<!-- End Bread crumb and right sidebar toggle -->
+<!-- ============================================================== -->
+<!-- ============================================================== -->
+<!-- Container fluid  -->
+<!-- ============================================================== -->
+<div id="divTransactionProducts" class="page-content container-fluid">
+    <!-- ============================================================== -->
+    <!-- Start Page Content -->
+    <!-- ============================================================== -->
+    <!--Filter-->
+    <div class="col-lg-3 col-md-12">
+        <div class="row button-group">
+            <div class="col-md-4">
+                <a id="btnTotalRecordsNo" class="btn btn-block btn-outline-secondary" href="#">
+                    <!--Total#ofRec-->
+                    <div class="spinner-border text-secondary spinner-border-sm" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4">
+                <label id="btnResultOfRecords" class="btn btn-block btn-outline-success disabled">
+                    <!--GridRecords-->
+                    <div class="spinner-border text-success spinner-border-sm" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                </label>
+            </div>
+            <div class="col-md-4">
+                <a id="btnRecordsNo" class="btn btn-block btn-outline-warning" href="#">
+                    <!--Tota#ofResult-->
+                    <div class="spinner-border text-warning spinner-border-sm" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <!--Filters-->
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="d-flex align-items-center px-3 py-4 border-bottom">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label for="inputSearch">Search</label>
+                                        <input id="inputSearch" type="text" style="width: 80%;" class="form-control" placeholder="Search..." onchange="" value="">
+                                        <button type="button" class="btn btn-info" onclick="TransactionProducts_Qry();"><i class="fas fa-search"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <select id="SelectTransaction" class="select2 form-control custom-select" style="width: 100%; height:36px;" onclick="SelectTransactionsCommands();">
+                                                <option value="">Select Transaction</option>
+                                                <option value="Load">Load</option>
+                                            </select>
+                                            <div id="loadTransactions" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                <span class="sr-only">Loading...</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <div class="custom-control custom-checkbox">
+                                                <input type="checkbox" id="ZeroUnitCost" checked>
+                                                <label for="checkboxSelectAll">Show ZeroUnitCost</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-12">
+                <form class="form-check-inline" action="Transaction_Keepers_Qry('Search')">
+                    <input id="inputTop" type="text" class="form-control text-center" placeholder="100" value="100">
+                    <button type="button" class="btn btn-success" onclick="TransactionProducts_Qry()"><i class="fas fa-redo-alt"></i> </button>
+                </form>
+            </div>
+            <div class="card-body">
+                <div class="container mt-3">
+                    <!-- زر لفتح النموذج -->
+                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#numberModal" style="display:none">
+                        افتح النموذج
+                    </button>
+
+                    <!-- نموذج -->
+                    <div class="modal fade" id="numberModal" tabindex="-1" role="dialog" aria-labelledby="numberModalLabel" aria-hidden="true">
+                        <div class="modal-dialog" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="numberModalLabel">Update Unit Cost</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <form>
+                                        <div class="form-group">
+                                            <label for="numberInput">Unit Cost</label>
+                                            <input type="number" class="form-control" id="Inputunitcost" placeholder="Unit Cost">
+                                        </div>
+                                    </form>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">close</button>
+                                    <button id="Saveunitcost" type="button" class="btn btn-primary" onclick="TransactionProducts_Upd_UnitCost()">Save</button>
+                                    <button id="showalltrans" type="button" class="btn btn-warning" onclick="showTransactionGrid()">Show All</button>
+                                    <!--<button id="showalltrans" type="button" class="btn btn-warning" data-toggle="modal" data-target="" style="display:none" onclick="showTransactionGrid()">Show All</button>-->
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Grid -->
+                    <div id="divTransaction_Products-Grid" class="row">
+                        <div class="col-md-12">
+                            <div class="panel">
+                                <div class="table-responsive">
+                                    <div id="t_add_row_wrapper" class="dataTables_wrapper container-fluid dt-bootstrap4">
+                                        <div class="row">
+                                            <table id="tableTransactionProducts" class="table table-striped table-bordered display dataTable" style="width: 100%;" role="grid">
+                                                <thead>
+                                                    <tr>
+                                                        <th><input type="checkbox" id="selectAllCheckbox" onclick="selectAllCheckboxes(this)"></th>
+                                                        <th> </th>
+                                                        <th>Transactions IUID</th>
+                                                        <th>Impact Name</th>
+                                                        <th>Date Time</th>
+                                                        <th>Product </th>
+                                                        <th>Quantity</th>
+                                                        <th>Total Quantity</th>
+                                                        <th>Unit Cost</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="tableTransaction_Products"></tbody>
+                                            </table>
+                                            <div id="Transaction_ProductsLoad" class="card d-none">
+                                                <div class="card-body text-center">
+                                                    <div class="spinner-border text-primary" role="status">
+                                                        <span class="sr-only">Loading...</span>
+                                                    </div>
+                                                    <div class="spinner-border text-secondary" role="status">
+                                                        <span class="sr-only">Loading...</span>
+                                                    </div>
+                                                    <div class="spinner-border text-success" role="status">
+                                                        <span class="sr-only">Loading...</span>
+                                                    </div>
+                                                    <div class="spinner-border text-danger" role="status">
+                                                        <span class="sr-only">Loading...</span>
+                                                    </div>
+                                                    <div class="spinner-border text-warning" role="status">
+                                                        <span class="sr-only">Loading...</span>
+                                                    </div>
+                                                    <div class="spinner-border text-info" role="status">
+                                                        <span class="sr-only">Loading...</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <!--Gried-->
+                    <!-- الجريد/الجدول مخفي بشكل افتراضي -->
+                    <!-- Modal -->
+                    <div class="modal fade" id="transactionModal" tabindex="-1" role="dialog" aria-labelledby="transactionModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-lg" role="document">
+                            <div class="modal-content" style="background-color: #fffdd0;">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="transactionModalLabel">Transactions</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body text-center" style="max-height: 400px; overflow: hidden;">
+                                    <!-- الجدول سيتم وضعه هنا -->
+                                    <div id="transactionGrid">
+                                        <table id="tableTransaction_Products_local" class="table table-striped table-bordered">
+                                            <thead class="thead-dark">
+                                                <tr>
+                                                    <th style="width: 50px;"> </th>
+                                                    <th style="width: 150px;">Transactions IUID</th>
+                                                    <th style="width: 450px;">Product</th>
+                                                    <th style="width: 150px;">Warehouse Name</th>
+                                                    <th style="width: 150px;">Unit Cost</th>
+                                                    <th style="width: 50px;"> </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="transactionTableBody">
+                                                <!-- البيانات ستضاف هنا عبر JavaScript -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+
+
+
+                    <!--<div class="modal fade" id="transactionModal" tabindex="-1" role="dialog" aria-labelledby="transactionModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content" style="background-color: #fffdd0;">
+            <div class="modal-header">
+                <h5 class="modal-title" id="transactionModalLabel">Transactions</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body text-center">-->
+                    <!-- الجدول سيتم وضعه هنا -->
+                    <!--<div id="transactionGrid" class="d-none">
+    <table id="tableTransaction_Products_local" class="table table-striped table-bordered">
+        <thead class="thead-dark">
+            <tr>-->
+                    <!--<th> </th>-->
+                    <!--<th> </th>
+            <th>Transactions IUID</th>
+            <th>Product </th>
+            <th>Warehouse Name</th>
+            <th>Unit Cost</th>
+            <th> </th>
+        </tr>
+    </thead>
+    <tbody id="transactionTableBody">-->
+                    <!-- البيانات ستضاف هنا عبر JavaScript -->
+                    <!--</tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>-->
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- ============================================================== -->
+    <!-- End PAge Content -->
+    <!-- ============================================================== -->
+    <!-- ============================================================== -->
+    <!-- Right sidebar -->
+    <!-- ============================================================== -->
+    <!-- .right-sidebar -->
+    <!-- ============================================================== -->
+    <!-- End Right sidebar -->
+    <!-- ============================================================== -->
+    <!-- ============================================================== -->
+    <!-- End Container fluid  -->
+    <!-- ============================================================== -->
+    <!-- This select drop JS -->
+</div>

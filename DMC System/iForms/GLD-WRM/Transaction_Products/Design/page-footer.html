@@ -1,0 +1,78 @@
+﻿<script src="/iForms/GLD-WRM/Scripts/Transactions_Products.js"></script>
+<style>
+    .modal-dialog {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal-body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 0;
+    }
+
+    .table {
+        margin: 0;
+    }
+
+    .modal-content {
+        background-color: #fffdd0;
+    }
+</style>
+<style>
+    /* تعديل حجم الموديل ليكون مناسبًا */
+    #transactionModal .modal-dialog {
+        max-width: 90%;
+        width: auto !important;
+    }
+
+    /* تأكيد أن الجدول يأخذ كامل العرض داخل الموديل */
+    #tableTransaction_Products_local {
+        width: 100%;
+        table-layout: fixed; /* التأكد من توزيع الأعمدة بشكل ثابت */
+        margin: 0 auto;
+    }
+
+        /* تنسيق الأعمدة */
+        #tableTransaction_Products_local thead th,
+        #tableTransaction_Products_local tbody td {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* إضافة التمرير فقط في الـ tbody */
+        #tableTransaction_Products_local tbody {
+            display: block;
+            max-height: 300px;
+            overflow-y: auto;
+            width: 100%; /* يجب أن يكون نفس عرض الـ thead */
+        }
+
+        /* تثبيت رأس الجدول عند التمرير */
+        #tableTransaction_Products_local thead {
+            display: block;
+        }
+
+            #tableTransaction_Products_local thead th {
+                position: sticky;
+                top: 0;
+                background-color: #343a40; /* تأكيد أن الخلفية تكون ثابتة مع الرأس */
+                color: #fff; /* لضمان وضوح النص */
+                z-index: 1; /* جعل رأس الجدول فوق بقية المحتوى عند التمرير */
+                width: 100%;
+            }
+
+        /* إضافة هذا الجزء لتأكد من محاذاة العرض بين الـ thead و tbody */
+        #tableTransaction_Products_local thead, #tableTransaction_Products_local tbody {
+            width: 100%;
+        }
+
+    /* إضافة التمرير الأفقي */
+    #tableTransaction_Products_local {
+        overflow-x: auto;
+    }
+</style>
+
