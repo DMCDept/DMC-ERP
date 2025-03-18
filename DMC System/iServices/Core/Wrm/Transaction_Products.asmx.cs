@@ -1074,20 +1074,6 @@ namespace DMC_System.iServices.Core.Wrm
             foreach (System.Data.DataRow dr in transaction_Products.Rows)
             {
                 row = new Dictionary<string, string>();
-
-                foreach (System.Data.DataColumn dc in transaction_Products.Columns)
-                {
-                    if (!Accept(dc.ColumnName))
-                        continue;
-                    row.Add(dc.ColumnName, dr[dc.ColumnName].ToString());
-                }
-
-                rows.Add(row);
-
-            }
-            foreach (System.Data.DataRow dr in transaction_Products.Rows)
-            {
-                row = new Dictionary<string, string>();
                 byte Dec = 0;
 
                 foreach (System.Data.DataColumn dc in transaction_Products.Columns)

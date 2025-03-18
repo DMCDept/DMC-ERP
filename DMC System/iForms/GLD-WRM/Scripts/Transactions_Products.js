@@ -14,8 +14,7 @@
 function TransactionProducts_Qry() {
     jQuery('#divMessage').remove();
     jQuery('#divShowProgress').remove();
-
-   // $("#Transaction_ProductsLoad").removeClass(["d-none"]);
+ $("#Transaction_ProductsLoad").removeClass(["d-none"]);
 
     var cred;
     cred = jQuery('#inputhiddenCredential').val();
@@ -89,7 +88,8 @@ function TransactionProducts_Qry() {
         success: function (response) {
             // عرض النتائج
             ShowTransactionProducts(response.d);
-            jQuery('#Transaction_ProductsLoad').remove();
+            $("#Transaction_ProductsLoad").addClass(["d-none"]);
+
 
         },
         error: function (response, status, err) {
