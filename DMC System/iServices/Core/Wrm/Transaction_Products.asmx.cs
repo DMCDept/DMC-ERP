@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography;
 using System.ServiceModel.Web;
 using System.Web;
 using System.Web.Script.Serialization;
@@ -685,7 +686,7 @@ namespace DMC_System.iServices.Core.Wrm
             try
             {
                 #region iWrm_Transaction_Products_Sp_Qry  
-                transaction_Products.iWrm_Balances_Local_Transaction_Products_Sp_Qry(
+                 transaction_Products.iWrm_Balances_Local_Transaction_Products_Sp_Qry(
                     iSession,
                     iLang,
                     ref iProcess,
@@ -740,12 +741,59 @@ namespace DMC_System.iServices.Core.Wrm
             foreach (System.Data.DataRow dr in transaction_Products.Rows)
             {
                 row = new Dictionary<string, string>();
+                byte Dec = 0;
+
+                //foreach (System.Data.DataColumn dc in transaction_Products.Columns)
+                //{
+                //    if (!Accept(dc.ColumnName))
+                //        continue;
+                //    row.Add(dc.ColumnName, dr[dc.ColumnName].ToString());
+                //}
+
 
                 foreach (System.Data.DataColumn dc in transaction_Products.Columns)
                 {
                     if (!Accept(dc.ColumnName))
                         continue;
-                    row.Add(dc.ColumnName, dr[dc.ColumnName].ToString());
+
+                    object data = dr[dc.ColumnName];
+                    string datastring = "";
+
+                    if (dc.ColumnName == "Decimal")
+                    {
+                        Dec = System.Convert.ToByte(data);
+                    }
+                    else if (dc.ColumnName == "DateTime")
+                    {
+                        iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
+                        datastring = formatDataType.GetDateTimeValue(data);
+                    }
+                    else if (dc.ColumnName.Contains("QID") || dc.ColumnName == "ValueSeries")
+                    {
+                        datastring = data.ToString();
+                    }
+                    else if (dc.ColumnName.Contains("Value") || dc.ColumnName.Contains("Cost") || dc.ColumnName.Contains("LocalImpactUnitCost"))
+                    {
+                        iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
+                        datastring = formatDataType.GetDecimalValue(data, 1);
+                    }
+                    else if (dc.ColumnName.Contains("Balance") || dc.ColumnName.Contains("Quantity") || dc.ColumnName.Contains("OnHand"))
+                    {
+                        iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
+                        datastring = formatDataType.GetDecimalValue(data, Dec);
+                    }
+                    else if (dc.ColumnName.Contains("BatchExpiredDate") || dc.ColumnName.Contains("ExpiredDate"))
+                    {
+                        iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
+                        datastring = formatDataType.GetDateValue(data);
+
+                    }
+
+                    else
+                        datastring = data.ToString();
+
+
+                    row.Add(dc.ColumnName, datastring);
                 }
 
                 rows.Add(row);
@@ -1095,7 +1143,12 @@ namespace DMC_System.iServices.Core.Wrm
                     {
                         datastring = data.ToString();
                     }
-                    else if (dc.ColumnName.Contains("Balance") || dc.ColumnName.Contains("Quantity") || dc.ColumnName.Contains("OnHand") || dc.ColumnName.Contains("Value") || dc.ColumnName.Contains("Cost"))
+                    else if (dc.ColumnName.Contains("Value") || dc.ColumnName.Contains("Cost") || dc.ColumnName.Contains("UnitCost"))
+                    {
+                        iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
+                        datastring = formatDataType.GetDecimalValue(data, 1);
+                    }
+                    else if (dc.ColumnName.Contains("Balance") || dc.ColumnName.Contains("Quantity") || dc.ColumnName.Contains("OnHand"))
                     {
                         iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
                         datastring = formatDataType.GetDecimalValue(data, Dec);

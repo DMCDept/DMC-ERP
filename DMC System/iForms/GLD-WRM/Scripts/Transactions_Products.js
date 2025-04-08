@@ -63,9 +63,12 @@ function TransactionProducts_Qry() {
     // إذا كان checkbox مفعل، نبحث عن UnitCost = 0
     if (showZeroUnitCost) {
         where += ' and UnitCost=0';
+        where += " and Impact IN ('D0A', 'B1S')";
     } else {
         // إذا كان checkbox غير مفعل، نبحث عن UnitCost <> 0
         where += ' and UnitCost<>0';
+        where += " and Impact IN ('D0A', 'B1S')";
+
     }
     argument.push(where); // Where condition
 
@@ -268,11 +271,11 @@ function TransactionProducts_Upd_UnitCost() {
             //async: "true",
             //cache: "false",
             success: function (response) {
-                TransactionProducts_Qry();
                 AlertDissmissalText('Unit Cost Updated Successfully!', "Success", "#divTransactionProducts", "before");
                 $('#numberModal').modal('hide');
+                TransactionProducts_Qry();
 
-                //  $("#TransactionDetailsLoad").addClass(["d-none"]);
+                 $("#Transaction_ProductsLoad").addClass(["d-none"]);
             },
             error: function (response, status, err) {
                 AlertDissmissalText(err, "Danger", "#divTransactionProducts", "before");
@@ -427,7 +430,7 @@ function Balances_Local_Transaction_Products_Qry() {
     let showZeroUnitCost = $('#ZeroUnitCost').prop('checked');
 
 
-    let where = "impact = 'D0A' and IsConfirmed=1 and IsDeleted=0";  // إحاطة القيمة D0A بعلامات اقتباس مفردة
+    let where = "impact = 'D0A' and IsConfirmed=1 and IsDeleted=0 and [LocalImpactUnitCost] > 0";  // إحاطة القيمة D0A بعلامات اقتباس مفردة
     argument.push(where); // إضافة شرط WHERE للمصفوفة
 
 
@@ -450,6 +453,8 @@ function Balances_Local_Transaction_Products_Qry() {
         success: function (response) {
             // عرض النتائج
             ShowTransactionProducts_Balances_Local(response.d);
+            $("#Transaction_ProductsLoad").addClass(["d-none"]);
+
         },
         error: function (response, status, err) {
             AlertDissmissalText(err, "Danger", "#divTransactionProducts", "before");
@@ -509,7 +514,7 @@ function ShowTransactionProducts_Balances_Local(result) {
 
         rowdetails += '<td class="text-center">';
         //table row Controls
-        rowdetails += '<a class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name="' + WarehouseQID + ',' + TransactionQID + ',' + SID + ',' + ProductQID + ',' + LocalImpactUnitCost + '" onclick="GetProductinfo(this.name); Upd_UnitCost();"><i class="ti-pencil-alt"></i></a>';
+        rowdetails += '<a class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name="' + WarehouseQID + '|' + TransactionQID + '|' + SID + '|' + ProductQID + '|' + LocalImpactUnitCost + '" onclick="GetProductinfo(this.name); Upd_UnitCost();"><i class="ti-pencil-alt"></i></a>';
 
         //rowdetails += '<a class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name="' + WarehouseQID + ',' + TransactionQID + ',' + SID + ',' + ProductQID + ',' + LocalImpactUnitCost + '" onclick= GetProductinfo(this.name);"' + '"<class="ti-pencil-alt"></i></a>';
         //end table row
@@ -524,22 +529,32 @@ function ShowTransactionProducts_Balances_Local(result) {
 function GetProductinfo(Argu) {
 
 
-    var Argus = Argu.split(',', 5);
+    var Argus = Argu.split('|', 5);
     let WarehouseQID = Argus[0];
     let TransactionQID = Argus[1];
     let SID = Argus[2];
     let ProductQID = Argus[3];
     let LocalUnitCost = Argus[4];
 
+    // تحويل النص إلى رقم عشري
     $('#inputhiddenWarehouse').val(WarehouseQID);
     $('#inputhiddenTransaction').val(TransactionQID);
     $('#inputhiddenSID').val(SID);
     $('#inputhiddenProductQID').val(ProductQID);
     $('#inputhiddenLocalUnitCost').val(LocalUnitCost);
+    Upd_UnitCost();
    
 }
+//function Upd_UnitCost() {
+//    let LocalUnitCost =  $('#inputhiddenLocalUnitCost').val();
+
+//    $('#Inputunitcost').val(LocalUnitCost);
+//    $('#transactionModal').modal('hide');
+//}
 function Upd_UnitCost() {
-    let LocalUnitCost =  $('#inputhiddenLocalUnitCost').val();
+    let LocalUnitCost = $('#inputhiddenLocalUnitCost').val();
+    // Remove commas and ensure the value is properly formatted
+   // LocalUnitCost = LocalUnitCost.replace(/,/g, '');
 
     $('#Inputunitcost').val(LocalUnitCost);
     $('#transactionModal').modal('hide');
