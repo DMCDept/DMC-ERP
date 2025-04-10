@@ -10,11 +10,10 @@
 
 //Filters
 //filterYearQID
-
 function TransactionProducts_Qry() {
     jQuery('#divMessage').remove();
     jQuery('#divShowProgress').remove();
- $("#Transaction_ProductsLoad").removeClass(["d-none"]);
+    $("#Transaction_ProductsLoad").removeClass(["d-none"]);
 
     var cred;
     cred = jQuery('#inputhiddenCredential').val();
@@ -50,26 +49,33 @@ function TransactionProducts_Qry() {
     argument.push(''); // Placeholder 17
     argument.push(EmpactQID); // ImpactQID
     argument.push(''); // Placeholder 17
-
     argument.push(''); // Placeholder 17
     argument.push(''); // Placeholder 17
-
     argument.push(Top); // Top condition
+
+    // جلب قيم UnitCost من وإلى من المستخدم
+    let unitCostStart = parseFloat($('#unitCostStart').val());
+    let unitCostEnd = parseFloat($('#unitCostEnd').val());
 
     // فلتر ZeroUnitCost: إذا كان checkbox مفعل أو غير مفعل
     let showZeroUnitCost = $('#ZeroUnitCost').prop('checked');
     let where = 'IsConfirmed=1 and IsDeleted=0';
 
-    // إذا كان checkbox مفعل، نبحث عن UnitCost = 0
-    if (showZeroUnitCost) {
-        where += ' and UnitCost=0';
+    // إذا المستخدم أدخل رينج
+    if (!isNaN(unitCostStart) && !isNaN(unitCostEnd)) {
+        where += ` and UnitCost >= ${unitCostStart} and UnitCost <= ${unitCostEnd}`;
         where += " and Impact IN ('D0A', 'B1S')";
     } else {
-        // إذا كان checkbox غير مفعل، نبحث عن UnitCost <> 0
-        where += ' and UnitCost<>0';
-        where += " and Impact IN ('D0A', 'B1S')";
-
+        // إذا ما أدخل رينج، نرجع للفلترة حسب الـ checkbox
+        if (showZeroUnitCost) {
+            where += ' and UnitCost=0';
+            where += " and Impact IN ('D0A', 'B1S')";
+        } else {
+            where += ' and UnitCost<>0';
+            where += " and Impact IN ('D0A', 'B1S')";
+        }
     }
+
     argument.push(where); // Where condition
 
     let Keyword = jQuery('#inputSearch').val();
@@ -92,14 +98,13 @@ function TransactionProducts_Qry() {
             // عرض النتائج
             ShowTransactionProducts(response.d);
             $("#Transaction_ProductsLoad").addClass(["d-none"]);
-
-
         },
         error: function (response, status, err) {
             AlertDissmissalText(err, "Danger", "#divTransactionProducts", "before");
         }
     });
 }
+
 
 
 function selectAllCheckboxes(selectAllCheckbox) {
@@ -245,7 +250,7 @@ function TransactionProducts_Upd_UnitCost() {
     argument.push(TransactionQID);//TransactionQID       
     argument.push(SID);//SID    
     argument.push(SID);//SID    
-    let UnitCost = $('#Inputunitcost').val();
+    let UnitCost = parseFloat($('#Inputunitcost').val().replace(/[^0-9.]/g, ''));
     //let LocalUnitCost = $('#inputhiddenLocalUnitCost').val();
     //if (UnitCost == 0 || UnitCost == '') {
     //    UnitCost = LocalUnitCost;
@@ -273,9 +278,10 @@ function TransactionProducts_Upd_UnitCost() {
             success: function (response) {
                 AlertDissmissalText('Unit Cost Updated Successfully!', "Success", "#divTransactionProducts", "before");
                 $('#numberModal').modal('hide');
+
+                $("#Transaction_ProductsLoad").addClass(["d-none"]);
                 TransactionProducts_Qry();
 
-                 $("#Transaction_ProductsLoad").addClass(["d-none"]);
             },
             error: function (response, status, err) {
                 AlertDissmissalText(err, "Danger", "#divTransactionProducts", "before");
@@ -313,7 +319,7 @@ function SelectTransactionsCommands() {
     argument.push('');//Top
     argument.push('');//Where
     argument.push('');//Where
-    argument.push('');//Where
+    argument.push(" Impact IN ('D0A', 'B1S')");//Where
     let Keyword = jQuery('#inputSearch').val();
     argument.push('%' + Keyword +'%'); // Keyword
 
@@ -514,7 +520,7 @@ function ShowTransactionProducts_Balances_Local(result) {
 
         rowdetails += '<td class="text-center">';
         //table row Controls
-        rowdetails += '<a class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name="' + WarehouseQID + '|' + TransactionQID + '|' + SID + '|' + ProductQID + '|' + LocalImpactUnitCost + '" onclick="GetProductinfo(this.name); Upd_UnitCost();"><i class="ti-pencil-alt"></i></a>';
+        rowdetails += '<a class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name="' + WarehouseQID + '|' + TransactionQID + '|' + SID + '|' + ProductQID + '|' + LocalImpactUnitCost + '" onclick="GetProductinfo(this.name);" ><i class="ti-pencil-alt"></i></a>';
 
         //rowdetails += '<a class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name="' + WarehouseQID + ',' + TransactionQID + ',' + SID + ',' + ProductQID + ',' + LocalImpactUnitCost + '" onclick= GetProductinfo(this.name);"' + '"<class="ti-pencil-alt"></i></a>';
         //end table row
@@ -534,15 +540,15 @@ function GetProductinfo(Argu) {
     let TransactionQID = Argus[1];
     let SID = Argus[2];
     let ProductQID = Argus[3];
-    let LocalUnitCost = Argus[4];
+    let LocalUnitCost = parseFloat(Argus[4].replace(/[^0-9.]/g, ''));
 
     // تحويل النص إلى رقم عشري
-    $('#inputhiddenWarehouse').val(WarehouseQID);
-    $('#inputhiddenTransaction').val(TransactionQID);
-    $('#inputhiddenSID').val(SID);
-    $('#inputhiddenProductQID').val(ProductQID);
-    $('#inputhiddenLocalUnitCost').val(LocalUnitCost);
-    Upd_UnitCost();
+    //$('#inputhiddenWarehouse').val(WarehouseQID);
+    //$('#inputhiddenTransaction').val(TransactionQID);
+    //$('#inputhiddenSID').val(SID);
+    //$('#inputhiddenProductQID').val(ProductQID);
+    $('#Inputunitcost').val(LocalUnitCost).trigger('input').trigger('change');
+    $('#transactionModal').modal('hide');
    
 }
 //function Upd_UnitCost() {
@@ -551,15 +557,13 @@ function GetProductinfo(Argu) {
 //    $('#Inputunitcost').val(LocalUnitCost);
 //    $('#transactionModal').modal('hide');
 //}
-function Upd_UnitCost() {
-    let LocalUnitCost = $('#inputhiddenLocalUnitCost').val();
-    // Remove commas and ensure the value is properly formatted
-   // LocalUnitCost = LocalUnitCost.replace(/,/g, '');
+//function Upd_UnitCost() {
+//    let LocalUnitCost = $('#inputhiddenLocalUnitCost').val();
+//    // Remove commas and ensure the value is properly formatted
 
-    $('#Inputunitcost').val(LocalUnitCost);
-    $('#transactionModal').modal('hide');
-}
 
+//    $('#Inputunitcost').val(LocalUnitCost).trigger('change');
+//}
 function InitLocalBalances() {
 
     var url = "/iServices/Utilities/Encryption.asmx/GetCredential";
