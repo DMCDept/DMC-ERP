@@ -209,6 +209,8 @@ function Show_Employees_Activities(result) {
         var ActivityAfterOvertime = row["ActivityAfterOvertime"];
         var RealWorkTime = row["RealWorkTime"];
         var ActivityTime = row["ActivityTime"];
+        var ActivityCount = row["ActivityCount"];
+        var Late = row["Late"];
         var LateTime = row["LateTime"];
         var EarlyTime = row["EarlyTime"];
         var ActivityLateTime = row["ActivityLateTime"];
@@ -231,8 +233,7 @@ function Show_Employees_Activities(result) {
         rowdetails += '<td class="text-nowrap text-center align-middle" scope="row">' + rownumber + '</td>';
 
         rowdetails += '<td class="align-middle" id ="' + EmployeeQID + '-DateField">' + Date_Date + '</td>';
-        rowdetails += '<td class="align-middle" id ="' + EmployeeQID + '-ShiftsField">' + Shifts + '</td>';
-        rowdetails += '<td class="align-middle" id ="' + EmployeeQID + '-ActivitiesField">' + Activities + '</td>';
+      
         rowdetails += '<td class="align-middle" id ="' + EmployeeQID + '-AbsentField">' + Absent + '</td>';
         rowdetails += '<td class="align-middle" id ="' + EmployeeQID + '-OffField">' + Off + '</td>';
         rowdetails += '<td class="align-middle" id ="' + EmployeeQID + '-HolidayQID_NameField">' + HolidayQID_Name + '</td>';
@@ -245,15 +246,15 @@ function Show_Employees_Activities(result) {
             rowdetails += '<td class="align-middle" id ="' + EmployeeQID + '-AfterOvertimeField">' + AfterOvertime + '</td>';
         }
         rowdetails += '<td class="align-middle" id ="' + EmployeeQID + '-RealWorkTimeField">' + RealWorkTime + '</td>';
-        rowdetails += '<td class="align-middle" id ="' + EmployeeQID + '-ActivityTimeField">' + ActivityTime + '</td>';
+        rowdetails += '<td class="align-middle" id ="' + EmployeeQID + '-ActivityTimeField">' + ActivityCount + '</td>';
         if (LateTime != '00:00:00') {
-            rowdetails += '<td class="align-middle" style="background-color:yellow; color:red;" id ="' + EmployeeQID + '-LateTimeField">' + LateTime + '</td>';
+            rowdetails += '<td class="align-middle" style="background-color:yellow; color:red;" id ="' + EmployeeQID + '-LateTimeField">' + Late + '</td>';
         }
 
         else{
-            rowdetails += '<td class="align-middle" id ="' + EmployeeQID + '-LateTimeField">' + LateTime + '</td>';
+            rowdetails += '<td class="align-middle" id ="' + EmployeeQID + '-LateTimeField">' + Late + '</td>';
         }
-        rowdetails += '<td class="align-middle" id ="' + EmployeeQID + '-EarlyTimeField">' + EarlyTime + '</td>';
+        
 
         rowdetails += '<td class="text-center">';
         //table row Controls
