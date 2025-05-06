@@ -222,6 +222,8 @@ function ShowActivities(result) {
         let BeforeOvertime = row["BeforeOvertime"];
         let AfterOvertime = row["AfterOvertime"];
         let RealWorkTime = row["RealWorkTime"];
+        let ActivityCount = row["ActivityCount"];
+        let Late = row["Late"];
         let LateTime = row["LateTime"];
         let Absent = row["Absent"];
         let HolidayQID_Name = row["HolidayQID_Name"];
@@ -236,26 +238,16 @@ function ShowActivities(result) {
         let totalOvertime = after.subtract(before);
         totalOvertime = moment(moment.unix(totalOvertime).utc(), 'hmmss').format("HH:mm:ss");
 
-        if (Shifts !== '' || Shifts !== undefined || Activities !== '' || Activities !== undefined) {
-            if (parseInt(Shifts) > 0) {
-                if (parseInt(Activities) === 0) activityType = 'S';
-                else if (parseInt(Activities) > 0) activityType = 'M';
-            }
-            else if (parseInt(Shifts) === 0) {
-                if (parseInt(Activities) > 0) activityType = 'A';
-            }
-        }
 
         rowdetails += '<tr class="align-content-center" id="' + EmployeeQID + "|" + Date + '-tr">';
 
         rowdetails += '<td class="align-middle" id ="' + EmployeeQID + "|" + Date + '-DateField">' + Date + '</td>';
-        rowdetails += '<td class="align-middle" id ="' + EmployeeQID + "|" + Date + '-ActivityTypeField">' + activityType + '</td>';
         if (Off === 'True') { rowdetails += '<td class="align-middle" id ="' + EmployeeQID + "|" + Date + '-OffField">' + '<i class="mr-2 mdi mdi-check"></i>' + '</td>'; }
         else { rowdetails += '<td class="align-middle" id ="' + EmployeeQID + "|" + Date + '-OffField"></td>'; }
         rowdetails += '<td class="align-middle" id ="' + EmployeeQID + "|" + Date + '-HolidayQID_NameField">' + HolidayQID_Name + '</td>';
         rowdetails += '<td class="align-middle" id ="' + EmployeeQID + "|" + Date + '-OvertimeField">' + totalOvertime + '</td>';
         rowdetails += '<td class="align-middle" id ="' + EmployeeQID + "|" + Date + '-RealTimeField">' + RealWorkTime + '</td>';
-        rowdetails += '<td class="align-middle" id ="' + EmployeeQID + "|" + Date + '-LateTimeField">' + LateTime + '</td>';
+        rowdetails += '<td class="align-middle" id ="' + EmployeeQID + "|" + Date + '-LateTimeField">' + Late + '</td>';
 
         if (Absent === 'True') { rowdetails += '<td class="align-middle" id ="' + EmployeeQID + "|" + Date + '-AbsentField">' + '<i class="mr-2 mdi mdi-check"></i>' + '</td>'; }
         else { rowdetails += '<td class="align-middle" id ="' + EmployeeQID + "|" + Date + '-AbsentField"></td>'; }
@@ -347,6 +339,9 @@ function ViewActivity(result) {
     let ActivityAfterOvertime = row["ActivityAfterOvertime"];
     let RealWorkTime = row["RealWorkTime"];
     let ActivityTime = row["ActivityTime"];
+            let ActivityCount = row["ActivityCount"];
+        let Late = row["Late"];
+
     let LateTime = row["LateTime"];
     let EarlyTime = row["EarlyTime"];
     let ActivityLateTime = row["ActivityLateTime"];

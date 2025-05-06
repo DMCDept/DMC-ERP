@@ -224,7 +224,7 @@ namespace DMC_System.iServices.Core.HrT
                     {
                         datastring = System.Convert.ToDateTime(data).ToString("yyyy-MM-dd");
                     }
-                    else if (dc.ColumnName.Contains("Before") || dc.ColumnName.Contains("After") || dc.ColumnName.Contains("Late") || dc.ColumnName.Contains("Early") || dc.ColumnName.Contains("Real"))
+                    else if (dc.ColumnName.Contains("Before") || dc.ColumnName.Contains("After")  || dc.ColumnName.Contains("Early") || dc.ColumnName.Contains("Real"))
                     {
                         datastring = DateTime.Today.Add((TimeSpan)data).ToString("HH:mm tt");
                     }
@@ -233,6 +233,11 @@ namespace DMC_System.iServices.Core.HrT
                         iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
                         datastring = formatDataType.GetDecimalValue(data, Dec);
                     }
+                    else if (dc.ColumnName == "Late") 
+                    {
+                        datastring = ((decimal)data).ToString("F2");  
+                    }
+
                     else
                         datastring = data.ToString();
 
@@ -472,6 +477,8 @@ namespace DMC_System.iServices.Core.HrT
                 case "BeforeOvertime": result = true; break;
                 case "RealWorkTime": result = true; break;
                 case "ActivityTime": result = true; break;
+                case "ActivityCount": result = true; break;
+                case "Late": result = true; break;
                 case "LateTime": result = true; break;
                 case "Absent": result = true; break;
                 case "HolidayQID_Name": result = true; break;
