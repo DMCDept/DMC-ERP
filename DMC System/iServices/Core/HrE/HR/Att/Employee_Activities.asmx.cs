@@ -29,6 +29,7 @@ namespace DMC_System.iServices.Core.HrE.HR.Att
         {
             languages = new iCore.Settings.Languages(Hallmark);
         }
+        
         bool Accept(string name)
         {
             bool result = false;
@@ -44,6 +45,8 @@ namespace DMC_System.iServices.Core.HrE.HR.Att
                 case "ActivityAfterOvertime": result = true; break;
                 case "RealWorkTime": result = true; break;
                 case "ActivityTime": result = true; break;
+                case "ActivityCount": result = true; break;
+                case "Late": result = true; break;
                 case "LateTime": result = true; break;
                 case "EarlyTime": result = true; break;
                 case "ActivityLateTime": result = true; break;
@@ -455,7 +458,7 @@ namespace DMC_System.iServices.Core.HrE.HR.Att
                         continue;
                     object data = dr[dc.ColumnName];
                     string datastring = "";
-                    if (dc.ColumnName == "BeforeOvertime" || dc.ColumnName == "AfterOvertime" || dc.ColumnName == "ActivityBeforeOvertime" || dc.ColumnName == "ActivityAfterOvertime" || dc.ColumnName == "RealWorkTime" || dc.ColumnName == "ActivityTime" || dc.ColumnName == "LateTime" || dc.ColumnName == "EarlyTime" || dc.ColumnName == "ActivityLateTime" || dc.ColumnName == "ActivityEarlyTime")
+                    if (dc.ColumnName == "BeforeOvertime" || dc.ColumnName == "AfterOvertime" || dc.ColumnName == "ActivityBeforeOvertime" || dc.ColumnName == "ActivityAfterOvertime" || dc.ColumnName == "RealWorkTime" || dc.ColumnName == "ActivityTime" || dc.ColumnName == "EarlyTime" || dc.ColumnName == "ActivityLateTime" || dc.ColumnName == "ActivityEarlyTime")
                     {
                         iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
                         datastring = formatDataType.GeTimeSpanValue(data);
