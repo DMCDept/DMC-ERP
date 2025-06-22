@@ -1,6 +1,19 @@
 ﻿jQuery(window).ready(
     function () {
         InitTransactions();
+        $('#SelectGrantee').select2({
+            dropdownParent: $('#exampleModal')
+        });
+
+        $('#SelectWarehouse').select2({
+            dropdownParent: $('#exampleModal')
+        });
+
+
+        $('#SelectImpactQID').select2({
+            dropdownParent: $('#exampleModal')
+        });
+
     }
 );
 
@@ -1672,31 +1685,29 @@ function ViewSelectCommands(result) {
         $(this).attr("title", $(this).val());
     });
 
-    if (ImpactQID !== '') {
+
         let impactoption = '<option id="selectedimpactoption" value="' + ImpactQID + '" disapled>' + ImpactQID_Name + '</option>\n';
         jQuery('#SelectImpactQID').append(impactoption);
         jQuery('#SelectImpactQID').val(ImpactQID);
         $("#SelectImpactQID").select2().on('select2:select', function (evt) {
             $(this).attr("title", $(this).val());
         });
-    }
         
-    if (ImpactWarehouseQID !== '') {
+
         let impactwarehouseoption = '<option id="selectedImpactWarehouseOption" value="' + ImpactWarehouseQID + '" disapled>' + ImpactWarehouseQID_Name + '</option>\n';
         jQuery('#SelectImpactWarehouse').append(impactwarehouseoption);
         jQuery('#SelectImpactWarehouse').val(ImpactWarehouseQID);
         $("#SelectImpactWarehouse").select2().on('select2:select', function (evt) {
             $(this).attr("title", $(this).val());
         });
-    }
 
-    if ($('#SelectImpactWarehouse').val() !== $('#SelectWarehouse').val()) {
-        $('#divImpactWarehouse').removeClass(["d-none"]);
-        $('#hidefromspan').removeClass(["d-none"]);
-        $('#hidetospan').removeClass(["d-none"]);
-    }
-    //if (GranteeQID === '') { jQuery('#optgroupgranteeoptions').remove(); }   
-    if (GranteeQID !== '') {
+
+    //if ($('#SelectImpactWarehouse').val() !== $('#SelectWarehouse').val()) {
+    //    $('#divImpactWarehouse').removeClass(["d-none"]);
+    //    $('#hidefromspan').removeClass(["d-none"]);
+    //    $('#hidetospan').removeClass(["d-none"]);
+    //}
+
         let granteeoption = '<option id="selectedgranteeoption" value="' + GranteeQID + '" disapled>' + GranteeQID_Name + '</option>\n';
         jQuery('#SelectGrantee').append(granteeoption);
         jQuery('#SelectGrantee').val(GranteeQID);
@@ -1710,8 +1721,8 @@ function ViewSelectCommands(result) {
         //jQuery('#SelectGrantee').val(GranteeQID);
         //$("#SelectGrantee").select2().on('select2:select', function (evt) {
         //    $(this).attr("title", $(this).val());
-        //});
-    }
+       //});
+  
 
     if (BatchQID !== '') {
         let batchoption = '<option id="selectedBatchOption" value="' + BatchQID + '" disapled>' + BatchQID_Description + '</option>\n';
@@ -4787,12 +4798,6 @@ function clearForm() {
     jQuery('#selectedImpactWarehouseOption').remove();
 
 
-    //jQuery('#SelectImpactQID').val($("#SelectImpactQID option:first").val());
-    //$("#SelectImpactQID").trigger('change');
-    jQuery('#SelectImpactQID').val('');
-    $("#SelectImpactQID").select2().on('select2:select', function (evt) {
-        $(this).attr("title", $(this).val());
-    });
     jQuery('#selectedimpactoption').remove();
     jQuery('#optgroupimpactoptions').remove();
 
@@ -4800,12 +4805,10 @@ function clearForm() {
     $("#SelectBatch").trigger('change');
     jQuery('#selectedBatchOption').remove();
 
-    //jQuery('#SelectGrantee').val($("#SelectGrantee option:first").val());
-    //$("#SelectGrantee").trigger('change');
-    jQuery('#SelectGrantee').val('');
-    $("#SelectGrantee").select2().on('select2:select', function (evt) {
-        $(this).attr("title", $(this).val());
-    });
+    jQuery('#SelectGrantee').val($("#SelectGrantee option:first").val());
+    $("#SelectGrantee").trigger('change');
+    jQuery('#SelectGrantee').remove();
+
     jQuery('#selectedgranteeoption').remove();
     jQuery('#optgroupgranteeoptions').remove();
 
