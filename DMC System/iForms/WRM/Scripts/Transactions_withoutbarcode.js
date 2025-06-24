@@ -4186,7 +4186,7 @@ function filterGranteeCommands() {
                 jQuery('#loadGranteeFilter').addClass(["d-none"]);
             },
             error: function (response, status, err) {
-                AlertDissmissalText(err, "Danger", "#SelectGrantee", "before");
+                AlertDissmissalText(err, "Danger", "#FilterByGranteeQID", "before");
             }
         });
 
@@ -4805,12 +4805,18 @@ function clearForm() {
     $("#SelectBatch").trigger('change');
     jQuery('#selectedBatchOption').remove();
 
+
     jQuery('#SelectGrantee').val($("#SelectGrantee option:first").val());
     $("#SelectGrantee").trigger('change');
-    jQuery('#SelectGrantee').remove();
-
     jQuery('#selectedgranteeoption').remove();
-    jQuery('#optgroupgranteeoptions').remove();
+    ////jQuery('#SelectGrantee').val($("#SelectGrantee option:first").val());
+    ////$("#SelectGrantee").trigger('change');
+    //jQuery('#SelectGrantee').val('');
+    //$("#SelectGrantee").select2().on('select2:select', function (evt) {
+    //    $(this).attr("title", $(this).val());
+    //});
+    //jQuery('#selectedgranteeoption').remove();
+    //jQuery('#optgroupgranteeoptions').remove();
 
     ConfirmTransaction(false);
     deactivateBoolieans(false);
