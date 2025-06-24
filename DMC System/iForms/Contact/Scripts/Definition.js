@@ -645,9 +645,9 @@ function ShowReps(result) {
 
         var repData = '';
 
-        repData = Rep.replace('<!--iUIDrep-->', iUIDrep);
-        repData = repData.replace('<!--iQIDrep-->', iQIDrep);
-        repData = repData.replace('<!--Namerep-->', Namerep);
+        repData = Rep.replace('@@iUIDrep@@', iUIDrep);
+        repData = repData.replace('@@iQIDrep@@', iQIDrep);
+        repData = repData.replace('@@Namerep@@', Namerep);
         if (RepFlag === 0 || RepFlag === '0')
             repData = repData.replace('[RepFunctions]', "ShowEmployeesInputs();");
         else if (RepFlag === 1 || RepFlag === '1')

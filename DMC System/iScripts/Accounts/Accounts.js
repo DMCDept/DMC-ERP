@@ -70,17 +70,17 @@ function ShowRow(result) {
         var Info = row["iLangInformation"];
         var LogoURL = row["iLangLogoURL"];
 
-        var accdata = Acc.replace('<!--LogoURL-->', `/iResources/iAccounts/${iUID}/logo.png`);
-        accdata = accdata.replace('<!--iUID-->', iUID);
+        var accdata = Acc.replace('@@LogoURL@@', `/iResources/iAccounts/${iUID}/logo.png`);
+        accdata = accdata.replace('@@iUID@@', iUID);
 
         if (IsApproved === "True")
-            accdata = accdata.replace('<!--IsApproved-->', 'Approved');
+            accdata = accdata.replace('@@IsApproved@@', 'Approved');
         else
-            accdata = accdata.replace('<!--IsApproved-->', 'Waiting');
+            accdata = accdata.replace('@@IsApproved@@', 'Waiting');
 
-        accdata = accdata.replace('<!--Name-->', Name);
-        accdata = accdata.replace('<!--Info-->', Info);
-        accdata = accdata.replace('<!--iQID-->', iQID);
+        accdata = accdata.replace('@@Name@@', Name);
+        accdata = accdata.replace('@@Info@@', Info);
+        accdata = accdata.replace('@@iQID@@', iQID);
         accdata = '<div id="div' + iUID + '" class="col-md-6 col-lg-4">\n' + accdata + '\n</div>\n';
 
         var AccountData = jQuery('#divDataForm').html();
