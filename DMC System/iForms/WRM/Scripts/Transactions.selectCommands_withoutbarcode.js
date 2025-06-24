@@ -1,4 +1,5 @@
 ﻿//GranteeQID
+//GranteeQID
 function selectGranteeCommands() {
     jQuery('#divMessage').remove();
     jQuery('#divShowProgress').remove();
@@ -117,7 +118,6 @@ function initGranteeCommands(result) {
     granteeoption += '</optgroup>';
     jQuery('#SelectGrantee').append(granteeoption);
 }
-
 //BatchQID
 function selectBatchCommands() {
     jQuery('#divMessage').remove();
