@@ -12,6 +12,41 @@ function initMainStyle() {
     $(".dt-button").addClass("btn btn-info");
 }
 
+/* ============================
+   DAY NAME helpers (English)
+   ============================ */
+// DAY NAME: flexible parser to moment()
+function parseFlexibleDateToMoment(v) {
+    if (!v) return moment.invalid();
+    if (typeof v !== "string") return moment(v);
+
+    // /Date(1694736000000)/
+    var m = v.match(/\/Date\((\d+)\)\//);
+    if (m) return moment(parseInt(m[1], 10));
+
+    // Try common formats strictly first
+    var mm = moment(v, ["YYYY-MM-DD", "DD/MM/YYYY", "MM/DD/YYYY", "YYYY/MM/DD"], true);
+    if (mm.isValid()) return mm;
+
+    // Fallback to loose parse
+    return moment(v);
+}
+
+// DAY NAME: keep original date text and append English weekday
+function formatDateWithDayEn(raw) {
+    var m = parseFlexibleDateToMoment(raw);
+    if (!m.isValid()) return raw || "";
+    var day = m.locale('en').format('dddd');
+    return (raw || "") + " (" + day + ")";
+}
+
+// DAY NAME: used also by the modal header if needed
+function getDayName(dateStr) {
+    var m = parseFlexibleDateToMoment(dateStr);
+    return m.isValid() ? m.locale('en').format('dddd') : "";
+}
+/* ============================ */
+
 function CheckEmployee() {
 
     var url = "/iServices/Utilities/Encryption.asmx/GetCredential";
@@ -232,16 +267,17 @@ function ShowActivities(result) {
 
         let activityType = '';
 
-        let before = moment.duration(BeforeOvertime, ['h' , 'm']);
+        let before = moment.duration(BeforeOvertime, ['h', 'm']);
         let after = moment.duration(AfterOvertime, ['h', 'm']);
 
         let totalOvertime = after.subtract(before);
         totalOvertime = moment(moment.unix(totalOvertime).utc(), 'hmmss').format("HH:mm:ss");
 
-
         rowdetails += '<tr class="align-content-center" id="' + EmployeeQID + "|" + Date + '-tr">';
 
-        rowdetails += '<td class="align-middle" id ="' + EmployeeQID + "|" + Date + '-DateField">' + Date + '</td>';
+        // DAY NAME: show date + (Monday) in English
+        rowdetails += '<td class="align-middle" id ="' + EmployeeQID + "|" + Date + '-DateField">' + formatDateWithDayEn(Date) + '</td>';
+
         if (Off === 'True') { rowdetails += '<td class="align-middle" id ="' + EmployeeQID + "|" + Date + '-OffField">' + '<i class="mr-2 mdi mdi-check"></i>' + '</td>'; }
         else { rowdetails += '<td class="align-middle" id ="' + EmployeeQID + "|" + Date + '-OffField"></td>'; }
         rowdetails += '<td class="align-middle" id ="' + EmployeeQID + "|" + Date + '-HolidayQID_NameField">' + HolidayQID_Name + '</td>';
@@ -339,8 +375,8 @@ function ViewActivity(result) {
     let ActivityAfterOvertime = row["ActivityAfterOvertime"];
     let RealWorkTime = row["RealWorkTime"];
     let ActivityTime = row["ActivityTime"];
-            let ActivityCount = row["ActivityCount"];
-        let Late = row["Late"];
+    let ActivityCount = row["ActivityCount"];
+    let Late = row["Late"];
 
     let LateTime = row["LateTime"];
     let EarlyTime = row["EarlyTime"];
@@ -350,7 +386,9 @@ function ViewActivity(result) {
     jQuery('#inputhiddenEmployeeActivity').val(EmployeeQID + ',' + Date);
     let Employee_Activity = jQuery('#inputhiddenEmployeeActivity').val();
 
+    // Modal header: keep English day name
     jQuery('#labelDate').text(getDayName(Date) + ' ' + Date);
+
     jQuery('#labelHolidayQID_Name').text(HolidayQID_Name);
     jQuery('#labelBeforeOvertime').text(BeforeOvertime);
     jQuery('#labelAfterOvertime').text(AfterOvertime);
@@ -502,13 +540,13 @@ function ShowDetails(result) {
 
         if (ShiftQID_Name !== '' || ShiftQID_Name !== "" || ShiftQID_Name !== undefined || ShiftQID_Name !== "undefined")
             rowdetails += '<td class="align-middle">' + ShiftQID_Name + " - " + Type + '</td>';
-        else if (ActivityQID_Name !== '' || ActivityQID_Name !== "" ||ActivityQID_Name !== undefined || ActivityQID_Name !== "undefined")
+        else if (ActivityQID_Name !== '' || ActivityQID_Name !== "" || ActivityQID_Name !== undefined || ActivityQID_Name !== "undefined")
             rowdetails += '<td class="align-middle">' + ActivityQID_Name + " - " + Type + '</td>';
 
-        rowdetails += '<td class="align-middle">' + moment(StartTime).format('hh:mm A')+ '</td>';
+        rowdetails += '<td class="align-middle">' + moment(StartTime).format('hh:mm A') + '</td>';
         rowdetails += '<td class="align-middle">' + Start + '</td>';
         rowdetails += '<td class="align-middle">' + moment(moment.unix(Late).utc(), 'hmmss').format("HH:mm:ss") + '</td>';
-        rowdetails += '<td class="align-middle">' + moment(EndTime).format('hh:mm A')+ '</td>';
+        rowdetails += '<td class="align-middle">' + moment(EndTime).format('hh:mm A') + '</td>';
         rowdetails += '<td class="align-middle">' + End + '</td>';
         rowdetails += '<td class="align-middle">' + totalOvertime + '</td>';
         rowdetails += '<td class="align-middle">' + CheckIn + '</td>';
@@ -517,7 +555,7 @@ function ShowDetails(result) {
         rowdetails += '</tr>';
 
     }
-    $('#tbodyActivityDetail').append(rowdetails);     
+    $('#tbodyActivityDetail').append(rowdetails);
 }
 
 function activityLbl(FromDate, ToDate) {
