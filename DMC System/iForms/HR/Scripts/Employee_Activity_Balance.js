@@ -9,7 +9,6 @@ function Emp_Act_Bal_View(event, name) {
     jQuery('#divMessage').remove();
     jQuery('#divShowProgress').remove();
 
-
     let cred;
 
     cred = jQuery('#inputhiddenCredential').val();
@@ -29,7 +28,7 @@ function Emp_Act_Bal_View(event, name) {
     argument.push(EmployeeQID);//EmployeeQID
     argument.push(ActivityQID);//ActivityQID
     argument.push('');//ElementQID
-    argument.push('');//SID    
+    argument.push(SID); // SID  // CRUD FIX: كان فاضي، لازم نبعت الـ SID
     argument.push('');//YearQID
     argument.push('');//PeriodQID
 
@@ -38,7 +37,6 @@ function Emp_Act_Bal_View(event, name) {
     let Keyword = jQuery('#inputSearch').val();
     argument.push(Keyword);//Keyword
     argument.push('');//Order
-
 
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);
@@ -65,8 +63,6 @@ function Emp_Act_Bal_View(event, name) {
                 AlertDissmissalText(err, "Danger", "#divBatches", "before");
             }
         });
-
-
 }
 function View_Emp_Act_Bal(result) {
     var rows = JSON.parse(result);
@@ -92,27 +88,8 @@ function View_Emp_Act_Bal(result) {
     let ActivityQID_Name = row["ActivityQID_Name"];
     let ActivityQID = row["ActivityQID"];
     let Avtivityoption = '<option value="' + ActivityQID + '">' + ActivityQID_Name + '</option>\n';
-    Avtivityoption +='<option id="LoadActivity" value="Load">Load</option>\n';
+    Avtivityoption += '<option id="LoadActivity" value="Load">Load</option>\n';
     jQuery('#SelectActivityQID').empty().append(Avtivityoption);
-
-    //let YearQID_Name = row["YearQID_Name"];
-    //let YearQID = row["YearQID"];
-    //let Yearoption = '';
-    //if (YearQID == "") {
-    //    Yearoption += '<option value="">Select</option>\n';
-    //}
-    //else {
-    //    Yearoption += '<option value="' + YearQID + '">' + YearQID_Name + '</option>\n';
-    //}
-    
-    //Yearoption += '<option id="Load" value="Load">Load</option>\n';
-    //jQuery('#SelectYearQID').empty().append(Yearoption);
-
-    //let PeriodQID_Name = row["PeriodQID_Name"];
-    //let PeriodQID = row["PeriodQID"];
-    //let YearPeriodoption = '<option value="' + PeriodQID + '">' + PeriodQID_Name + '</option>\n';
-    //YearPeriodoption += '<option id="LoadPeriod" value="Load">Load</option>\n'
-    //jQuery('#SelectPeriodQID').empty().append(YearPeriodoption);
 
     let Opening = row["Opening"];
     let Balance = row["Balance"];
@@ -121,7 +98,6 @@ function View_Emp_Act_Bal(result) {
     let Subtracted = row["Subtracted"];
     let Added = row["Added"];
 
-    
     let IsActive = row["IsActive"];
 
     let iAccountQID = row["iAccountQID"];
@@ -133,7 +109,6 @@ function View_Emp_Act_Bal(result) {
     let iModifyTime = row["iModifyTime"];
     let iModifySystem = row["iModifySystem"];
     let iModifyDevice = row["iModifyDevice"];
-
 
     jQuery('#inputhiddenEmployeeQID').val(EmployeeQID);
     jQuery('#inputhiddenActivityQID').val(ActivityQID);
@@ -157,9 +132,7 @@ function View_Emp_Act_Bal(result) {
     else
         $("#checkboxIsActive").prop("checked", false);
 
-
     //trackingtab
-
     jQuery('#labeliAccountQID').text(iAccountQID);
     jQuery('#labeliEntry').text(iEntry);
     jQuery('#labeliEntryTime').text(iEntryTime);
@@ -208,10 +181,15 @@ function Emp_Act_Bal_main() {
         argument.push(PeriodQID);//PeriodQID
     }
     else argument.push('');//PeriodQID
-    //argument.push('');//YearQID
-    //argument.push('');//PeriodQID
-    let Top = "Top " + jQuery('#inputTop').val();
-    argument.push(Top);//Top
+
+    // Top
+    let topVal = jQuery('#inputTop').val();
+    if (topVal && $.trim(topVal).length > 0) {
+        argument.push('Top ' + $.trim(topVal)); // CRUD FIX: بلاش "Top " فاضية
+    } else {
+        argument.push('');
+    }
+
     argument.push('');//Where   
     let Keyword = jQuery('#inputSearch').val();
     argument.push(Keyword);//Keyword
@@ -252,7 +230,6 @@ function ShowEmpActBal(result) {
         return;
     }
 
-
     var rownumber = 1;
 
     var rowdetails = '';
@@ -269,7 +246,7 @@ function ShowEmpActBal(result) {
         var NetBalance = row["NetBalance"];
         var SID = row["SID"];
         let PeriodQID_Name = row["PeriodQID_Name"];
-      
+
         rowdetails += '<tr class="align-content-center" id="' + EmployeeQID + '-tr">';
         rowdetails += '<td class="text-nowrap text-center align-middle" scope="row">' + rownumber + '</td>';
 
@@ -279,8 +256,8 @@ function ShowEmpActBal(result) {
         rowdetails += '<td class="align-middle" id ="' + EmployeeQID + '-NetBalanceField">' + NetBalance + '</td>';
         rowdetails += '<td class="text-center">';
         //table row Controls
-        rowdetails += '<a class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name="' + EmployeeQID + ',' + ActivityQID + ',' + ActivityQID +'" onclick="Emp_Act_Bal_View(' + "'ViewCick'" + ' , this.name );"  data-toggle="modal" data-target=".bs-addDef-modal-lg"><i class="ti-pencil-alt"></i></a>';
-        rowdetails += '<button class="btn btn-danger btn-sm waves-effect waves-light btn-circle m-2" data-toggle="modal" name="' + EmployeeQID + ',' + ActivityQID + ',' + SID +'" onclick="Emp_Act_Bal_View(' + "'DeleteCick'" + ' , this.name );"" data-target="#delDefModal" data-whatever="@mdo" type="button"><i class="ti-trash"></i></button>';
+        rowdetails += '<a class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name="' + EmployeeQID + ',' + ActivityQID + ',' + SID + '" onclick="Emp_Act_Bal_View(' + "'ViewCick'" + ' , this.name );"  data-toggle="modal" data-target=".bs-addDef-modal-lg"><i class="ti-pencil-alt"></i></a>'; // CRUD FIX: التالت هو SID
+        rowdetails += '<button class="btn btn-danger btn-sm waves-effect waves-light btn-circle m-2" data-toggle="modal" name="' + EmployeeQID + ',' + ActivityQID + ',' + SID + '" onclick="Emp_Act_Bal_View(' + "'DeleteCick'" + ' , this.name );" data-target="#delDefModal" data-whatever="@mdo" type="button"><i class="ti-trash"></i></button>'; // CRUD FIX: شيلنا علامة اقتباس زيادة
         //end table row
         rowdetails += '</td>';
 
@@ -303,7 +280,6 @@ function Show_Emp_Act_Bal_Results(result) {
 
     var msg = rows.iMessage;
     var cls = rows.iClass;
-
 
     if (cls !== "Success") {
         AlertDissmissalText(msg, cls, "#divEmployee_Activity_Balance", "before");
@@ -362,19 +338,19 @@ function Emp_Act_Bal_ins() {
     argument.push('');//ToDate
     argument.push('');//Datepart
 
-    let Opening = jQuery('#inputOpening').val(); 
+    let Opening = jQuery('#inputOpening').val();
     argument.push(Opening); //Opening
 
-    let Balance = jQuery('#inputBalance').val(); 
+    let Balance = jQuery('#inputBalance').val();
     argument.push(Balance); //Balance
 
-    let Subtracted = jQuery('#inputSubtracted').val(); 
+    let Subtracted = jQuery('#inputSubtracted').val();
     argument.push(Subtracted); //Subtracted
 
-    let Added = jQuery('#inputAdded').val(); 
+    let Added = jQuery('#inputAdded').val();
     argument.push(Added); //Added
 
-    let PostedBalance = jQuery('#inputPostedBalance').val(); 
+    let PostedBalance = jQuery('#inputPostedBalance').val();
     argument.push(PostedBalance); //PostedBalance
 
     let IsActive = '';
@@ -384,7 +360,6 @@ function Emp_Act_Bal_ins() {
         IsActive = false;
 
     argument.push(IsActive); //IsActive
-
 
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);
@@ -422,7 +397,6 @@ function ShowNewEmp_Act_Bal(result) {
         return;
     }
 
-
     var rownumber = '*';
 
     var newrowdetails = '';
@@ -439,6 +413,7 @@ function ShowNewEmp_Act_Bal(result) {
         var ContactQID_Name = row["ContactQID_Name"];
         var ActivityQID_Name = row["ActivityQID_Name"];
         var NetBalance = row["NetBalance"];
+        var SID = row["SID"]; // CRUD FIX: لازم نستخدم SID
         let PeriodQID_Name = row["PeriodQID_Name"];
 
         newrowdetails += '<tr class="align-content-center bg-info text-white"  id="' + EmployeeQID + '-tr">';
@@ -448,13 +423,12 @@ function ShowNewEmp_Act_Bal(result) {
         newrowdetails += '<td class="align-middle" id ="' + EmployeeQID + '-ActivityQID_NameField">' + ActivityQID_Name + '</td>';
         newrowdetails += '<td class="align-middle" id ="' + EmployeeQID + '-YearPeriodQID_NameField">' + PeriodQID_Name + " " + YearQID_Name + '</td>';
         newrowdetails += '<td class="align-middle" id ="' + EmployeeQID + '-NetBalanceField">' + NetBalance + '</td>';
-        
+
         newrowdetails += '<td class="text-center">';
         //table row Controls
-        newrowdetails += '<a class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name="' + EmployeeQID + '" onclick="Years_View(' + "'ViewCick'" + ', this.name);" data-toggle="modal" data-target=".bs-addDef-modal-lg"><i class="ti-pencil-alt"></i></a>';
-        newrowdetails += '<button class="btn btn-danger btn-sm waves-effect waves-light btn-circle m-2" data-toggle="modal" name="' + EmployeeQID + '" onclick="Years_View(' + "'DeleteCick'" + ', this.name);" data-target="#delDefModal" data-whatever="@mdo" type="button"><i class="ti-trash"></i></button>';
+        newrowdetails += '<a class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name="' + EmployeeQID + ',' + ActivityQID + ',' + SID + '" onclick="Emp_Act_Bal_View(' + "'ViewCick'" + ', this.name);" data-toggle="modal" data-target=".bs-addDef-modal-lg"><i class="ti-pencil-alt"></i></a>'; // CRUD FIX: Emp_Act_Bal_View + SID
+        newrowdetails += '<button class="btn btn-danger btn-sm waves-effect waves-light btn-circle m-2" data-toggle="modal" name="' + EmployeeQID + ',' + ActivityQID + ',' + SID + '" onclick="Emp_Act_Bal_View(' + "'DeleteCick'" + ', this.name);" data-target="#delDefModal" data-whatever="@mdo" type="button"><i class="ti-trash"></i></button>'; // CRUD FIX
 
-        //newrowdetails += '<td class="text-center">';
         newrowdetails += '</td>';
         newrowdetails += '</tr>';
     }
@@ -587,12 +561,10 @@ function Employee_Activity_Balance_Delete() {
     argument.push('');//iDeleteRelatedData
     argument.push('');//iReference
 
-
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);
 
     var srv = "/iServices/Core/HrE/HR/Att/Employee_Activity_Balance.asmx/HR_Att_Employee_Activity_Balance_del";
-
 
     $.ajax(
         {
@@ -657,8 +629,6 @@ function clearData() {
     jQuery('#labeliModifyTime').text('-----');
     jQuery('#labeliModifySystem').text('-----');
     jQuery('#labeliModifyDevice').text('-----');
-
-
 }
 
 //init
@@ -681,7 +651,6 @@ function InitEmployee_Activity_Balance() {
                 Emp_Act_Bal_main();
                 SelectYearCommands();
                 FilterActivity();
-             
             },
             error: function (response, status, err) {
                 AlertDissmissalText(err, "Danger", "#loginform", "after");

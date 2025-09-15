@@ -478,7 +478,7 @@ namespace DMC_System.iServices.Core.HrE.HR.Att
             try
             {
                 #region iHrT_Employee_Activity_Balance_Fn_Count  
-                TotalRecordsNo = Emp_Act_Bal.iHrT_Employee_Activity_Balance_Fn_Count(null,null);
+                TotalRecordsNo = Emp_Act_Bal.iHrT_Employee_Activity_Balance_Fn_Count(null, null);
                 #endregion
             }
             catch (Exception e)
@@ -622,9 +622,10 @@ namespace DMC_System.iServices.Core.HrE.HR.Att
             if (Data[1].Length != 0)
                 ActivityQID = new Guid(Data[1]);
 
+            // === CRUD FIX: SID should be Int16? (smallint) and Convert.ToInt16 ===
             System.Int16? SID = null;
             if (Data[2].Length != 0)
-                SID = Convert.ToByte(Data[2]);
+                SID = Convert.ToInt16(Data[2]);
 
             System.Guid? YearQID = null;
             if (Data[3].Length != 0)
@@ -738,7 +739,7 @@ namespace DMC_System.iServices.Core.HrE.HR.Att
 
             result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\",\n";
             result += "\"iData\":";
-            result += Get_HR_Emp_Act_Bal_Qry(EmployeeQID, ActivityQID,SID);
+            result += Get_HR_Emp_Act_Bal_Qry(EmployeeQID, ActivityQID, SID);
             result += "\n}";
             return result;
         }
@@ -889,13 +890,14 @@ namespace DMC_System.iServices.Core.HrE.HR.Att
             if (Data[3].Length != 0)
                 ActivityQIDOld = new Guid(Data[3]);
 
-            System.Byte? SID = null;
+            // === CRUD FIX: SID & SIDOld should be Int16? (smallint) and Convert.ToInt16 ===
+            System.Int16? SID = null;
             if (Data[4].Length != 0)
-                SID = Convert.ToByte(Data[4]);
+                SID = Convert.ToInt16(Data[4]);
 
-            System.Byte? SIDOld = null;
+            System.Int16? SIDOld = null;
             if (Data[5].Length != 0)
-                SIDOld = Convert.ToByte(Data[5]);
+                SIDOld = Convert.ToInt16(Data[5]);
 
             System.Guid? YearQID = null;
             if (Data[6].Length != 0)
@@ -922,9 +924,10 @@ namespace DMC_System.iServices.Core.HrE.HR.Att
             if (Data[11].Length != 0)
                 Opening = Convert.ToDecimal(Data[11]);
 
-            System.Byte? Balance = null;
+            // === CRUD FIX: Balance must be Decimal? not Byte? ===
+            System.Decimal? Balance = null;
             if (Data[12].Length != 0)
-                Balance = Convert.ToByte(Data[12]);
+                Balance = Convert.ToDecimal(Data[12]);
 
             System.Decimal? Subtracted = null;
             if (Data[13].Length != 0)
@@ -1297,8 +1300,9 @@ namespace DMC_System.iServices.Core.HrE.HR.Att
                 rows.Add(row);
             }
 
-            result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\"";
-
+            // === CRUD-related fix: build valid JSON object ===
+            result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\",";
+            result += "\"iData\":";
             result += Js.Serialize(rows);
             result += "\n}";
 
