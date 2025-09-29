@@ -1,12 +1,18 @@
-﻿using System;
+﻿using NPOI.SS.UserModel;
+using NPOI.XSSF.UserModel; // XLSX
+using NPOI.HSSF.UserModel; // XLS
+using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
-using System.Web;
-using System.Web.Security;
-using System.Web.Script.Services;
-using System.Web.Services;
+using System.Runtime.Remoting.Messaging;
 using System.ServiceModel.Web;
+using System.Text;
+using System.Web;
 using System.Web.Script.Serialization;
+using System.Web.Script.Services;
+using System.Web.Security;
+using System.Web.Services;
 
 namespace DMC_System.iServices.Core.Gld
 {
@@ -3972,6 +3978,459 @@ namespace DMC_System.iServices.Core.Gld
 
 
         }
+
+
+
+
+
+        [WebMethod(EnableSession = true)]
+        [WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json, UseHttpGet = false)]
+        public string iGld_Entries_Import_Log_FromCSV(string[] Credential, string ChartQID, string FileName, string FileData)
+        {
+            string result = "";
+            #region Security
+            string MachineName = HttpContext.Current.Server.MachineName;
+
+            iCore.Encryption.String.Low low = new iCore.Encryption.String.Low();
+
+            string ClientHallmark = Credential[0];
+            string ClientMachineName = Credential[1];
+            string UserName = Credential[2].Trim();
+            iCode.ValidateClient validateClient = new iCode.ValidateClient(ClientHallmark, ClientMachineName, UserName);
+
+            if (!validateClient.IsValidated())
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + ClientHallmark + "\"}";
+                return result;
+            }
+
+
+            try
+            {
+                if (!validateClient.IsUserValidated())
+                {
+                    result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
+                    return result;
+                }
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
+                return result;
+            }
+
+            try
+            {
+                ClientMachineName = low.Decrypt(ClientMachineName, Hallmark);
+                ClientHallmark = low.Decrypt(ClientHallmark, Hallmark);
+                UserName = Credential[2].Trim();
+                UserName = low.Decrypt(UserName, Hallmark);
+
+                if (UserName != HttpContext.Current.User.Identity.Name)
+                {
+                    result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
+                    return result;
+                }
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
+                return result;
+            }
+
+            //UserName = low.Decrypt(UserName);
+            #endregion
+
+            try
+            {
+                Guid? chartQID = null;
+                if (!string.IsNullOrEmpty(ChartQID))
+                    chartQID = new Guid(ChartQID);
+
+                byte[] fileBytes = Convert.FromBase64String(FileData);
+
+                // ما نستخدمش using عشان ما يتقفلش بدري
+                MemoryStream ms = new MemoryStream(fileBytes);
+
+                IWorkbook workbook;
+                if (Path.GetExtension(FileName).ToLower() == ".xls")
+                    workbook = new HSSFWorkbook(ms);   // Excel 97-2003
+                else
+                    workbook = new XSSFWorkbook(ms);  // Excel 2007+
+
+                ISheet sheet = workbook.GetSheetAt(0); // أول شيت
+                int rowCount = sheet.LastRowNum;
+
+                // إنشاء كائن DAL
+                iCore.GLD.iGld_Entries entries = new iCore.GLD.iGld_Entries(Hallmark);
+                Guid? iQID = Guid.NewGuid();
+
+                for (int row = 1; row <= rowCount; row++) // 1 = تخطي الهيدر (0)
+                {
+                    IRow currentRow = sheet.GetRow(row);
+                    if (currentRow == null) continue;
+
+                    string safe(int col) => currentRow.GetCell(col)?.ToString().Trim() ?? "";
+
+                    decimal? valDr = decimal.TryParse(safe(6), out var tmp1) ? tmp1 : (decimal?)null;
+                    decimal? exchDr = decimal.TryParse(safe(7), out var tmp2) ? tmp2 : (decimal?)null;
+                    decimal? valCr = decimal.TryParse(safe(14), out var tmp3) ? tmp3 : (decimal?)null;
+                    decimal? exchCr = decimal.TryParse(safe(15), out var tmp4) ? tmp4 : (decimal?)null;
+                    DateTime? Date = DateTime.TryParse(safe(16), out var tmp5) ? tmp5 : (DateTime?)DateTime.Now;
+
+                    int? iProcess = null;
+                    int? iMessage = null;
+                    string iMessageText = null;
+                    System.Guid? iAccountQID = null;
+                    System.Data.DataRow iAcc;
+
+                    if (HttpContext.Current.Session["iAcc"] == null)
+                    {
+                        result = "{\"iClass\":\"Warning\", \"iAction\":\"Redirect\", \"iMessage\":\"Please select account first\"}";
+                        return result;
+                    }
+                    else
+                    {
+                        iAcc = (System.Data.DataRow)HttpContext.Current.Session["iAcc"];
+                    }
+
+                    iAccountQID = (Guid)iAcc["iQID"];
+
+                    entries.iGld_Entries_Import_Log_Sp_Ins(
+                        null,                 // iSession
+                        "en",                 // iLang
+                        ref iProcess,         // iProcess
+                        chartQID,             // ChartQID
+                        ref iQID,             // iQID
+                        null,                 // SID
+                        null,        // iUID
+                        FileName,             // FileName
+                        "/Uploads/" + FileName, // FilePath
+                        safe(0),              // AccountDr
+                        safe(1),              // AccountDrName
+                        safe(2),              // AnalyticalDr
+                        safe(3),              // AUnitDr
+                        safe(4),              // CurrencyDr
+                        safe(5),                 // BankAccountDr
+                        valDr,                // ValueDr
+                        exchDr,               // ExchangeRateDr
+                        safe(8),              // AccountCr
+                        safe(9),              // AccountCrName
+                        safe(10),             // AnalyticalCr
+                        safe(11),             // AUnitCr
+                        safe(12),             // CurrencyCr
+                        safe(13),                 // BankAccountCr
+                        valCr,                // ValueCr
+                        exchCr,               // ExchangeRateCr
+                                              // DateTime.Now,         // Date
+                        Date,         // Date
+                        "Imported from Excel",// Description
+                        safe(18),             // SystemDescription
+                        "",                   // Note
+                        iAccountQID,                 // iAccounQID
+                        UserName,        // iEntry
+                        DateTime.Now,         // iEntryTime
+                        "DMS-iGld-Entries-Import",   // iEntrySystem
+                        HttpContext.Current.Request.UserHostAddress, // iEntryDevice
+                        UserName,        // iUser
+                        ref iMessage,         // iMessage
+                        ref iMessageText      // iMessageText
+                    );
+                }
+
+                // نعمل Dispose بعد ما نخلص
+                ms.Dispose();
+
+                result = "{\"iClass\":\"Success\", \"iMessage\":\"Excel imported successfully\"}";
+            }
+            catch (Exception ex)
+            {
+                result = "{\"iClass\":\"Danger\", \"iMessage\":\"" + ex.Message + "\"}";
+            }
+
+            return result;
+        }
+        public string iGld_Entries_Import_Log_Sp_Ins(string[] Credential, string v, string[] Data)
+        {
+            string result = "";
+
+            #region Security
+            string MachineName = HttpContext.Current.Server.MachineName;
+
+            iCore.Encryption.String.Low low = new iCore.Encryption.String.Low();
+
+            string ClientHallmark = Credential[0];
+            string ClientMachineName = Credential[1];
+            string UserName = Credential[2].Trim();
+            iCode.ValidateClient validateClient = new iCode.ValidateClient(ClientHallmark, ClientMachineName, UserName);
+
+            if (!validateClient.IsValidated())
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + ClientHallmark + "\"}";
+                return result;
+            }
+
+
+            try
+            {
+                if (!validateClient.IsUserValidated())
+                {
+                    result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
+                    return result;
+                }
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
+                return result;
+            }
+
+            try
+            {
+                ClientMachineName = low.Decrypt(ClientMachineName, Hallmark);
+                ClientHallmark = low.Decrypt(ClientHallmark, Hallmark);
+                UserName = Credential[2].Trim();
+                UserName = low.Decrypt(UserName, Hallmark);
+
+                if (UserName != HttpContext.Current.User.Identity.Name)
+                {
+                    result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
+                    return result;
+                }
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
+                return result;
+            }
+
+            //UserName = low.Decrypt(UserName);
+            #endregion
+
+
+            languages.ReadCookies(out this.LanguageCode, out this.LanguageDirection);
+
+            #region Paramater
+            //System.Int32 iAffectedRowsNo = 0;
+            System.Guid? iSession = null;
+            System.String iLang = this.LanguageCode;
+            System.Int32? iProcess = null;
+
+            System.Guid? ChartQID = null;
+            if (Data[0] != null && Data[0].Length != 0)
+                ChartQID = new Guid(Data[0]);
+
+
+            System.Guid? iQID = null;
+            if (Data[1] != null && Data[1].Length != 0)
+                iQID = new Guid(Data[1]);
+
+            System.Int32? SID = null;
+            if (Data[2] != null && Data[2].Length != 0)
+                SID = Convert.ToInt32(Data[2]);
+
+            System.String iUID = null;
+            if (Data[3] != null && Data[3].Length != 0)
+                iUID = Data[3];
+
+
+            System.String FileName = null;
+            if (Data[4] != null && Data[4].Length != 0)
+                FileName = Data[4];
+
+
+            System.String FilePath = null;
+            if (Data[5] != null && Data[5].Length != 0)
+                FilePath = Data[5];
+
+
+            System.String AccountDr = null;
+            if (Data[6] != null && Data[6].Length != 0)
+                AccountDr = Data[6];
+
+
+            System.String AccountDrName = null;
+            if (Data[7] != null && Data[7].Length != 0)
+                AccountDrName = Data[7];
+
+
+            System.String AnalyticalDr = null;
+            if (Data[8] != null && Data[8].Length != 0)
+                AnalyticalDr = Data[8];
+
+
+            System.String AUnitDr = null;
+            if (Data[9] != null && Data[9].Length != 0)
+                AUnitDr = Data[9];
+
+
+            System.String CurrencyDr = null;
+            if (Data[10] != null && Data[10].Length != 0)
+                CurrencyDr = Data[10];
+
+
+            System.String BankAccountDr = null;
+            if (Data[11] != null && Data[11].Length != 0)
+                BankAccountDr = Data[11];
+
+
+            System.Decimal? ValueDr = null;
+            if (Data[12] != null && Data[12].Length != 0)
+                ValueDr = Convert.ToDecimal(Data[12]);
+
+
+            System.Decimal? ExchangeRateDr = null;
+            if (Data[13] != null && Data[13].Length != 0)
+                ExchangeRateDr = Convert.ToDecimal(Data[13]);
+
+
+
+            System.String AccountCr = null;
+            if (Data[14] != null && Data[14].Length != 0)
+                AccountCr = Data[14];
+
+
+            System.String AccountCrName = null;
+            if (Data[15] != null && Data[15].Length != 0)
+                AccountCrName = Data[15];
+
+
+            System.String AnalyticalCr = null;
+            if (Data[16] != null && Data[16].Length != 0)
+                AnalyticalCr = Data[16];
+
+
+            System.String AUnitCr = null;
+            if (Data[17] != null && Data[17].Length != 0)
+                AUnitCr = Data[17];
+
+
+            System.String CurrencyCr = null;
+            if (Data[18] != null && Data[18].Length != 0)
+                CurrencyCr = Data[18];
+
+
+            System.String BankAccountCr = null;
+            if (Data[19] != null && Data[19].Length != 0)
+                BankAccountCr = Data[19];
+
+
+            System.Decimal? ValueCr = null;
+            if (Data[20] != null && Data[20].Length != 0)
+                ValueCr = Convert.ToDecimal(Data[20]);
+
+
+            System.Decimal? ExchangeRateCr = null;
+            if (Data[21] != null && Data[21].Length != 0)
+                ExchangeRateCr = Convert.ToDecimal(Data[21]);
+
+
+            System.DateTime? Date = null;
+            if (Data[22] != null && Data[22].Length != 0)
+                Date = Convert.ToDateTime(Data[22]);
+            else Date = DateTime.Now;
+
+            System.String Description = null;
+            if (Data[23] != null && Data[23].Length != 0)
+                Description = Data[23];
+
+            System.String SystemDescription = null;
+            if (Data[24] != null && Data[24].Length != 0)
+                SystemDescription = Data[24];
+
+            System.String Note = null;
+            if (Data[25] != null && Data[25].Length != 0)
+                Description = Data[25];
+
+            System.Guid? iAccountQID = null;
+
+            System.String iUser = UserName;
+
+            System.Int32? iMessage = null;
+            System.String iMessageText = null;
+
+            System.Data.DataRow iAcc;
+
+            if (HttpContext.Current.Session["iAcc"] == null)
+            {
+                result = "{\"iClass\":\"Warning\", \"iAction\":\"Redirect\", \"iMessage\":\"Please select account first\"}";
+                return result;
+            }
+            else
+            {
+                iAcc = (System.Data.DataRow)HttpContext.Current.Session["iAcc"];
+            }
+
+            iAccountQID = (Guid)iAcc["iQID"];
+            #endregion
+
+            iCore.GLD.iGld_Entries entries = new iCore.GLD.iGld_Entries(Hallmark);
+
+            System.String iEntry = UserName;
+            System.DateTime? iEntryTime = DateTime.Now;
+            System.String iEntrySystem = "DMS-iGld-Entries";
+            System.String iEntryDevice = HttpContext.Current.Request.ServerVariables["REMOTE_HOST"];
+
+            try
+            {
+                entries.iGld_Entries_Import_Log_Sp_Ins(
+             iSession,
+             iLang,
+             ref iProcess,
+              ChartQID,
+             ref iQID,
+             SID,
+             iUID,
+             FileName,
+             FilePath,
+             AccountDr,
+             AccountDrName,
+             AnalyticalDr,
+             AUnitDr,
+             CurrencyDr,
+             BankAccountDr,
+             ValueDr,
+             ExchangeRateDr,
+             AccountCr,
+             AccountCrName,
+             AnalyticalCr,
+             AUnitCr,
+             CurrencyCr,
+             BankAccountCr,
+             ValueCr,
+             ExchangeRateCr,
+             Date,
+             Description,
+             SystemDescription,
+             Note,
+             iAccountQID,
+             iEntry,
+             iEntryTime,
+             iEntrySystem,
+             iEntryDevice,
+             iUser,
+            ref iMessage,
+            ref iMessageText);
+                //iMessageText = "Number of effected rows is " + entries.Rows.Count.ToString();
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Danger\", \"iMessage\":\"" + e.Message + "\"}";
+                return result;
+            }
+
+
+            result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\",\n";
+            result += "\"iData\":";
+            result += Get_iGld_Entries_Qry(ChartQID, iQID);
+            result += "\n}";
+
+            return result;
+        }
+
+
+
 
     }
 }
