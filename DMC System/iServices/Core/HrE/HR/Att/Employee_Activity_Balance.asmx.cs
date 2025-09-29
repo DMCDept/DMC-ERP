@@ -396,9 +396,9 @@ namespace DMC_System.iServices.Core.HrE.HR.Att
             if (Data[2].Length != 0)
                 ElementQID = new Guid(Data[2]);
 
-            System.Byte? SID = null;
+            System.Int16? SID = null;
             if (Data[3].Length != 0)
-                SID = Convert.ToByte(Data[3]);
+                SID = Convert.ToInt16(Data[3]);
 
             System.Guid? YearQID = null;
             if (Data[4].Length != 0)

@@ -3340,3 +3340,50 @@ function Entries_Copy() {
         });
 
 }
+
+
+function UploadCSVFile() {
+    var cred = JSON.parse($('#inputhiddenCredential').val());
+    var fileInput = document.getElementById("archiveFiles");
+    let chartQID = $('#inputhiddenChartQID').val();
+    if (fileInput.files.length === 0) {
+        alert("Please select a CSV file");
+        return;
+    }
+
+    var reader = new FileReader();
+    reader.onload = function (e) {
+        var base64File = e.target.result.split(',')[1]; // خذ Base64 بس
+
+        var payload = JSON.stringify({
+            Credential: [cred.h, cred.m, cred.u],
+            ChartQID: chartQID,
+            FileName: fileInput.files[0].name,
+            FileData: base64File
+        });
+
+        $.ajax({
+            type: "POST",
+            url: "/iServices/Core/Gld/Entries.asmx/iGld_Entries_Import_Log_FromCSV",
+            data: payload,
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                alert("CSV imported successfully!");
+                //AlertDissmissalText(message.iMessage, message.iClass, "#divEntries", "before");
+                //AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntries", "before");
+
+
+                console.log(response);
+            },
+            error: function (err) {
+                console.error(err);
+                alert("Error importing file");
+                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntries", "before");
+
+            }
+        });
+    };
+
+    reader.readAsDataURL(fileInput.files[0]);
+}
