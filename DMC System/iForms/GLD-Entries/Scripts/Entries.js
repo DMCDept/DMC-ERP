@@ -3340,11 +3340,11 @@ function Entries_Copy() {
         });
 
 }
-
 function UploadCSVFile() {
     var cred = JSON.parse($('#inputhiddenCredential').val());
     var fileInput = document.getElementById("archiveFiles");
     let chartQID = $('#inputhiddenChartQID').val();
+
     if (fileInput.files.length === 0) {
         alert("Please select a CSV file");
         return;
@@ -3355,7 +3355,7 @@ function UploadCSVFile() {
         var base64File = e.target.result.split(',')[1]; // خذ Base64 بس
 
         var payload = JSON.stringify({
-            Credential: [cred.h, cred.m, cred.u],
+            Credential: [cred.h, cred.m, cred.u],   // 👈 Array زي ما السيرفر متوقع
             ChartQID: chartQID,
             FileName: fileInput.files[0].name,
             FileData: base64File
@@ -3371,25 +3371,22 @@ function UploadCSVFile() {
                 var data = JSON.parse(response.d);
 
                 if (data.iData) {
-                    let successCount = 0;
-                    let failCount = 0;
                     let report = "Import Results:\n";
                     data.iData.forEach(r => {
-                        let msg = r.DbMessage || r.ErrorMessage; // 👈 بياخد DbMessage في حالة النجاح
+                        let msg = r.DbMessage || r.ErrorMessage;
                         report += "Row " + r.Row + ": " + r.Status + " - " + msg + "\n";
                     });
                     alert(report);
                 } else {
                     alert(data.iMessage);
                 }
-            }
-
-            ,
+            },
             error: function (err) {
                 console.error(err);
                 alert("Error importing file");
-                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntries", "before");
-
+                if (err.responseJSON && err.responseJSON.Message) {
+                    AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntries", "before");
+                }
             }
         });
     };
@@ -3411,7 +3408,7 @@ function UploadCSVFile() {
 //        var base64File = e.target.result.split(',')[1]; // خذ Base64 بس
 
 //        var payload = JSON.stringify({
-//            Credential: [cred.h, cred.m, cred.u],
+//            Credential: { h: cred.h, m: cred.m, u: cred.u },
 //            ChartQID: chartQID,
 //            FileName: fileInput.files[0].name,
 //            FileData: base64File
@@ -3424,13 +3421,23 @@ function UploadCSVFile() {
 //            contentType: "application/json; charset=utf-8",
 //            dataType: "json",
 //            success: function (response) {
-//                alert("CSV imported successfully!");
-//                //AlertDissmissalText(message.iMessage, message.iClass, "#divEntries", "before");
-//                //AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntries", "before");
+//                var data = JSON.parse(response.d);
 
+//                if (data.iData) {
+//                    let successCount = 0;
+//                    let failCount = 0;
+//                    let report = "Import Results:\n";
+//                    data.iData.forEach(r => {
+//                        let msg = r.DbMessage || r.ErrorMessage; // 👈 بياخد DbMessage في حالة النجاح
+//                        report += "Row " + r.Row + ": " + r.Status + " - " + msg + "\n";
+//                    });
+//                    alert(report);
+//                } else {
+//                    alert(data.iMessage);
+//                }
+//            }
 
-//                console.log(response);
-//            },
+//            ,
 //            error: function (err) {
 //                console.error(err);
 //                alert("Error importing file");
@@ -3442,3 +3449,4 @@ function UploadCSVFile() {
 
 //    reader.readAsDataURL(fileInput.files[0]);
 //}
+
