@@ -3394,6 +3394,63 @@ function UploadCSVFile() {
     reader.readAsDataURL(fileInput.files[0]);
 }
 
+
+
+
+function UploadCSVFileSingel() {
+    var cred = JSON.parse($('#inputhiddenCredential').val());
+    var fileInput = document.getElementById("archiveFiles");
+    let chartQID = $('#inputhiddenChartQID').val();
+
+    if (fileInput.files.length === 0) {
+        alert("Please select a CSV file");
+        return;
+    }
+
+    var reader = new FileReader();
+    reader.onload = function (e) {
+        var base64File = e.target.result.split(',')[1]; // خذ Base64 بس
+
+        var payload = JSON.stringify({
+            Credential: [cred.h, cred.m, cred.u],   // 👈 Array زي ما السيرفر متوقع
+            ChartQID: chartQID,
+            FileName: fileInput.files[0].name,
+            FileData: base64File
+        });
+
+        $.ajax({
+            type: "POST",
+            url: "/iServices/Core/Gld/Entries.asmx/iGld_Entries_Import_Log_FromCSV_Singel",
+            data: payload,
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                var data = JSON.parse(response.d);
+
+                if (data.iData) {
+                    let report = "Import Results:\n";
+                    data.iData.forEach(r => {
+                        let msg = r.DbMessage || r.ErrorMessage;
+                        report += "Row " + r.Row + ": " + r.Status + " - " + msg + "\n";
+                    });
+                    alert(report);
+                } else {
+                    alert(data.iMessage);
+                }
+            },
+            error: function (err) {
+                console.error(err);
+                alert("Error importing file");
+                if (err.responseJSON && err.responseJSON.Message) {
+                    AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntries", "before");
+                }
+            }
+        });
+    };
+
+    reader.readAsDataURL(fileInput.files[0]);
+}
+
 //function UploadCSVFile() {
 //    var cred = JSON.parse($('#inputhiddenCredential').val());
 //    var fileInput = document.getElementById("archiveFiles");
