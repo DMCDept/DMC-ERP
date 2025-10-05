@@ -1,6 +1,10 @@
 ﻿jQuery(window).ready(
     function () {
-        InitEmployees();        
+        InitEmployees();    
+
+        $('#SelectContact').select2({
+            dropdownParent: $('#exampleModal')
+        });
     }    
 );
 
