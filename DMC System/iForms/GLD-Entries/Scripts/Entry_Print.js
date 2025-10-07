@@ -186,11 +186,15 @@ function ShowEntriesPrint(result) {
 
     jQuery('#pYear').html('<b>Year:</b>' +YearQID_Name);
 
-    jQuery('#pPeriod').html('<b>period:</b>' +PeriodQID_Name);
+    jQuery('#pPeriod').html('<b>period:</b>' + PeriodQID_Name);
+    jQuery('#h4AcountantName').html('<b>Accountant Name :</b>' + iEntry);
 
     jQuery('#pEntries_Description').html(Description);
+    jQuery('#pEntries_Description').html(Description);
 
-    AccountntsPrint_Qry(AccountantQID);
+
+    //AccountntsPrint_Qry(AccountantQID);
+   // Accountants_Check_Qry ();
 }
 
 
@@ -457,7 +461,72 @@ function ShowEntriesAnalyticalPrint(result) {
 
 }
 
-function AccountntsPrint_Qry(AccountantQID) {
+//function AccountntsPrint_Qry(AccountantQID) {
+//    jQuery('#divMessage').remove();
+//    jQuery('#divShowProgress').remove();
+
+//    var Entrycred;
+
+//    Entrycred = jQuery('#inputhiddenCredential').val();
+
+//    Entrycred = JSON.parse(Entrycred);
+//    var arr = [];
+//    arr.push(Entrycred.h);
+//    arr.push(Entrycred.m);
+//    arr.push(Entrycred.u);
+
+//    var argument = [];
+
+//    argument.push(AccountantQID);//iQID
+//    argument.push('');//ContactQID
+//    //argument.push('');//iAccountQID
+//    argument.push('');//Top
+//    argument.push('');//Where
+//    argument.push('');//Keyword
+//    argument.push('');//Order
+//    argument.push('');//Current Accountant
+
+
+//    var data = { Credential: arr, Data: argument };
+//    var datastr = JSON.stringify(data);
+//    var srv = "/iServices/Core/Gld/Accountants.asmx/iGld_Accountants_Qry";
+
+//    $.ajax(
+//        {
+//            type: "POST",
+//            url: srv,
+//            data: datastr,
+//            contentType: "application/json; charset=utf-8",
+//            dataType: "json",
+//            //async: "true",
+//            //cache: "false",
+//            success: function (response) {
+//                ShowAccountantsPrint(response.d);
+//            },
+//            error: function (response, status, err) {
+//                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divPreloader", "after");
+//            }
+//        });
+
+//}
+//function ShowAccountantsPrint(result) {
+
+//    var rows = jQuery.parseJSON(result);
+
+//    var msg = rows.iMessage;
+//    var cls = rows.iClass;
+
+//    if (cls !== "Success") {
+//        AlertDissmissalText(msg, cls, "#divPreloader", "after");
+//        return;
+//    }
+
+//        var row = rows.iData[0];
+//        var Name = row.ContactQID_Name;
+//    jQuery('#h4AcountantName').html('<b>Accountant Name :</b>' + Name);
+//}
+
+function Accountants_Check_Qry() {
     jQuery('#divMessage').remove();
     jQuery('#divShowProgress').remove();
 
@@ -473,16 +542,13 @@ function AccountntsPrint_Qry(AccountantQID) {
 
     var argument = [];
 
-    argument.push(AccountantQID);//iQID
+    argument.push('');//iQID
     argument.push('');//ContactQID
-    //argument.push('');//iAccountQID
     argument.push('');//Top
     argument.push('');//Where
     argument.push('');//Keyword
     argument.push('');//Order
-    argument.push('');//Current Accountant
-
-
+    argument.push('true');//Current Accountant
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);
     var srv = "/iServices/Core/Gld/Accountants.asmx/iGld_Accountants_Qry";
@@ -497,30 +563,55 @@ function AccountntsPrint_Qry(AccountantQID) {
             //async: "true",
             //cache: "false",
             success: function (response) {
-                ShowAccountantsPrint(response.d);
+                GetAccountants(response.d);
             },
             error: function (response, status, err) {
-                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divPreloader", "after");
+                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntries", "before");
             }
         });
 
 }
-function ShowAccountantsPrint(result) {
 
-    var rows = jQuery.parseJSON(result);
+function GetAccountants(result) {
+    var rows = JSON.parse(result);
 
     var msg = rows.iMessage;
     var cls = rows.iClass;
 
     if (cls !== "Success") {
-        AlertDissmissalText(msg, cls, "#divPreloader", "after");
+        AlertDissmissalText(msg, cls, "#divEntries", "before");
         return;
     }
 
-        var row = rows.iData[0];
-        var Name = row.ContactQID_Name;
-    jQuery('#h4AcountantName').html('<b>Accountant Name :</b>' + Name);
+    if (rows.iData.length === 0) {
+        $('#AuthorizationModal').modal('show');
+    }
+
+    let stringRow = JSON.stringify(rows.iData[0]);
+    let row = JSON.parse(stringRow);
+    let iQID = row["iQID"];
+    let Name = row["ContactQID_Name"];
+    let iAccountQID = row["iAccountQID"];
+
+    let CurrentAccountantQID = $('#inputhiddenAccountantsQID').val();
+    let CurrentAccountantName = $('#inputhiddenAccountantsName').val();
+
+    jQuery('#h4AcountantName').html('<b>Accountant Name :</b>' + CurrentAccountantName);
+
+    //$('#inputhiddeniAccountQID').val(iAccountQID);
+
+
+    //if (CurrentAccountantQID === '') {
+    //    $('#inputhiddenAccountantsQID').val(iQID);
+    //}
+
+    //if (CurrentAccountantName === '') {
+    //    $('#inputhiddenAccountantsName').val(Name);
+    //}
+    //Entries_Qry();
 }
+
+
 
 function InitEntriesPrint() {
 

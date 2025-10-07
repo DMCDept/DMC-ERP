@@ -541,17 +541,6 @@ function ViewTransaction_Details(result) {
     jQuery('#headerVIDLbl').html(iVID);
 
     checkBoolean(IsDeleted, IsParked, IsFinished, InShift);
-
-    $('#fileUploadContianer').html('');
-    let path = window.location.href.split('/');
-    let _Module = 'iStore' + '-' + path[path.length - 1];
-    let cred = jQuery('#inputhiddenCredential').val().replaceAll('"', "|");
-
-    let uploadIfame = `<iframe src="/iComponents/File_Upload?parmams=ReferenceID:|${iSID}|,ReferenceModule:|${_Module}|,SourceQID1:|${RegisterQID}|,SourceQID2:|${TransactionQID}|,SourceQID3:null,SourceSID:null,SourceID:null,iAccountQID:|${iAccountQID}|&cred=${cred}&ReferenceDate=${Date}"
-                            width="100%" height="750px"
-                        ></iframe>`;
-    $('#fileUploadContianer').append(uploadIfame);
-
     const array =  [
         //{ id: "lblRegisterQID", lblTxt: "RegisterQID", result: RegisterQID },
         //{ id: "lblTransactionQID", lblTxt: "TransactionQID", result: TransactionQID },

@@ -680,7 +680,9 @@ namespace DMC_System.iServices.Core.Pos
             }
 
 
-            JavaScriptSerializer Js = new JavaScriptSerializer();
+            //         JavaScriptSerializer Js = new JavaScriptSerializer();
+            var Js = new System.Web.Script.Serialization.JavaScriptSerializer();
+
             List<Dictionary<string, string>> rows = new List<Dictionary<string, string>>();
             Dictionary<string, string> row;
 
@@ -752,6 +754,7 @@ namespace DMC_System.iServices.Core.Pos
             result += ",\n\"iAccountName\":\"";
             result += iAccountName.ToString() + "\"";
             result += ",\n\"iData\":";
+            Js.MaxJsonLength = int.MaxValue; // السماح بأكبر حجم ممكن
             result += Js.Serialize(rows);
             result += "\n}";
 
@@ -850,8 +853,20 @@ namespace DMC_System.iServices.Core.Pos
                 case "iModifyTime": result = true; break;
                 case "iModifySystem": result = true; break;
                 case "iModifyDevice": result = true; break;
+                case "Inspected": result = true; break;
                 case "AccountantQID_Name": result = true; break;
                 case "CurrencyQID_Name": result = true; break;
+                case "BoxType": result = true; break;
+                case "الجهة الادارية العليا": result = true; break;
+                case "الجهة المستلمة": result = true; break;
+                case "كود الجهة المستلمة UPA": result = true; break;
+                case "المستوى الاعلى": result = true; break;
+                case "رقم إذن التسليم المسعر": result = true; break;
+                case "تاريخ اذن التسليم المسعر": result = true; break;
+                case "الحالة": result = true; break;
+                case "قيمة اذن التسليم المسعر": result = true; break;
+                case "حالة التحصيل": result = true; break;
+
                 default: result = false; break;
             }
             return result;

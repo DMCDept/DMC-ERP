@@ -50,7 +50,7 @@
 
                             </div>
                         </div>
-                        
+
                     </div>
 
                     <div class="row">
@@ -122,6 +122,95 @@
 
                     </div>
 
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="inputBoxType">BoxType</label>
+                                <input id="inputBoxType" type="text" class="form-control" placeholder="BoxType" disabled>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="inputhigherauthority">الجهة الادارية العليا</label>
+                                <input id="inputhigherauthority" type="text" class="form-control" placeholder="الجهة الادارية العليا" disabled>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="inputRecevedauthority">الجهة المستلمة</label>
+                                <input id="inputRecevedauthority" type="text" class="form-control" placeholder="الجهة المستلمة" disabled>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="inputAuthorityCode"> UPA Code </label>
+                                <input id="inputAuthorityCode" type="text" class="form-control" placeholder="كود الجهة" disabled>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="inputhighLEVEL">المستوي الاعلي</label>
+                                <input id="inputhighLEVEL" type="text" class="form-control" placeholder="المستوي الاعلي" disabled>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="inputRecevNUMBER">رقم اذن التسليم المسعر</label>
+                                <input id="inputRecevNUMBER" type="text" class="form-control" placeholder="رقم اذن التسليم المسعر" disabled>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="inputRecevDate">تاريخ اذن التسليم المسعر</label>
+                                <input id="inputRecevDate" type="text" class="form-control" placeholder="تاريخ اذن التسليم المسعر" disabled>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="inputStatus"> الحالة</label>
+                                <input id="inputStatus" type="text" class="form-control" placeholder="الحالة" disabled>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="inputhighValue"> قيمة اذن التسليم المسعري</label>
+                                <input id="inputhighValue" type="text" class="form-control" placeholder="قيمة اذن التسليم المسعر" disabled>
+                            </div>
+                        </div>
+
+
+                    </div>
+                    <div class="row">
+
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="inputCollectionStatus"> حالة التحصيل</label>
+                                <input id="inputCollectionStatus" type="text" class="form-control" placeholder="الحالة" disabled>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="inputInspected"> Inspected</label>
+                                <input id="inputInspected" type="text" class="form-control" placeholder="Inspected" disabled>
+                            </div>
+                        </div>
+
+
+                    </div>
+
+
                 </div>
 
                     <div class="card-body">
@@ -165,15 +254,35 @@
                                     <div class="col-md-4">
                                         <div class="form-group">
                                             <label for="inputContract">Contract</label>
-                                            <input id="inputContract" type="text" class="form-control" placeholder="Contract" />
+                                            <select id="inputContract" class="form-control">
+                                                <option value="">-- Select Contract --</option>
+                                                <option value="1">صندوق مجاني</option>
+                                                <option value="2">صندوق اقتصادي</option>
+                                                <option value="3">صندوق نفقة الدولة </option>
+                                                <option value="4">صندوق تامين صحي</option>
+                                                <option value="5">صندوق هيئة تامين صحي</option>
+                                            </select>
                                         </div>
                                     </div>
+
                                     <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="inputDocumentType">inspect</label>
+                                            <select id="inputDocumentType" class="form-control">
+                                                <option value="">-- Select inspect --</option>
+                                                <option value="1">تم الفحص</option>
+                                                <option value="2">لم يتم الفحص</option>
+
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <!--<div class="col-md-4">
                                         <div class="form-group">
                                             <label for="inputDocumentType">DocumentType</label>
                                             <input id="inputDocumentType" type="text" class="form-control" placeholder="DocumentType" />
                                         </div>
-                                    </div>
+                                    </div>-->
                                 </div>
                                 <div class="row">
                                     <div class="col-md-4">
@@ -196,31 +305,33 @@
                                     </div>
 
                                 </div>
-                                    <div class="row">
+                                <div class="row">
 
-                                        <div class="col-md-12">
-                                            <div class="form-group">
-                                                <textarea id="textareaNotes" class="form-control" rows="5" placeholder="Notes..." value=""></textarea>
-                                            </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <textarea id="textareaNotes" class="form-control" rows="5" placeholder="Notes..." value=""></textarea>
                                         </div>
                                     </div>
-                                   
-
-                                    <div class="row">
-
-                                        <div>
-                                            <div id="modal-footer" class="footer float-md-right">
-                                                <div class="button-group">
-                                                    <button id="btnSave" type="button" class="btn btn-success" onclick="Transaction_Upload_Insert();">Save</button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-
-
-
-
                                 </div>
+                                <div class="form-group">
+                                    <div id="fileUploadContianer"></div>
+                                </div>
+
+                                <div class="row">
+
+                                    <div>
+                                        <div id="modal-footer" class="footer float-md-right">
+                                            <div class="button-group">
+                                                <button id="btnSave" type="button" class="btn btn-success" onclick="Transaction_Upload_Insert();">Save</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+
+                            </div>
                             </div>
                     </div>
                     <div class="card-footer" id="divForm">

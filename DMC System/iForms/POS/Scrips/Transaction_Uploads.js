@@ -66,66 +66,6 @@ function Transaction_Upload_Qry(Argu) {
 
 }
 
-/*
-function ShowTransaction_Upload(result) {
-    var rows = JSON.parse(result);
-
-    var msg = rows.iMessage;
-    var cls = rows.iClass;
-    jQuery('#tbodyTransaction_Extra_Costs').html('');
-
-    if (cls !== "Success") {
-        AlertDissmissalText(msg, cls, "#divTransaction_Extra_Costs", "before");
-        return;
-    }
-    formLbl = "$('#FormLbl').text('Update');";
-
-
-    var rownumber = 1;
-
-
-    var rowdetails = '';
-    for (c = 0; c < rows.iData.length; ++c) {
-
-        var row = rows.iData[c];
-        var WarehouseQID = row["WarehouseQID"];
-        var WarehouseQID_Name = row["WarehouseQID_Name"];
-        var TransactionQID = row["TransactionQID"];
-        var TransactionQID_Description = row["TransactionQID_Description"];
-        var SID = row["SID"];
-       
-        var ImpactQID_Name = row["ImpactQID_Name"];
-        var Description = row["Description"];
-        var IsConfirmed = row["IsConfirmed"];
-
-
-        rowdetails += '<tr class="align-content-center" id="' + WarehouseQID + '-' + iQID + '-tr">';
-        rowdetails += '<td class="text-nowrap text-center align-middle" scope="row">' + rownumber + '</td>';
-
-        rowdetails += '<td class="align-middle" id ="' + WarehouseQID + '-' + iQID + '-iUIDField">' + iUID + '</td>';
-        rowdetails += '<td class="align-middle" id ="' + WarehouseQID + '-' + iQID + '-DateTimeField">' + DateTime + '</td>';
-        rowdetails += '<td class="align-middle" id ="' + WarehouseQID + '-' + iQID + '-ImpactWarehouseQID_NameField">' + ImpactWarehouseQID_Name + ' / ' + WarehouseQID_Name + '</td>';
-        rowdetails += '<td class="align-middle" id ="' + WarehouseQID + '-' + iQID + '-ImpactQID_NameField">' + ImpactQID_Name + '</td>';
-        rowdetails += '<td class="align-middle" id ="' + WarehouseQID + '-' + iQID + '-DescriptionField">' + Description + '</td>';
-        rowdetails += '<td class="text-center">';
-        //table row Controls
-        rowdetails += '<a class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name="' + WarehouseQID + ',' + iQID + '" onclick="Transaction_Extra_Costs_View(' + "'ViewCick'" + ', this.name);' + formLbl + '" data-toggle="modal" data-target=".bs-addDef-modal-lg"><i class="ti-pencil-alt"></i></a>';
-        if (IsConfirmed === true || IsConfirmed === 'True')
-            rowdetails += '<button class="btn btn-danger btn-sm waves-effect waves-light btn-circle m-2" disabled ><i class="ti-trash"></i></button>';
-        else
-            rowdetails += '<button id ="' + iQID + '-delbtn" class="btn btn-danger btn-sm waves-effect waves-light btn-circle m-2" data-toggle="modal" name="' + WarehouseQID + ',' + iQID + '" onclick="Transaction_Extra_Costs_View(' + "'DeleteCick'" + ', this.name);" data-target="#delDefModal" data-whatever="@mdo" type="button"><i class="ti-trash"></i></button>';
-        rowdetails += '<a href="/Warehouses/Transaction_Extra_Costs_Print/' + WarehouseQID + '/' + iQID + '" target="_blank" class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2"><i class="icon-printer"></i></a>';
-
-        //end table row
-        rowdetails += '</td>';
-
-        rownumber++;
-        rowdetails += '</tr>';
-    }
-    $('#tbodyTransaction_Extra_Costs').append(rowdetails);
-
-}
-*/
 
 function Transaction_Upload_Insert() {
     jQuery('#divMessage').remove();
@@ -167,13 +107,21 @@ function Transaction_Upload_Insert() {
     let UPAID = jQuery('#inputUPAID').val();
     argument.push(UPAID); //6
 
-    let Contract = jQuery('#inputContract').val();
-    argument.push(Contract); //7
+    //let Contract = jQuery('#inputContract').val();
+    //argument.push(Contract); //7
+
+    let ContractTxt = jQuery('#inputContract option:selected').text(); // النص المعروض للمستخدم
+
+    argument.push(ContractTxt); //7
 
 
 
-    let DocumentType = jQuery('#inputDocumentType').val();
-    argument.push(DocumentType); //8
+    //let DocumentType = jQuery('#inputDocumentType').val();
+    //argument.push(DocumentType); //8
+    let DocumentType = jQuery('#inputDocumentType option:selected').text(); // النص المعروض للمستخدم
+
+    argument.push(DocumentType); 
+
 
 
     let DeliveryPriceType = jQuery('#inputDeliveryPriceType').val();
@@ -430,6 +378,10 @@ function TransactionsQRY() {
     argument.push('');//18
     argument.push('');//Top
     let where = '[iSID] = \'' + iSID + '\'';
+    //let where = "";
+    //if (iSID && iSID.trim() !== "") {
+    //    where = "[iSID] = '" + iSID + "'";
+    //}
     argument.push(where);//Where
     argument.push('');//Keyword
     argument.push('');//Order
@@ -460,6 +412,7 @@ function TransactionsQRY() {
 
 }
 
+
 function ResultTransactionQRY(result)
 {
 
@@ -476,6 +429,7 @@ function ResultTransactionQRY(result)
     var RegisterQID = row["RegisterQID"];
     var TransactionQID = row["TransactionQID"];
     let iVID = row["iVID"];
+    let iSID = row["iSID"];
     let DateTime = row["DateTime"];
     let StoreQID_Name = row["StoreQID_Name"];
     let RegisterQID_Name = row["RegisterQID_Name"];
@@ -485,6 +439,19 @@ function ResultTransactionQRY(result)
     let Total = row["Total"];
     let LocalItemTaxes = row["LocalItemTaxes"];
     let LocalItemTotal = row["LocalItemTotal"];
+    let BoxType = row["BoxType"];
+    let inputhigherauthority = row["الجهة الادارية العليا"];
+    let inputRecevedauthority = row["الجهة المستلمة"];
+    let inputAuthorityCode = row["كود الجهة المستلمة UPA"];
+    let inputhighLEVEL = row["المستوى الاعلى"];
+    let inputRecevNUMBER = row["رقم إذن التسليم المسعر"];
+    let inputRecevDate = row["تاريخ اذن التسليم المسعر"];
+    let inputStatus = row["الحالة"];
+    let inputhighValue = row["قيمة اذن التسليم المسعر"];
+    let inputCollectionStatus = row["حالة التحصيل"];
+    let iAccountQID = row["iAccountQID"];
+    let Inspected = row["Inspected"];
+
 
     ///var Value = row["Value"];
 
@@ -500,7 +467,32 @@ function ResultTransactionQRY(result)
     $('#inputTotal').val(Total);
     $('#inputLocalItemTaxes').val(LocalItemTaxes);
     $('#inputLocalItemTotal').val(LocalItemTotal);
+    $('#inputBoxType').val(BoxType);
+    $('#inputhigherauthority').val(inputhigherauthority);
+    $('#inputRecevedauthority').val(inputRecevedauthority);
+    $('#inputAuthorityCode').val(inputAuthorityCode);
+    $('#inputhighLEVEL').val(inputhighLEVEL);
+    $('#inputRecevNUMBER').val(inputRecevNUMBER);
+    $('#inputRecevDate').val(inputRecevDate);
+    $('#inputStatus').val(inputStatus);
+    $('#inputhighValue').val(inputhighValue);
+    $('#inputCollectionStatus').val(inputCollectionStatus);
+    $('#inputInspected').val(Inspected);
+    //$('#inputhighValue').val(inputhighValue);
+    //$('#inputhighValue').val(inputhighValue);
     //$('#inputTransactionValue').text(Value);
     Transaction_Upload_Qry(RegisterQID + ',' + TransactionQID);
+
+    $('#fileUploadContianer').html('');
+    let path = window.location.href.split('/');
+    let _Module = 'iStore' + '-' + path[path.length - 1];
+    let cred = jQuery('#inputhiddenCredential').val().replaceAll('"', "|");
+
+    let uploadIfame = `<iframe src="/iComponents/File_Upload?parmams=ReferenceID:|${iSID}|,ReferenceModule:|${_Module}|,SourceQID1:|${RegisterQID}|,SourceQID2:|${TransactionQID}|,SourceQID3:null,SourceSID:null,SourceID:null,iAccountQID:|${iAccountQID}|&cred=${cred}&ReferenceDate=${Date}"
+                            width="100%" height="300px"
+                        ></iframe>`;
+    $('#fileUploadContianer').append(uploadIfame);
+
+
 
 }
