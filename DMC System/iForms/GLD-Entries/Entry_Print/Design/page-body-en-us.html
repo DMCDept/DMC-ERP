@@ -1,4 +1,7 @@
-﻿<div class="page-breadcrumb">
+﻿<input type="hidden" id="inputhiddenAccountantsQID" name="inputhiddenAccountantsQID" value="" />
+<input type="hidden" id="inputhiddenAccountantsName" name="inputhiddenAccountantsName" value="" />
+
+<div class="page-breadcrumb">
     <div class="row">
         <div class="col-lg-3 col-md-4 col-xs-12 align-self-center">
             <h5 class="font-medium text-uppercase mb-0 mt-2 ml-3"> Entry Print</h5>
@@ -14,139 +17,139 @@
     </div>
 </div>
 
-        <!-- ============================================================== -->
-        <!-- Container fluid  -->
-        <!-- ============================================================== -->
-        <div class="page-content container-fluid">
-            <!-- ============================================================== -->
-            <!-- Social Cards  -->
-            <!-- ============================================================== -->
-            <div class="row">
+<!-- ============================================================== -->
+<!-- Container fluid  -->
+<!-- ============================================================== -->
+<div class="page-content container-fluid">
+    <!-- ============================================================== -->
+    <!-- Social Cards  -->
+    <!-- ============================================================== -->
+    <div class="row">
 
-                <div class="col-md-12">
-                    <div class="card card-body printableArea">
-                        <h3><b>Entry</b> <span id="span_iUID" class="pull-right">#iUID</span></h3>
+        <div class="col-md-12">
+            <div class="card card-body printableArea">
+                <h3><b>Entry</b> <span id="span_iUID" class="pull-right">#iUID</span></h3>
+                <hr>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="pull-left">
+                            <address>
+                                <h3 id="h3Compny"> &nbsp;<b class="text-danger">Delta Or DMC</b></h3>
+                                <p id="pEntries_Description" class="text-muted ml-1">
+                                    E 104, Dharti-2,
+                                    <br /> Nr' Viswakarma Temple,
+                                    <br /> Talaja Road,
+                                    <br /> Bhavnagar - 364002
+                                </p>
+                            </address>
+                            <div class="input-group">
+                                <p id="pTotalCredit"><b>Total Credit :</b> 101</p>
+                                &nbsp;
+                                &nbsp;
+                                &nbsp;
+                                <p id="pTotalDibt"><b>Total Dibt :</b> 1000</p>
+                                &nbsp;
+                                &nbsp;
+                                &nbsp;
+                                <p id="pDiff"><b>Diff:</b> 12</p>
+                                &nbsp;
+                                &nbsp;
+                                &nbsp;
+                            </div>
+                        </div>
+                        <div class="pull-right text-right">
+                            <address>
+                                <p id="pISConfirmed" class="mt-4"><b>Confirm:</b>  True or false</p>
+                                <div class="input-group">
+
+                                    <p id="pYear" class="mt-4"><b>Year:</b>  ------</p>&nbsp; &nbsp; &nbsp;<p id="pPeriod" class="mt-4"><b>period:</b>  ------</p>
+                                </div>
+                                <p id="pSystemDescription" class="text-muted ml-4">
+                                    E 104, Dharti-2,
+                                    <br /> Nr' Viswakarma Temple,
+                                    <br /> Talaja Road,
+                                    <br /> Bhavnagar - 364002
+                                </p>
+                                <p id="pEntriesDate" class="mt-4"><b> Date :</b>  23rd Jan 2018</p>
+                            </address>
+                            <button id="print" class="btn btn-default btn-outline float-right" type="button"> <span><i class="fa fa-print"></i> Print</span> </button>
+                        </div>
+                    </div>
+                    <div class="justify-content-end">
+
+                    </div>
+
+
+
+
+                    <div class="col-md-12">
+                        <div class="table-responsive mt-5" style="clear: both;">
+                            <table id="tableEntryDetails" class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Accnount</th>
+                                        <th>Analyticals</th>
+                                        <th>Debit Value</th>
+                                        <th>Credit Value</th>
+                                        <th id='thRateValue'>RateValue</th>
+                                        <th id='thDebitLValue'>Debit L Value</th>
+                                        <th id='thCreditLValue'>Credit L Value</th>
+                                        <th id='thCurrency'>Currency</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodyEntriesDetail_Print"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="pull-right mt-4 text-right">
+                            <div class="input-group">
+                                <p id="pAnalatical" class="mt-4"><b>Analatical:</b>  ------</p>&nbsp; &nbsp; &nbsp;<p id="pAunit" class="mt-4"><b>Aunit:</b>  ------</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="table-responsive mt-5" style="clear: both;">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Analytical Name</th>
+                                        <th>AUnit Name</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodyEntriesAnalyticalPrint" class="border border-danger"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12">
+                        <div class="pull-right mt-4 text-right">
+                            <h4 id="h4AcountantName"><b>Accountant Name :</b> </h4>
+                        </div>
+                        <div class="clearfix"></div>
                         <hr>
-                        <div class="row">
-                            <div class="col-md-12">
-                                <div class="pull-left">
-                                    <address>
-                                        <h3 id="h3Compny"> &nbsp;<b class="text-danger">Delta Or DMC</b></h3>
-                                        <p id="pEntries_Description" class="text-muted ml-1">
-                                            E 104, Dharti-2,
-                                            <br /> Nr' Viswakarma Temple,
-                                            <br /> Talaja Road,
-                                            <br /> Bhavnagar - 364002
-                                        </p>
-                                    </address>
-                                    <div class="input-group">
-                                        <p id="pTotalCredit"><b>Total Credit :</b> 101</p>
-                                        &nbsp;
-                                        &nbsp;
-                                        &nbsp;
-                                        <p id="pTotalDibt"><b>Total Dibt :</b> 1000</p>
-                                        &nbsp;
-                                        &nbsp;
-                                        &nbsp;
-                                        <p id="pDiff"><b>Diff:</b> 12</p>
-                                        &nbsp;
-                                        &nbsp;
-                                        &nbsp;
-                                    </div>
-                                </div>
-                                <div class="pull-right text-right">
-                                    <address>
-                                        <p id="pISConfirmed" class="mt-4"><b>Confirm:</b>  True or false</p>
-                                        <div class="input-group">
-
-                                            <p id="pYear" class="mt-4"><b>Year:</b>  ------</p>&nbsp; &nbsp; &nbsp;<p id="pPeriod" class="mt-4"><b>period:</b>  ------</p>
-                                        </div>
-                                        <p id="pSystemDescription" class="text-muted ml-4">
-                                            E 104, Dharti-2,
-                                            <br /> Nr' Viswakarma Temple,
-                                            <br /> Talaja Road,
-                                            <br /> Bhavnagar - 364002
-                                        </p>
-                                        <p id="pEntriesDate" class="mt-4"><b> Date :</b>  23rd Jan 2018</p>
-                                    </address>
-                                    <button id="print" class="btn btn-default btn-outline float-right" type="button"> <span><i class="fa fa-print"></i> Print</span> </button>
-                                </div>
-                            </div>
-                            <div class="justify-content-end">
-                                
-                            </div>
-                        
-                        
-                    
-                    
-                            <div class="col-md-12">
-                                <div class="table-responsive mt-5" style="clear: both;">
-                                    <table id="tableEntryDetails" class="table table-hover">
-                                        <thead>
-                                            <tr>
-                                                <th>#</th>
-                                                <th>Accnount</th>
-                                                <th>Analyticals</th>
-                                                <th>Debit Value</th>
-                                                <th>Credit Value</th>
-                                                <th id='thRateValue'>RateValue</th>
-                                                <th id='thDebitLValue'>Debit L Value</th>
-                                                <th id='thCreditLValue'>Credit L Value</th>
-                                                <th id='thCurrency'>Currency</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="tbodyEntriesDetail_Print"></tbody>
-                                    </table>
-                                </div>
-                            </div>
-                            <div class="col-md-12">
-                                <div class="pull-right mt-4 text-right">
-                                    <div class="input-group">
-                                        <p id="pAnalatical" class="mt-4"><b>Analatical:</b>  ------</p>&nbsp; &nbsp; &nbsp;<p id="pAunit" class="mt-4"><b>Aunit:</b>  ------</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-12">
-                                <div class="table-responsive mt-5" style="clear: both;">
-                                    <table class="table table-hover">
-                                        <thead>
-                                            <tr>
-                                                <th>#</th>
-                                                <th>Analytical Name</th>
-                                                <th>AUnit Name</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="tbodyEntriesAnalyticalPrint" class="border border-danger"></tbody>
-                                    </table>
-                                </div>
-                            </div>
-
-                            <div class="col-md-12">
-                                <div class="pull-right mt-4 text-right">
-                                    <h4 id="h4AcountantName"><b>Accountant Name :</b> </h4>
-                                </div>
-                                <div class="clearfix"></div>
-                                <hr>
-                                <div class="text-right">
-                                    <button id="print" class="btn btn-default btn-outline" type="button"> <span><i class="fa fa-print"></i> Print</span> </button>
-                                </div>
-                            </div>
+                        <div class="text-right">
+                            <button id="print" class="btn btn-default btn-outline" type="button"> <span><i class="fa fa-print"></i> Print</span> </button>
                         </div>
-                        </div>
+                    </div>
                 </div>
             </div>
-
         </div>
-        <!-- ============================================================== -->
-        <!-- End Container fluid  -->
-        <!-- ============================================================== -->
-        <!-- ============================================================== -->
-        <!-- footer -->
-        <!-- ============================================================== -->
-        <footer class="footer text-center">
-            All Rights Reserved by DMC. Designed and Developed by
-            <a href="http://i-semicolon.com">i-semicolon.com</a>.
-        </footer>
-        <!-- ============================================================== -->
-        <!-- End footer -->
-        <!-- ============================================================== -->
+    </div>
+
+</div>
+<!-- ============================================================== -->
+<!-- End Container fluid  -->
+<!-- ============================================================== -->
+<!-- ============================================================== -->
+<!-- footer -->
+<!-- ============================================================== -->
+<footer class="footer text-center">
+    All Rights Reserved by DMC. Designed and Developed by
+    <a href="http://i-semicolon.com">i-semicolon.com</a>.
+</footer>
+<!-- ============================================================== -->
+<!-- End footer -->
+<!-- ============================================================== -->

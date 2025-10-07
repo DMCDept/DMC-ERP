@@ -3399,7 +3399,7 @@ function UploadCSVFile() {
 
 function UploadCSVFileSingel() {
     var cred = JSON.parse($('#inputhiddenCredential').val());
-    var fileInput = document.getElementById("archiveFiles");
+    var fileInput = document.getElementById("archiveFiles1");
     let chartQID = $('#inputhiddenChartQID').val();
 
     if (fileInput.files.length === 0) {
@@ -3425,6 +3425,18 @@ function UploadCSVFileSingel() {
             contentType: "application/json; charset=utf-8",
             dataType: "json",
             success: function (response) {
+                //var data = JSON.parse(response.d);
+
+                //if (data.iData) {
+                //    let report = "Import Results:\n";
+                //    data.iData.forEach(r => {
+                //        let msg = r.DbMessage || r.ErrorMessage;
+                //        report += "Row " + r.Row + ": " + r.Status + " - " + msg + "\n";
+                //    });
+                //    alert(report);
+                //} else {
+                //    alert(data.iMessage);
+                //}
                 var data = JSON.parse(response.d);
 
                 if (data.iData) {
@@ -3433,10 +3445,15 @@ function UploadCSVFileSingel() {
                         let msg = r.DbMessage || r.ErrorMessage;
                         report += "Row " + r.Row + ": " + r.Status + " - " + msg + "\n";
                     });
-                    alert(report);
+
+                    // افتح نافذة جديدة وحط المحتوى في textarea عشان يقدر ينسخه
+                    var win = window.open("", "ImportReport", "width=600,height=400,scrollbars=yes");
+                    win.document.write("<textarea style='width:100%;height:100%'>" + report + "</textarea>");
+                   // win.document.close(); 
                 } else {
                     alert(data.iMessage);
                 }
+
             },
             error: function (err) {
                 console.error(err);
