@@ -2,6 +2,144 @@
 <input type="hidden" id="inputhiddenAnalytical" name="inputhiddenAnalytical" value="" />
 <input type="hidden" id="inputhiddenDetailID" name="inputhiddenDetailID" value="" />
 
+<style>
+    /* Overlay */
+    #importLogModal {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0,0,0,0.5);
+    }
+
+        #importLogModal.show {
+            display: flex;
+        }
+
+    /* Dialog */
+    #importLogDialog {
+        background: #fff;
+        color: #222;
+        border-radius: 14px;
+        width: min(95vw, 1200px);
+        max-height: 85vh;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    /* Header */
+    #importLogHeader {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 18px;
+        border-bottom: 1px solid #eee;
+        background: linear-gradient(180deg, #f9fafb, #f3f4f6);
+    }
+
+        #importLogHeader h3 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+    #importLogClose {
+        border: 0;
+        background: #ef4444;
+        color: #fff;
+        cursor: pointer;
+        padding: 8px 12px;
+        border-radius: 10px;
+        font-weight: 600;
+    }
+
+        #importLogClose:hover {
+            background: #dc2626;
+        }
+
+    /* Body + table wrapper */
+    #importLogBody {
+        padding: 0;
+        flex: 1;
+        display: flex;
+        min-height: 200px;
+    }
+
+    .table-wrap {
+        flex: 1;
+        overflow: auto; /* رأسي وأفقي */
+    }
+
+    /* Table */
+    #importLogTable {
+        width: 100%;
+        border-collapse: collapse;
+        /* نخلي أقل عرض كبير عشان يبان السكروول الأفقي لو الشاشه ضيقة */
+        min-width: 1200px;
+    }
+
+        #importLogTable thead th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            background: #111827;
+            color: #fff;
+            text-align: left;
+            font-size: 13px;
+            letter-spacing: .02em;
+        }
+
+        #importLogTable th, #importLogTable td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #eee;
+            white-space: nowrap;
+        }
+
+        #importLogTable tbody tr:hover {
+            background: #f9fafb;
+        }
+
+    /* Footer (اختياري) */
+    #importLogFooter {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        padding: 10px 14px;
+        border-top: 1px solid #eee;
+        background: #fafafa;
+    }
+
+    .btn-secondary {
+        border: 1px solid #ddd;
+        background: #fff;
+        color: #111827;
+        padding: 8px 12px;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+
+        .btn-secondary:hover {
+            background: #f3f4f6;
+        }
+
+    /* دخول/خروج أنيمشن خفيفة */
+    #importLogDialog {
+        transform: translateY(10px);
+        opacity: 0;
+        transition: .18s ease-out;
+    }
+
+    #importLogModal.show #importLogDialog {
+        transform: translateY(0);
+        opacity: 1;
+    }
+</style>
+
 <div id="divEntries" class="page-breadcrumb">
     <div class="row">
         <div class="col-lg-9 col-md-8 col-xs-12 align-self-center row">
@@ -777,6 +915,45 @@
                                 <button type="button" class="btn btn-sm btn-secondary" id="closeform" data-dismiss="modal">Close</button>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="importLogModal" role="dialog" aria-modal="true" aria-labelledby="importLogTitle">
+                <div id="importLogDialog">
+                    <div id="importLogHeader">
+                        <h3 id="importLogTitle">Entries Import Log</h3>
+                    </div>
+
+                    <div id="importLogBody">
+                        <div class="table-wrap">
+                            <table id="importLogTable">
+                                <thead>
+                                    <tr>
+                                        <th>SID</th>
+                                        <th>AccountDr</th>
+                                        <th>AnalyticalDr</th>
+                                        <th>AUnitDr</th>
+                                        <th>ValueDr</th>
+                                        <th>iUID</th>
+                                        <th>AccountCr</th>
+                                        <th>AnalyticalCr</th>
+                                        <th>AUnitCr</th>
+                                        <th>ValueCr</th>
+                                        <th>Date</th>
+                                        <th>Note</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="importLogTbody">
+                                    <!-- تُملأ ديناميكياً -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="importLogFooter">
+                        <!--<button class="btn-secondary" type="button" onclick="exportImportLogCsv()">Export CSV</button>-->
+                        <button class="btn-secondary" type="button" onclick="closeImportLog()">Close</button>
                     </div>
                 </div>
             </div>
