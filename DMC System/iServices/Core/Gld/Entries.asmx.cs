@@ -3989,174 +3989,196 @@ namespace DMC_System.iServices.Core.Gld
 
 
 
-        //[WebMethod(EnableSession = true)]
-        //[WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]
-        //[ScriptMethod(ResponseFormat = ResponseFormat.Json, UseHttpGet = false)]
-        //public string iGld_Entries_Import_Log_FromCSV(string[] Credential, string ChartQID, string FileName, string FileData)
-        //{
-        //    string result = "";
-        //    #region Security
-        //    string MachineName = HttpContext.Current.Server.MachineName;
-
-        //    iCore.Encryption.String.Low low = new iCore.Encryption.String.Low();
-
-        //    string ClientHallmark = Credential[0];
-        //    string ClientMachineName = Credential[1];
-        //    string UserName = Credential[2].Trim();
-        //    iCode.ValidateClient validateClient = new iCode.ValidateClient(ClientHallmark, ClientMachineName, UserName);
-
-        //    if (!validateClient.IsValidated())
-        //    {
-        //        result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + ClientHallmark + "\"}";
-        //        return result;
-        //    }
+        [WebMethod(EnableSession = true)]
+        [WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json, UseHttpGet = false)]
+        public string iGld_Entries_Import_Log_Sp_Qry(string[] Credential, string[] Data)
+        {
+            string result = "";
 
 
-        //    try
-        //    {
-        //        if (!validateClient.IsUserValidated())
-        //        {
-        //            result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
-        //            return result;
-        //        }
-        //    }
-        //    catch (Exception e)
-        //    {
-        //        result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
-        //        return result;
-        //    }
+            #region Security
+            string MachineName = HttpContext.Current.Server.MachineName;
+            iCore.Encryption.String.Low low = new iCore.Encryption.String.Low();
 
-        //    try
-        //    {
-        //        ClientMachineName = low.Decrypt(ClientMachineName, Hallmark);
-        //        ClientHallmark = low.Decrypt(ClientHallmark, Hallmark);
-        //        UserName = Credential[2].Trim();
-        //        UserName = low.Decrypt(UserName, Hallmark);
+            string ClientHallmark = Credential[0];
+            string ClientMachineName = Credential[1];
+            string UserName = Credential[2].Trim();
+            iCode.ValidateClient validateClient = new iCode.ValidateClient(ClientHallmark, ClientMachineName, UserName);
 
-        //        if (UserName != HttpContext.Current.User.Identity.Name)
-        //        {
-        //            result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
-        //            return result;
-        //        }
-        //    }
-        //    catch (Exception e)
-        //    {
-        //        result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
-        //        return result;
-        //    }
+            if (!validateClient.IsValidated())
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + ClientHallmark + "\"}";
+                return result;
+            }
 
-        //    //UserName = low.Decrypt(UserName);
-        //    #endregion
 
-        //    try
-        //    {
-        //        Guid? chartQID = null;
-        //        if (!string.IsNullOrEmpty(ChartQID))
-        //            chartQID = new Guid(ChartQID);
+            try
+            {
+                if (!validateClient.IsUserValidated())
+                {
+                    result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
+                    return result;
+                }
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
+                return result;
+            }
 
-        //        byte[] fileBytes = Convert.FromBase64String(FileData);
+            try
+            {
+                ClientMachineName = low.Decrypt(ClientMachineName, Hallmark);
+                ClientHallmark = low.Decrypt(ClientHallmark, Hallmark);
+                UserName = Credential[2].Trim();
+                UserName = low.Decrypt(UserName, Hallmark);
 
-        //        // ما نستخدمش using عشان ما يتقفلش بدري
-        //        MemoryStream ms = new MemoryStream(fileBytes);
+                if (UserName != HttpContext.Current.User.Identity.Name)
+                {
+                    result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
+                    return result;
+                }
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
+                return result;
+            }
+            #endregion
 
-        //        IWorkbook workbook;
-        //        if (Path.GetExtension(FileName).ToLower() == ".xls")
-        //            workbook = new HSSFWorkbook(ms);   // Excel 97-2003
-        //        else
-        //            workbook = new XSSFWorkbook(ms);  // Excel 2007+
+            languages.ReadCookies(out this.LanguageCode, out this.LanguageDirection);
 
-        //        ISheet sheet = workbook.GetSheetAt(0); // أول شيت
-        //        int rowCount = sheet.LastRowNum;
+            #region Paramater
+            System.Int32 iAffectedRowsNo = 0;
+            System.Guid? iSession = null;
+            System.String iLang = this.LanguageCode;
+            System.Int32? iProcess = null;
 
-        //        // إنشاء كائن DAL
-        //        iCore.GLD.iGld_Entries entries = new iCore.GLD.iGld_Entries(Hallmark);
-        //        Guid? iQID = Guid.NewGuid();
+            System.Guid? ChartQID = null;
+            if (Data[0] != null && Data[0].Length != 0)
+                ChartQID = new Guid(Data[0]);
 
-        //        for (int row = 1; row <= rowCount; row++) // 1 = تخطي الهيدر (0)
-        //        {
-        //            IRow currentRow = sheet.GetRow(row);
-        //            if (currentRow == null) continue;
 
-        //            string safe(int col) => currentRow.GetCell(col)?.ToString().Trim() ?? "";
+            System.Guid? iQID = null;
+            if (Data[1] != null && Data[1].Length != 0)
+                iQID = new Guid(Data[1]);
 
-        //            decimal? valDr = decimal.TryParse(safe(6), out var tmp1) ? tmp1 : (decimal?)null;
-        //            decimal? exchDr = decimal.TryParse(safe(7), out var tmp2) ? tmp2 : (decimal?)null;
-        //            decimal? valCr = decimal.TryParse(safe(14), out var tmp3) ? tmp3 : (decimal?)null;
-        //            decimal? exchCr = decimal.TryParse(safe(15), out var tmp4) ? tmp4 : (decimal?)null;
-        //            DateTime? Date = DateTime.TryParse(safe(16), out var tmp5) ? tmp5 : (DateTime?)DateTime.Now;
 
-        //            int? iProcess = null;
-        //            int? iMessage = null;
-        //            string iMessageText = null;
-        //            System.Guid? iAccountQID = null;
-        //            System.Data.DataRow iAcc;
+            int? SID = null;
+            if (!string.IsNullOrEmpty(Data[2]))
+            {
+                SID = Convert.ToInt32(Data[2]);
+            }
 
-        //            if (HttpContext.Current.Session["iAcc"] == null)
-        //            {
-        //                result = "{\"iClass\":\"Warning\", \"iAction\":\"Redirect\", \"iMessage\":\"Please select account first\"}";
-        //                return result;
-        //            }
-        //            else
-        //            {
-        //                iAcc = (System.Data.DataRow)HttpContext.Current.Session["iAcc"];
-        //            }
+            System.Guid? iAccountQID = null;
+            System.String iUser = UserName;
+            System.Int32? iMessage = null;
+            System.String iMessageText = null;
 
-        //            iAccountQID = (Guid)iAcc["iQID"];
+            System.String Top = null;
+            if (Data[3] != null && Data[3].Length != 0)
+                Top = Data[3];
 
-        //            entries.iGld_Entries_Import_Log_Sp_Ins(
-        //                null,                 // iSession
-        //                "en",                 // iLang
-        //                ref iProcess,         // iProcess
-        //                chartQID,             // ChartQID
-        //                ref iQID,             // iQID
-        //                null,                 // SID
-        //                null,        // iUID
-        //                FileName,             // FileName
-        //                "/Uploads/" + FileName, // FilePath
-        //                safe(0),              // AccountDr
-        //                safe(1),              // AccountDrName
-        //                safe(2),              // AnalyticalDr
-        //                safe(3),              // AUnitDr
-        //                safe(4),              // CurrencyDr
-        //                safe(5),                 // BankAccountDr
-        //                valDr,                // ValueDr
-        //                exchDr,               // ExchangeRateDr
-        //                safe(8),              // AccountCr
-        //                safe(9),              // AccountCrName
-        //                safe(10),             // AnalyticalCr
-        //                safe(11),             // AUnitCr
-        //                safe(12),             // CurrencyCr
-        //                safe(13),                 // BankAccountCr
-        //                valCr,                // ValueCr
-        //                exchCr,               // ExchangeRateCr
-        //                                      // DateTime.Now,         // Date
-        //                Date,         // Date
-        //                "Imported from Excel",// Description
-        //                safe(18),             // SystemDescription
-        //                "",                   // Note
-        //                iAccountQID,                 // iAccounQID
-        //                UserName,        // iEntry
-        //                DateTime.Now,         // iEntryTime
-        //                "DMS-iGld-Entries-Import",   // iEntrySystem
-        //                HttpContext.Current.Request.UserHostAddress, // iEntryDevice
-        //                UserName,        // iUser
-        //                ref iMessage,         // iMessage
-        //                ref iMessageText      // iMessageText
-        //            );
-        //        }
+            System.String Where = null;
+            if (Data[4] != null && Data[4].Length != 0)
+                Where = Data[4];
 
-        //        // نعمل Dispose بعد ما نخلص
-        //        ms.Dispose();
+            System.String Keyword = null;
+            if (Data[5] != null && Data[5].Length != 0)
+                Keyword = Data[5];
 
-        //        result = "{\"iClass\":\"Success\", \"iMessage\":\"Excel imported successfully\"}";
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        result = "{\"iClass\":\"Danger\", \"iMessage\":\"" + ex.Message + "\"}";
-        //    }
+            System.String Order = null;
+            if (Data[6] != null && Data[6].Length != 0)
+                Order = Data[6];
 
-        //    return result;
-        //}
+            System.Data.DataRow iAcc;
+            if (HttpContext.Current.Session["iAcc"] == null)
+            {
+                result = "{\"iClass\":\"Warning\", \"iAction\":\"Redirect\", \"iMessage\":\"Please select account first\"}";
+                return result;
+            }
+            else
+            {
+                iAcc = (System.Data.DataRow)HttpContext.Current.Session["iAcc"];
+            }
+            iAccountQID = (Guid)iAcc["iQID"];
+
+
+            #endregion
+
+            iCore.GLD.iGld_Entries entries = new iCore.GLD.iGld_Entries(Hallmark);
+
+
+            try
+            {
+              entries.iGld_Entries_Import_Log_Sp_Qry(
+             ChartQID,
+             iQID,
+             SID,
+             Top,
+             Where,
+             Keyword,
+             Order);
+                if (iMessageText != null)
+                    iMessageText = "Number of effected rows is " + iAffectedRowsNo.ToString();
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Danger\", \"iMessage\":\"" + e.Message + "\"}";
+                return result;
+            }
+
+
+            JavaScriptSerializer Js = new JavaScriptSerializer();
+            Js.MaxJsonLength = Int32.MaxValue;
+            List<Dictionary<string, string>> rows = new List<Dictionary<string, string>>();
+            Dictionary<string, string> row;
+
+
+            foreach (System.Data.DataRow dr in entries.Rows)
+            {
+                row = new Dictionary<string, string>();
+
+
+                foreach (System.Data.DataColumn dc in entries.Columns)
+                {
+                    if (!Accept(dc.ColumnName))
+                        continue;
+                    object data = dr[dc.ColumnName];
+                    string datastring = "";
+
+                    if (dc.ColumnName.Contains("Value") || dc.ColumnName.Contains("Total"))
+                    {
+                        iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
+                        datastring = formatDataType.GetDecimalValue(data, 2);
+                    }
+                    else if (dc.ColumnName == "Date")
+                    {
+                        iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
+                        datastring = formatDataType.GetDateValue(data);
+                    }
+                    else
+                        datastring = data.ToString();
+
+
+                    row.Add(dc.ColumnName, datastring);
+                }
+
+                rows.Add(row);
+            }
+
+
+            result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\"";
+            result += ",\n\"NoOfRecord\":\"";
+            result += ",\n\"iData\":";
+            result += Js.Serialize(rows);
+            result += "\n}";
+
+            return result;
+
+        }
+
         [WebMethod(EnableSession = true)]
         [WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json, UseHttpGet = false)]
@@ -4277,7 +4299,7 @@ namespace DMC_System.iServices.Core.Gld
                                 safe(8), safe(9), safe(10), safe(11), safe(12), safe(13),
                                 valCr, exchCr,
                                 Date,
-                                "Imported from Excel",
+                               safe(17),
                                 safe(18),
                                 "",
                                 iAccountQID,
@@ -4330,266 +4352,6 @@ namespace DMC_System.iServices.Core.Gld
         }
 
 
-        //[WebMethod(EnableSession = true)]
-        //[WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]
-        //[ScriptMethod(ResponseFormat = ResponseFormat.Json, UseHttpGet = false)]
-        //public string iGld_Entries_Import_Log_FromCSV_Singel(string[] Credential, string ChartQID, string FileName, string FileData)
-        //{
-        //    string result = "";
-        //    List<object> results = new List<object>();
-
-        //    #region Security
-        //    string MachineName = HttpContext.Current.Server.MachineName;
-        //    iCore.Encryption.String.Low low = new iCore.Encryption.String.Low();
-
-        //    string ClientHallmark = Credential[0];
-        //    string ClientMachineName = Credential[1];
-        //    string UserName = Credential[2].Trim();
-        //    iCode.ValidateClient validateClient = new iCode.ValidateClient(ClientHallmark, ClientMachineName, UserName);
-
-        //    if (!validateClient.IsValidated())
-        //    {
-        //        return JsonConvert.SerializeObject(new { iClass = "Warning", iMessage = $"Error in application {ClientHallmark}" });
-        //    }
-
-        //    try
-        //    {
-        //        if (!validateClient.IsUserValidated())
-        //        {
-        //            return JsonConvert.SerializeObject(new { iClass = "Danger", iMessage = $"Security {UserName}." });
-        //        }
-        //    }
-        //    catch (Exception e)
-        //    {
-        //        return JsonConvert.SerializeObject(new { iClass = "Warning", iMessage = $"Error in application {e.Message}" });
-        //    }
-
-        //    try
-        //    {
-        //        ClientMachineName = low.Decrypt(ClientMachineName, Hallmark);
-        //        ClientHallmark = low.Decrypt(ClientHallmark, Hallmark);
-        //        UserName = low.Decrypt(UserName, Hallmark);
-
-        //        if (UserName != HttpContext.Current.User.Identity.Name)
-        //        {
-        //            return JsonConvert.SerializeObject(new { iClass = "Danger", iMessage = $"Security {UserName}." });
-        //        }
-        //    }
-        //    catch (Exception e)
-        //    {
-        //        return JsonConvert.SerializeObject(new { iClass = "Warning", iMessage = $"Error in application {e.Message}" });
-        //    }
-        //    #endregion
-
-        //    try
-        //    {
-        //        Guid? chartQID = null;
-        //        if (!string.IsNullOrEmpty(ChartQID))
-        //            chartQID = new Guid(ChartQID);
-
-        //        byte[] fileBytes = Convert.FromBase64String(FileData);
-        //        using (MemoryStream ms = new MemoryStream(fileBytes))
-        //        {
-        //            IWorkbook workbook;
-        //            string ext = Path.GetExtension(FileName).ToLower();
-
-        //            if (ext == ".xls")
-        //                workbook = new HSSFWorkbook(ms);   // Excel 97-2003
-        //            else if (ext == ".xlsx")
-        //                workbook = new XSSFWorkbook(ms);   // Excel 2007+
-        //            else
-        //                return JsonConvert.SerializeObject(new { iClass = "Danger", iMessage = $"Unsupported file type {ext}" });
-
-        //            ISheet sheet = null;
-
-        //            try
-        //            {
-        //                sheet = workbook.GetSheetAt(0);
-        //            }
-        //            catch (Exception ex)
-        //            {
-        //                return JsonConvert.SerializeObject(new
-        //                {
-        //                    iClass = "Danger",
-        //                    iMessage = ex.Message
-        //                });
-        //            }
-
-        //            int rowCount = sheet.LastRowNum;
-
-        //            // تحقق من السيشن
-        //            if (HttpContext.Current.Session["iAcc"] == null)
-        //                return JsonConvert.SerializeObject(new { iClass = "Danger", iMessage = "Session expired or iAcc not set" });
-
-        //            Guid? iAccountQID = (Guid)((DataRow)HttpContext.Current.Session["iAcc"])["iQID"];
-        //            Guid? iQID = Guid.NewGuid();
-
-        //            iCore.GLD.iGld_Entries entries1 = new iCore.GLD.iGld_Entries(Hallmark);
-
-        //            for (int row = 1; row <= rowCount; row++) // تخطي الهيدر
-        //            {
-        //                IRow currentRow = sheet.GetRow(row);
-        //                if (currentRow == null) continue;
-
-        //                try
-        //                {
-        //                    string safe(int col) => currentRow.GetCell(col)?.ToString().Trim() ?? "";
-
-        //                    decimal? valDr = decimal.TryParse(safe(6), out var tmp1) ? tmp1 : (decimal?)null;
-        //                    decimal? exchDr = decimal.TryParse(safe(7), out var tmp2) ? tmp2 : (decimal?)null;
-        //                    decimal? valCr = decimal.TryParse(safe(14), out var tmp3) ? tmp3 : (decimal?)null;
-        //                    decimal? exchCr = decimal.TryParse(safe(15), out var tmp4) ? tmp4 : (decimal?)null;
-        //                    DateTime? Date = DateTime.TryParse(safe(16), out var tmp5) ? tmp5 : DateTime.Now;
-
-        //                    int? iProcess = null;
-        //                    int iAffectedRowsNo = 0;
-        //                    int? iMessage = null;
-        //                    string iMessageText = null;
-
-        //                    entries1.iGld_Entries_Import_Log_Sp_Ins_Singel(
-        //                      ref iAffectedRowsNo, null, "en", ref iProcess, ref chartQID, ref iQID,
-        //                        null, null, FileName, "/Uploads/" + FileName,
-        //                        safe(0), safe(1), safe(2), safe(3), safe(4), safe(5),
-        //                        valDr, exchDr,
-        //                        safe(8), safe(9), safe(10), safe(11), safe(12), safe(13),
-        //                        valCr, exchCr,
-        //                        Date,
-        //                        "Imported from Excel Singel",
-        //                        safe(18),
-        //                        "",
-        //                        iAccountQID,
-        //                        UserName,
-        //                        DateTime.Now,
-        //                        "DMS-iGld-Entries-Import",
-        //                        HttpContext.Current.Request.UserHostAddress,
-        //                        UserName,
-        //                        ref iMessage,
-        //                        ref iMessageText
-        //                    );
-
-        //                    results.Add(new
-        //                    {
-        //                        Row = row + 1,
-        //                        Status = "Success",
-        //                        DbMessage = string.IsNullOrEmpty(iMessageText) ? "Inserted successfully" : iMessageText
-        //                    });
-        //                }
-        //                catch (Exception exRow)
-        //                {
-        //                    results.Add(new
-        //                    {
-        //                        Row = row + 1,
-        //                        Status = "Failed",
-        //                        ErrorMessage = exRow.ToString()
-        //                    });
-        //                }
-        //            }
-        //        }
-
-        //        result = JsonConvert.SerializeObject(new
-        //        {
-        //            iClass = "Completed",
-        //            iMessage = "Import finished with results",
-        //            iData = results
-        //        });
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        // رجع الايرور كامل
-        //        result = JsonConvert.SerializeObject(new
-        //        {
-        //            iClass = "Danger",
-        //            iMessage = "Fatal Error: " + ex.ToString()
-        //        });
-        //    }
-
-        //    //  entries.iGld_Entries_Import_Log_Sp_Ins_Create(
-        //    // تعريف DAL object قبل اللوب
-        //    iCore.GLD.iGld_Entries entries = new iCore.GLD.iGld_Entries(Hallmark);
-        //    IWorkbook workbook1;
-        //    string ext = Path.GetExtension(FileName).ToLower();
-
-        //    if (ext == ".xls")
-        //        workbook1 = new HSSFWorkbook(ms);   // Excel 97-2003
-        //    else if (ext == ".xlsx")
-        //        workbook1 = new XSSFWorkbook(ms);   // Excel 2007+
-        //    else
-
-
-        //        ISheet sheet1 = null;
-
-
-        //    try
-        //    {
-        //        sheet1 = workbook.GetSheetAt(0);
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        return JsonConvert.SerializeObject(new
-        //        {
-        //            iClass = "Danger",
-        //            iMessage = ex.Message
-        //        });
-        //    }
-        //    int rowCount1 = sheet1.LastRowNum;
-
-        //    for (int row = 1; row <= rowCount1; row++) // تخطي الهيدر
-        //    {
-        //        IRow currentRow = sheet1.GetRow(row);
-        //        if (currentRow == null) continue;
-
-        //        // تعريف المتغيرات المطلوبة
-        //        int iAffectedRowsNo = 0;
-        //        int? iProcess = null;
-        //        int? iMessage = null;
-        //        string iMessageText = null;
-
-        //        Guid? chartQID = null;
-        //        if (!string.IsNullOrEmpty(ChartQID))
-        //            chartQID = new Guid(ChartQID);
-
-        //        Guid? iQID = Guid.NewGuid();
-        //        Guid? iAccountQID = (Guid)((DataRow)HttpContext.Current.Session["iAcc"])["iQID"];
-
-        //        try
-        //        {
-        //            entries.iGld_Entries_Import_Log_Sp_Ins_Create(
-        //                ref iAffectedRowsNo,
-        //                null,                   // iSession
-        //                "en",                   // iLang
-        //                ref iProcess,
-        //                ref chartQID,
-        //                iQID,
-        //                iAccountQID,
-        //                UserName,               // iEntry
-        //                DateTime.Now,           // iEntryTime
-        //                HttpContext.Current.Server.MachineName,         // iEntrySystem
-        //                HttpContext.Current.Request.UserHostAddress,    // iEntryDevice
-        //                UserName,               // iUser
-        //                ref iMessage,
-        //                ref iMessageText
-        //            );
-
-        //            results.Add(new
-        //            {
-        //                Row = row + 1,
-        //                Status = "Success",
-        //                DbMessage = string.IsNullOrEmpty(iMessageText) ? "Inserted successfully" : iMessageText
-        //            });
-        //        }
-        //        catch (Exception exDal)
-        //        {
-        //            results.Add(new
-        //            {
-        //                Row = row + 1,
-        //                Status = "Failed",
-        //                ErrorMessage = "DAL Error: " + exDal.ToString()
-        //            });
-        //        }
-        //    }
-
-        //    return result;
-        //}
 
         [WebMethod(EnableSession = true)]
         [WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]

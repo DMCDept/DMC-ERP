@@ -56,6 +56,7 @@
             dropdownParent: $('#exampleModal')
         });
 
+
     }
 );
 
@@ -87,6 +88,18 @@ function InitEntries() {
                 jQuery('#divShowProgress').remove();
             }
         });
+
+}
+
+function openImportLog() {
+    const modal = document.getElementById('importLogModal');
+    // هنا بنضيف class "show" اللي يخلي المودال يبان
+    modal.classList.add('show');
+
+
+
+    Entries_Import_Log_Qry();
+
 
 }
 
@@ -3369,17 +3382,31 @@ function UploadCSVFile() {
             dataType: "json",
             success: function (response) {
                 var data = JSON.parse(response.d);
-
                 if (data.iData) {
                     let report = "Import Results:\n";
                     data.iData.forEach(r => {
                         let msg = r.DbMessage || r.ErrorMessage;
                         report += "Row " + r.Row + ": " + r.Status + " - " + msg + "\n";
                     });
-                    alert(report);
+
+                    // افتح نافذة جديدة وحط المحتوى في textarea عشان يقدر ينسخه
+                    var win = window.open("", "ImportReport", "width=600,height=400,scrollbars=yes");
+                    win.document.write("<textarea style='width:100%;height:100%'>" + report + "</textarea>");
+                    // win.document.close(); 
                 } else {
                     alert(data.iMessage);
                 }
+
+                //if (data.iData) {
+                //    let report = "Import Results:\n";
+                //    data.iData.forEach(r => {
+                //        let msg = r.DbMessage || r.ErrorMessage;
+                //        report += "Row " + r.Row + ": " + r.Status + " - " + msg + "\n";
+                //    });
+                //    alert(report);
+                //} else {
+                //    alert(data.iMessage);
+                //}
             },
             error: function (err) {
                 console.error(err);
@@ -3454,6 +3481,7 @@ function UploadCSVFileSingel() {
                     alert(data.iMessage);
                 }
 
+                openImportLog();
             },
             error: function (err) {
                 console.error(err);
@@ -3468,59 +3496,121 @@ function UploadCSVFileSingel() {
     reader.readAsDataURL(fileInput.files[0]);
 }
 
-//function UploadCSVFile() {
-//    var cred = JSON.parse($('#inputhiddenCredential').val());
-//    var fileInput = document.getElementById("archiveFiles");
-//    let chartQID = $('#inputhiddenChartQID').val();
-//    if (fileInput.files.length === 0) {
-//        alert("Please select a CSV file");
-//        return;
-//    }
+function closeImportLog() {
+    const modal = document.getElementById('importLogModal');
+    modal.classList.remove('show');
+}
 
-//    var reader = new FileReader();
-//    reader.onload = function (e) {
-//        var base64File = e.target.result.split(',')[1]; // خذ Base64 بس
 
-//        var payload = JSON.stringify({
-//            Credential: { h: cred.h, m: cred.m, u: cred.u },
-//            ChartQID: chartQID,
-//            FileName: fileInput.files[0].name,
-//            FileData: base64File
-//        });
+function Entries_Import_Log_Qry() {
+    jQuery('#divMessage').remove();
+    jQuery('#divShowProgress').remove();
 
-//        $.ajax({
-//            type: "POST",
-//            url: "/iServices/Core/Gld/Entries.asmx/iGld_Entries_Import_Log_FromCSV",
-//            data: payload,
-//            contentType: "application/json; charset=utf-8",
-//            dataType: "json",
-//            success: function (response) {
-//                var data = JSON.parse(response.d);
+    var cred;
 
-//                if (data.iData) {
-//                    let successCount = 0;
-//                    let failCount = 0;
-//                    let report = "Import Results:\n";
-//                    data.iData.forEach(r => {
-//                        let msg = r.DbMessage || r.ErrorMessage; // 👈 بياخد DbMessage في حالة النجاح
-//                        report += "Row " + r.Row + ": " + r.Status + " - " + msg + "\n";
-//                    });
-//                    alert(report);
-//                } else {
-//                    alert(data.iMessage);
-//                }
-//            }
+    cred = jQuery('#inputhiddenCredential').val();
 
-//            ,
-//            error: function (err) {
-//                console.error(err);
-//                alert("Error importing file");
-//                AlertDissmissalText(err.responseJSON.Message, "Danger", "#divEntries", "before");
+    cred = JSON.parse(cred);
+    var arr = [];
+    arr.push(cred.h);
+    arr.push(cred.m);
+    arr.push(cred.u);
 
-//            }
-//        });
-//    };
 
-//    reader.readAsDataURL(fileInput.files[0]);
-//}
+    var argument = [];
+    argument.push('');//ChartQID   
+    argument.push('');//iQID
+    argument.push('');//SID
+    argument.push('');//Top
+    argument.push('');//Where
+    argument.push('');//Keyword
+    argument.push('');//Order
 
+    var data = { Credential: arr, Data: argument };
+    var datastr = JSON.stringify(data);
+    var srv = "/iServices/Core/Gld/Entries.asmx/iGld_Entries_Import_Log_Sp_Qry";
+    $.ajax(
+        {
+            type: "POST",
+            url: srv,
+            data: datastr,
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            //async: "true",
+            //cache: "false",
+            success: function (response) {
+                ShowEntries_Import_Log(response.d);
+
+            },
+            error: function (response, status, err) {
+                AlertDissmissalText(err, "Danger", "#divActivities", "before");
+            }
+        });
+
+}
+function ShowActivShowEntries_Import_Logities(result) {
+    var rows = JSON.parse(result);
+
+    var msg = rows.iMessage;
+    var cls = rows.iClass;
+    jQuery('#importLogTbody').html('');
+
+    if (cls !== "Success") {
+        AlertDissmissalText(msg, cls, "#divActivities", "before");
+        return;
+    }
+
+
+    var rownumber = 1;
+
+    var rowdetails = '';
+    for (c = 0; c < rows.iData.length; ++c) {
+
+        var row = rows.iData[c];
+        var iQID = row["iQID"];
+        var iUID = row["iUID"];
+        var SID = row["SID"];
+        var AccountDr = row["AccountDr"];
+        var AccountDrName = row["AccountDrName"];
+        var AnalyticalDr = row["AnalyticalDr"];
+        var AUnitDr = row["AUnitDr"];
+        var ValueDr = row["ValueDr"];
+        var iUID = row["SID"];
+        var AccountCr = row["AccountCr"];
+        var AccountCrName = row["AccountCrName"];
+        var AnalyticalCr = row["AnalyticalCr"];
+        var AUnitCr = row["SID"];
+        var ValueCr = row["SID"];
+        var Date2 = row["SID"];
+        var Note = row["SID"];
+        var Name = row["Name"];
+        var Description = row["Description"];
+
+        rowdetails += '<tr class="align-content-center" id="' + iQID + '-tr">';
+        rowdetails += '<td class="text-nowrap text-center align-middle" scope="row">' + rownumber + '</td>';
+
+        rowdetails += '<td class="align-middle" id ="' + iQID + '-iUIDField">' + SID + '</td>';
+        rowdetails += '<td class="align-middle" id ="' + iQID + '-iUIDField">' + AccountDr + '</td>';
+        rowdetails += '<td class="align-middle" id ="' + iQID + '-iUIDField">' + AnalyticalDr + '</td>';
+        rowdetails += '<td class="align-middle" id ="' + iQID + '-iUIDField">' + AUnitDr + '</td>';
+        rowdetails += '<td class="align-middle" id ="' + iQID + '-iUIDField">' + ValueDr + '</td>';
+        rowdetails += '<td class="align-middle" id ="' + iQID + '-iUIDField">' + iUID + '</td>';
+        rowdetails += '<td class="align-middle" id ="' + iQID + '-NameField">' + AccountCr + '</td>';
+        rowdetails += '<td class="align-middle" id ="' + iQID + '-NameField">' + AnalyticalCr + '</td>';
+        rowdetails += '<td class="align-middle" id ="' + iQID + '-NameField">' + AUnitCr + '</td>';
+        rowdetails += '<td class="align-middle" id ="' + iQID + '-NameField">' + ValueCr + '</td>';
+        rowdetails += '<td class="align-middle" id ="' + iQID + '-NameField">' + Date2 + '</td>';
+        rowdetails += '<td class="align-middle" id ="' + iQID + '-NameField">' + Note + '</td>';
+        rowdetails += '<td class="text-center">';
+        ////table row Controls
+        //rowdetails += '<a class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name="' + iQID + '" onclick="Activties_View(' + "'ViewCick'" + ', this.name);" data-toggle="modal" data-target=".bs-addDef-modal-lg"><i class="ti-pencil-alt"></i></a>';
+        //rowdetails += '<button class="btn btn-danger btn-sm waves-effect waves-light btn-circle m-2" data-toggle="modal" name="' + iQID + '" onclick="Activties_View(' + "'DeleteCick'" + ', this.name);" data-target="#delDefModal" data-whatever="@mdo" type="button"><i class="ti-trash"></i></button>';
+        ////end table row
+        rowdetails += '</td>';
+
+        rownumber++;
+        rowdetails += '</tr>';
+    }
+    $('#importLogTbody').append(rowdetails);
+
+}
