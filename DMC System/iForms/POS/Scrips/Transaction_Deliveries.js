@@ -4,6 +4,8 @@
     }
 );
 
+
+
 //Qry
 function Transaction_Delivery_Qry(Argu) {
     jQuery('#divMessage').remove();
@@ -13,7 +15,7 @@ function Transaction_Delivery_Qry(Argu) {
 
     var cred;
 
-    cred = jQuery('#inputhiddenCredential').val(); 
+    cred = jQuery('#inputhiddenCredential').val();
 
     cred = JSON.parse(cred);
     var arr = [];
@@ -25,8 +27,8 @@ function Transaction_Delivery_Qry(Argu) {
     var argument = [];
 
     var Argus = Argu.split(',', 2);
-    $('#inputhiddenRegister').val (Argus[0]);
-    $('#inputhiddenTransaction').val (Argus[1]);
+    $('#inputhiddenRegister').val(Argus[0]);
+    $('#inputhiddenTransaction').val(Argus[1]);
 
     let RegisterQID = Argus[0]
     let TransactionQID = Argus[1]
@@ -39,7 +41,7 @@ function Transaction_Delivery_Qry(Argu) {
     let SID = jQuery('#inputSID').val();
 
     argument.push('');//2
-    
+
     argument.push('');//3
     argument.push('');//4
     argument.push('');//5
@@ -165,8 +167,8 @@ function Transaction_Delivery_Insert() {
     let DeliveryManQID = jQuery('#selectDeliveryManQID').val();
     argument.push(DeliveryManQID);//4
 
-    let DateTimes = jQuery('#inputDateTimes').val();
-    argument.push(DateTimes); //5
+    //  let DateTimes = DateTime.now();
+    argument.push(''); //5
 
     let Notes = jQuery('#textareaNotes').val();
     argument.push(Notes); //6
@@ -248,6 +250,7 @@ function Transaction_Delivery_Insert() {
             //cache: "false",
             success: function (response) {
                 Transaction_Delivery_Qry();
+                jQuery('#btnSave').hide();
             },
             error: function (response, status, err) {
                 AlertDissmissalText(err, "Danger", "#divTransaction_Delivery", "before");
@@ -273,13 +276,13 @@ function ViewTransaction_Delivery(result) {
         return;
     }
 
-    let stringRow = JSON.stringify(rows.iData[0]);
-    let row = JSON.parse(stringRow);
-
+    //let stringRow = JSON.stringify(rows.iData[0]);
+    // let row = JSON.parse(stringRow);
+    let row = rows.iData[c];
 
     let RegisterQID = row["RegisterQID"];
     let TransactionQID = row["TransactionQID"];
-    let SID= row["SID"]
+    let SID = row["SID"]
     let CashierQID = row["CashierQID"];
     let CashierQID_Name = row["CashierQID_Name"];
     let DeliveryManQID = row["DeliveryManQID"];
@@ -383,7 +386,7 @@ function InitTransaction_Delivery() {
 function NewTransaction_Deliveries() {
     $('#FormLbl').text('Insert & Update');
     cleardata();
-  
+
 
 }
 
@@ -450,13 +453,12 @@ function TransactionsQRY() {
             }
         });
 
-   
+
 
 
 }
 
-function ResultTransactionQRY(result)
-{
+function ResultTransactionQRY(result) {
 
     var rows = JSON.parse(result);
 
@@ -480,6 +482,8 @@ function ResultTransactionQRY(result)
     let Total = row["Total"];
     let LocalItemTaxes = row["LocalItemTaxes"];
     let LocalItemTotal = row["LocalItemTotal"];
+    let CustomerQID_Name = row["CustomerQID_Name"];
+    let iSID = row["iSID"];
 
     ///var Value = row["Value"];
 
@@ -496,6 +500,8 @@ function ResultTransactionQRY(result)
     $('#inputTotal').val(Total);
     $('#inputLocalItemTaxes').val(LocalItemTaxes);
     $('#inputLocalItemTotal').val(LocalItemTotal);
+    $('#inputCustomerName').val(CustomerQID_Name);
+    $('#inpISID').val(iSID);
     //$('#inputTransactionValue').text(Value);
     Transaction_Delivery_Qry(RegisterQID + ',' + TransactionQID);
 

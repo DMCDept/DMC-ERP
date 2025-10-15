@@ -15,6 +15,7 @@ using System.Runtime.InteropServices.ComTypes;
 using DMC_System.iServices.Core.Gld;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
+using Newtonsoft.Json;
 
 namespace DMC_System.iServices.Core.Pos
 {
@@ -510,10 +511,17 @@ namespace DMC_System.iServices.Core.Pos
 
 
 
+            result = JsonConvert.SerializeObject(new
+            {
+                iClass = "Success",
+                iMessage = iMessageText,
+                iData = rows
+            });
 
-            result += ",\n\"iData\":";
-            result += Js.Serialize(rows);
-            result += "\n}";
+            //result += ",\n\"iData\":";
+            ////result += Js.Serialize(rows);
+            //result += JsonConvert.SerializeObject(rows);
+            //result += "\n}";
 
             return result;
         }
@@ -587,6 +595,8 @@ namespace DMC_System.iServices.Core.Pos
             System.DateTime? DateTimes = null;
             if (Data[5] != null && Data[5].Length != 0)
                 DateTimes = Convert.ToDateTime(Data[5]);
+
+            //  DateTimes = DateTime.Now;
 
 
             System.String Notes = null;
@@ -781,6 +791,7 @@ namespace DMC_System.iServices.Core.Pos
             System.DateTime? DateTimes = null;
             if (Data[5] != null && Data[5].Length != 0)
                 DateTimes = Convert.ToDateTime(Data[5]);
+            DateTimes = DateTime.Now;
 
 
             System.String Notes = null;
@@ -1178,7 +1189,12 @@ namespace DMC_System.iServices.Core.Pos
             bool result = false;
             switch (name)
             {
+                case "CustomerQID_Name": result = true; break;
+                case "CashierQID_Name": result = true; break;
+                case "iSID": result = true; break;
                 case "RegisterQID": result = true; break;
+                case "RegisterQID_Name": result = true; break;
+                case "SalesmanName": result = true; break;
                 case "TransactionQID": result = true; break;
                 case "SID": result = true; break;
                 case "CashierQID": result = true; break;
@@ -1197,6 +1213,7 @@ namespace DMC_System.iServices.Core.Pos
                 case "InspectedDate": result = true; break;
                 case "InspectionNotes": result = true; break;
                 case "IsFinished": result = true; break;
+                case "Status": result = true; break;
                 case "iAccountQID": result = true; break;
                 case "iEntry": result = true; break;
                 case "iEntryTime": result = true; break;
