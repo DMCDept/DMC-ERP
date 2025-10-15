@@ -1,0 +1,137 @@
+﻿<script src="/iForms/iEmployee/Scripts/Delivery_Tasks.js"></script>
+<style>
+    /* ====== تحسين المودال ====== */
+    #importLogDialog {
+        width: 85%;
+        max-width: 1100px;
+        margin: 40px auto;
+        background: #ffffff;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+        font-family: "Segoe UI", Tahoma, sans-serif;
+    }
+
+    /* ====== منطقة الجدول ====== */
+    .table-wrap {
+        overflow-x: auto;
+        max-height: 70vh;
+        padding: 10px 20px;
+    }
+
+    /* ====== الجدول ====== */
+    #importLogTable {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: center;
+        font-size: 15px;
+        min-width: 900px;
+    }
+
+        /* ====== الهيدر ====== */
+        #importLogTable thead tr {
+            background-color: #007bff;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            font-size: 14px;
+        }
+
+        #importLogTable th,
+        #importLogTable td {
+            padding: 12px 10px;
+            border: 1px solid #dee2e6;
+        }
+
+            /* ====== تحديد عرض الأعمدة ====== */
+            #importLogTable th:nth-child(1),
+            #importLogTable td:nth-child(1) {
+                width: 5%;
+            }
+            /* # */
+            #importLogTable th:nth-child(2),
+            #importLogTable td:nth-child(2) {
+                width: 10%;
+            }
+            /* iSID */
+            #importLogTable th:nth-child(3),
+            #importLogTable td:nth-child(3) {
+                width: 30%;
+            }
+            /* Customer */
+            #importLogTable th:nth-child(4),
+            #importLogTable td:nth-child(4) {
+                width: 15%;
+            }
+            /* Cashier */
+            #importLogTable th:nth-child(5),
+            #importLogTable td:nth-child(5) {
+                width: 15%;
+            }
+            /* Date */
+            #importLogTable th:nth-child(6),
+            #importLogTable td:nth-child(6) {
+                width: 10%;
+            }
+            /* Status */
+            #importLogTable th:nth-child(7),
+            #importLogTable td:nth-child(7) {
+                width: 20%;
+            }
+            /* Note */
+            #importLogTable th:nth-child(8),
+            #importLogTable td:nth-child(8) {
+                width: 5%;
+            }
+        /* Edit */
+
+        /* ====== الصفوف ====== */
+        #importLogTable tbody tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        #importLogTable tbody tr:hover {
+            background-color: #e9f2ff;
+            transition: 0.2s;
+        }
+
+        /* ====== الأزرار داخل الجدول ====== */
+        #importLogTable .btn {
+            padding: 4px 10px;
+            font-size: 13px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #importLogTable .btn-edit {
+            background-color: #28a745;
+            color: #fff;
+            border: none;
+        }
+
+            #importLogTable .btn-edit:hover {
+                background-color: #218838;
+            }
+
+    /* ====== الفوتر والهيدر ====== */
+    #importLogHeader, #importLogFooter {
+        background: #f1f3f5;
+        padding: 15px 25px;
+    }
+
+        #importLogHeader h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+</style>
+
+<!--<script>
+    $('.bs-addDef-modal-lg').on('show.bs.modal', function (e) {
+        $('#addDefModal-tabs li:first-child a').tab('show');
+    })
+    $('.bs-addDef-modal-lg').on('hidden.bs.modal', function (e) {
+        clearForm();
+    })
+</script>-->

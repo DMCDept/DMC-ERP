@@ -90,7 +90,7 @@ namespace DMC_System.iServices.Core.Gld
 
             #region Paramater
             System.Guid? ChartQID = null;
-            if(Data[0].Length != 0)
+            if (Data[0].Length != 0)
                 ChartQID = new Guid(Data[0]);
 
             System.Guid? iQID = null;
@@ -100,11 +100,11 @@ namespace DMC_System.iServices.Core.Gld
             System.Guid? YearQID = null;
             if (Data[2].Length != 0)
                 YearQID = new Guid(Data[2]);
-            
+
             System.Guid? PeriodQID = null;
             if (Data[3].Length != 0)
                 PeriodQID = new Guid(Data[3]);
-            
+
             System.Guid? AccountantQID = null;
             if (Data[4].Length != 0)
                 AccountantQID = new Guid(Data[4]);
@@ -157,7 +157,7 @@ namespace DMC_System.iServices.Core.Gld
             #endregion
 
             iCore.GLD.iGld_Entries entries = new iCore.GLD.iGld_Entries(Hallmark);
-            
+
             string iMessageText = "";
             System.Data.DataTable dataTable = null;
 
@@ -177,7 +177,7 @@ namespace DMC_System.iServices.Core.Gld
                     ClassQID,
                     CategoryQID,
                     iAccountQID);
-                    iMessageText = "Number of effected rows is " + dataTable.Rows.Count.ToString();
+                iMessageText = "Number of effected rows is " + dataTable.Rows.Count.ToString();
             }
             catch (Exception e)
             {
@@ -304,6 +304,29 @@ namespace DMC_System.iServices.Core.Gld
                 case "TextAmount": result = true; break;
                 case "Name": result = true; break;
 
+                case "FileName": result = true; break;
+                case "FilePath": result = true; break;
+                case "AccountDr": result = true; break;
+                case "AccountDrName": result = true; break;
+                case "AnalyticalDr": result = true; break;
+                case "AUnitDr": result = true; break;
+                case "CurrencyDr": result = true; break;
+                case "BankAccountDr": result = true; break;
+                case "ValueDr": result = true; break;
+                case "ExchangeRateDr": result = true; break;
+                case "AccountCr": result = true; break;
+                case "AccountCrName": result = true; break;
+                case "AnalyticalCr": result = true; break;
+                case "AUnitCr": result = true; break;
+                case "CurrencyCr": result = true; break;
+                case "BankAccountCr": result = true; break;
+                case "ValueCr": result = true; break;
+                case "ExchangeRateCr": result = true; break;
+                //case "Date": result = true; break;
+                //case "Description": result = true; break;
+                //case "SystemDescription": result = true; break;
+                case "Note": result = true; break;
+
                 default: result = false; break;
             }
             return result;
@@ -426,20 +449,20 @@ namespace DMC_System.iServices.Core.Gld
 
             try
             {
-                 entries.GetView(
-                    ChartQID,
-                    iQID,
-                    YearQID,
-                    PeriodQID,
-                    AccountantQID,
-                    ByAccountantQID,
-                    CurrencyQID,
-                    AccountQID,
-                    AnalyticalQID,
-                    AUnitQID,
-                    ClassQID,
-                    CategoryQID,
-                    iAccountQID);
+                entries.GetView(
+                   ChartQID,
+                   iQID,
+                   YearQID,
+                   PeriodQID,
+                   AccountantQID,
+                   ByAccountantQID,
+                   CurrencyQID,
+                   AccountQID,
+                   AnalyticalQID,
+                   AUnitQID,
+                   ClassQID,
+                   CategoryQID,
+                   iAccountQID);
                 iMessageText = "Number of effected rows is " + entries.Rows.Count.ToString();
             }
             catch (Exception e)
@@ -500,7 +523,7 @@ namespace DMC_System.iServices.Core.Gld
         public string iGld_Ledger_Sp_Calculate(string[] Credential, string[] Data)
         {
             string result = "";
-            
+
 
             #region Security
             string MachineName = HttpContext.Current.Server.MachineName;
@@ -602,7 +625,7 @@ namespace DMC_System.iServices.Core.Gld
                 iAcc = (System.Data.DataRow)HttpContext.Current.Session["iAcc"];
             }
             iAccountQID = (Guid)iAcc["iQID"];
-           
+
 
             #endregion
 
@@ -651,7 +674,7 @@ namespace DMC_System.iServices.Core.Gld
             foreach (System.Data.DataRow dr in entries.Rows)
             {
                 row = new Dictionary<string, string>();
-       
+
 
                 foreach (System.Data.DataColumn dc in entries.Columns)
                 {
@@ -687,7 +710,7 @@ namespace DMC_System.iServices.Core.Gld
             result += "\n}";
 
             return result;
-            
+
         }
 
 
@@ -697,7 +720,7 @@ namespace DMC_System.iServices.Core.Gld
         public string iGld_Entries_Qry(string[] Credential, string[] Data)
         {
             string result = "";
-            
+
 
             #region Security
             string MachineName = HttpContext.Current.Server.MachineName;
@@ -847,7 +870,7 @@ namespace DMC_System.iServices.Core.Gld
                 iAcc = (System.Data.DataRow)HttpContext.Current.Session["iAcc"];
             }
             iAccountQID = (Guid)iAcc["iQID"];
-           
+
 
             #endregion
 
@@ -900,7 +923,7 @@ namespace DMC_System.iServices.Core.Gld
             foreach (System.Data.DataRow dr in entries.Rows)
             {
                 row = new Dictionary<string, string>();
-       
+
 
                 foreach (System.Data.DataColumn dc in entries.Columns)
                 {
@@ -970,19 +993,19 @@ namespace DMC_System.iServices.Core.Gld
 
             Fiscal_Years.iGld_Fiscal_Years_Sp_Qry
                 (ref iAffectedRowsNo
-                ,iSession
-                ,iLang
-                ,ref iProcess
-                ,ChartQID
-                ,iQID
-                ,iAccountQID
-                ,iUser
-                ,ref iMessage
-                ,ref iMessageText
-                ,Top
+                , iSession
+                , iLang
+                , ref iProcess
+                , ChartQID
+                , iQID
+                , iAccountQID
+                , iUser
+                , ref iMessage
+                , ref iMessageText
+                , Top
                 , Data_year
                 , null
-                ,null);
+                , null);
 
             //JavaScriptSerializer JsFiscal_Years = new JavaScriptSerializer();
             List<Dictionary<string, string>> rowsy = new List<Dictionary<string, string>>();
@@ -1044,7 +1067,7 @@ namespace DMC_System.iServices.Core.Gld
             {
                 Fiscal_Year_Periods.iGld_Fiscal_Year_Periods_Sp_Qry
                 (
-                 ref iAffectedRowsNo,iSession
+                 ref iAffectedRowsNo, iSession
                 , iLang
                 , ref iProcess
                 , ChartQID
@@ -1059,17 +1082,17 @@ namespace DMC_System.iServices.Core.Gld
                 , null
                 , null);
 
-            if (iMessageText != null)
-                iMessageText = "Number of effected rows is " + iAffectedRowsNo.ToString();
-        }
+                if (iMessageText != null)
+                    iMessageText = "Number of effected rows is " + iAffectedRowsNo.ToString();
+            }
             catch (Exception e)
             {
                 result = "{\"iClass\":\"Danger\", \"iMessage\":\"" + e.Message + "\"}";
                 return result;
             }
 
-    //JavaScriptSerializer JSFiscal_Year_Periods = new JavaScriptSerializer();
-    List<Dictionary<string, string>> rowsP = new List<Dictionary<string, string>>();
+            //JavaScriptSerializer JSFiscal_Year_Periods = new JavaScriptSerializer();
+            List<Dictionary<string, string>> rowsP = new List<Dictionary<string, string>>();
             Dictionary<string, string> rowZ;
 
 
@@ -1140,7 +1163,7 @@ namespace DMC_System.iServices.Core.Gld
             result += "\n}";
 
             return result;
-            
+
         }
 
         [WebMethod(EnableSession = true)]
@@ -1734,7 +1757,7 @@ namespace DMC_System.iServices.Core.Gld
             result += "\n}";
 
             return result;
-           
+
 
         }
 
@@ -1859,7 +1882,7 @@ namespace DMC_System.iServices.Core.Gld
             System.Int32? iMessage = null;
             System.String iMessageText = null;
 
-           
+
 
             System.String Where = null;
             if (Data[3].Length != 0)
@@ -2051,7 +2074,7 @@ namespace DMC_System.iServices.Core.Gld
 
             System.Guid? AccountQID = null;
             if (Data[12] != null && Data[12].Length != 0)
-                    AccountQID = new Guid(Data[12]);
+                AccountQID = new Guid(Data[12]);
 
             System.Guid? AnalyticalQID = null;
             if (Data[13] != null && Data[13].Length != 0)
@@ -2089,11 +2112,11 @@ namespace DMC_System.iServices.Core.Gld
             if (Data[21] != null && Data[21].Length != 0)
                 IsClosed = Convert.ToBoolean(Data[21]);
 
-           System.String ReferenceModule = null;
+            System.String ReferenceModule = null;
             if (Data[22] != null && Data[22].Length != 0)
                 ReferenceModule = Data[22];
 
-           System.String ReferenceID = null;
+            System.String ReferenceID = null;
             if (Data[23] != null && Data[23].Length != 0)
                 ReferenceID = Data[6];
 
@@ -2138,7 +2161,7 @@ namespace DMC_System.iServices.Core.Gld
              iLang,
              ref iProcess,
              ChartQID,
-             ref  iQID,
+             ref iQID,
              "1",
              YearQID,
              PeriodQID,
@@ -2168,8 +2191,8 @@ namespace DMC_System.iServices.Core.Gld
              iEntrySystem,
              iEntryDevice,
              iUser,
-            ref  iMessage,
-            ref  iMessageText);
+            ref iMessage,
+            ref iMessageText);
                 iMessageText = "Number of effected rows is " + entries.Rows.Count.ToString();
             }
             catch (Exception e)
@@ -2242,7 +2265,7 @@ namespace DMC_System.iServices.Core.Gld
                 result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
                 return result;
             }
-           // UserName = low.Decrypt(UserName);
+            // UserName = low.Decrypt(UserName);
             #endregion
 
 
@@ -2426,7 +2449,7 @@ namespace DMC_System.iServices.Core.Gld
              iModifyTime,
              iModifySystem,
              iModifyDevice,
-             iUser, 
+             iUser,
             ref iMessage,
             ref iMessageText);
                 iMessageText = "Number of effected rows is " + entries.Rows.Count.ToString();
@@ -2627,7 +2650,7 @@ namespace DMC_System.iServices.Core.Gld
             ref iMessage,
             ref iMessageText);
 
-               iMessageText = "Number of effected rows is " + entries.Rows.Count.ToString();
+                iMessageText = "Number of effected rows is " + entries.Rows.Count.ToString();
             }
             catch (Exception e)
             {
@@ -2737,25 +2760,25 @@ namespace DMC_System.iServices.Core.Gld
 
             //System.DateTime? eDate = DateTime.Now;
             System.DateTime? eDate = DateTime.Now;
-            if (Data[6] != null && Data[6].Length != 0)             
+            if (Data[6] != null && Data[6].Length != 0)
+            {
+                string[] date = Data[6].Split('/');
+                try
                 {
-                    string[] date = Data[6].Split('/');
-                    try
-                    {
-                     
-                        int d = Convert.ToInt32(date[1]);
-                        int m = Convert.ToInt32(date[0]);
-                        string year = date[2];
-                        int y = Convert.ToInt32(year);
-                    eDate = new DateTime(y, m, d);
-                    }
-                    catch
-                    {
-                        var message = "Your Date Format is Wrong";
-                        result = "{\"iClass\":\"Failure\", \"iMessage\":\"" + message + "\",\n";
 
-                    }
+                    int d = Convert.ToInt32(date[1]);
+                    int m = Convert.ToInt32(date[0]);
+                    string year = date[2];
+                    int y = Convert.ToInt32(year);
+                    eDate = new DateTime(y, m, d);
                 }
+                catch
+                {
+                    var message = "Your Date Format is Wrong";
+                    result = "{\"iClass\":\"Failure\", \"iMessage\":\"" + message + "\",\n";
+
+                }
+            }
             //eDate = Convert.ToDateTime(Data[6]);
 
             System.String Description = null;
@@ -3245,7 +3268,7 @@ namespace DMC_System.iServices.Core.Gld
                     object data = dr[dc.ColumnName];
                     string datastring = "";
 
-                    if ((dc.ColumnName.Contains("Value") || dc.ColumnName.Contains("Total"))&& !dc.ColumnName.Contains("ValueText"))
+                    if ((dc.ColumnName.Contains("Value") || dc.ColumnName.Contains("Total")) && !dc.ColumnName.Contains("ValueText"))
                     {
                         iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
                         datastring = formatDataType.GetDecimalValue(data, 2);
@@ -3824,7 +3847,7 @@ namespace DMC_System.iServices.Core.Gld
              iUser,
              ref iMessage,
               ref iMessageText);
-               //iMessageText = "Number of effected rows is " + entries.Rows.Count.ToString();
+                //iMessageText = "Number of effected rows is " + entries.Rows.Count.ToString();
             }
             catch (Exception e)
             {
@@ -4112,14 +4135,14 @@ namespace DMC_System.iServices.Core.Gld
 
             try
             {
-              entries.iGld_Entries_Import_Log_Sp_Qry(
-             ChartQID,
-             iQID,
-             SID,
-             Top,
-             Where,
-             Keyword,
-             Order);
+                entries.iGld_Entries_Import_Log_Sp_Qry(
+               ChartQID,
+               iQID,
+               SID,
+               Top,
+               Where,
+               Keyword,
+               Order);
                 if (iMessageText != null)
                     iMessageText = "Number of effected rows is " + iAffectedRowsNo.ToString();
             }
@@ -4170,7 +4193,9 @@ namespace DMC_System.iServices.Core.Gld
 
 
             result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\"";
-            result += ",\n\"NoOfRecord\":\"";
+            //result += ",\n\"NoOfRecord\":\"";
+            //  result += ",\n\"NoOfRecord\":\"" + entries.Rows.Count + "\""; // ✅ أضف قيمة فعلية
+
             result += ",\n\"iData\":";
             result += Js.Serialize(rows);
             result += "\n}";
@@ -4233,8 +4258,11 @@ namespace DMC_System.iServices.Core.Gld
             try
             {
                 Guid? chartQID = null;
-               if (!string.IsNullOrEmpty(ChartQID))
-                   chartQID = new Guid(ChartQID);
+                if (!string.IsNullOrEmpty(ChartQID))
+                    chartQID = new Guid(ChartQID);
+
+                Guid? iQID = Guid.NewGuid();
+
 
                 byte[] fileBytes = Convert.FromBase64String(FileData);
                 using (MemoryStream ms = new MemoryStream(fileBytes))
@@ -4251,12 +4279,15 @@ namespace DMC_System.iServices.Core.Gld
 
                     ISheet sheet = null;
 
-                    try {
+                    try
+                    {
                         sheet = workbook.GetSheetAt(0);
                     }
                     catch (Exception ex)
                     {
-                        return JsonConvert.SerializeObject(new { iClass = "Danger", 
+                        return JsonConvert.SerializeObject(new
+                        {
+                            iClass = "Danger",
                             iMessage = ex.Message
                         });
                     }
@@ -4268,7 +4299,6 @@ namespace DMC_System.iServices.Core.Gld
                         return JsonConvert.SerializeObject(new { iClass = "Danger", iMessage = "Session expired or iAcc not set" });
 
                     Guid? iAccountQID = (Guid)((DataRow)HttpContext.Current.Session["iAcc"])["iQID"];
-                    Guid? iQID = Guid.NewGuid();
 
                     iCore.GLD.iGld_Entries entries = new iCore.GLD.iGld_Entries(Hallmark);
 
@@ -4333,9 +4363,12 @@ namespace DMC_System.iServices.Core.Gld
 
                 result = JsonConvert.SerializeObject(new
                 {
+                    //  Guid  iQID = Guid.NewGuid();
+
                     iClass = "Completed",
                     iMessage = "Import finished with results",
-                    iData = results
+                    iData = results,
+                    iQID = iQID
                 });
             }
             catch (Exception ex)
@@ -4403,6 +4436,7 @@ namespace DMC_System.iServices.Core.Gld
                 Guid? chartQID = null;
                 if (!string.IsNullOrEmpty(ChartQID))
                     chartQID = new Guid(ChartQID);
+                Guid? iQID = Guid.NewGuid();
 
                 byte[] fileBytes = Convert.FromBase64String(FileData);
 
@@ -4426,7 +4460,6 @@ namespace DMC_System.iServices.Core.Gld
 
                     Guid? iAccountQID = (Guid)((DataRow)HttpContext.Current.Session["iAcc"])["iQID"];
                     iCore.GLD.iGld_Entries entries = new iCore.GLD.iGld_Entries(Hallmark);
-                    Guid? iQID = Guid.NewGuid();
 
                     // ⬇️ Loop على الصفوف
                     for (int row = 1; row <= rowCount; row++)
@@ -4501,21 +4534,21 @@ namespace DMC_System.iServices.Core.Gld
                         int? iProcess = null;
                         int? iMessage = null;
                         string iMessageText = null;
-                       // Guid? iQID = null;
-                       //      Guid? iQID = Guid.NewGuid();
+                        // Guid? iQID = null;
+                        //      Guid? iQID = Guid.NewGuid();
 
-                       entries.iGld_Entries_Import_Log_Sp_Ins_Create(
-                            ref iAffectedRowsNo,
-                            null, "en", ref iProcess,
-                            ref chartQID, iQID,
-                            iAccountQID,
-                            UserName, DateTime.Now,
-                            HttpContext.Current.Server.MachineName,
-                            HttpContext.Current.Request.UserHostAddress,
-                            UserName,
-                            ref iMessage,
-                            ref iMessageText
-                        );
+                        entries.iGld_Entries_Import_Log_Sp_Ins_Create(
+                             ref iAffectedRowsNo,
+                             null, "en", ref iProcess,
+                             ref chartQID, iQID,
+                             iAccountQID,
+                             UserName, DateTime.Now,
+                             HttpContext.Current.Server.MachineName,
+                             HttpContext.Current.Request.UserHostAddress,
+                             UserName,
+                             ref iMessage,
+                             ref iMessageText
+                         );
 
                         results.Add(new
                         {
@@ -4539,7 +4572,11 @@ namespace DMC_System.iServices.Core.Gld
                 {
                     iClass = "Completed",
                     iMessage = "Import finished with results",
-                    iData = results
+                    iData = results,
+                    iQID = iQID
+
+
+
                 });
             }
             catch (Exception ex)

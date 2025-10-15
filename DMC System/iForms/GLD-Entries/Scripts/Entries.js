@@ -1045,7 +1045,7 @@ function ShowUbdateingrid(result) {
 
 
 
-        
+
 
 
     jQuery('#tableEntries tbody').prepend(htmlrow);
@@ -1506,7 +1506,7 @@ function Exchange_Evaluations_Ins() {
 
     var AccountantQID = $('#inputhiddenAccountantsQID').val();
     argument.push(AccountantQID);//Value
-    var isConfirmed=true
+    var isConfirmed = true
     argument.push(isConfirmed);//IsConfirmed
     argument.push('');//CurrencyQID
     argument.push('1');//Exchange
@@ -1702,8 +1702,7 @@ function Entries_Detail_value_update(param) {
 
     let ValueGG = $('#inputEntriesDetailValue').val();
 
-    if (ValueGG <= 0)
-    {
+    if (ValueGG <= 0) {
         alert("Please enter vaue greater than Zero(0).");
         $('#inputEntriesDetailValue').focus();
         return;
@@ -1722,7 +1721,7 @@ function Entries_Detail_value_update(param) {
         argument.push(DescriptionEntries);
     }
     else
-      argument.push(Description);//Description
+        argument.push(Description);//Description
     argument.push('');//SystemDescription
 
 
@@ -1744,7 +1743,7 @@ function Entries_Detail_value_update(param) {
                 GetEntriesform(response.d);
                 Entries_Detail_Qry(ChartQID, EntryQID);
                 //ClearAllfeilds_EntryDetail();
-               // Entry_Analytical_Qry(arg);
+                // Entry_Analytical_Qry(arg);
                 var message = JSON.parse(response.d);
                 AlertDissmissalText(message.iMessage, message.iClass, "#divDetailsForm", "before");
             },
@@ -2436,7 +2435,7 @@ function Entries_Confirm_Grid(confirmargument) {
 }
 
 //Print
-    function Entries_PrintInForm() {
+function Entries_PrintInForm() {
     let iQID = $('#labelQID').text();
     let ChartQID = $('#labelChart').text();
     let url = '/GLD-FT/Receipt_in_out/' + ChartQID + '/' + iQID;
@@ -2728,10 +2727,10 @@ function ShowEntriesDetail(result) {
 
         if (IsConfirmedD === "False" && (checkAccountantQID === ByAccountantQID || checkAccountantQID === AccountantQID)) {
 
-            htmlrow += '<td><button  type="button"  class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name="' + DetailID + '" onclick="Entries_Detail_value_update(this.name); "><i class="ti-pencil-alt"></i></button>'; 
+            htmlrow += '<td><button  type="button"  class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name="' + DetailID + '" onclick="Entries_Detail_value_update(this.name); "><i class="ti-pencil-alt"></i></button>';
             htmlrow += '<button type="button" name="' + ChartQID + ';' + EntryQID + ';' + DetailID + '" onclick="DeletEntrieDetail(this.name)" class="bi bi-currency-dollar" ><i class="ti-trash"></i></button></td>';
-            
-           
+
+
 
 
         }
@@ -3388,7 +3387,7 @@ function UploadCSVFile() {
                         let msg = r.DbMessage || r.ErrorMessage;
                         report += "Row " + r.Row + ": " + r.Status + " - " + msg + "\n";
                     });
-
+                    $('#inputhiddenIQID').val(data.iQID);
                     // افتح نافذة جديدة وحط المحتوى في textarea عشان يقدر ينسخه
                     var win = window.open("", "ImportReport", "width=600,height=400,scrollbars=yes");
                     win.document.write("<textarea style='width:100%;height:100%'>" + report + "</textarea>");
@@ -3396,7 +3395,7 @@ function UploadCSVFile() {
                 } else {
                     alert(data.iMessage);
                 }
-
+                openImportLog();
                 //if (data.iData) {
                 //    let report = "Import Results:\n";
                 //    data.iData.forEach(r => {
@@ -3473,10 +3472,12 @@ function UploadCSVFileSingel() {
                         report += "Row " + r.Row + ": " + r.Status + " - " + msg + "\n";
                     });
 
+                    $('#inputhiddenIQID').val(data.iQID);
+
                     // افتح نافذة جديدة وحط المحتوى في textarea عشان يقدر ينسخه
                     var win = window.open("", "ImportReport", "width=600,height=400,scrollbars=yes");
                     win.document.write("<textarea style='width:100%;height:100%'>" + report + "</textarea>");
-                   // win.document.close(); 
+                    // win.document.close(); 
                 } else {
                     alert(data.iMessage);
                 }
@@ -3516,10 +3517,10 @@ function Entries_Import_Log_Qry() {
     arr.push(cred.m);
     arr.push(cred.u);
 
-
+    iQID = $('#inputhiddenIQID').val();
     var argument = [];
     argument.push('');//ChartQID   
-    argument.push('');//iQID
+    argument.push(iQID);//iQID
     argument.push('');//SID
     argument.push('');//Top
     argument.push('');//Where
@@ -3548,7 +3549,7 @@ function Entries_Import_Log_Qry() {
         });
 
 }
-function ShowActivShowEntries_Import_Logities(result) {
+function ShowEntries_Import_Log(result) {
     var rows = JSON.parse(result);
 
     var msg = rows.iMessage;
@@ -3569,20 +3570,21 @@ function ShowActivShowEntries_Import_Logities(result) {
         var row = rows.iData[c];
         var iQID = row["iQID"];
         var iUID = row["iUID"];
+        var FileName = row["FileName"];
         var SID = row["SID"];
         var AccountDr = row["AccountDr"];
         var AccountDrName = row["AccountDrName"];
         var AnalyticalDr = row["AnalyticalDr"];
         var AUnitDr = row["AUnitDr"];
+        var CurrencyDr = row["CurrencyDr"];
         var ValueDr = row["ValueDr"];
-        var iUID = row["SID"];
         var AccountCr = row["AccountCr"];
         var AccountCrName = row["AccountCrName"];
         var AnalyticalCr = row["AnalyticalCr"];
-        var AUnitCr = row["SID"];
-        var ValueCr = row["SID"];
-        var Date2 = row["SID"];
-        var Note = row["SID"];
+        var AUnitCr = row["AUnitCr"];
+        var ValueCr = row["ValueCr"];
+        var Date2 = row["Date"];
+        var Note = row["Note"];
         var Name = row["Name"];
         var Description = row["Description"];
 
