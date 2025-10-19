@@ -167,7 +167,7 @@ function Transaction_Delivery_Insert() {
     let DeliveryManQID = jQuery('#selectDeliveryManQID').val();
     argument.push(DeliveryManQID);//4
 
-    //  let DateTimes = DateTime.now();
+    let DateTimes = jQuery('#inputDateTimes').val();
     argument.push(''); //5
 
     let Notes = jQuery('#textareaNotes').val();
@@ -278,7 +278,7 @@ function ViewTransaction_Delivery(result) {
 
     //let stringRow = JSON.stringify(rows.iData[0]);
     // let row = JSON.parse(stringRow);
-    let row = rows.iData[c];
+    let row = rows.iData[0];
 
     let RegisterQID = row["RegisterQID"];
     let TransactionQID = row["TransactionQID"];
@@ -374,7 +374,8 @@ function InitTransaction_Delivery() {
             //async: "true",
             //cache: "false",
             success: function (response) {
-                TransactionsQRY();
+                selectDeliveryManCommands();
+                // TransactionsQRY();
             },
             error: function (response, status, err) {
                 AlertDissmissalText(err, "Danger", "#loginform", "before");
@@ -445,7 +446,7 @@ function TransactionsQRY() {
             //async: "true",
             //cache: "false",
             success: function (response) {
-                selectDeliveryManCommands();
+//                selectDeliveryManCommands();
                 ResultTransactionQRY(response.d);
             },
             error: function (response, status, err) {

@@ -270,25 +270,27 @@ function Transaction_Delivery_Insert() {
 
     var RegisterQID = jQuery('#inputhiddenRegister').val();
     var TransactionQID = jQuery('#inputhiddenTransaction').val();
+    var CashierQID = $('#inputhiddenCashier').val();
+   // var Notes = $('#inputhiddenCashier').val();
 
     var argument = [];
 
     argument.push(RegisterQID); //iQID 0
     argument.push(TransactionQID); //iQID 1
-    let SID = jQuery('#inputSID').val();
+    let SID = 0;// jQuery('#inputSID').val();
     argument.push(SID); //2
 
 
-    let CashierQID = jQuery('#selectCashierQID').val();
+    //let CashierQID = jQuery('#selectCashierQID').val();
     argument.push(CashierQID); //3
 
-    let DeliveryManQID = jQuery('#selectDeliveryManQID').val();
+    let DeliveryManQID = jQuery('#inputhiddenDeliveryManQID').val();
     argument.push(DeliveryManQID);//4
 
     let DateTimes = $('#inputReceivedDate').val();
     argument.push(DateTimes); //5
 
-    let Notes = jQuery('#textareaNotes').val();
+    let Notes = jQuery('#inputhiddenNotes').val();
     argument.push(Notes); //6
 
 
@@ -368,6 +370,10 @@ function Transaction_Delivery_Insert() {
             //cache: "false",
             success: function (response) {
                 Transaction_Delivery_Qry();
+                $('#inputhiddenRegister').val('');
+                $('#inputhiddenTransaction').val('');
+                $('#inputhiddenCashier').val('');
+                //$('#inputhiddenNotes').val('');
             },
             error: function (response, status, err) {
                 AlertDissmissalText(err, "Danger", "#divTransaction_Delivery", "before");
@@ -434,45 +440,49 @@ function ViewTransaction_DeliveryTb(result) {
 
         ///var Value = row["Value"];
 
-        $('#inputhiddenRegister').val(RegisterQID);
-        $('#inputhiddenTransaction').val(TransactionQID);
-        if (CashierQID !== '') {
-            jQuery('#optgroupCashierQIDoption').html('');
-            jQuery('#optgroupCashierQIDoption').append('<option value="' + CashierQID + '">' + CashierQID_Name + '</option>');
-            $('#selectCashierQID').val(CashierQID);
-        }
-        if (DeliveryManQID !== '') {
-            jQuery('#optgroupDeliveryManQIDoption').html('');
-            jQuery('#optgroupDeliveryManQIDoption').append('<option value="' + DeliveryManQID + '">' + DeliveryManQID_Name + '</option>');
-            $('#selectDeliveryManQID').val(DeliveryManQID);
-        }
+        //$('#inputhiddenRegister').val(RegisterQID);
+        //$('#inputhiddenTransaction').val(TransactionQID);
+        //$('#inputhiddenCashier').val(CashierQID);
+        //$('#inputhiddenNotes').val(Notes);
+        //if (CashierQID !== '') {
+        //    jQuery('#optgroupCashierQIDoption').html('');
+        //    jQuery('#optgroupCashierQIDoption').append('<option value="' + CashierQID + '">' + CashierQID_Name + '</option>');
+        //    $('#selectCashierQID').val(CashierQID);
+        //}
+        //if (DeliveryManQID !== '') {
+        //    jQuery('#optgroupDeliveryManQIDoption').html('');
+        //    jQuery('#optgroupDeliveryManQIDoption').append('<option value="' + DeliveryManQID + '">' + DeliveryManQID_Name + '</option>');
+        //    $('#selectDeliveryManQID').val(DeliveryManQID);
+        //}
 
-        $('#inputDateTimes').val(DateTimes);
-        $('#textareaNotes').val(Notes);
-
-        if (Signed === true || Signed === 'True')
-            $("#checkboxSigned").prop("checked", true);
-        else
-            $("#checkboxSigned").prop("checked", false);
-
-        $('#inputSignedBy').val(SignedBy);
-
-        if (Received === true || Received === 'True')
-            $("#checkboxReceived").prop("checked", true);
-        else
-            $("#checkboxReceived").prop("checked", false);
+        //$('#inputDateTimes').val(DateTimes);
 
 
-        $('#inputReceivedBy').val(ReceivedBy);
-        $('#inputReceivedDate').val(ReceivedDate);
-        $('#textareaReceivingNotes').val(ReceivingNotes);
-        if (Inspected === true || Inspected === 'True')
-            $("#checkboxInspected").prop("checked", true);
-        else
-            $("#checkboxInspected").prop("checked", false);
-        $('#inputInspectedBy').val(InspectedBy);
-        $('#inputInspectedDate').val(InspectedDate);
-        $('#textareaInspectionNotes').val(InspectionNotes);
+        //$('#textareaNotes').val(Notes);
+
+        //if (signed === true || signed === 'true')
+        //    $("#checkboxsigned").prop("checked", true);
+        //else
+        //    $("#checkboxsigned").prop("checked", false);
+
+        //$('#inputsignedby').val(signedby);
+
+        //if (received === true || received === 'true')
+        //    $("#checkboxreceived").prop("checked", true);
+        //else
+        //    $("#checkboxreceived").prop("checked", false);
+
+
+        //$('#inputReceivedBy').val(ReceivedBy);
+        //$('#inputReceivedDate').val(ReceivedDate);
+        //$('#textareaReceivingNotes').val(ReceivingNotes);
+        //if (Inspected === true || Inspected === 'True')
+        //    $("#checkboxInspected").prop("checked", true);
+        //else
+        //    $("#checkboxInspected").prop("checked", false);
+        //$('#inputInspectedBy').val(InspectedBy);
+        //$('#inputInspectedDate').val(InspectedDate);
+        //$('#textareaInspectionNotes').val(InspectionNotes);
 
 
         rowdetails += '<tr class="align-content-center" id="' + TransactionQID + '-tr">';
@@ -480,7 +490,7 @@ function ViewTransaction_DeliveryTb(result) {
 
         rowdetails += '<td class="align-middle" id ="' + TransactionQID + '-iUIDField">' + iSID + '</td>';
         rowdetails += '<td class="align-middle" id ="' + TransactionQID + '-iUIDField">' + CustomerQID_Name + '</td>';
-        rowdetails += '<td class="align-middle" id ="' + TransactionQID + '-iUIDField">' + SalesmanQID_Name + '</td>';
+        rowdetails += '<td class="align-middle" id ="' + TransactionQID + '-iUIDField">' + CashierQID_Name + '</td>';
         rowdetails += '<td class="align-middle" id ="' + TransactionQID + '-iUIDField">' + DateTimes + '</td>';
         rowdetails += '<td class="align-middle" id ="' + TransactionQID + '-iUIDField">' + Status + '</td>';
         rowdetails += '<td class="align-middle" id ="' + TransactionQID + '-iUIDField">' + Note + '</td>';
@@ -573,34 +583,25 @@ function TransactionsQRY(iSID) {
 
     var argument = [];
 
-    argument.push('');//0
-    argument.push('');//1
-    argument.push('');//2
-    argument.push('');//3
-    argument.push('');//4
-    argument.push('');//5
-    argument.push('');//6
-    argument.push('');//7
-    argument.push('');//8
-    argument.push('');//9
-    argument.push('');//10
-    argument.push('');//11
-    argument.push('');//12
-    argument.push('');//13
-    argument.push('');//14
-    argument.push('');//15
-    argument.push('');//16
-    argument.push('');//17
-    argument.push('');//18
-    argument.push('');//Top
-    let where = '[iSID] = \'' + iSID + '\'';
-    argument.push(where);//Where
-    argument.push('');//Keyword
-    argument.push('');//Order
+    argument.push('');//0RegisterQID
+
+    argument.push('');//1 TransactionQID
+
+    argument.push('');//2 SID
+    argument.push('');//3 CashierQID
+    argument.push('');//4 DeliveryManQID
+    argument.push('');//5 CurrencyQID
+
+    argument.push('');//Top  6
+    let Where = '[iSID] = \'' + iSID + '\'';
+    argument.push(Where);//Where 7
+    argument.push('');//Keyword 8
+    argument.push('');//Order 9
+
 
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);
-    var srv = "/iServices/Core/Pos/Transactions.asmx/POS_Transactions_Sp_Qry";
+    var srv = "/iServices/Core/Pos/Transaction_Delivery.asmx/POS_Transaction_Deliveries_Sp_Qry";
     //
     $.ajax(
         {
@@ -647,32 +648,68 @@ function ResultTransactionQRY(result)
     let ReceiptQID_Name = row["ReceiptQID_Name"];
     let WarehouseQID_Name = row["WarehouseQID_Name"];
     let CashierQID_Name = row["CashierQID_Name"];
+    let CashierQID = row["CashierQID"];
+    let Signed = row["Signed"];
+    let SignedBy = row["SignedBy"];
+    let Received = row["Received"];
+    let ReceivedBy = row["ReceivedBy"];
+    let ReceivedDate = row["ReceivedDate"];
+    let ReceivingNotes = row["ReceivingNotes"];
+    let Inspected = row["Inspected"];
+    let InspectedBy = row["InspectedBy"];
+    let InspectedDate = row["InspectedDate"];
+    let InspectionNotes = row["InspectionNotes"];
+    let Notes = row["Notes"];
+
     let Total = row["Total"];
     let LocalItemTaxes = row["LocalItemTaxes"];
     let LocalItemTotal = row["LocalItemTotal"];
 
-    ///var Value = row["Value"];
 
 
+    $('#inputhiddenCashier').val(CashierQID);
+    $('#inputhiddenNotes').val(Notes);
     $('#inputhiddenRegister').val(RegisterQID);
     $('#inputhiddeniSID').val(iSID);
     $('#TopiSID').text(iSID);
     $('#inputhiddenTransaction').val(TransactionQID);
 
-    $('#inputiViD').val(iVID);
-    $('#inputDateTime').val(DateTime);
-    $('#inputStoreName').val(StoreQID_Name);
-    $('#inputRegisterName').val(RegisterQID_Name);
-    $('#inputReceiptName').val(ReceiptQID_Name);
-    $('#inputWarehouseName').val(WarehouseQID_Name);
+    //$('#inputiViD').val(iVID);
+    //$('#inputDateTime').val(DateTime);
+    //$('#inputStoreName').val(StoreQID_Name);
+    //$('#inputRegisterName').val(RegisterQID_Name);
+    //$('#inputReceiptName').val(ReceiptQID_Name);
+    //$('#inputWarehouseName').val(WarehouseQID_Name);
     $('#inputCashierName').val(CashierQID_Name);
-    $('#inputTotal').val(Total);
-    $('#inputLocalItemTaxes').val(LocalItemTaxes);
-    $('#inputLocalItemTotal').val(LocalItemTotal);
+    //$('#inputTotal').val(Total);
+    //$('#inputLocalItemTaxes').val(LocalItemTaxes);
+    //$('#inputLocalItemTotal').val(LocalItemTotal);
     //$('#inputTransactionValue').text(Value);
   //  Transaction_Delivery_Qry(RegisterQID + ',' + TransactionQID);
 
+    if (Signed === true || Signed === 'True')
+        $("#checkboxSigned").prop("checked", true);
+    else
+        $("#checkboxSigned").prop("checked", false);
 
+    $('#inputSignedBy').val(SignedBy);
+
+    if (Received === true || Received === 'True')
+        $("#checkboxReceived").prop("checked", true);
+    else
+        $("#checkboxReceived").prop("checked", false);
+
+
+    $('#inputReceivedBy').val(ReceivedBy);
+    $('#inputReceivedDate').val(ReceivedDate);
+    $('#textareaReceivingNotes').val(ReceivingNotes);
+    if (Inspected === true || Inspected === 'True')
+        $("#checkboxInspected").prop("checked", true);
+    else
+        $("#checkboxInspected").prop("checked", false);
+    $('#inputInspectedBy').val(InspectedBy);
+    $('#inputInspectedDate').val(InspectedDate);
+    $('#textareaInspectionNotes').val(InspectionNotes);
 
 
 }

@@ -744,6 +744,7 @@ namespace DMC_System.iServices.Core.Pos
             #endregion
 
 
+
             result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\"";
             result += ",\"TotalRecordsNo\":";
             result += TotalRecordsNo.ToString();
@@ -754,9 +755,23 @@ namespace DMC_System.iServices.Core.Pos
             result += ",\n\"iAccountName\":\"";
             result += iAccountName.ToString() + "\"";
             result += ",\n\"iData\":";
-            Js.MaxJsonLength = int.MaxValue; // السماح بأكبر حجم ممكن
             result += Js.Serialize(rows);
             result += "\n}";
+
+
+            //result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\"";
+            //result += ",\"TotalRecordsNo\":";
+            //result += TotalRecordsNo.ToString();
+            //result += ",\"RecordsNo\":";
+            //result += RecordsNo.ToString();
+            //result += ",\"ResultOfRecords\":";
+            //result += ResultOfRecords.ToString();
+            //result += ",\n\"iAccountName\":\"";
+            //result += iAccountName.ToString() + "\"";
+            //result += ",\n\"iData\":";
+            //Js.MaxJsonLength = int.MaxValue; // السماح بأكبر حجم ممكن
+            //result += Js.Serialize(rows);
+            //result += "\n}";
 
             return result;
         }
