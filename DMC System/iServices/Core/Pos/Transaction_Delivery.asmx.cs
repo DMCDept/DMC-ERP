@@ -519,9 +519,17 @@ namespace DMC_System.iServices.Core.Pos
             });
 
             //result += ",\n\"iData\":";
-            ////result += Js.Serialize(rows);
+            //result += Js.Serialize(rows);
             //result += JsonConvert.SerializeObject(rows);
             //result += "\n}";
+            result = "{";
+            result += "\"iClass\":\"Success\",";
+            result += "\"iMessage\":\"" + iMessageText + "\",";
+            result += "\"TotalRecordsNo\":" + rows.Count + ",";
+            result += "\"iData\":" + Js.Serialize(rows);
+            result += "}";
+
+
 
             return result;
         }
@@ -596,7 +604,7 @@ namespace DMC_System.iServices.Core.Pos
             if (Data[5] != null && Data[5].Length != 0)
                 DateTimes = Convert.ToDateTime(Data[5]);
 
-            //  DateTimes = DateTime.Now;
+              DateTimes = DateTime.Now;
 
 
             System.String Notes = null;
