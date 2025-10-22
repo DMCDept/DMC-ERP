@@ -221,9 +221,14 @@ function Transaction_Delivery_Qry() {
     argument.push('');//Top 
     let Where = `type = 'Sales'`
     argument.push(Where);//Where
-    let Keyword = $('#inputKeyword').val();
-    argument.push(Keyword);//Keyword
-    argument.push('');//Order
+    //let Keyword = $('#inputKeyword').val();
+    //argument.push(Keyword);//Keyword
+    let Keyword = '%' + jQuery('#inputKeyword').val() + '%';//Keyword
+    if (faltyValue(Keyword))
+        argument.push('');
+    else
+        argument.push(Keyword);
+    argument.push('Order By DateTime Desc');//Order
 
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);
@@ -490,7 +495,7 @@ function ViewTransaction_DeliveryTb(result) {
 
         rowdetails += '<td class="align-middle" id ="' + TransactionQID + '-iUIDField">' + iSID + '</td>';
         rowdetails += '<td class="align-middle" id ="' + TransactionQID + '-iUIDField">' + CustomerQID_Name + '</td>';
-        rowdetails += '<td class="align-middle" id ="' + TransactionQID + '-iUIDField">' + CashierQID_Name + '</td>';
+        rowdetails += '<td class="align-middle" id ="' + TransactionQID + '-iUIDField">' + SalesmanQID_Name + '</td>';
         rowdetails += '<td class="align-middle" id ="' + TransactionQID + '-iUIDField">' + DateTimes + '</td>';
         rowdetails += '<td class="align-middle" id ="' + TransactionQID + '-iUIDField">' + Status + '</td>';
         rowdetails += '<td class="align-middle" id ="' + TransactionQID + '-iUIDField">' + Note + '</td>';
