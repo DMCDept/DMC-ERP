@@ -226,6 +226,9 @@ function Transaction_Delivery_Insert() {
         IsFinished = false;
     argument.push(IsFinished);//17
 
+    if (Received === false && IsFinished === true) {
+        alert('You cannot finish the transaction until the order is received.');
+    }
 
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);
@@ -249,11 +252,20 @@ function Transaction_Delivery_Insert() {
             //async: "true",
             //cache: "false",
             success: function (response) {
+               
                 Transaction_Delivery_Qry();
                 jQuery('#btnSave').hide();
+                if (SID === '') {
+                    alert('Inserted Successfully');
+                }
+                else {
+                    alert('Updated Successfully');
+
+                }
             },
             error: function (response, status, err) {
                 AlertDissmissalText(err, "Danger", "#divTransaction_Delivery", "before");
+              
             }
         }
     );
