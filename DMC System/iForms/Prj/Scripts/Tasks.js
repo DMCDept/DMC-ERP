@@ -1476,3 +1476,10 @@ function InitTasks() {
 }
 // #endregion
 
+function openNewPage() {
+    let TaskQID = jQuery('#inputhiddeniQID').val();
+    let url = window.location.origin + "/Prj/Task_Milestones?TaskQID=" + encodeURIComponent(TaskQID);
+
+    window.open(url, "_blank"); // Opens in a new tab
+}
+

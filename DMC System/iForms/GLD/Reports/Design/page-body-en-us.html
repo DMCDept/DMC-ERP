@@ -1,0 +1,486 @@
+﻿<input type="hidden" id="inputhiddeniQID" name="inputhiddeniQID" value="" />
+<input type="hidden" id="inputhiddenChartQID" name="inputhiddenChartQID" value="" />
+
+<style>
+    .modal-xl {
+        max-width: 1400px
+    }
+
+    .modal-lg {
+        max-width: 960px;
+    }
+</style>
+
+<!-- ============================================================== -->
+<!-- Bread crumb and right sidebar toggle -->
+<!-- ============================================================== -->
+<div class="page-breadcrumb">
+    <div class="row">
+        <div class="col-lg-3 col-md-4 col-xs-12 align-self-center">
+            <h5 class="font-medium text-uppercase mb-0">Reports</h5>
+        </div>
+        <div class="col-lg-9 col-md-8 col-xs-12 align-self-center">
+            <nav aria-label="breadcrumb" class="mt-2 float-md-right float-left">
+                <ol class="breadcrumb mb-0 justify-content-end p-0">
+                    <li class="breadcrumb-item"><a href="/GLD">GLD</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Reports</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+</div>
+<!-- ============================================================== -->
+<!-- End Bread crumb and right sidebar toggle -->
+<!-- ============================================================== -->
+<!-- ============================================================== -->
+<!-- Container fluid  -->
+<!-- ============================================================== -->
+<div id="divReports" class="page-content container-fluid">
+    <!-- ============================================================== -->
+    <!-- Start Page Content -->
+    <!-- ============================================================== -->
+    <!--Filter-->
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="row">
+                        <!--<div class="col-lg-3 col-md-12">
+                            <div class="row button-group">
+                                <div class="col-md-4">
+                                    <a id="btnTotalRecordsNo" class="btn btn-block btn-outline-secondary" href="#">-->
+                        <!--Total#ofRec-->
+                        <!--<div class="spinner-border text-secondary spinner-border-sm" role="status">
+                                    <span class="sr-only">Loading...</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-md-4">
+                            <label id="btnResultOfRecords" class="btn btn-block btn-outline-success disabled">-->
+                        <!--GridRecords-->
+                        <!--<div class="spinner-border text-success spinner-border-sm" role="status">
+                                    <span class="sr-only">Loading...</span>
+                                </div>
+                            </label>
+                        </div>
+                        <div class="col-md-4">
+                            <a id="btnRecordsNo" class="btn btn-block btn-outline-warning" href="#">-->
+                        <!--Tota#ofResult-->
+                        <!--<div class="spinner-border text-warning spinner-border-sm" role="status">
+                                            <span class="sr-only">Loading...</span>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>-->
+                        <div class="form-group col-md-12 col-lg-6">
+                            <form action="Reports_Qry('Search')">
+                                <div class="form-body">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <input id="inputSearch" type="text" class="form-control" placeholder="Search..." onchange="Reports_Qry('Search')" value="">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2 button-group">
+                                            <button type="button" class="btn btn-info" onclick="Reports_Qry('Search')"><i class="fas fa-search"></i></button>
+                                            <button type="button" class="btn btn-info" onclick="$('#inputSearch').val(''); Reports_Qry('Search')"><i class="fas fa-times"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="col-lg-3 col-md-12">
+                            <form class="form-check-inline" action="Reports_Qry('Search')">
+                                <input id="inputTop" type="text" class="form-control text-center" placeholder="100" onchange="Reports_Qry('Search')" value="100">
+                                <button id="TopBtn" type="button" class="btn btn-success" onclick="Reports_Qry('Search')"><i class="fas fa-redo-alt"></i></button>
+                            </form>
+                            <button type="button"
+                                    class="btn btn-primary"
+                                    data-toggle="modal" data-target=".bs-addDef-modal-lg"
+                                    onclick="clearForm(); $('#FormLbl').text('Insert');">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <!--<div class="row">
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <select id="selectWorking" class="select2 form-control custom-select" style="width: 100%; line-height:50px;" onchange="Reports_Qry()">
+                                        <option value="">All</option>
+                                        <option selected="selected" value="Working">Working</option>
+                                        <option value="Not Working">Not Working</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>-->
+                </div>
+                <div class="card-body">
+                    <!-- Grid -->
+                    <div id="divReportsGrid" class="row">
+                        <div class="col-md-12">
+                            <div class="panel">
+                                <div class="table-responsive">
+                                    <table id="demo-foo-pagination" class="table table-hover table-bordered table-striped" data-paging="true" data-paging-size="10">
+                                        <thead>
+                                            <tr>
+                                                <th class="text-center" width="50">#</th>
+                                                <th width="150">Name</th>
+                                                <th>Description</th>
+                                                <th>Report Type</th>
+                                                <th width="150" class="text-center">Incloud Zero Rows</th>
+                                                <th class="text-center" width="300">Edit/Delete</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tbodyReports"><!--tbodyReports--></tbody>
+                                    </table>
+                                    <div id="EmployeeLoad" class="card d-none">
+                                        <div class="card-body text-center">
+                                            <div class="spinner-border text-primary" role="status">
+                                                <span class="sr-only">Loading...</span>
+                                            </div>
+                                            <div class="spinner-border text-secondary" role="status">
+                                                <span class="sr-only">Loading...</span>
+                                            </div>
+                                            <div class="spinner-border text-success" role="status">
+                                                <span class="sr-only">Loading...</span>
+                                            </div>
+                                            <div class="spinner-border text-danger" role="status">
+                                                <span class="sr-only">Loading...</span>
+                                            </div>
+                                            <div class="spinner-border text-warning" role="status">
+                                                <span class="sr-only">Loading...</span>
+                                            </div>
+                                            <div class="spinner-border text-info" role="status">
+                                                <span class="sr-only">Loading...</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer" id="divForm">
+                    <div class="modal bs-addDef-modal-lg ps-active-x" id="exampleModal" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true" style="display: none;">
+                        <div class="modal-dialog modal-xl modal-dialog-centered">
+                            <div class="modal-content" style="height: 750px;overflow-y: scroll;">
+                                <div class="modal-header">
+                                    <h4 class="modal-title" id="FormLbl"></h4>
+                                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true" onclick="clearForm();">×</button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="card">
+                                        <ul id="addDefModal-tabs" class="nav nav-tabs customtab" role="tablist">
+                                            <li class="nav-item"> <a class="nav-link active" data-toggle="tab" href="#basictab" role="tab"><span class="hidden-xs-down">Basics</span></a> </li>
+                                            <li class="nav-item"><a class="nav-link" href="#Sections" data-toggle="tab" role="tab" aria-selected="false">Sections</a></li>
+                                            <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#trackingtab" role="tab"><span class="hidden-xs-down">Tracking</span></a> </li>
+                                        </ul>
+                                        <!-- Tab panes -->
+                                        <div class="tab-content tabcontent-border">
+                                            <div class="tab-pane p-4 active" id="basictab" role="tabpanel">
+                                                <div class="row">
+
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <input id="inputName" type="text" class="form-control" placeholder="Name">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <textarea id="inputDescription" class="form-control" placeholder=" Description " rows="3"></textarea>
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <select id="inputReportType" class="form-control">
+                                                                <option value="1">Report Type</option>
+                                                                <option value="2">BalanceSheet</option>
+                                                                <option value="3">IncomeStatement</option>
+                                                                <option value="4">TrialBalance</option>
+                                                                <option value="5">CashFlow</option>
+                                                                <option value="">EquityChange</option>
+                                                                <option value="6">BudgetComparison</option>
+                                                                <option value="7">AnalyticalSummary</option>
+                                                                <option value="8">Custom</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <select id="inputLayoutType" class="form-control">
+                                                                <option value="1">Layout Type</option>
+                                                                <option value="2">Vertical</option>
+                                                                <option value="3">Horizontal</option>
+                                                                <option value="4">Comparative</option>
+                                                                <option value="5">Consolidated</option>
+                                                                <option value="6">Detailed</option>
+                                                                <option value="7">Summary</option>
+                                                                <option value="8">Matrix</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <select id="inputCurrencyMode" class="form-control">
+                                                                <option value="1">Currency Mode</option>
+                                                                <option value="2">Local</option>
+                                                                <option value="3">Base</option>
+                                                                <option value="4">Both</option>
+                                                                <option value="5">Transaction</option>
+                                                                <option value="6">Converted</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <div class="form-check form-check-inline">
+                                                                <div class="custom-control custom-checkbox">
+                                                                    <input type="checkbox" id="checkboxZeroRows">
+                                                                    <label for="checkboxZeroRows">Include Zero Rows</label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+                                            <div class="tab-pane" id="Sections" role="tabpanel">
+                                                <div class="row p-3">
+
+                                                    <div class="col-md-4">
+                                                        <label class="mr-sm-2" for="inputNameSection">Section Name</label>
+                                                        <div class="form-group">
+                                                            <input id="inputNameSection" type="text" class="form-control" placeholder="Name">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="form-group">
+                                                            <label class="mr-sm-2" for="inputImpact">Impact</label>
+
+                                                            <select id="inputImpact" class="form-control">
+                                                                <option value="1">Impact</option>
+                                                                <option value="2">Add</option>
+                                                                <option value="3">Supstract</option>
+
+                                                            </select>
+                                                        </div>
+                                                    </div>
+
+
+
+                                                    <div class="col-md-4">
+                                                        <div class="form-group">
+                                                            <label class="mr-sm-2" for="inputSortOrder">Sort Order</label>
+                                                            <input id="inputSortOrder" type="number" class="form-control" placeholder="0">
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="col-12 mb-2">
+                                                        <div id="divselectAccountDebit" class="text">
+                                                            <label class="mr-sm-2" for="selectAccountDebit"> Account</label>
+                                                            <select id="selectAccountDebit" class="select2 form-control custom-select" style="width: 74%; line-height: 50px; "></select>
+                                                            <button type="button" class="btn waves-effect waves-light btn-sm btn-outline-primary" onclick="clearDebitAccount()">Clear</button>
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="col-sm-5">
+                                                        <div class="text">
+                                                            <label class="mr-sm-2" for="selectAnalyticals">Analyticals</label>
+                                                            <select id="selectAnalyticals" class="select2 form-control custom-select" onchange="Analytical_Units_Qry(this.name)" style="width:75%; line-height:50px; "></select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-5">
+                                                        <div class="text">
+                                                            <label class="mr-sm-2" for="selectAnalyticalUnits">Units</label>
+                                                            <select id="selectAnalyticalUnits" class="select2 form-control custom-select" style="width: 80%; line-height:50px;"></select>
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div id="divselectCurrancy" class="col-sm-4">
+                                                        <label class="mr-sm-2" for="selectCurrancy">Currency</label>
+                                                        <select id="selectCurrancy" class="select2 form-control custom-select" style="width: 100%; line-height:50px;">
+                                                            <option>Select Currency</option>
+                                                        </select>
+                                                    </div>
+
+                                                    <div class="col-md-4">
+                                                        <div class="form-group">
+                                                            <label class="mr-sm-2" for="inputExchange">Exchange</label>
+
+                                                            <input id="inputExchange" type="number" class="form-control" placeholder="0">
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-4">
+                                                        <div class="form-group">
+                                                            <label class="mr-sm-2" for="inputExchange">Exchange Value</label>
+                                                            <input id="inputExchangeValue" type="number" class="form-control" placeholder="Exchange Value">
+                                                        </div>
+                                                    </div>
+
+
+
+                                                    <!--<div class="col-md-6">
+        <div class="form-group">
+            <input id="inputMethod" type="text" class="form-control" placeholder="Method">
+        </div>
+    </div>-->
+
+
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="inputMethod">Method</label>
+                                                            <select id="inputMethod" name="inputMethod" class="form-control">
+                                                                <option value="">-- Select Method --</option>
+                                                                <option value="1">Report Petameter (RPRM)</option>
+                                                                <option value="2">Direct Query SQL</option>
+                                                                <option value="3">Store Procedure SP</option>
+                                                                <option value="4">Scaler Function FN</option> 
+                                                                <!-- لو عندك قيم تانية زوّدها هنا -->
+                                                            </select>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <textarea id="inputFormela" class="form-control" placeholder="Formela" rows="4"></textarea>
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="col-md-8">
+                                                        <div class="form-group">
+                                                            <textarea id="inputDescriptionSection" class="form-control" placeholder=" Description " rows="3"></textarea>
+                                                        </div>
+                                                    </div>
+
+
+
+                                                    <div class="col-sm-2">
+                                                        <button id="saveEntryAnalytical" type="button" onclick="Entries_Analytical_Save()" style="margin:40PX;" class="btn waves-effect btn btn-sm btn-info">Save</button>
+                                                    </div>
+                                                </div>
+                                                <div class="row  pl-2 pr-2">
+                                                    <div class="col-lg-12">
+                                                        <div class="table-responsive">
+                                                            <table class="table table-hover table-bordered table-striped">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th width="50">SortOrder</th>
+                                                                        <th>Name</th>
+                                                                        <th>Description</th>
+                                                                        <th width="200" class="text-center">Delete</th>
+
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody id="tbodyEntriesAnalytical" class="border border-danger"></tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                            <div class="tab-pane p-4" id="trackingtab" role="tabpanel">
+                                                <div class="row">
+                                                    <div class="col-lg-6 col-sm-12" id="div-labeliQID">
+                                                        <p>iQID: <label id="labeliQID" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                </div>
+                                                <b>Security Data:</b>
+                                                <div class="row">
+                                                    <div class="col-lg-6 col-sm-12" id="div-labeliEntry">
+                                                        <p>iEntry: <label id="labeliEntry" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labeliEntryTime">
+                                                        <p>iEntryTime: <label id="labeliEntryTime" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labeliEntrySystem">
+                                                        <p>iEntrySystem: <label id="labeliEntrySystem" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labeliEntryDevice">
+                                                        <p>iEntryDevice: <label id="labeliEntryDevice" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labeliModify">
+                                                        <p>iModify: <label id="labeliModify" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labeliModifyTime">
+                                                        <p>iModifyTime: <label id="labeliModifyTime" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labeliModifySystem">
+                                                        <p>iModifySystem: <label id="labeliModifySystem" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                    <div class="col-lg-6 col-sm-12" id="div-labeliModifyDevice">
+                                                        <p>iModifyDevice: <label id="labeliModifyDevice" class="text-secondary border border-secondary rounded p-1">-----</label></p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="tab-pane p-4" id="attachmentstab" role="tabpanel">
+                                                <div id="fileUploadContianer"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <div class="button-group">
+                                        <button type="button" class="btn btn-success" data-dismiss="modal" aria-hidden="true" onclick="Reports_Save();">Save</button>
+                                        <!--<button type="button" class="btn waves-effect waves-light btn-outline-info" onclick="clearForm();">New</button>
+                                        <button type="button" class="btn waves-effect waves-light btn-outline-secondary" onclick="Reports_Save();">Save and New</button>-->
+                                        <button type="button" class="btn btn-primary waves-effect text-left" data-dismiss="modal" onclick="clearForm();">Cancel</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- /.modal-content -->
+                        </div>
+                        <!-- /.modal-dialog -->
+                    </div>
+                    <!--Del Def-->
+                    <div class="modal fade" id="delDefModal" role="dialog" aria-labelledby="delDefModalLabel1">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h4 class="modal-title" id="myModalLabel">Delete</h4>
+                                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                                </div>
+                                <div class="modal-body">
+                                    <h5>Are you sure you want to delete this Employee?</h5>
+                                    <a class="btn btn-danger waves-effect waves-light" data-dismiss="modal" aria-hidden="true" onclick="Reportss_Delete();">Yes</a>
+                                    <button type="button" class="btn btn-success waves-effect waves-light" data-dismiss="modal" aria-hidden="true">No</button>
+                                </div>
+                            </div>
+                            <!-- /.modal-content -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- ============================================================== -->
+    <!-- End PAge Content -->
+    <!-- ============================================================== -->
+    <!-- ============================================================== -->
+    <!-- Right sidebar -->
+    <!-- ============================================================== -->
+    <!-- .right-sidebar -->
+    <!-- ============================================================== -->
+    <!-- End Right sidebar -->
+    <!-- ============================================================== -->
+</div>
+<!-- ============================================================== -->
+<!-- End Container fluid  -->
+<!-- ============================================================== -->
+<!-- This select drop JS -->

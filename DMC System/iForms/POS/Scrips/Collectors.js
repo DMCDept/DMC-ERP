@@ -1,6 +1,11 @@
 ﻿jQuery(window).ready(
     function () {
         InitCollector();
+
+        $('#SelectCustomer').select2({
+            dropdownParent: $('#exampleModal')
+        });
+
     }
 );
 
