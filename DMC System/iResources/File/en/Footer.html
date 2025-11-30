@@ -96,6 +96,15 @@
 <script type="text/javascript" src="/iScripts/jqwidgets/jqxpivot.js"></script>
 <script type="text/javascript" src="/iScripts/jqwidgets/jqxpivotgrid.js"></script>
 <script type="text/javascript" src="/iScripts/jqwidgets/jqxpivotdesigner.js"></script>
+
+<script>
+    $('.select2').each(function () {
+        $(this).select2({
+            dropdownParent: $(this).parent(),
+        });
+    });
+</script>
+
 <script>
     // Date Picker
     jQuery('.mydatepicker, #datepicker, .input-group.date').datepicker();

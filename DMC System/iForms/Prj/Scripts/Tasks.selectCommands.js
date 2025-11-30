@@ -507,3 +507,557 @@ function initTaskTypeCommands(result) {
 }
 
 // #endregion
+
+function selectEmployeeCommands(action) {
+    jQuery('#divMessage').remove();
+    jQuery('#divShowProgress').remove();
+
+    $("#loadEmployeeQID").removeClass(["d-none"]);
+
+    var cred;
+
+    cred = jQuery('#inputhiddenCredential').val();
+
+    cred = JSON.parse(cred);
+    var arr = [];
+    arr.push(cred.h);
+    arr.push(cred.m);
+    arr.push(cred.u);
+
+    var argument = [];
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//Top
+    argument.push('');//Where
+    argument.push('');//Keyword
+    argument.push('');//Order
+
+    var data = { Credential: arr, Data: argument };
+    var datastr = JSON.stringify(data);
+    var srv = "/iServices/Core/HrE/Employees.asmx/iHrE_Employees_Sp_Qry";
+    //
+    $.ajax(
+        {
+            type: "POST",
+            url: srv,
+            data: datastr,
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            //async: "true",
+            //cache: "false",
+            success: function (response) {
+                initEmployeeCommands(response.d);
+                $("#loadEmployeeQID").addClass(["d-none"]);
+            },
+            error: function (response, status, err) {
+                AlertDissmissalText(err, "Danger", "#selectEmployeeQID", "after");
+            }
+        });
+
+
+}
+
+function initEmployeeCommands(result) {
+
+    var rows = JSON.parse(result);
+    var msg = rows.iMessage;
+    var cls = rows.iClass;
+
+    jQuery('#optgroupEmployeeQIDoption').html('');
+
+    if (cls !== "Success") {
+        AlertDissmissalText(msg, cls, "#selectEmployeeQID", "after");
+        return;
+    }
+
+
+    if (rows.iData.length === 0) {
+        jQuery('#optgroupEmployeeQIDoption').append('<option value="">No Data To Provide</option>');
+        jQuery('#optgroupEmployeeQIDoption').append('<option value="load">Reload</option>');
+        return;
+    }
+
+    let EmployeeQIDoption = '';
+    for (z = 0; z < rows.iData.length; ++z) {
+        let row = rows.iData[z];
+        let iQID = row["iQID"];
+        let ContactQID_Name = row["ContactQID_Name"];
+        let iUID = row["iUID"];
+        EmployeeQIDoption += '<option value="' + iQID + '">' + iUID + '-' + ContactQID_Name + '</option>\n';
+    }
+    jQuery('#optgroupEmployeeQIDoption').append(EmployeeQIDoption);
+    $("#selectEmployeeQID").val('');
+}
+
+
+function selectSourceEmployeeCommands(action) {
+    jQuery('#divMessage').remove();
+    jQuery('#divShowProgress').remove();
+
+    $("#loadSourceEmployeeQID").removeClass(["d-none"]);
+
+    var cred;
+
+    cred = jQuery('#inputhiddenCredential').val();
+
+    cred = JSON.parse(cred);
+    var arr = [];
+    arr.push(cred.h);
+    arr.push(cred.m);
+    arr.push(cred.u);
+
+    var argument = [];
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//Top
+    argument.push('');//Where
+    argument.push('');//Keyword
+    argument.push('');//Order
+
+    var data = { Credential: arr, Data: argument };
+    var datastr = JSON.stringify(data);
+    var srv = "/iServices/Core/HrE/Employees.asmx/iHrE_Employees_Sp_Qry";
+    //
+    $.ajax(
+        {
+            type: "POST",
+            url: srv,
+            data: datastr,
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            //async: "true",
+            //cache: "false",
+            success: function (response) {
+                initSourceEmployeeCommands(response.d);
+                $("#loadSourceEmployeeQID").addClass(["d-none"]);
+            },
+            error: function (response, status, err) {
+                AlertDissmissalText(err, "Danger", "#selectSourceEmployeeQID", "after");
+            }
+        });
+
+
+}
+
+function initSourceEmployeeCommands(result) {
+
+    var rows = JSON.parse(result);
+    var msg = rows.iMessage;
+    var cls = rows.iClass;
+
+    jQuery('#optgroupSourceEmployeeQIDoption').html('');
+
+    if (cls !== "Success") {
+        AlertDissmissalText(msg, cls, "#selectSourceEmployeeQID", "after");
+        return;
+    }
+
+
+    if (rows.iData.length === 0) {
+        jQuery('#optgroupSourceEmployeeQIDoption').append('<option value="">No Data To Provide</option>');
+        jQuery('#optgroupSourceEmployeeQIDoption').append('<option value="load">Reload</option>');
+        return;
+    }
+
+    let EmployeeSectionQIDoption = '';
+    for (z = 0; z < rows.iData.length; ++z) {
+        let row = rows.iData[z];
+        let iQID = row["iQID"];
+        let ContactQID_Name = row["ContactQID_Name"];
+        let iUID = row["iUID"];
+        EmployeeSectionQIDoption += '<option value="' + iQID + '">' + iUID + '-' + ContactQID_Name + '</option>\n';
+    }
+    jQuery('#optgroupSourceEmployeeQIDoption').append(EmployeeSectionQIDoption);
+    $("#selectSourceEmployeeQID").val('');
+}
+
+
+
+
+
+
+
+function selectSourceLocationCommands(action) {
+    jQuery('#divMessage').remove();
+    jQuery('#divShowProgress').remove();
+
+    $("#loadSourceLocationQID").removeClass(["d-none"]);
+
+    var cred;
+
+    cred = jQuery('#inputhiddenCredential').val();
+
+    cred = JSON.parse(cred);
+    var arr = [];
+    arr.push(cred.h);
+    arr.push(cred.m);
+    arr.push(cred.u);
+
+    var argument = [];
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//Top
+    argument.push('');//Where
+    argument.push('');//Keyword
+    argument.push('');//Order
+
+    var data = { Credential: arr, Data: argument };
+    var datastr = JSON.stringify(data);
+    var srv = "/iServices/Core/HrE/Locations.asmx/iHrE_Locations_Sp_Qry";
+    //
+    $.ajax(
+        {
+            type: "POST",
+            url: srv,
+            data: datastr,
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            //async: "true",
+            //cache: "false",
+            success: function (response) {
+                initSourceLocationCommands(response.d);
+                $("#loadSourceLocationQID").addClass(["d-none"]);
+            },
+            error: function (response, status, err) {
+                AlertDissmissalText(err, "Danger", "#selectSourceLocationQID", "after");
+            }
+        });
+
+
+}
+
+function initSourceLocationCommands(result) {
+
+    var rows = JSON.parse(result);
+    var msg = rows.iMessage;
+    var cls = rows.iClass;
+
+    jQuery('#optgroupSourceLocationQIDoption').html('');
+
+    if (cls !== "Success") {
+        AlertDissmissalText(msg, cls, "#selectSourceLocationQID", "after");
+        return;
+    }
+
+
+    if (rows.iData.length === 0) {
+        jQuery('#optgroupSourceLocationQIDoption').append('<option value="">No Data To Provide</option>');
+        jQuery('#optgroupSourceLocationQIDoption').append('<option value="load">Reload</option>');
+        return;
+    }
+
+    let SourceLocationQIDoption = '';
+    for (z = 0; z < rows.iData.length; ++z) {
+        let row = rows.iData[z];
+        let iQID = row["iQID"];
+        let Name = row["Name"];
+        SourceLocationQIDoption += '<option value="' + iQID + '">' + Name + '</option>\n';
+    }
+    jQuery('#optgroupSourceLocationQIDoption').append(SourceLocationQIDoption);
+    $("#selectSourceLocationQID").val('');
+}
+
+
+function selectLocationCommands(action) {
+    jQuery('#divMessage').remove();
+    jQuery('#divShowProgress').remove();
+
+    $("#loadLocationQID").removeClass(["d-none"]);
+
+    var cred;
+
+    cred = jQuery('#inputhiddenCredential').val();
+
+    cred = JSON.parse(cred);
+    var arr = [];
+    arr.push(cred.h);
+    arr.push(cred.m);
+    arr.push(cred.u);
+
+    var argument = [];
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//Top
+    argument.push('');//Where
+    argument.push('');//Keyword
+    argument.push('');//Order
+
+    var data = { Credential: arr, Data: argument };
+    var datastr = JSON.stringify(data);
+    var srv = "/iServices/Core/HrE/Locations.asmx/iHrE_Locations_Sp_Qry";
+    //
+    $.ajax(
+        {
+            type: "POST",
+            url: srv,
+            data: datastr,
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            //async: "true",
+            //cache: "false",
+            success: function (response) {
+                initLocationCommands(response.d);
+                $("#loadLocationQID").addClass(["d-none"]);
+            },
+            error: function (response, status, err) {
+                AlertDissmissalText(err, "Danger", "#selectLocationQID", "after");
+            }
+        });
+
+
+}
+
+function initLocationCommands(result) {
+
+    var rows = JSON.parse(result);
+    var msg = rows.iMessage;
+    var cls = rows.iClass;
+
+    jQuery('#optgroupLocationQIDoption').html('');
+
+    if (cls !== "Success") {
+        AlertDissmissalText(msg, cls, "#selectLocationQID", "after");
+        return;
+    }
+
+
+    if (rows.iData.length === 0) {
+        jQuery('#optgroupLocationQIDoption').append('<option value="">No Data To Provide</option>');
+        jQuery('#optgroupLocationQIDoption').append('<option value="load">Reload</option>');
+        return;
+    }
+
+    let LocationQIDoption = '';
+    for (z = 0; z < rows.iData.length; ++z) {
+        let row = rows.iData[z];
+        let iQID = row["iQID"];
+        let Name = row["Name"];
+        LocationQIDoption += '<option value="' + iQID + '">' + Name + '</option>\n';
+    }
+    jQuery('#optgroupLocationQIDoption').append(LocationQIDoption);
+    $("#selectLocationQID").val('');
+}
+
+
+function selectSourceContactCommands(action) {
+    jQuery('#divMessage').remove();
+    jQuery('#divShowProgress').remove();
+
+    $("#loadSourceContactQID").removeClass(["d-none"]);
+
+    var cred;
+
+    cred = jQuery('#inputhiddenCredential').val();
+
+    cred = JSON.parse(cred);
+    var arr = [];
+    arr.push(cred.h);
+    arr.push(cred.m);
+    arr.push(cred.u);
+
+    var argument = [];
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//Top
+    argument.push('');//Where
+    argument.push('');//Keyword
+    argument.push('');//Order
+
+    var data = { Credential: arr, Data: argument };
+    var datastr = JSON.stringify(data);
+    var srv = "/iServices/Core/Cnt/Contacts.asmx/iCnt_Contacts_Sp_Qry";
+    //
+    $.ajax(
+        {
+            type: "POST",
+            url: srv,
+            data: datastr,
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            //async: "true",
+            //cache: "false",
+            success: function (response) {
+                initSourceContactCommands(response.d);
+                $("#loadSourceContactQID").addClass(["d-none"]);
+            },
+            error: function (response, status, err) {
+                AlertDissmissalText(err, "Danger", "#selectSourceContactQID", "after");
+            }
+        });
+
+
+}
+
+function initSourceContactCommands(result) {
+
+    var rows = JSON.parse(result);
+    var msg = rows.iMessage;
+    var cls = rows.iClass;
+
+    jQuery('#optgroupSourceContactQIDoption').html('');
+
+    if (cls !== "Success") {
+        AlertDissmissalText(msg, cls, "#selectSourceContactQID", "after");
+        return;
+    }
+
+
+    if (rows.iData.length === 0) {
+        jQuery('#optgroupSourceContactQIDoption').append('<option value="">No Data To Provide</option>');
+        jQuery('#optgroupSourceContactQIDoption').append('<option value="load">Reload</option>');
+        return;
+    }
+
+    let SourceContactQIDoption = '';
+    for (z = 0; z < rows.iData.length; ++z) {
+        let row = rows.iData[z];
+        let iQID = row["iQID"];
+        let Name = row["Name"];
+        SourceContactQIDoption += '<option value="' + iQID + '">' + Name + '</option>\n';
+    }
+    jQuery('#optgroupSourceContactQIDoption').append(SourceContactQIDoption);
+    $("#selectSourceContactQID").val('');
+}
+
+
+function selectContactCommands(action) {
+    jQuery('#divMessage').remove();
+    jQuery('#divShowProgress').remove();
+
+    $("#loadContactQID").removeClass(["d-none"]);
+
+    var cred;
+
+    cred = jQuery('#inputhiddenCredential').val();
+
+    cred = JSON.parse(cred);
+    var arr = [];
+    arr.push(cred.h);
+    arr.push(cred.m);
+    arr.push(cred.u);
+
+    var argument = [];
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//
+    argument.push('');//Top
+    argument.push('');//Where
+    argument.push('');//Keyword
+    argument.push('');//Order
+
+    var data = { Credential: arr, Data: argument };
+    var datastr = JSON.stringify(data);
+    var srv = "/iServices/Core/Cnt/Contacts.asmx/iCnt_Contacts_Sp_Qry";
+    //
+    $.ajax(
+        {
+            type: "POST",
+            url: srv,
+            data: datastr,
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            //async: "true",
+            //cache: "false",
+            success: function (response) {
+                initContactCommands(response.d);
+                $("#loadContactQID").addClass(["d-none"]);
+            },
+            error: function (response, status, err) {
+                AlertDissmissalText(err, "Danger", "#selectContactQID", "after");
+            }
+        });
+
+
+}
+
+function initContactCommands(result) {
+
+    var rows = JSON.parse(result);
+    var msg = rows.iMessage;
+    var cls = rows.iClass;
+
+    jQuery('#optgroupContactQIDoption').html('');
+
+    if (cls !== "Success") {
+        AlertDissmissalText(msg, cls, "#selectContactQID", "after");
+        return;
+    }
+
+
+    if (rows.iData.length === 0) {
+        jQuery('#optgroupContactQIDoption').append('<option value="">No Data To Provide</option>');
+        jQuery('#optgroupContactQIDoption').append('<option value="load">Reload</option>');
+        return;
+    }
+
+    let ContactQIDoption = '';
+    for (z = 0; z < rows.iData.length; ++z) {
+        let row = rows.iData[z];
+        let iQID = row["iQID"];
+        let Name = row["Name"];
+        ContactQIDoption += '<option value="' + iQID + '">' + Name + '</option>\n';
+    }
+    jQuery('#optgroupContactQIDoption').append(ContactQIDoption);
+    $("#selectContactQID").val('');
+}
+
+

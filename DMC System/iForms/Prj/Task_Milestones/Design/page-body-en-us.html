@@ -16,7 +16,7 @@
         <div class="col-lg-9 col-md-8 col-xs-12 align-self-center">
             <nav aria-label="breadcrumb" class="mt-2 float-md-right float-left">
                 <ol class="breadcrumb mb-0 justify-content-end p-0">
-                    <li class="breadcrumb-item"><a href="/Task_Milestones">Task_Milestones</a></li>
+                    <li class="breadcrumb-item"><h3>Task_Milestones</h3></li>
                     <li class="breadcrumb-item active" aria-current="page">Task_Milestones</li>
                 </ol>
             </nav>
@@ -110,7 +110,7 @@
                         <div class="col-md-4">
                             <div class="form-group ">
                                 <label for="selectTaskFQID">Task</label>
-                                <select id="selectTaskFQID" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="selectTaskCommands(this.value);">
+                                <select id="selectTaskFQID" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="selectTaskCommands(this.value);" disabled>
                                     <option value="">Select Task</option>
                                     <option value="load">Load...</option>
                                     <optgroup id="optgroupTaskFQIDoption" label="Task List">
@@ -124,7 +124,7 @@
                         <div class="col-md-4">
                             <div class="form-group ">
                                 <label for="inChargeQID">in Charge</label>
-                                <label class="form-control" id="optgroupinChargeQIDoption"></label>
+                                <label class="form-control" id="optgroupinChargeQIDoption" disabled></label>
                                 <label class="badge-circle" id="inputLifetime"></label>
 
                             </div>
@@ -134,7 +134,7 @@
                         <div class="col-md-2">
                             <div class="form-group">
                                 <label for="inputFDatePart">Date Part</label>
-                                <select id="inputFDatePart" class="select2 form-control custom-select" disabled style="width: 100%; height:36px;" placeholder="Date Part">
+                                <select id="inputFDatePart" class="select2 form-control custom-select" disabled style="width: 100%; height:36px;" placeholder="Date Part" >
                                     <option value="Minutes">Minutes</option>
                                     <option value="Hour" selected>Hour</option>
                                     <option value="Day">Day</option>
@@ -153,18 +153,18 @@
                     <div class="row">
                         <div class="col-md-5">
                             <div class="form-group">
-                                <input id="inputFDescription" type="text" class="form-control" placeholder="Description">
+                                <input id="inputFDescription" disabled type="text" class="form-control" placeholder="Description">
                             </div>
                         </div>
 
                         <div class="col-md-5">
                             <div class="form-group">
-                                <input id="inputFNotes" type="text" class="form-control" placeholder="Notes">
+                                <input id="inputFNotes" disabled type="text" class="form-control" placeholder="Notes">
                             </div>
                         </div>
                         <div class="col-md-2">
                             <div class="form-group">
-                                <button id="inputFSave" onclick="saveFTask_Milestones()" type="button" data-dismiss="modal" class="form-control btn btn-danger">Save</button>
+                                <button id="inputFSave" disabled onclick="saveFTask_Milestones()" type="button" data-dismiss="modal" class="form-control btn btn-danger">Save</button>
                             </div>
                         </div>
                     </div>
