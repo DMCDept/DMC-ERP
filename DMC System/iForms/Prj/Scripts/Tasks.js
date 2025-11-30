@@ -798,6 +798,54 @@ function saveTasks() {
     argument.push(TaskQID); //TaskQID
     
 
+
+    let Reference = jQuery('#inputReference').val();
+    argument.push(Reference); //Reference
+
+    let ReferenceDate = jQuery('#inputReferenceDate').val();
+    argument.push(ReferenceDate); //ReferenceDate
+
+
+    let Priority = jQuery('#inputPriority').val();
+    argument.push(Priority); //Priority
+
+    let IsRecurring = '';
+    if ($("#checkboxIsRecurring").is(':checked'))
+        IsRecurring = true;
+    else
+        IsRecurring = false;
+    argument.push(IsRecurring);//IsRecurring
+
+
+    let SourceEmployeeQID = jQuery('#selectSourceEmployeeQID  option:selected').val();
+    if (faltyValue(SourceEmployeeQID))
+        SourceEmployeeQID = '';
+    argument.push(SourceEmployeeQID); //TypeQID
+
+    let EmployeeQID = jQuery('#selectEmployeeQID  option:selected').val();
+    if (faltyValue(EmployeeQID))
+        EmployeeQID = '';
+    argument.push(EmployeeQID); //TypeQID
+
+    let SourceLocationQID = jQuery('#selectSourceLocationQID  option:selected').val();
+    if (faltyValue(SourceLocationQID))
+        SourceLocationQID = '';
+    argument.push(SourceLocationQID); //TypeQID
+
+    let LocationQID = jQuery('#selectLocationQID  option:selected').val();
+    if (faltyValue(LocationQID))
+        LocationQID = '';
+    argument.push(LocationQID); //TypeQID
+
+    let SourceContactQID = jQuery('#selectSourceContactQID  option:selected').val();
+    if (faltyValue(SourceContactQID))
+        SourceContactQID = '';
+    argument.push(SourceContactQID); //TypeQID
+
+    let ContactQID = jQuery('#selectContactQID  option:selected').val();
+    if (faltyValue(ContactQID))
+        ContactQID = '';
+    argument.push(ContactQID); //TypeQID
     
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);
@@ -993,6 +1041,57 @@ function Tasks_update() {
     if (faltyValue(TaskQID))
         TaskQID = '';
     argument.push(TaskQID); //TaskQID
+
+
+
+    let Reference = jQuery('#inputReference').val();
+    argument.push(Reference); //Reference
+
+    let ReferenceDate = jQuery('#inputReferenceDate').val();
+    argument.push(ReferenceDate); //ReferenceDate
+
+
+    let Priority = jQuery('#inputPriority').val();
+    argument.push(Priority); //Priority
+
+    let IsRecurring = '';
+    if ($("#checkboxIsRecurring").is(':checked'))
+        IsRecurring = true;
+    else
+        IsRecurring = false;
+    argument.push(IsRecurring);//IsRecurring
+
+
+    let SourceEmployeeQID = jQuery('#selectSourceEmployeeQID  option:selected').val();
+    if (faltyValue(SourceEmployeeQID))
+        SourceEmployeeQID = '';
+    argument.push(SourceEmployeeQID); //TypeQID
+
+    let EmployeeQID = jQuery('#selectEmployeeQID  option:selected').val();
+    if (faltyValue(EmployeeQID))
+        EmployeeQID = '';
+    argument.push(EmployeeQID); //TypeQID
+
+    let SourceLocationQID = jQuery('#selectSourceLocationQID  option:selected').val();
+    if (faltyValue(SourceLocationQID))
+        SourceLocationQID = '';
+    argument.push(SourceLocationQID); //TypeQID
+
+    let LocationQID = jQuery('#selectLocationQID  option:selected').val();
+    if (faltyValue(LocationQID))
+        LocationQID = '';
+    argument.push(LocationQID); //TypeQID
+
+    let SourceContactQID = jQuery('#selectSourceContactQID  option:selected').val();
+    if (faltyValue(SourceContactQID))
+        SourceContactQID = '';
+    argument.push(SourceContactQID); //TypeQID
+
+    let ContactQID = jQuery('#selectContactQID  option:selected').val();
+    if (faltyValue(ContactQID))
+        ContactQID = '';
+    argument.push(ContactQID); //TypeQID
+
 
 
     var data = { Credential: arr, Data: argument };
@@ -1265,6 +1364,12 @@ function initSelectCommands() {
     selectProjectStagesCommands();
     selectTaskTypeCommands();
     CreatedByCommands();
+    selectSourceEmployeeCommands();
+    selectEmployeeCommands();
+    selectSourceLocationCommands();
+    selectLocationCommands();
+    selectSourceContactCommands();
+    selectContactCommands();
 }
 
 

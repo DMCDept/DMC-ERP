@@ -17,7 +17,7 @@
         <div class="col-lg-9 col-md-8 col-xs-12 align-self-center">
             <nav aria-label="breadcrumb" class="mt-2 float-md-right float-left">
                 <ol class="breadcrumb mb-0 justify-content-end p-0">
-                    <li class="breadcrumb-item"><a href="/Tasks">Tasks</a></li>
+                    <li class="breadcrumb-item"><h3>Tasks</h3></li>
                     <li class="breadcrumb-item active" aria-current="page">Tasks</li>
                 </ol>
             </nav>
@@ -189,6 +189,7 @@
                                 <ul id="addDefModal-tabs" class="nav nav-tabs customtab" role="tablist">
                                     <li class="nav-item"><a class="nav-link active" data-toggle="tab" href="#basictab" role="tab"><span class="hidden-sm-up">Created By</span></a></li>
                                     <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#InCharge" role="tab"><span class="hidden-xs-down">In Carge</span></a></li>
+                                    <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#Information" role="tab"><span class="hidden-xs-down">Information</span></a></li>
                                     <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#Manager" role="tab"><span class="hidden-xs-down">Manger</span></a></li>
                                     <li class="nav-item"> <a id="filesTab" class="nav-link disabled" data-toggle="tab" href="#attachmentstab" role="tab"><span class="hidden-xs-down">Attachments</span></a> </li>
                                     <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#trackingtab" role="tab"><span class="hidden-xs-down">tracking</span></a></li>
@@ -250,6 +251,39 @@
                                                 </div>
                                             </div>
                                         </div>
+
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="inputReference">Reference</label>
+                                                    <input id="inputReference" type="text" class="form-control" placeholder="Reference">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="inputReferenceDate">Reference Date</label>
+                                                    <input id="inputReferenceDate" type="date" class="form-control" placeholder="ReferenceDate">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <div class="custom-control custom-checkbox">
+                                                        <input type="checkbox" id="checkboxIsRecurring">
+                                                        <label for="checkboxIsRecurring">IsRecurring</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="inputPriority">Priority</label>
+                                                    <input id="inputPriority" type="text" class="form-control" placeholder="Priority">
+                                                </div>
+                                            </div>
+                                        </div>
+
+
                                     </div>
 
                                     <div class="tab-pane p-4" id="InCharge" role="tabpanel">
@@ -367,6 +401,106 @@
 
 
                                     </div>
+
+                                    <div class="tab-pane p-4" id="Information" role="tabpanel">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group ">
+                                                    <label for="selectSourceEmployeeQID">Source Employee</label>
+                                                    <select id="selectSourceEmployeeQID" class=" select2 form-control custom-select" style="width: 100%; height:36px;" onchange="">
+                                                        <option value="">Source Employee</option>
+                                                        <optgroup id="optgroupSourceEmployeeQIDoption" label="Source Employee"></optgroup>
+
+                                                    </select>
+                                                    <div id="loadSourceEmployeeQID" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                        <span class="sr-only">Loading...</span>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group ">
+                                                    <label for="selectEmployeeQID">Employee</label>
+                                                    <select id="selectEmployeeQID" class=" select2 form-control custom-select" style="width: 100%; height:36px;" onchange="">
+                                                        <option value="">Employee</option>
+                                                        <optgroup id="optgroupEmployeeQIDoption" label="Employee"></optgroup>
+                                                    </select>
+                                                    <div id="loadEmployeeQID" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                        <span class="sr-only">Loading...</span>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group ">
+                                                    <label for="selectSourceLocationQID">Source Location</label>
+                                                    <select id="selectSourceLocationQID" class=" select2 form-control custom-select" style="width: 100%; height:36px;" onchange="">
+                                                        <option value="">Source Location</option>
+                                                        <optgroup id="optgroupSourceLocationQIDoption" label="Source Location"></optgroup>
+
+                                                    </select>
+                                                    <div id="loadSourceLocationQID" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                        <span class="sr-only">Loading...</span>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group ">
+                                                    <label for="selectLocationQID">Location</label>
+                                                    <select id="selectLocationQID" class=" select2 form-control custom-select" style="width: 100%; height:36px;" onchange="">
+                                                        <option value="">Location</option>
+                                                        <optgroup id="optgroupLocationQIDoption" label="Location"></optgroup>
+
+                                                    </select>
+                                                    <div id="loadLocationQID" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                        <span class="sr-only">Loading...</span>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+
+
+                                        </div>
+
+                                        <div class="row">
+
+                                            <div class="col-md-6">
+                                                <div class="form-group ">
+                                                    <label for="selectSourceContactQID">Source Contact</label>
+                                                    <select id="selectSourceContactQID" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="">
+                                                        <option value="">Source Contact</option>
+                                                        <optgroup id="optgroupSourceContactQIDoption" label="Source Contact"></optgroup>
+
+                                                    </select>
+                                                    <div id="loadSourceContactQID" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                        <span class="sr-only">Loading...</span>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group ">
+                                                    <label for="selectContactQID">Contact</label>
+                                                    <select id="selectContactQID" class=" select2 form-control custom-select" style="width: 100%; height:36px;" onchange="">
+                                                        <option value="">Contact</option>
+                                                        <optgroup id="optgroupContactQIDoption" label="Contact"></optgroup>
+
+                                                    </select>
+                                                    <div id="loadContactQID" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
+                                                        <span class="sr-only">Loading...</span>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+
 
                                     <div class="tab-pane p-4" id="Manager" role="tabpanel">
                                         <div class="row">

@@ -1,17 +1,19 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.Security;
-using System.Web.Script.Services;
-using System.Web.Services;
-using System.ServiceModel.Web;
-using System.Web.Script.Serialization;
-using System.Data;
+﻿using DocumentFormat.OpenXml.Wordprocessing;
 using iCore.Prj;
+using System;
+using System.Collections.Generic;
+using System.Data;
 using System.Diagnostics.Contracts;
-using System.Runtime.InteropServices.ComTypes;
+using System.Linq;
 using System.Runtime.InteropServices;
+using System.Runtime.InteropServices.ComTypes;
+using System.Security.Cryptography.Xml;
+using System.ServiceModel.Web;
+using System.Web;
+using System.Web.Script.Serialization;
+using System.Web.Script.Services;
+using System.Web.Security;
+using System.Web.Services;
 
 namespace DMC_System.iServices.Core.Prj
 
@@ -744,7 +746,8 @@ namespace DMC_System.iServices.Core.Prj
             #endregion
 
             languages.ReadCookies(out this.LanguageCode, out this.LanguageDirection);
-            #region Paramater
+            
+#region Paramater
             System.Int32 iAffectedRowsNo = 0;
             System.Guid? iSession = null;
             System.String iLang = this.LanguageCode;
@@ -839,6 +842,55 @@ namespace DMC_System.iServices.Core.Prj
             if (Data[21].Length != 0)
                 TaskQID = new Guid (Data[21]);
 
+
+
+            System.String Reference = null;
+            if (Data[22].Length != 0)
+                Reference = Data[22];
+
+
+            System.DateTime? ReferenceDate = null;
+            if (Data[23].Length != 0)
+                ReferenceDate = Convert.ToDateTime(Data[23]);
+
+            System.String priority = null;
+            if (Data[24].Length != 0)
+                priority = Data[24];
+
+
+            System.Boolean? IsRecurring = false;
+            if (Data[25].Length != 0)
+                IsRecurring = Convert.ToBoolean(Data[25]);
+
+            System.Guid? SourceEmployeeQID = null;
+            if (Data[26].Length != 0)
+                SourceEmployeeQID = new Guid(Data[26]);
+
+            System.Guid? EmployeeQID = null;
+            if (Data[27].Length != 0)
+                EmployeeQID = new Guid(Data[27]);
+
+
+            System.Guid? SourceLocationQID = null;
+            if (Data[28].Length != 0)
+                SourceLocationQID = new Guid(Data[28]);
+
+            System.Guid? LocationQID = null;
+            if (Data[29].Length != 0)
+                LocationQID = new Guid(Data[29]);
+
+            System.Guid? SourceContactQID = null;
+            if (Data[30].Length != 0)
+                SourceContactQID = new Guid(Data[30]);
+
+
+            System.Guid? ContactQID = null;
+            if (Data[31].Length != 0)
+                ContactQID = new Guid(Data[31]);
+
+                                                 
+                                              
+
             System.Guid? iAccountQID = null;
 
             System.String iEntry = HttpContext.Current.User.Identity.Name;
@@ -866,7 +918,6 @@ namespace DMC_System.iServices.Core.Prj
                 iAccountQID = (Guid)iAcc["iQID"];
             }
             #endregion
-
             iCore.Prj.iPrj_Tasks Tasks = new iCore.Prj.iPrj_Tasks(Hallmark);
 
            try
@@ -899,6 +950,16 @@ namespace DMC_System.iServices.Core.Prj
                                                     Finished,
                                                     Cost,
                                                     TaskQID,
+                                                    Reference,
+                                                    ReferenceDate,
+                                                    priority,
+                                                    IsRecurring,
+                                                    SourceEmployeeQID,
+                                                    EmployeeQID,
+                                                    SourceLocationQID,
+                                                    LocationQID,
+                                                    SourceContactQID,
+                                                    ContactQID,
                                                     iAccountQID,
                                                     iEntry,
                                                     iEntryTime,
@@ -1056,6 +1117,55 @@ namespace DMC_System.iServices.Core.Prj
             if (Data[21].Length != 0)
                 TaskQID = new Guid(Data[21]);
 
+
+
+            System.String Reference = null;
+            if (Data[22].Length != 0)
+                Reference = Data[22];
+
+
+            System.DateTime? ReferenceDate = null;
+            if (Data[23].Length != 0)
+                ReferenceDate = Convert.ToDateTime(Data[23]);
+
+            System.String priority = null;
+            if (Data[24].Length != 0)
+                priority = Data[24];
+
+
+            System.Boolean? IsRecurring = false;
+            if (Data[25].Length != 0)
+                IsRecurring = Convert.ToBoolean(Data[25]);
+
+            System.Guid? SourceEmployeeQID = null;
+            if (Data[26].Length != 0)
+                SourceEmployeeQID = new Guid(Data[26]);
+
+            System.Guid? EmployeeQID = null;
+            if (Data[27].Length != 0)
+                EmployeeQID = new Guid(Data[27]);
+
+
+            System.Guid? SourceLocationQID = null;
+            if (Data[28].Length != 0)
+                SourceLocationQID = new Guid(Data[28]);
+
+            System.Guid? LocationQID = null;
+            if (Data[29].Length != 0)
+                LocationQID = new Guid(Data[29]);
+
+            System.Guid? SourceContactQID = null;
+            if (Data[30].Length != 0)
+                SourceContactQID = new Guid(Data[30]);
+
+
+            System.Guid? ContactQID = null;
+            if (Data[31].Length != 0)
+                ContactQID = new Guid(Data[31]);
+
+
+
+
             System.Guid? iAccountQID = null;
 
             System.String iModify = null;
@@ -1118,6 +1228,16 @@ namespace DMC_System.iServices.Core.Prj
                                                     Finished,
                                                     Cost,
                                                     TaskQID,
+                                                    Reference,
+                                                    ReferenceDate,
+                                                    priority,
+                                                    IsRecurring,
+                                                    SourceEmployeeQID,
+                                                    EmployeeQID,
+                                                    SourceLocationQID,
+                                                    LocationQID,
+                                                    SourceContactQID,
+                                                    ContactQID,
                                                     iAccountQID,
                                                     iModify,
                                                     iModifyTime,

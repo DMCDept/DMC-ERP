@@ -494,7 +494,7 @@ function ShowNewTask_Milestones(result) {
         newrowdetails += '<td class="align-middle" id ="' + TaskQID + '-OwnerQID_NameField">' + Finished + '</td>';
         newrowdetails += '<td class="text-center">';
         //table newrow Controls
-        newrowdetails += '<a class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name="' + TaskQID + ';' + SID + ';' + InChargeQID + '" onclick="" data-toggle="modal" data-target=".bs-addDef-modal-lg"><i class="ti-pencil-alt"></i></a>';
+        newrowdetails += '<a class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name="' + TaskQID + ';' + InChargeQID + '" onclick="" data-toggle="modal" data-target=".bs-addDef-modal-lg"><i class="ti-pencil-alt"></i></a>';
 
 
         newrowdetails += '</tr>';
