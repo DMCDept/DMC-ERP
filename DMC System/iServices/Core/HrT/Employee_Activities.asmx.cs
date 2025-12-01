@@ -483,7 +483,7 @@ namespace DMC_System.iServices.Core.HrT
                 case "Absent": result = true; break;
                 case "HolidayQID_Name": result = true; break;
                 case "Shifts": result = true; break;
-                case "Activities": result = true; break;
+                case "EmployeeQID_Name": result = true; break;
 
                 default: result = false; break;
             }

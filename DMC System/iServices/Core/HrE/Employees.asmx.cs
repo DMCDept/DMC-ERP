@@ -1661,6 +1661,7 @@ namespace DMC_System.iServices.Core.HrE
                 case "iModifyTime": result = true; break;
                 case "iModifySystem": result = true; break;
                 case "iModifyDevice": result = true; break;
+                case "ManagerQID": result = true; break;
                 default: result = false; break;
             }
             return result;
