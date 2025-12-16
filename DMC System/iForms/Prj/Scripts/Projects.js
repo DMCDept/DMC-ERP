@@ -1,4 +1,6 @@
-﻿jQuery(window).ready(
+﻿
+
+jQuery(window).ready(
     function () {
         InitProjects();
     }
@@ -31,7 +33,7 @@ function Projects_Qry() {
 
     argument.push(Keyword);//Keyword
 
-    argument.push('');//Order
+    argument.push('Order By iuid ASC');//Order
 
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);
@@ -307,9 +309,13 @@ function ViewProjects(result) {
     let PlannedTime = row["PlannedTime"];
     let DatePart = row["DatePart"];
     let OwnerQID = row["OwnerQID"];
+    let OwnerQID_Name = row["OwnerQID_Name"];
     let TeamQID = row["TeamQID"];
+    let TeamQID_Name = row["TeamQID_Name"];
     let ManagerQID = row["ManagerQID"];
+    let ManagerQID_Name = row["ManagerQID_Name"];
     let CurrencyQID = row["CurrencyQID"];
+    let CurrencyQID_Name = row["CurrencyQID_Name"];
     let Budget = row["Budget"];
     let EstimatedCost = row["EstimatedCost"];
     let Contract = row["Contract"];
@@ -334,33 +340,50 @@ function ViewProjects(result) {
     jQuery('#inputPlannedTime').val(PlannedTime);
     jQuery('#inputDatePart').val(DatePart);
 
-    if (iQID !== '') {
-        jQuery('#optgroupOwnerQIDoption').html('');
-        jQuery('#optgroupOwnerQIDoption').append('<option value="' + OwnerQID + '">' + OwnerQID + '</option>');
-        
-        $('#selectOwnerQID').val(iQID);//Edited
+
+    if (OwnerQID !== '') {
+        jQuery('#selectOwnerQID').html('');
+        jQuery('#selectOwnerQID').append('<option value="' + OwnerQID + '">' + OwnerQID_Name + '</option>');
+        jQuery('#selectOwnerQID').append('<option value="load">Load...</option>');
+        $('#selectOwnerQID').val($('#selectOwnerQID option:first').val()).trigger('change');
+        $('#selectOwnerQID').val(OwnerQID);//Edited
+
     }
 
-    if (iQID !== '') {
-        jQuery('#optgroupTeamQIDoption').html('');
-        jQuery('#optgroupTeamQIDoption').append('<option value="' + TeamQID + '">' + TeamQID + '</option>');
 
-        $('#selectTeamQID').val(iQID);//Edited
+
+
+    if (TeamQID !== '') {
+        jQuery('#selectTeamQID').html('');
+        jQuery('#selectTeamQID').append('<option value="' + TeamQID + '">' + TeamQID_Name + '</option>');
+        jQuery('#selectTeamQID').append('<option value="load">Load...</option>');
+        $('#selectTeamQID').val($('#selectTeamQID option:first').val()).trigger('change');
+        $('#selectTeamQID').val(TeamQID);//Edited
+
     }
 
-    if (iQID !== '') {
-        jQuery('#optgroupManagerQIDoption').html('');
-        jQuery('#optgroupManagerQIDoption').append('<option value="' + ManagerQID + '">' + ManagerQID + '</option>');
 
-        $('#selectTeamQID').val(iQID);//Edited
+
+    if (ManagerQID !== '') {
+        jQuery('#selectManagerQID').html('');
+        jQuery('#selectManagerQID').append('<option value="' + ManagerQID + '">' + ManagerQID_Name + '</option>');
+        jQuery('#selectManagerQID').append('<option value="load">Load...</option>');
+        $('#selectManagerQID').val($('#selectManagerQID option:first').val()).trigger('change');
+        $('#selectManagerQID').val(ManagerQID);//Edited
+
     }
 
-    if (iQID !== '') {
-        jQuery('#optgroupCurrencyQIDoption').html('');
-        jQuery('#optgroupCurrencyQIDoption').append('<option value="' + CurrencyQID + '">' + CurrencyQID + '</option>');
 
-        $('#selectCurrencyQID').val(iQID);//Edited
+
+    if (CurrencyQID !== '') {
+        jQuery('#selectCurrencyQID').html('');
+        jQuery('#selectCurrencyQID').append('<option value="' + CurrencyQID + '">' + CurrencyQID_Name + '</option>');
+        jQuery('#selectCurrencyQID').append('<option value="load">Load...</option>');
+        $('#selectCurrencyQID').val($('#selectCurrencyQID option:first').val()).trigger('change');
+        $('#selectCurrencyQID').val(CurrencyQID);//Edited
+
     }
+
     //basictab
     jQuery('#inputBudget').val(Budget);
     jQuery('#inputEstimatedCost').val(EstimatedCost);
@@ -441,9 +464,9 @@ function saveProjects() {
 
     let ContractDate = jQuery('#inputContractDate').val();
     argument.push(ContractDate); //ContractDate
-    
 
-    
+
+
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);
     var srv = "/iServices/Core/Prj/Projects.asmx/Projects_Sp_Ins";
@@ -496,31 +519,36 @@ function ShowNewProjects(result) {
         var PlannedTime = row["PlannedTime"];
         var DatePart = row["DatePart"];
         var OwnerQID = row["OwnerQID"];
+        var OwnerQID_Name = row["OwnerQID_Name"];
         var TeamQID = row["TeamQID"];
+        var TeamQID_Name = row["TeamQID_Name"];
         var ManagerQID = row["ManagerQID"];
+        var ManagerQID_Name = row["ManagerQID_Name"];
         var CurrencyQID = row["CurrencyQID"];
+        var CurrencyQID_Name = row["CurrencyQID_Name"];
         var Budget = row["Budget"];
         var EstimatedCost = row["EstimatedCost"];
         var Contract = row["Contract"];
+        var ContractQID_Name = row["ContractQID_Name"];
         var ContractDate = row["ContractDate"];
 
-        rowdetails += '<tr class="align-content-center" id="' + iQID + '-tr">';
-        rowdetails += '<td class="text-nowrap text-center align-middle" scope="row">' + rownumber + '</td>';
-        rowdetails += '<td class="align-middle" id ="' + iQID + '-iUIDField">' + iUID + '</td>';
-        rowdetails += '<td class="align-middle" id ="' + iQID + 'Name-Field">' + Name + '</td>';
-        rowdetails += '<td class="align-middle" id ="' + iQID + '-DescriptionField">' + Description + '</td>';
-        rowdetails += '<td class="align-middle" id ="' + iQID + '-StartDateField">' + StartDate + '</td>';
-        rowdetails += '<td class="align-middle" id ="' + iQID + '-PlannedTimeField">' + PlannedTime + '</td>';
-        rowdetails += '<td class="align-middle" id ="' + iQID + '-DatePartField">' + DatePart + '</td>';
-        rowdetails += '<td class="align-middle" id ="' + OwnerQID + '-OwnerQIDField">' + OwnerQID + '</td>';
-        rowdetails += '<td class="align-middle" id ="' + TeamQID + '-TeamQIDField">' + TeamQID + '</td>';
-        rowdetails += '<td class="align-middle" id ="' + ManagerQID + '-ManagerQIDField">' + ManagerQID + '</td>';
-        rowdetails += '<td class="align-middle" id ="' + CurrencyQID + '-CurrencyQIDField">' + CurrencyQID + '</td>';
-        rowdetails += '<td class="align-middle" id ="' + iQID + '-BudgetField">' + Budget + '</td>';
-        rowdetails += '<td class="align-middle" id ="' + iQID + '-EstimatedCostField">' + EstimatedCost + '</td>';
-        rowdetails += '<td class="align-middle" id ="' + iQID + '-ContractField">' + Contract + '</td>';
-        rowdetails += '<td class="align-middle" id ="' + iQID + '-ContractDateField">' + ContractDate + '</td>';
-        rowdetails += '<td class="text-center">';
+        newrowdetails += '<tr class="align-content-center" id="' + iQID + '-tr">';
+        newrowdetails += '<td class="text-nowrap text-center align-middle" scope="row">' + rownumber + '</td>';
+        newrowdetails += '<td class="align-middle" id ="' + iQID + '-iUIDField">' + iUID + '</td>';
+        newrowdetails += '<td class="align-middle" id ="' + iQID + 'Name-Field">' + Name + '</td>';
+        newrowdetails += '<td class="align-middle" id ="' + iQID + '-DescriptionField">' + Description + '</td>';
+        newrowdetails += '<td class="align-middle" id ="' + iQID + '-StartDateField">' + StartDate + '</td>';
+        newrowdetails += '<td class="align-middle" id ="' + iQID + '-PlannedTimeField">' + PlannedTime + '</td>';
+        newrowdetails += '<td class="align-middle" id ="' + iQID + '-DatePartField">' + DatePart + '</td>';
+        newrowdetails += '<td class="align-middle" id ="' + OwnerQID + '-OwnerQIDField">' + OwnerQID_Name + '</td>';
+        newrowdetails += '<td class="align-middle" id ="' + TeamQID + '-TeamQIDField">' + TeamQID_Name + '</td>';
+        newrowdetails += '<td class="align-middle" id ="' + ManagerQID + '-ManagerQIDField">' + ManagerQID_Name + '</td>';
+        newrowdetails += '<td class="align-middle" id ="' + CurrencyQID + '-CurrencyQIDField">' + CurrencyQID_Name + '</td>';
+        newrowdetails += '<td class="align-middle" id ="' + iQID + '-BudgetField">' + Budget + '</td>';
+        newrowdetails += '<td class="align-middle" id ="' + iQID + '-EstimatedCostField">' + EstimatedCost + '</td>';
+        newrowdetails += '<td class="align-middle" id ="' + iQID + '-ContractField">' + Contract + '</td>';
+        newrowdetails += '<td class="align-middle" id ="' + iQID + '-ContractDateField">' + ContractDate + '</td>';
+        newrowdetails += '<td class="text-center">';
         //table newrow Controls
         newrowdetails += '<a class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name="' + iQID + '" onclick="" data-toggle="modal" data-target=".bs-addDef-modal-lg"><i class="ti-pencil-alt"></i></a>';
         newrowdetails += '<button class="btn btn-danger btn-sm waves-effect waves-light btn-circle m-2" data-toggle="modal" name="' + iQID + '" onclick="" data-target="#delDefModal" data-whatever="@mdo" type="button"><i class="ti-trash"></i></button>';
@@ -700,6 +728,10 @@ function cleardata() {
     jQuery('#inputEstimatedCost').val('');
     jQuery('#inputContract').val('');
     jQuery('#inputContractDate').val('');
+    jQuery('#selectOwnerQID').val('').trigger('change');
+    jQuery('#selectTeamQID').val('').trigger('change');
+    jQuery('#selectManagerQID').val('').trigger('change');
+    jQuery('#selectCurrencyQID').val('').trigger('change');
 
     //trackingtab
     jQuery('#labeliQID').text('');
@@ -832,7 +864,7 @@ function initOwnerCommands(result) {
     var msg = rows.iMessage;
     var cls = rows.iClass;
 
-    jQuery('#optgroupOwnerQIDoption').html('');
+    jQuery('#optgroupOwnerQIDoption').empty();
 
     if (cls !== "Success") {
         AlertDissmissalText(msg, cls, "#selectOwnerQID", "after");
@@ -853,8 +885,8 @@ function initOwnerCommands(result) {
         let Name = row["Name"];
         OwnerQIDoption += '<option value="' + iQID + '">' + Name + '</option>\n';
     }
-    jQuery('#optgroupOwnerQIDoption').append(OwnerQIDoption);
-    $("#selectOwnerQID").val('');
+    jQuery('#selectOwnerQID').append(OwnerQIDoption);
+    //$("#selectOwnerQID").select2();
 }
 // #endregion
 
@@ -922,7 +954,7 @@ function initTeamCommands(result) {
     var msg = rows.iMessage;
     var cls = rows.iClass;
 
-    jQuery('#optgroupTeamQIDoption').html('');
+    jQuery('#optgroupTeamQIDoption').empty();
 
     if (cls !== "Success") {
         AlertDissmissalText(msg, cls, "#selectTeamQID", "after");
@@ -943,8 +975,8 @@ function initTeamCommands(result) {
         let Name = row["Name"];
         TeamQIDoption += '<option value="' + iQID + '">' + Name + '</option>\n';
     }
-    jQuery('#optgroupTeamQIDoption').append(TeamQIDoption);
-    $("#selectTeamQID").val('');
+    jQuery('#selectTeamQID').append(TeamQIDoption);
+    //$("#selectTeamQID").select2();
 }
 // #endregion
 
@@ -1010,7 +1042,7 @@ function initStakeholdersCommands(result) {
     var msg = rows.iMessage;
     var cls = rows.iClass;
 
-    jQuery('#optgroupManagerQIDoption').html('');
+    jQuery('#optgroupManagerQIDoption').empty();
 
     if (cls !== "Success") {
         AlertDissmissalText(msg, cls, "#selectManagerQID", "after");
@@ -1028,11 +1060,13 @@ function initStakeholdersCommands(result) {
     for (z = 0; z < rows.iData.length; ++z) {
         let row = rows.iData[z];
         let iQID = row["iQID"];
+        let Name = row["Name"];
+        let ContactQID_Name = row["ContactQID_Name"];
         let iUID = row["iUID"];
-        ManagerQIDoption += '<option value="' + iQID + '">' + iUID + '</option>\n';
+        ManagerQIDoption += '<option value="' + iQID + '">' + iUID + ' - ' + ContactQID_Name + '</option>\n';
     }
-    jQuery('#optgroupManagerQIDoption').append(ManagerQIDoption);
-    $("#selectManagerQID").val('');
+    jQuery('#selectManagerQID').append(ManagerQIDoption);
+    //$("#selectManagerQID").select2();
 }
 // #endregion
 
@@ -1099,7 +1133,7 @@ function initCurrencyCommands(result) {
     var msg = rows.iMessage;
     var cls = rows.iClass;
 
-    jQuery('#optgroupCurrencyQIDoption').html('');
+    jQuery('#optgroupCurrencyQIDoption').empty();
 
     if (cls !== "Success") {
         AlertDissmissalText(msg, cls, "#selectCurrencyQID", "after");
@@ -1120,7 +1154,7 @@ function initCurrencyCommands(result) {
         let Name = row["Name"];
         CurrencyQIDoption += '<option value="' + iQID + '">' + Name + '</option>\n';
     }
-    jQuery('#optgroupCurrencyQIDoption').append(CurrencyQIDoption);
-    $("#selectCurrencyQID").val('');
+    jQuery('#selectCurrencyQID').append(CurrencyQIDoption);
+    //$("#selectCurrencyQID").select2();
 }
 // #endregion
