@@ -663,7 +663,7 @@ namespace DMC_System.iServices.Core.Prj
 
             System.Guid? ManagerQID = null;
             if (Data[9].Length != 0)
-                ManagerQID = new Guid(Data[8]);
+                ManagerQID = new Guid(Data[9]);
 
             System.Guid? CurrencyQID = null;
             if (Data[10].Length != 0)

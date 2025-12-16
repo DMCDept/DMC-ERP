@@ -434,17 +434,17 @@ function ShowNewTaskTypes(result) {
         var Recurring = row["Recurring"];
 
 
-        rowdetails += '<tr class="align-content-center" id="' + iQID + '-tr">';
-        rowdetails += '<td class="text-nowrap text-center align-middle" scope="row">' + rownumber + '</td>';
-        rowdetails += '<td class="align-middle" id ="' + iQID + '-iUIDField">' + iUID + '</td>';
-        rowdetails += '<td class="align-middle" id ="' + iQID + 'Name-Field">' + Name + '</td>';
-        rowdetails += '<td class="align-middle" id ="' + iQID + '-DescriptionField">' + Description + '</td>';
-        rowdetails += '<td class="align-middle" id ="' + iQID + '-PriorityField">' + Priority + '</td>';
-        rowdetails += '<td class="align-middle" id ="' + iQID + '-DatePartField">' + DatePart + '</td>';
-        rowdetails += '<td class="align-middle" id ="' + iQID + '-PlannedTimeField">' + PlannedTime + '</td>';
-        rowdetails += '<td class="align-middle" id ="' + iQID + '-IsRecurringField">' + IsRecurring + '</td>';
-        rowdetails += '<td class="align-middle" id ="' + iQID + '-RecurringField">' + Recurring + '</td>';
-        rowdetails += '<td class="text-center">';
+        newrowdetails += '<tr class="align-content-center" id="' + iQID + '-tr">';
+        newrowdetails += '<td class="text-nowrap text-center align-middle" scope="row">' + rownumber + '</td>';
+        newrowdetails += '<td class="align-middle" id ="' + iQID + '-iUIDField">' + iUID + '</td>';
+        newrowdetails += '<td class="align-middle" id ="' + iQID + 'Name-Field">' + Name + '</td>';
+        newrowdetails += '<td class="align-middle" id ="' + iQID + '-DescriptionField">' + Description + '</td>';
+        newrowdetails += '<td class="align-middle" id ="' + iQID + '-PriorityField">' + Priority + '</td>';
+        newrowdetails += '<td class="align-middle" id ="' + iQID + '-DatePartField">' + DatePart + '</td>';
+        newrowdetails += '<td class="align-middle" id ="' + iQID + '-PlannedTimeField">' + PlannedTime + '</td>';
+        newrowdetails += '<td class="align-middle" id ="' + iQID + '-IsRecurringField">' + IsRecurring + '</td>';
+        newrowdetails += '<td class="align-middle" id ="' + iQID + '-RecurringField">' + Recurring + '</td>';
+        newrowdetails += '<td class="text-center">';
         //table newrow Controls
         newrowdetails += '<a class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name="' + iQID + '" onclick="" data-toggle="modal" data-target=".bs-addDef-modal-lg"><i class="ti-pencil-alt"></i></a>';
         newrowdetails += '<button class="btn btn-danger btn-sm waves-effect waves-light btn-circle m-2" data-toggle="modal" name="' + iQID + '" onclick="" data-target="#delDefModal" data-whatever="@mdo" type="button"><i class="ti-trash"></i></button>';
