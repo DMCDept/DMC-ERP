@@ -161,7 +161,7 @@
                                                 <div class="col-md-6">
                                                     <div class="form-group">
                                                         <label for="inputiUID">iUID</label>
-                                                        <input id="inputiUID" type="text" class="form-control" placeholder="iUID">
+                                                        <input id="inputiUID" type="text" class="form-control" placeholder="iUID" disabled>
                                                     </div>
                                                 </div>
                                                 <div class="col-md-6">
@@ -212,13 +212,13 @@
                                                 <div class="col-md-6">
                                                     <div class="form-group">
                                                         <label for="inputBudget">Budget</label>
-                                                        <input id="inputBudget" type="number" class="form-control" placeholder="Budget">
+                                                        <input id="inputBudget" type="number"  oninput="this.value = this.value < 0 ? '' : this.value;" class="form-control" placeholder="Budget">
                                                     </div>
                                                 </div>
                                                 <div class="col-md-6">
                                                     <div class="form-group">
                                                         <label for="inputEstimatedCost">Estimated Cost</label>
-                                                        <input id="inputEstimatedCost" type="number" class="form-control" placeholder="Estimated Cost">
+                                                        <input id="inputEstimatedCost" type="number" oninput="this.value = this.value < 0 ? '' : this.value;" class="form-control" placeholder="Estimated Cost">
                                                     </div>
                                                 </div>
                                             </div>
@@ -241,7 +241,7 @@
                                                 <div class="col-md-6">
                                                     <div class="form-group ">
                                                         <label for="selectOwnerQID">Owner</label>
-                                                        <select id="selectOwnerQID" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="selectOwnerCommands(this.value);">
+                                                        <select id="selectOwnerQID" class="select2 form-control custom-select" style="width: 100%; height:36px;" <!--onchange="selectOwnerCommands(this.value);"-->>
                                                             <option value="">Select Owner</option>
                                                             <!--<option value="load">Load...</option>-->
                                                             <optgroup id="optgroupOwnerQIDoption" label="Owner List">
@@ -255,7 +255,7 @@
                                                 <div class="col-md-6">
                                                     <div class="form-group ">
                                                         <label for="selectTeamQID">Team</label>
-                                                        <select id="selectTeamQID" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="selectTeamCommands(this.value);">
+                                                        <select id="selectTeamQID" class="select2 form-control custom-select" style="width: 100%; height:36px;" <!--onchange="selectTeamCommands(this.value);"-->>
                                                             <option value="">Select Team</option>
                                                             <!--<option value="load">Load...</option>-->
                                                             <optgroup id="optgroupTeamQIDoption" label="Team List">
@@ -271,7 +271,7 @@
                                                 <div class="col-md-6">
                                                     <div class="form-group ">
                                                         <label for="selectManagerQID">Manager</label>
-                                                        <select id="selectManagerQID" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="selectStakeholdersCommands(this.value);">
+                                                        <select id="selectManagerQID" class="select2 form-control custom-select" style="width: 100%; height:36px;" <!--onchange="selectStakeholdersCommands(this.value);"-->>
                                                             <option value="">Select Manager</option>
                                                             <!--<option value="load">Load...</option>-->
                                                             <optgroup id="optgroupManagerQIDoption" label="Manager List">
@@ -285,7 +285,7 @@
                                                 <div class="col-md-6">
                                                     <div class="form-group ">
                                                         <label for="selectCurrencyQID">Currency</label>
-                                                        <select id="selectCurrencyQID" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="selectCurrencyCommands(this.value);">
+                                                        <select id="selectCurrencyQID" class="select2 form-control custom-select" style="width: 100%; height:36px;" <!--onchange="selectCurrencyCommands(this.value);"-->>
                                                             <option value="">Currency</option>
                                                             <!--<option value="load">Load...</option>-->
                                                             <optgroup id="optgroupCurrencyQIDoption" label="Currency List">
