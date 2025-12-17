@@ -763,6 +763,7 @@ function InitProjects() {
             //cache: "false",
             success: function (response) {
                 Projects_Qry();
+            //    NewProjects();
             },
             error: function (response, status, err) {
                 AlertDissmissalText(err, "Danger", "#loginform", "before");
@@ -785,16 +786,16 @@ function NewProjects() {
 // #endregion
 
 // #region selectOwnerCommands(action) iCnt_Contacts_Sp_Qry 2 Reference
-function selectOwnerCommands(action) {
+function selectOwnerCommands() {
     jQuery('#divMessage').remove();
     jQuery('#divShowProgress').remove();
 
     $("#loadOwnerQID").removeClass(["d-none"]);
 
-    if (action !== 'load') {
-        $("#loadOwnerQID").addClass(["d-none"]);
-        return;
-    }
+    //if (action !== 'load') {
+    //    $("#loadOwnerQID").addClass(["d-none"]);
+    //    return;
+    //}
 
     var cred;
 
@@ -891,16 +892,16 @@ function initOwnerCommands(result) {
 // #endregion
 
 // #region selectTeamCommands(action) Teams_Sp_Qry 2 Reference
-function selectTeamCommands(action) {
+function selectTeamCommands() {
     jQuery('#divMessage').remove();
     jQuery('#divShowProgress').remove();
 
     $("#loadTeamQID").removeClass(["d-none"]);
 
-    if (action !== 'load') {
-        $("#loadTeamQID").addClass(["d-none"]);
-        return;
-    }
+    //if (action !== 'load') {
+    //    $("#loadTeamQID").addClass(["d-none"]);
+    //    return;
+    //}
 
     var cred;
 
@@ -981,16 +982,16 @@ function initTeamCommands(result) {
 // #endregion
 
 // #region selectStakeholdersCommands(action) Teams_Sp_Qry 2 Reference
-function selectStakeholdersCommands(action) {
+function selectStakeholdersCommands() {
     jQuery('#divMessage').remove();
     jQuery('#divShowProgress').remove();
 
     $("#loadManagerQID").removeClass(["d-none"]);
 
-    if (action !== 'load') {
-        $("#loadManagerQID").addClass(["d-none"]);
-        return;
-    }
+    //if (action !== 'load') {
+    //    $("#loadManagerQID").addClass(["d-none"]);
+    //    return;
+    //}
 
     var cred;
 
@@ -1071,16 +1072,16 @@ function initStakeholdersCommands(result) {
 // #endregion
 
 // #region selectCurrencyCommands(action) Currency_Sp_Qry 2 Reference
-function selectCurrencyCommands(action) {
+function selectCurrencyCommands() {
     jQuery('#divMessage').remove();
     jQuery('#divShowProgress').remove();
 
     $("#loadCurrencyQID").removeClass(["d-none"]);
 
-    if (action !== 'load') {
-        $("#loadManagerQID").addClass(["d-none"]);
-        return;
-    }
+    //if (action !== 'load') {
+    //    $("#loadManagerQID").addClass(["d-none"]);
+    //    return;
+    //}
 
     var cred;
 
