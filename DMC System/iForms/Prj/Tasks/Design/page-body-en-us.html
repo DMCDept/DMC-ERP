@@ -23,7 +23,7 @@
         <div class="col-lg-9 col-md-8 col-xs-12 align-self-center">
             <nav aria-label="breadcrumb" class="mt-2 float-md-right float-left">
                 <ol class="breadcrumb mb-0 justify-content-end p-0">
-                    <li class="breadcrumb-item"><h3>Tasks</h3></li>
+                    <li class="breadcrumb-item"><h5>Tasks</h5></li>
                     <li class="breadcrumb-item active" aria-current="page">Tasks</li>
                 </ol>
             </nav>
@@ -243,7 +243,7 @@
                                             <div class="col-md-6">
                                                 <div class="form-group ">
                                                     <label for="selectTypeQID">Task Type</label>
-                                                    <select id="selectTypeQID" class="class=" select2 form-control custom-select" style="width: 100%; height:36px;" <!--onchange="changedatepart(); selecttasktypecommands(this.value);-->">
+                                                    <select id="selectTypeQID" class="class=" select2 form-control custom-select" style="width: 100%; height:36px; border-color :red;" <!--onchange="changedatepart(); selecttasktypecommands(this.value);-->>
                                                         <option value="">Select Type</option>
                                                         <option value="load">Load...</option>
                                                         <optgroup id="optgroupTypeQIDoption" label="Type List">
@@ -258,7 +258,7 @@
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     <label for="inputDatePart">Date Part</label>
-                                                    <select id="inputDatePart" class="select2 form-control custom-select" style="width: 100%; height:36px;" placeholder="Date Part">
+                                                    <select id="inputDatePart" class="select2 form-control custom-select" style="width: 100%; height: 36px; border-color: red;" placeholder="Date Part">
                                                         <option value="Hour">Hour</option>
                                                         <option value="Day" selected>Day</option>
 
@@ -269,7 +269,7 @@
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     <label for="inputPlannedTime">Planned Time (int) <label id="DatePartLabel"></label> </label>
-                                                    <input id="inputPlannedTime" type="number" class="form-control test-center" placeholder="Planned Time" value="1">
+                                                    <input id="inputPlannedTime" type="number" class="form-control test-center" style="border-color: red;" placeholder="Planned Time" value="1">
 
                                                 </div>
                                             </div>
@@ -278,13 +278,13 @@
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     <label for="inputReference">Reference</label>
-                                                    <input id="inputReference" type="text" class="form-control" placeholder="Reference">
+                                                    <input id="inputReference" type="text" class="form-control" style="border-color: red;" placeholder="Reference">
                                                 </div>
                                             </div>
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     <label for="inputReferenceDate">Reference Date</label>
-                                                    <input id="inputReferenceDate" type="date" class="form-control" placeholder="ReferenceDate">
+                                                    <input id="inputReferenceDate" type="date" class="form-control" style="border-color: red;" placeholder="ReferenceDate">
                                                 </div>
                                             </div>
                                         </div>
@@ -311,7 +311,7 @@
                                             <div class="col-md-6">
                                                 <div class="form-group ">
                                                     <label for="selectInChargeQID">Assigned to</label>
-                                                    <select id="selectInChargeQID" class="select2 form-control custom-select" style="width: 100%; height:36px;" onchange="selectTeamCommands(this.value)">
+                                                    <select id="selectInChargeQID" class="select2 form-control custom-select" style="width: 100%; height: 36px; border-color: red;" <!--onchange="selectTeamCommands(this.value)"-->>
                                                         <option value="">Select Assigned to</option>
                                                     </select>
                                                     <div id="loadInChargeQID" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
@@ -325,7 +325,7 @@
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     <label for="inputStartDateTime">Start Date Time</label>
-                                                    <input id="inputStartDateTime" type="date" class="form-control" placeholder="Start Date Time">
+                                                    <input id="inputStartDateTime" type="date" class="form-control"  placeholder="Start Date Time">
 
                                                 </div>
                                             </div>
@@ -419,7 +419,7 @@
                                             <div class="col-md-6">
                                                 <div class="form-group ">
                                                     <label for="selectSourceEmployeeQID">Source Employee</label>
-                                                    <select id="selectSourceEmployeeQID" class=" select2 form-control custom-select" style="width: 100%; height:36px;" onchange="">
+                                                    <select id="selectSourceEmployeeQID" class=" select2 form-control custom-select" style="width: 100%; height: 36px; border-color: red;"  onchange="">
                                                         <option value="">Source Employee</option>
                                                         <optgroup id="optgroupSourceEmployeeQIDoption" label="Source Employee"></optgroup>
 
@@ -518,7 +518,7 @@
                                             <div class="col-md-4">
                                                 <div class="form-group ">
                                                     <label for="selectFollowerQID">Follower</label>
-                                                    <select id="selectFollowerQID" class=" select2 form-control custom-select" style="width: 100%; height:36px;" onchange="">
+                                                    <select id="selectFollowerQID" class=" select2 form-control custom-select" style="width: 100%; height: 36px; border-color: red;" onchange="">
                                                         <option value="">Follower</option>
                                                         <optgroup id="optgroupFollowerQIDoption" label="Follower"></optgroup>
 
@@ -595,7 +595,7 @@
                                             <div class="col-md-6">
                                                 <div class="form-group ">
                                                     <label for="selectManagerQID">Manager</label>
-                                                    <select id="selectManagerQID" class="select2 form-control custom-select" style="width: 100%; height:36px;">
+                                                    <select id="selectManagerQID" class="select2 form-control custom-select" style="width: 100%; height: 36px; border-color: red;">
                                                         <option value="">Select Manager</option>
                                                     </select>
                                                     <div id="loadManagerQID" class="spinner-border spinner-border-sm text-info float-right d-none" role="status">
