@@ -574,8 +574,8 @@ function ViewTasks(result) {
         $('#selectInChargeQID').prop('disabled', false)
         $('#inputCanceled').prop('disabled', 'disabled');
         $('#inputFinished').prop('disabled', 'disabled');
-        $('#inputStart').prop('disabled', 'disabled');
-        $('#inputEnd').prop('disabled', 'disabled');
+        $('#inputStart').prop('disabled' , false);
+        $('#inputEnd').prop('disabled', false);
 
     }
 
@@ -599,16 +599,44 @@ function ViewTasks(result) {
     jQuery('#inputEnd').val(End);
 
 
+    if (InChargeQID !== '') {
+        jQuery('#selectInChargeQID').html('');
+        jQuery('#selectInChargeQID').append('<option value="' + InChargeQID + '">' + InChargeQID_Name + '</option>');
+        jQuery('#selectInChargeQID').append('<option value="load">Load...</option>');
+        $('#selectInChargeQID').val($('#selectInChargeQID option:first').val()).trigger('change');
+        $('#selectInChargeQID').val(InChargeQID);//Edited
 
-    jQuery('#selectInChargeQID').val(InChargeQID);
-    $("#selectInChargeQID").select2().on('select2:select', function (evt) {
-        $(this).attr("title", $(this).val());
-    });
+    }
+
+
+    //jQuery('#selectInChargeQID').val(InChargeQID);
+    //$("#selectInChargeQID").select2().on('select2:select', function (evt) {
+    //    $(this).attr("title", $(this).val());
+    //});
 
     jQuery('#selectManagerQID').val(ManagerQID);
     $("#selectManagerQID").select2().on('select2:select', function (evt) {
         $(this).attr("title", $(this).val());
     });
+
+
+
+    if (ManagerQID !== '') {
+        jQuery('#selectManagerQID').html('');
+        jQuery('#selectManagerQID').append('<option value="' + ManagerQID + '">' + ManagerQID_Name + '</option>');
+        jQuery('#selectManagerQID').append('<option value="load">Load...</option>');
+        $('#selectManagerQID').val($('#selectInChargeQID option:first').val()).trigger('change');
+        $('#selectManagerQID').val(ManagerQID);//Edited
+    }
+
+    if (TypeQID !== '') {
+        jQuery('#selectTypeQID').html('');
+        jQuery('#selectTypeQID').append('<option value="' + TypeQID + '">' + TypeQID_Name + '</option>');
+        jQuery('#selectTypeQID').append('<option value="load">Load...</option>');
+        $('#selectTypeQID').val($('#selectInChargeQID option:first').val()).trigger('change');
+        $('#selectTypeQID').val(TypeQID);//Edited
+    }
+
 
     if (jQuery('#inputhiddenCreatedByQID').val() === InChargeQID) {
 
@@ -863,6 +891,8 @@ function saveTasks() {
             //cache: "false",
             success: function (response) {
                 ShowNewTasks(response.d);
+                location.reload();
+
                 
             },
             error: function (response, status, err) {
@@ -1244,6 +1274,9 @@ function cleardata() {
     $('#selectInChargeQID').prop('disabled', false);
     $('#selectTypeQID').prop('disabled', false);
     $('#inputStartDateTime').prop('disabled', true);
+    $('#inputStart').prop('disabled', true);
+    $('#inputEnd').prop('disabled', true);
+
     $('#selectTeamQID').prop('disabled', false);
     $('#selectTaskQID').prop('disabled', false);
     $('#selectProjectQID').prop('disabled', false);
@@ -1352,6 +1385,7 @@ function NewTasks() {
     $('#FormLbl').text('Insert & Update');
     cleardata();
     initSelectCommands();
+
     //initSelectCommands();
 }
 // #endregion
@@ -1363,13 +1397,21 @@ function initSelectCommands() {
     selectInChargeCommands();
     selectProjectStagesCommands();
     selectTaskTypeCommands();
-    CreatedByCommands();
+   // CreatedByCommands();
     selectSourceEmployeeCommands();
     selectEmployeeCommands();
     selectSourceLocationCommands();
     selectLocationCommands();
     selectSourceContactCommands();
     selectContactCommands();
+    function toggleButton() {
+        if ($("#inputhiddeniQID").val().trim() === "") {
+            $("#inputStart").prop("disabled", true);
+        } else {
+            $("#inputStart").prop("disabled", false);
+        }
+    }
+
 }
 
 
@@ -1571,7 +1613,7 @@ function InitTasks() {
             success: function (response) {
                 CreatedByCommands();
                 Tasks_Qry();
-                initSelectCommands();
+             //   initSelectCommands();
             },
             error: function (response, status, err) {
                 AlertDissmissalText(err, "Danger", "#loginform", "before");

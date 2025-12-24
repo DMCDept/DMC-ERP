@@ -485,21 +485,22 @@ function initTaskTypeCommands(result) {
         return;
     }
     jQuery('#optgroupTypeQIDoption').remove();
-    let selected = '';
-    let TypeQIDoption = '<optgroup id="optgroupTypeQIDoption" label="Types List">\n';
+    //let selected = '';
+    let TypeQIDoption = '<option value="">Select Type</option>';
+    TypeQIDoption += '<optgroup id="optgroupTypeQIDoption" label="Types List">\n';
     for (z = 0; z < rows.iData.length; ++z) {
         let row = rows.iData[z];
         let iQID = row["iQID"];
         let iUID = row["iUID"];
         let Name = row["Name"];
-        if (z === 0) {
-            selected = iQID;
-        }
+        //if (z === 0) {
+        //    selected = iQID;
+        //}
         TypeQIDoption += '<option value="' + iQID + '">' + iUID + '-' + Name + '</option>\n';
     }
     TypeQIDoption += '</optgroup>';
     jQuery('#selectTypeQID').html(TypeQIDoption);
-    jQuery('#selectTypeQID').val(selected);
+   // jQuery('#selectTypeQID').val(selected);
     $("#selectTypeQID").select2().on('select2:select', function (evt) {
         $(this).attr("title", $(this).val());
     });
