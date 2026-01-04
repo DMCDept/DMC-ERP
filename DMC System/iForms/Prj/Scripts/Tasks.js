@@ -86,7 +86,7 @@ function Tasks_Qry() {
     let Keyword = jQuery('#inputSearch').val();
     argument.push(Keyword);//Keyword
 
-    argument.push('Order By iUID Desc');//Order
+    argument.push('ORDER BY iEntryTime DESC');//Order
 
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);
@@ -394,6 +394,7 @@ function Tasks_View(event, iQID) {
                 if (event === 'ViewCick') {
                     ViewTasks(response.d);
                     check();
+                    TaskFollowersQry();
                 }
                 if (event === 'DeleteCick') {
 
@@ -408,6 +409,17 @@ function Tasks_View(event, iQID) {
 
 }
 // #endregion
+
+function formatDateForInput(dateValue) {
+    if (!dateValue) return '';
+
+    const d = new Date(dateValue);
+    const month = ('0' + (d.getMonth() + 1)).slice(-2);
+    const day = ('0' + d.getDate()).slice(-2);
+    const year = d.getFullYear();
+
+    return `${year}-${month}-${day}`;
+}
 
 // #region ViewTasks(result) 1 Refrences
 function ViewTasks(result) {
@@ -459,7 +471,9 @@ function ViewTasks(result) {
     let Cost = row["Cost"];
     let TaskQID = row["TaskQID"];
     let TaskQID_Description = row["TaskQID_Description"];
-
+    let Reference = row["Reference"];
+    let ReferenceDate = row["ReferenceDate"];
+    let Priority = row["Priority"];
     let iAccountQID = row["iAccountQID"];
     let iEntry = row["iEntry"];
     let iEntryTime = row["iEntryTime"];
@@ -469,6 +483,12 @@ function ViewTasks(result) {
     let iModifyTime = row["iModifyTime"];
     let iModifySystem = row["iModifySystem"];
     let iModifyDevice = row["iModifyDevice"];
+
+
+
+    $('#ReferenceDate').prop('disabled', true)
+    $('#Reference').prop('disabled', 'disabled')
+    $('#Priority').prop('disabled', 'disabled')
 
     jQuery('#inputhiddeniQID').val(iQID);
     jQuery('#inputiUID').val(iUID);
@@ -529,10 +549,12 @@ function ViewTasks(result) {
         $("#inputDelayed").removeClass('btn-danger')
     }
 
-    jQuery('#selectTypeQID').val(TypeQID);
-    $("#selectTypeQID").select2().on('select2:select', function (evt) {
-        $(this).attr("title", $(this).val());
-    });
+    //jQuery('#selectTypeQID').val(TypeQID);
+    //$("#selectTypeQID").select2().on('select2:select', function (evt) {
+    //    $(this).attr("title", $(this).val());
+    //});
+
+
 
 
     jQuery('#optgroupCreatedByQIDoption').html('');
@@ -553,10 +575,23 @@ function ViewTasks(result) {
         $('#selectManagerQID').prop('disabled', 'disabled')
         $('#inputManagerNotes').prop('disabled', 'disabled')
         $('#selectInChargeQID').prop('disabled', 'disabled')
+        $('#selectSourceEmployeeQID').prop('disabled', 'disabled')      
+        $('#selectEmployeeQID').prop('disabled', 'disabled')
+        $('#selectSourceLocationQID').prop('disabled', 'disabled')
+        $('#selectLocationQID').prop('disabled', 'disabled')
+        $('#selectSourceContactQID').prop('disabled', 'disabled')
+        $('#selectContactQID').prop('disabled', 'disabled')
+        $('#ReferenceDate').prop('disabled', 'disabled')
+        $('#Reference').prop('disabled', 'disabled')
+        $('#Priority').prop('disabled', 'disabled')
         $('#inputCanceled').prop('disabled', 'disabled');
         $('#inputFinished').prop('disabled', 'disabled');
         $('#inputStart').prop('disabled', 'disabled');
         $('#inputEnd').prop('disabled', 'disabled');
+        $('#inputReferenceDate').prop('disabled', 'disabled')
+        $('#inputReference').prop('disabled', 'disabled')
+        $('#inputPriority').prop('disabled', 'disabled')
+
     }
     else
     {
@@ -576,6 +611,16 @@ function ViewTasks(result) {
         $('#inputFinished').prop('disabled', 'disabled');
         $('#inputStart').prop('disabled' , false);
         $('#inputEnd').prop('disabled', false);
+        $('#selectSourceEmployeeQID').prop('disabled', 'disabled')
+        $('#selectEmployeeQID').prop('disabled', 'disabled')
+        $('#selectSourceLocationQID').prop('disabled', 'disabled')
+        $('#selectLocationQID').prop('disabled', 'disabled')
+        $('#selectSourceContactQID').prop('disabled', 'disabled')
+        $('#selectContactQID').prop('disabled', 'disabled')
+        $('#inputReferenceDate').prop('disabled', 'disabled')
+        $('#inputReference').prop('disabled', 'disabled')
+        $('#inputPriority').prop('disabled', 'disabled')
+
 
     }
 
@@ -591,9 +636,15 @@ function ViewTasks(result) {
     }
 
     jQuery('#inputStartDateTime').val(StartDateTime);
+    jQuery('#inputReference').val(Reference);
+
+    //jQuery('#inputReferenceDate').val(ReferenceDate);
+
+    jQuery('#inputReferenceDate').val(formatDateForInput(ReferenceDate));
+
         
-    jQuery('#inputPlannedTime').val(PlannedTime);
-    jQuery('#inputDatePart').val(DatePart);
+    jQuery('#inputPriority').val(Priority);
+   // jQuery('#inputDatePart').val(DatePart);
     jQuery('#inputStart').val(Start);
 
     jQuery('#inputEnd').val(End);
@@ -608,16 +659,47 @@ function ViewTasks(result) {
 
     }
 
+ 
+
+
+    if (DatePart !== '') {
+        jQuery('#inputDatePart').html('');
+        jQuery('#inputDatePart').append('<option value="' + DatePart + '">' + DatePart + '</option>');
+        jQuery('#inputDatePart').append('<option value="load">Load...</option>');
+        $('#inputDatePart').val($('#inputDatePart option:first').val()).trigger('change');
+        $('#inputDatePart').val(DatePart);//Edited
+
+    }
+
+    if (TeamQID !== '') {
+        jQuery('#selectTeamQID').html('');
+        jQuery('#selectTeamQID').append('<option value="' + TeamQID + '">' + TeamQID_Name + '</option>');
+        jQuery('#selectTeamQID').append('<option value="load">Load...</option>');
+        $('#selectTeamQID').val($('#selectTeamQID option:first').val()).trigger('change');
+        $('#selectTeamQID').val(TeamQID);//Edited
+
+    }
+
+
+
+    if (ProjectQID !== '') {
+        jQuery('#selectProjectQID').html('');
+        jQuery('#selectProjectQID').append('<option value="' + ProjectQID + '">' + ProjectQID_Name + '</option>');
+        jQuery('#selectProjectQID').append('<option value="load">Load...</option>');
+        $('#selectProjectQID').val($('#selectProjectQID option:first').val()).trigger('change');
+        $('#selectProjectQID').val(ProjectQID);//Edited
+
+    }
 
     //jQuery('#selectInChargeQID').val(InChargeQID);
     //$("#selectInChargeQID").select2().on('select2:select', function (evt) {
     //    $(this).attr("title", $(this).val());
     //});
 
-    jQuery('#selectManagerQID').val(ManagerQID);
-    $("#selectManagerQID").select2().on('select2:select', function (evt) {
-        $(this).attr("title", $(this).val());
-    });
+    //jQuery('#selectManagerQID').val(ManagerQID);
+    //$("#selectManagerQID").select2().on('select2:select', function (evt) {
+    //    $(this).attr("title", $(this).val());
+    //});
 
 
 
@@ -625,7 +707,7 @@ function ViewTasks(result) {
         jQuery('#selectManagerQID').html('');
         jQuery('#selectManagerQID').append('<option value="' + ManagerQID + '">' + ManagerQID_Name + '</option>');
         jQuery('#selectManagerQID').append('<option value="load">Load...</option>');
-        $('#selectManagerQID').val($('#selectInChargeQID option:first').val()).trigger('change');
+        $('#selectManagerQID').val($('#selectManagerQID option:first').val()).trigger('change');
         $('#selectManagerQID').val(ManagerQID);//Edited
     }
 
@@ -633,7 +715,7 @@ function ViewTasks(result) {
         jQuery('#selectTypeQID').html('');
         jQuery('#selectTypeQID').append('<option value="' + TypeQID + '">' + TypeQID_Name + '</option>');
         jQuery('#selectTypeQID').append('<option value="load">Load...</option>');
-        $('#selectTypeQID').val($('#selectInChargeQID option:first').val()).trigger('change');
+        $('#selectTypeQID').val($('#selectTypeQID option:first').val()).trigger('change');
         $('#selectTypeQID').val(TypeQID);//Edited
     }
 
@@ -654,15 +736,28 @@ function ViewTasks(result) {
         $('#selectInChargeQID').prop('disabled', 'disabled')
         $('#inputStart').prop('disabled', false);
         $('#inputEnd').prop('disabled', false);
+        $('#selectSourceEmployeeQID').prop('disabled', 'disabled')
+        $('#selectEmployeeQID').prop('disabled', 'disabled')
+        $('#selectSourceLocationQID').prop('disabled', 'disabled')
+        $('#selectLocationQID').prop('disabled', 'disabled')
+        $('#selectSourceContactQID').prop('disabled', 'disabled')
+        $('#selectContactQID').prop('disabled', 'disabled')
+        $('#ReferenceDate').prop('disabled', 'disabled')
+        $('#Reference').prop('disabled', 'disabled')
+        $('#Priority').prop('disabled', 'disabled')
+        $('#inputCanceled').prop('disabled', 'disabled');
+        $('#inputFinished').prop('disabled', 'disabled');
+    //    $('#inputStart').prop('disabled', 'disabled');
+    //    $('#inputEnd').prop('disabled', 'disabled');
     }
 
     jQuery('#inputInChargeNotes').val(InChargeNotes);
 
 
-    jQuery('#selectTeamQID').val(TeamQID);
-    $("#selectTeamQID").select2().on('select2:select', function (evt) {
-        $(this).attr("title", $(this).val());
-    });
+    //jQuery('#selectTeamQID').val(TeamQID);
+    //$("#selectTeamQID").select2().on('select2:select', function (evt) {
+    //    $(this).attr("title", $(this).val());
+    //});
 
 
     //jQuery('#selectManagerQID').append('<option selected value="' + ManagerQID + '">' + ManagerQID_Name + '</option>');
@@ -1226,7 +1321,7 @@ function cleardata() {
 
    jQuery('#inputDescription').val('');
 
-    jQuery('#inputStartDateTime').val('');
+   // jQuery('#inputStartDateTime').val('');
 
     jQuery('#inputPlannedTime').val(1);
 
@@ -1237,6 +1332,7 @@ function cleardata() {
 
     jQuery('#inputInChargeNotes').val('');
 
+    $('#selectFollowerQID').val($('#selectFollowerQID option:first').val()).trigger('change');
 
 
     jQuery('#inputManagerNotes').val('');
@@ -1276,6 +1372,8 @@ function cleardata() {
     $('#inputStartDateTime').prop('disabled', true);
     $('#inputStart').prop('disabled', true);
     $('#inputEnd').prop('disabled', true);
+    $('#inputCanceled').prop('disabled', true);
+    $('#inputFinished').prop('disabled', true);
 
     $('#selectTeamQID').prop('disabled', false);
     $('#selectTaskQID').prop('disabled', false);
@@ -1397,20 +1495,21 @@ function initSelectCommands() {
     selectInChargeCommands();
     selectProjectStagesCommands();
     selectTaskTypeCommands();
-   // CreatedByCommands();
+    // CreatedByCommands();
+    //selectFollowerCommands();
     selectSourceEmployeeCommands();
     selectEmployeeCommands();
     selectSourceLocationCommands();
     selectLocationCommands();
     selectSourceContactCommands();
     selectContactCommands();
-    function toggleButton() {
-        if ($("#inputhiddeniQID").val().trim() === "") {
-            $("#inputStart").prop("disabled", true);
-        } else {
-            $("#inputStart").prop("disabled", false);
-        }
-    }
+    //function toggleButton() {
+    //    if ($("#inputhiddeniQID").val().trim() === "") {
+    //        $("#inputStart").prop("disabled", true);
+    //    } else {
+    //        $("#inputStart").prop("disabled", false);
+    //    }
+    //}
 
 }
 
@@ -1613,7 +1712,8 @@ function InitTasks() {
             success: function (response) {
                 CreatedByCommands();
                 Tasks_Qry();
-             //   initSelectCommands();
+                //   initSelectCommands();
+                selectFollowerCommands();
             },
             error: function (response, status, err) {
                 AlertDissmissalText(err, "Danger", "#loginform", "before");
@@ -1630,3 +1730,383 @@ function openNewPage() {
     window.open(url, "_blank"); // Opens in a new tab
 }
 
+function TaskFollowers_update() {
+    jQuery('#divMessage').remove();
+    jQuery('#divShowProgress').remove();
+
+    var cred;
+
+    cred = jQuery('#inputhiddenCredential').val();
+
+    cred = JSON.parse(cred);
+    var arr = [];
+    arr.push(cred.h);
+    arr.push(cred.m);
+    arr.push(cred.u);
+    var argument = [];
+
+    let TaskQID = jQuery('#inputhiddenFTaskQID').val();
+    argument.push(TaskQID); //iQID
+
+    let FollowerQID = jQuery('#selectFollowerQID  option:selected').val();
+    if (faltyValue(FollowerQID))
+        FollowerQID = '';
+    argument.push(FollowerQID); //TypeQID
+
+
+    let FollowerQIDOld = jQuery('#inputhiddenFFollowerQIDOld').val();
+    argument.push(FollowerQIDOld); //TypeQID
+
+
+    let FromDate = jQuery('#inputFFromDate').val();
+    argument.push(FromDate); //iUID
+
+
+    let ToDate = jQuery('#inputFToDate').val();
+    argument.push(ToDate); //iUID
+
+
+    let IsStopped = '';
+    if ($("#checkboxFIsStopped").is(':checked'))
+        IsStopped = true;
+    else
+        IsStopped = false;
+    argument.push(IsStopped);//IsRecurring
+
+
+    let Note = jQuery('#inputFNote').val();
+    argument.push(Note); //Description
+
+
+    var data = { Credential: arr, Data: argument };
+    var datastr = JSON.stringify(data);
+    var srv = "/iServices/Core/Prj/Task_Followers.asmx/Task_Followers_Sp_Upd";
+
+    $.ajax(
+        {
+            type: "POST",
+            url: srv,
+            data: datastr,
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            //async: "true",
+            //cache: "false",
+            success: function (response) {
+                TaskFollowers_Qry(TaskQID);
+            },
+            error: function (response, status, err) {
+                AlertDissmissalText(err, "Danger", "#divTasks", "before");
+            }
+        }
+    );
+
+}
+
+
+function ViewTaskFollowers(result) {
+    var rows = JSON.parse(result);
+
+    var msg = rows.iMessage;
+    var cls = rows.iClass;
+
+    if (cls !== "Success") {
+        AlertDissmissalText(msg, cls, "#divSkillTypes", "before");
+        return;
+    }
+
+    let stringRow = JSON.stringify(rows.iData[0]);
+    let row = JSON.parse(stringRow);
+
+
+    let TaskQID = row["TaskQID"];
+    let FollowerQID = row["FollowerQID"];
+    let FromDate = row["FromDate"];
+    let ToDate = row["ToDate"];
+    let IsStoped = row["IsStoped"];
+    let Note = row["Note"];
+    let FollowerQID_Name = row["FollowerQID_Name"];
+
+
+    jQuery('#inputhiddenFTaskQID').val(TaskQID);
+    jQuery('#inputhiddenFTaskQID').val(TaskQID);
+    jQuery('#inputFFromDate').val(FromDate);
+    jQuery('#inputFToDate').val(ToDate);
+    jQuery('#inputFNote').val(Note);
+
+    jQuery('#selectFollowerQID').val(FollowerQID);
+    jQuery('#inputhiddenFFollowerQIDOld').val(FollowerQID);
+    $("#selectFollowerQID").select2().on('select2:select', function (evt) {
+        $(this).attr("title", $(this).val());
+    });
+    if (IsStoped === true || IsStoped === 'True')
+        $("#checkboxFIsStopped").prop("checked", true);
+    else
+        $("#checkboxFIsStopped").prop("checked", false);
+
+
+
+
+
+
+
+}
+
+
+function saveTaskFollowers() {
+    jQuery('#divMessage').remove();
+    jQuery('#divShowProgress').remove();
+
+    var cred;
+
+    cred = jQuery('#inputhiddenCredential').val();
+
+    cred = JSON.parse(cred);
+    var arr = [];
+    arr.push(cred.h);
+    arr.push(cred.m);
+    arr.push(cred.u);
+
+    var argument = [];
+    let TaskQID = jQuery('#inputhiddeniQID').val();
+    argument.push(TaskQID); //iQID
+
+    let FollowerQID = jQuery('#selectFollowerQID  option:selected').val();
+    if (faltyValue(FollowerQID))
+        FollowerQID = '';
+    argument.push(FollowerQID); //TypeQID
+
+    let FromDate = jQuery('#inputFFromDate').val();
+    argument.push(FromDate); //iUID
+
+
+    let ToDate = jQuery('#inputFToDate').val();
+    argument.push(ToDate); //iUID
+
+
+    let IsStopped = '';
+    if ($("#checkboxFIsStopped").is(':checked'))
+        IsStopped = true;
+    else
+        IsStopped = false;
+    argument.push(IsStopped);//IsRecurring
+
+
+    let Note = jQuery('#inputFNote').val();
+    argument.push(Note); //Description
+
+
+
+    var data = { Credential: arr, Data: argument };
+    var datastr = JSON.stringify(data);
+
+    var srv = "/iServices/Core/Prj/Task_Followers.asmx/Task_Followers_Sp_Ins";
+
+    $.ajax(
+        {
+            type: "POST",
+            url: srv,
+            data: datastr,
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            //async: "true",
+            //cache: "false",
+            success: function (response) {
+                ShowNewTaskFollowers(response.d);
+
+            },
+            error: function (response, status, err) {
+                AlertDissmissalText(err, "Danger", "#divTasks", "before");
+            }
+        }
+    );
+}
+
+
+function saveFOrUpdate() {
+    let Note = jQuery('#inputFNote').val();
+
+
+
+    if (faltyValue(Note)) {
+        saveTaskFollowers();
+    }
+    else {
+        TaskFollowers_update();
+    }
+
+}
+
+
+function ShowNewTaskFollowers(result) {
+    var rows = JSON.parse(result);
+
+    var msg = rows.iMessage;
+    var cls = rows.iClass;
+
+    if (cls !== "Success") {
+        AlertDissmissalText(msg, cls, "#divTasks", "before");
+        return;
+    }
+
+
+    var rownumber = '*';
+
+    var newrowdetails = '';
+
+    for (c = 0; c < rows.iData.length; ++c) {
+
+        let row = rows.iData[c];
+        let TaskQID = row["TaskQID"];
+        let FollowerQID = row["FollowerQID"];
+        let FollowerQID_Name = row["FollowerQID_Name"];
+        let FromDate = row["FromDate"];
+        let ToDate = row["ToDate"];
+        let IsStoped = row["IsStoped"];
+        let Note = row["Note"];
+
+        newrowdetails += '<tr class="align-content-center" id="' + TaskQID + ';' + FollowerQID + '/tr">';
+        newrowdetails += '<td class="text-nowrap text-center align-middle" scope="row">' + rownumber + '</td>';
+        newrowdetails += '<td class="align-middle" id="' + TaskQID + ';' + FollowerQID + '-iUIDField">' + FollowerQID_Name + '</td>';
+        newrowdetails += '<td class="align-middle" id="' + TaskQID + ';' + FollowerQID + '-iUIDField">' + FromDate + '</td>';
+        newrowdetails += '<td class="align-middle" id="' + TaskQID + ';' + FollowerQID + 'StatusField">' + ToDate + '</td>';
+        newrowdetails += '<td class="align-middle" id="' + TaskQID + ';' + FollowerQID + '-CreatedByQID_NameField">' + Note + '</td>';
+        newrowdetails += '<td class="text-center">';
+        //table row Controls
+        newrowdetails += '<a class="btn btn-info waves-effect waves-light btn-sm btn-circle m-2" name="' + TaskQID + ';' + FollowerQID + '" onclick="Task_Followers_View(' + "'ViewCick'" + ', this.name); " data-toggle="modal" ><i class="ti-pencil-alt"></i></a>';
+        newrowdetails += '<button class="btn btn-danger btn-sm waves-effect waves-light btn-circle m-2" data-toggle="modal" id ="Delete_Button" name="' + TaskQID + ';' + FollowerQID + '" onclick="Task_Followers_View(' + "'DeleteCick'" + ', this.name);" data-target="#delDefModalFollowers" data-whatever="@mdo" type="button"><i class="ti-trash"></i></button>';
+        //  end table row
+        newrowdetails += '</td>';
+
+        newrowdetails += '</tr>';
+
+    }
+
+
+    $('#tbodyTaskFollowers').prepend(newrowdetails);
+
+}
+
+
+function Task_Followers_View(event, arg) {
+    jQuery('#divMessage').remove();
+    jQuery('#divShowProgress').remove();
+
+    let cred;
+
+    cred = jQuery('#inputhiddenCredential').val();
+
+    cred = JSON.parse(cred);
+    var arr = [];
+    arr.push(cred.h);
+    arr.push(cred.m);
+    arr.push(cred.u);
+
+    var argu = arg.split(';');
+    var TaskQID = argu[0];
+    var FollowerQID = argu[1];
+
+
+    var argument = [];
+
+    argument.push(TaskQID);//iQID
+    argument.push(FollowerQID); //TypeQID
+    argument.push(''); //Top
+    argument.push(''); //Where
+    argument.push(''); //Keyword
+    argument.push(''); //Order
+
+    var data = { Credential: arr, Data: argument };
+    var datastr = JSON.stringify(data);
+    var srv = "/iServices/Core/Prj/Task_Followers.asmx/Task_Followers_Sp_Qry";
+
+
+    $.ajax(
+        {
+            type: "POST",
+            url: srv,
+            data: datastr,
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            //async: "true",
+            //cache: "false",
+            success: function (response) {
+                if (event === 'ViewCick') {
+                    ViewTaskFollowers(response.d);
+                    check();
+                }
+                if (event === 'DeleteCick') {
+
+                    TaskFollowers_delete(TaskQID, FollowerQID);
+                }
+            },
+            error: function (response, status, err) {
+                AlertDissmissalText(err, "Danger", "#divTasks", "before");
+            }
+        });
+
+
+}
+
+
+
+function TaskFollowersQry() {
+    jQuery('#divMessage').remove();
+    jQuery('#divShowProgress').remove();
+
+    var cred;
+
+    cred = jQuery('#inputhiddenCredential').val();
+
+    cred = JSON.parse(cred);
+    var arr = [];
+    arr.push(cred.h);
+    arr.push(cred.m);
+    arr.push(cred.u);
+
+    var argument = [];
+    let TaskQID = jQuery('#inputhiddeniQID').val();
+    argument.push(TaskQID); //iQID
+
+ 
+    argument.push(''); //TypeQID
+
+    argument.push(''); //iUID
+
+
+    argument.push(''); //iUID
+
+
+  
+    argument.push('');//IsRecurring
+
+
+   // let Note = jQuery('#inputFNote').val();
+    argument.push(''); //Description
+  //  argument.push(''); //Description
+
+
+
+    var data = { Credential: arr, Data: argument };
+    var datastr = JSON.stringify(data);
+
+    var srv = "/iServices/Core/Prj/Task_Followers.asmx/Task_Followers_Sp_Qry";
+
+    $.ajax(
+        {
+            type: "POST",
+            url: srv,
+            data: datastr,
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            //async: "true",
+            //cache: "false",
+            success: function (response) {
+                ShowNewTaskFollowers(response.d);
+
+            },
+            error: function (response, status, err) {
+                AlertDissmissalText(err, "Danger", "#divTasks", "before");
+            }
+        }
+    );
+}
