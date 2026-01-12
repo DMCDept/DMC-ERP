@@ -2078,6 +2078,16 @@ namespace DMC_System.iServices.Core.Prj
                 case "Lifetime": result = true; break;
                 case "PlannedDate": result = true; break;
                 case "Delayed": result = true; break;
+                case "Reference": result = true; break;
+                case "ReferenceDate": result = true; break;
+                case "Priority": result = true; break;
+                case "IsRecurring": result = true; break;
+                case "SourceEmployeeQID": result = true; break;
+                case "EmployeeQID": result = true; break;
+                case "SourceLocationQID": result = true; break;
+                case "LocationQID": result = true; break;
+                case "SourceContactQID": result = true; break;
+
                 default: result = false; break;
             }
             return result;

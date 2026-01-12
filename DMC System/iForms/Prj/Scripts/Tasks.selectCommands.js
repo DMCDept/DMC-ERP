@@ -908,7 +908,7 @@ function selectSourceContactCommands(action) {
 
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);
-    var srv = "/iServices/Core/Cnt/Contacts.asmx/iCnt_Contacts_Sp_Qry";
+    var srv = "/iServices/Core/Cnt/Contacts.asmx/iCnt_Contacts_Sp_Qry_SelectCommend";
     //
     $.ajax(
         {
@@ -1062,3 +1062,88 @@ function initContactCommands(result) {
 }
 
 
+function selectFollowerCommands() {
+    jQuery('#divMessage').remove();
+    jQuery('#divShowProgress').remove();
+
+    $("#loadFollowerQID").removeClass(["d-none"]);
+
+    var cred;
+
+    cred = jQuery('#inputhiddenCredential').val();
+
+    cred = JSON.parse(cred);
+    var arr = [];
+    arr.push(cred.h);
+    arr.push(cred.m);
+    arr.push(cred.u);
+
+    var argument = [];
+    argument.push('');//iQID
+    argument.push('');//Top
+    argument.push('');//Where
+    argument.push('');//Keyword
+    argument.push('Order By iUID ASC');//Order
+
+    var data = { Credential: arr, Data: argument };
+    var datastr = JSON.stringify(data);
+    var srv = "/iServices/Core/Prj/Stakeholders.asmx/Stakeholders_Sp_Qry";
+    //
+    $.ajax(
+        {
+            type: "POST",
+            url: srv,
+            data: datastr,
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            //async: "true",
+            //cache: "false",
+            success: function (response) {
+                initFollowerCommands(response.d);
+                $("#loadFollowerQID").addClass(["d-none"]);
+            },
+            error: function (response, status, err) {
+                AlertDissmissalText(err, "Danger", "#selectFollowerQID", "after");
+            }
+        });
+
+
+}
+// #endregion
+
+// #region initManagerCommands(result) ManagerQID 1 Reference 
+function initFollowerCommands(result) {
+
+    var rows = JSON.parse(result);
+    var msg = rows.iMessage;
+    var cls = rows.iClass;
+
+    if (cls !== "Success") {
+        AlertDissmissalText(msg, cls, "#selectFollowerQID", "after");
+        return;
+    }
+    jQuery('#optgroupFollowerQIDoption').remove();
+
+    // #region ManagerQID
+    if (rows.iData.length === 0) {
+        jQuery('#optgroupFollowerQIDoption').append('<option value="">No Data To Provide</option>');
+        return;
+    }
+
+    let FollowerQID = '<optgroup id="optgroupFollowerQIDoption" label="Manager List">\n';
+    for (z = 0; z < rows.iData.length; ++z) {
+        let row = rows.iData[z];
+        let iQID = row["iQID"];
+        let ContactQID = row["ContactQID"]
+        let ContactQID_Name = row["ContactQID_Name"];
+
+        FollowerQID += '<option value="' + iQID + '">' + ContactQID_Name + '</option>\n';
+    }
+    FollowerQID += '</optgroup>';
+
+    jQuery('#selectFollowerQID').append(FollowerQID);
+    jQuery('#selectFollowerQID').val('');
+    //$("#selectFollowerQID").select2().on('select2:select', function (evt) {
+    //    $(this).attr("title", $(this).val());
+    //});
+}

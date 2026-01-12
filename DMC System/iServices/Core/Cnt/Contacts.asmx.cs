@@ -443,6 +443,455 @@ namespace DMC_System.iServices.Core.Cnt
         }
 
 
+
+        [WebMethod(EnableSession = true)]
+        [WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json, UseHttpGet = false)]
+        public string iCnt_Contacts_Sp_Qry_SelectCommend(string[] Credential, string[] Data)
+        {
+            string result = "";
+
+            #region Security
+            string MachineName = HttpContext.Current.Server.MachineName;
+            iCore.Encryption.String.Low low = new iCore.Encryption.String.Low();
+
+            string ClientHallmark = Credential[0];
+            string ClientMachineName = Credential[1];
+            string UserName = Credential[2].Trim();
+            iCode.ValidateClient validateClient = new iCode.ValidateClient(ClientHallmark, ClientMachineName, UserName);
+
+            if (!validateClient.IsValidated())
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + ClientHallmark + "\"}";
+                return result;
+            }
+
+
+            try
+            {
+                if (!validateClient.IsUserValidated())
+                {
+                    result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
+                    return result;
+                }
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
+                return result;
+            }
+
+            try
+            {
+                ClientMachineName = low.Decrypt(ClientMachineName, Hallmark);
+                ClientHallmark = low.Decrypt(ClientHallmark, Hallmark);
+                UserName = Credential[2].Trim();
+                UserName = low.Decrypt(UserName, Hallmark);
+
+                if (UserName != HttpContext.Current.User.Identity.Name)
+                {
+                    result = "{\"iClass\":\"Danger\", \"iMessage\":\"Security " + UserName + ".\"}";
+                    return result;
+                }
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Warning\", \"iMessage\":\"Error in application " + e.Message + "\"}";
+                return result;
+            }
+            #endregion
+
+
+            languages.ReadCookies(out this.LanguageCode, out this.LanguageDirection);
+
+            #region Paramater
+            System.Int32 iAffectedRowsNo = 0;
+            System.Guid? iSession = null;
+            System.String iLang = this.LanguageCode;
+            System.Int32? iProcess = null;
+
+            System.Guid? iQID = null;
+            if (Data[0].Length != 0)
+                iQID = new Guid(Data[0]);
+
+            System.Guid? BirthZoneQID = null;
+            if (Data[1].Length != 0)
+                BirthZoneQID = new Guid(Data[1]);
+
+            System.Guid? MaritalQID = null;
+            if (Data[2].Length != 0)
+                MaritalQID = new Guid(Data[2]);
+
+            System.Guid? ReligionQID = null;
+            if (Data[3].Length != 0)
+                ReligionQID = new Guid(Data[3]);
+
+            System.Guid? NationalityQID = null;
+            if (Data[4].Length != 0)
+                NationalityQID = new Guid(Data[4]);
+
+            System.Guid? MilitaryQID = null;
+            if (Data[5].Length != 0)
+                MilitaryQID = new Guid(Data[5]);
+
+            System.Guid? BusinessQID = null;
+            if (Data[6].Length != 0)
+                BusinessQID = new Guid(Data[6]);
+
+            System.Guid? BloodGroupQID = null;
+            if (Data[7].Length != 0)
+                BloodGroupQID = new Guid(Data[7]);
+
+            System.Guid? JobQID = null;
+            if (Data[8].Length != 0)
+                JobQID = new Guid(Data[8]);
+
+            System.Guid? SecondNationalityQID = null;
+            if (Data[9].Length != 0)
+                SecondNationalityQID = new Guid(Data[9]);
+
+            System.Guid? ZoneQID = null;
+            if (Data[10].Length != 0)
+                ZoneQID = new Guid(Data[10]);
+
+            System.Guid? ClassQID = null;
+            if (Data[11].Length != 0)
+                ClassQID = new Guid(Data[11]);
+
+            System.Guid? CategoryQID = null;
+            if (Data[12].Length != 0)
+                CategoryQID = new Guid(Data[12]);
+
+            System.Guid? DivisionQID = null;
+            if (Data[13].Length != 0)
+                DivisionQID = new Guid(Data[13]);
+
+            System.Guid? SectorQID = null;
+            if (Data[14].Length != 0)
+                SectorQID = new Guid(Data[14]);
+
+            System.Guid? SectionQID = null;
+            if (Data[15].Length != 0)
+                SectionQID = new Guid(Data[15]);
+
+            System.Guid? GroupQID = null;
+            if (Data[16].Length != 0)
+                GroupQID = new Guid(Data[16]);
+
+            System.Guid? TemplateQID = null;
+            if (Data[17].Length != 0)
+                TemplateQID = new Guid(Data[17]);
+
+            System.Guid? RepQID = null;
+            if (Data[18] != null && Data[18].Length != 0)
+                RepQID = new Guid(Data[18]);
+
+
+            System.Guid? iAccountQID = null;
+            System.String iUser = UserName;
+            System.Int32? iMessage = null;
+            System.String iMessageText = null;
+
+            System.String Top = null;
+            if (Data[19].Length != 0)
+                Top = Data[19];
+
+            System.String Where = null;
+            if (Data[20].Length != 0)
+                Where = Data[20];
+
+
+            System.String Keyword = null;
+            if (Data[21].Length != 0)
+                Keyword = Data[21];
+
+
+            System.String Order = null;
+            if (Data[22].Length != 0)
+                Order = Data[22];
+
+            //System.String WhereREP = null;
+            //if (Data[23].Length != 0)
+            //  WhereREP = Data[23];
+
+            System.Data.DataRow iAcc;
+            if (HttpContext.Current.Session["iAcc"] == null)
+            {
+                result = "{\"iClass\":\"Warning\", \"iAction\":\"Redirect\", \"iMessage\":\"Please select account first\"}";
+                return result;
+            }
+            else
+            {
+                iAcc = (System.Data.DataRow)HttpContext.Current.Session["iAcc"];
+                iAccountQID = (Guid)iAcc["iQID"];
+            }
+            #endregion
+
+            iCore.Cnt.iCnt_Contacts Contacts = new iCore.Cnt.iCnt_Contacts(Hallmark);
+
+
+            #region Contacts
+            try
+            {
+                #region iCnt_Contacts_Sp_Qry  
+                Contacts.iCnt_Contacts_Sp_Qry(
+
+             ref iAffectedRowsNo,
+             iSession,
+             iLang,
+             ref iProcess,
+             iQID,
+             BirthZoneQID,
+             MaritalQID,
+             ReligionQID,
+             NationalityQID,
+             MilitaryQID,
+             BusinessQID,
+             BloodGroupQID,
+             JobQID,
+             SecondNationalityQID,
+             ZoneQID,
+             ClassQID,
+             CategoryQID,
+             DivisionQID,
+             SectorQID,
+             SectionQID,
+             GroupQID,
+             TemplateQID,
+             RepQID,
+             iAccountQID,
+             iUser,
+             ref iMessage,
+             ref iMessageText,
+             Top,
+             Where,
+             Keyword,
+             Order);
+                #endregion
+                if (iMessageText != null)
+                    iMessageText = "Number of effected rows is " + iAffectedRowsNo.ToString();
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Danger\", \"iMessage\":\"" + e.Message + "\"}";
+                return result;
+            }
+
+
+            JavaScriptSerializer Js = new JavaScriptSerializer();
+            List<Dictionary<string, string>> rows = new List<Dictionary<string, string>>();
+            Dictionary<string, string> row;
+
+
+            foreach (System.Data.DataRow dr in Contacts.Rows)
+            {
+                row = new Dictionary<string, string>();
+                byte Dec = 0;
+
+                foreach (System.Data.DataColumn dc in Contacts.Columns)
+                {
+                    if (!Accept_SelectCommend(dc.ColumnName))
+                        continue;
+                    //row.Add(dc.ColumnName, dr[dc.ColumnName].ToString());
+
+                    object data = dr[dc.ColumnName];
+                    string datastring = "";
+                    if (dc.ColumnName == "Decimal")
+                        Dec = System.Convert.ToByte(data);
+
+                    if (dc.ColumnName == "DateTime")
+                    {
+                        iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
+                        datastring = formatDataType.GetDateTimeValue(data);
+                    }
+                    else
+                        datastring = data.ToString();
+
+
+                    row.Add(dc.ColumnName, datastring);
+                }
+
+                rows.Add(row);
+            }
+            #endregion
+
+
+            #region TotalRecordsNo
+            int TotalRecordsNo = 0;
+
+            try
+            {
+                #region iCnt_Contacts_Sp_Qry  
+                TotalRecordsNo = Contacts.iCnt_Contacts_Fn_Count(null);
+                #endregion
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Danger\", \"iMessage\":\"" + e.Message + "\"}";
+                return result;
+            }
+
+
+            #endregion
+
+            #region RecordsNo
+            int RecordsNo = iAffectedRowsNo;
+            #endregion
+
+            #region ResultOfRecords
+            int? ResultOfRecords = 0;
+            try
+            {
+                #region iCnt_Contacts_Sp_Qry_Count  
+                Contacts.iCnt_Contacts_Sp_Qry_Count(
+                                     ref iAffectedRowsNo,
+                                     iSession,
+                                     iLang,
+                                     ref iProcess,
+                                     iQID,
+                                     BirthZoneQID,
+                                     MaritalQID,
+                                     ReligionQID,
+                                     NationalityQID,
+                                     MilitaryQID,
+                                     BusinessQID,
+                                     BloodGroupQID,
+                                     JobQID,
+                                     SecondNationalityQID,
+                                     ZoneQID,
+                                     ClassQID,
+                                     CategoryQID,
+                                     DivisionQID,
+                                     SectorQID,
+                                     SectionQID,
+                                     GroupQID,
+                                     TemplateQID,
+                                     RepQID,
+                                     iAccountQID,
+                                     iUser,
+                                     ref iMessage,
+                                     ref iMessageText,
+                                     Where,
+                                     Keyword,
+                                     ref ResultOfRecords);
+                #endregion
+                if (iMessageText != null)
+                    iMessageText = "Number of effected rows is " + iAffectedRowsNo.ToString();
+            }
+            catch (Exception e)
+            {
+                result = "{\"iClass\":\"Danger\", \"iMessage\":\"" + e.Message + "\"}";
+                return result;
+            }
+
+
+            #endregion
+
+            iCore.Cnt.iCnt_Reps cnt_Reps = new iCore.Cnt.iCnt_Reps(Hallmark);
+
+            #region cnt_Reps
+            string WhereREP = null;
+            cnt_Reps.iCnt_Reps_Sp_Qry
+                                (ref iAffectedRowsNo,
+                                        iSession,
+                                        iLang,
+                                        ref iProcess, null, iAccountQID, UserName, ref iMessage, ref iMessageText, Top, WhereREP, Keyword, Order);
+
+            List<Dictionary<string, string>> repsrows = new List<Dictionary<string, string>>();
+            Dictionary<string, string> repsrow;
+
+
+            foreach (System.Data.DataRow dr in cnt_Reps.Rows)
+            {
+                repsrow = new Dictionary<string, string>();
+
+                foreach (System.Data.DataColumn dc in cnt_Reps.Columns)
+                {
+                    iCode.FormatDataType formatDataType = new iCode.FormatDataType(dc);
+                    if (AcceptReps(dc.ColumnName))
+                        repsrow.Add(dc.ColumnName, formatDataType.GetValue(dr[dc.ColumnName]));
+                }
+
+                repsrows.Add(repsrow);
+            }
+            #endregion
+
+            List<System.Xml.XmlNode> langs = languages.GetLanguages();
+
+            #region langs
+
+            List<Dictionary<string, string>> langsrows = new List<Dictionary<string, string>>();
+
+            Dictionary<string, string> langrow;
+
+            foreach (System.Xml.XmlNode l in langs)
+            {
+                langrow = new Dictionary<string, string>();
+                langrow.Add("NodeName", l.Name);
+                langrow.Add("Name", l.Attributes["Name"].Value);
+                langrow.Add("NaturalName", l.Attributes["NaturalName"].Value);
+                langrow.Add("Class", l.Attributes["Class"].Value);
+                langrow.Add("Icon", l.Attributes["Icon"].Value);
+                langrow.Add("NativeName", l.Attributes["NativeName"].Value);
+                langsrows.Add(langrow);
+            }
+            #endregion
+
+            List<Dictionary<string, string>> Localizerows = new List<Dictionary<string, string>>();
+            Dictionary<string, string> Localizerow;
+            if (iQID != null)
+            {
+
+                iCore.Sys.iSys_TableLocalizations TableLocalizations = new iCore.Sys.iSys_TableLocalizations(Hallmark);
+
+                TableLocalizations.iSys_TableLocalizations_Sp_Query(iSession, null, ref iProcess, null, "[iCnt].[Contacts]", iQID, null, null, null, null,
+                                                                              null, iAccountQID, null, ref iMessage, ref iMessageText, null, null, null, null, null);
+
+                foreach (System.Data.DataRow dr in TableLocalizations.Rows)
+                {
+                    Localizerow = new Dictionary<string, string>();
+
+                    foreach (System.Data.DataColumn dc in TableLocalizations.Columns)
+                    {
+                        if (AcceptLocalizations(dc.ColumnName))
+                            Localizerow.Add(dc.ColumnName, dr[dc.ColumnName].ToString());
+                    }
+
+                    Localizerows.Add(Localizerow);
+                }
+            }
+
+
+
+            result = "{\"iClass\":\"Success\", \"iMessage\":\"" + iMessageText + "\",\n";
+            result += "\"iData\":";
+            result += Js.Serialize(rows);
+
+            if (iQID == null)
+            {
+                result += ",\"iDataLang\":";
+                result += Js.Serialize(langsrows);
+                result += ",\"iDataReps\":";
+                result += Js.Serialize(repsrows);
+                result += ",\"TotalRecordsNo\":";
+                result += TotalRecordsNo.ToString();
+                result += ",\"RecordsNo\":";
+                result += RecordsNo.ToString();
+                result += ",\"ResultOfRecords\":";
+                result += ResultOfRecords.ToString();
+            }
+            else
+            {
+                result += ",\"iDataLocalize\":";
+                result += Js.Serialize(Localizerows);
+            }
+
+            result += "\n}";
+
+            return result;
+        }
+
+
         [WebMethod(EnableSession = true)]
         [WebInvoke(Method = "POST", ResponseFormat = WebMessageFormat.Json)]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json, UseHttpGet = false)]
@@ -3323,6 +3772,22 @@ namespace DMC_System.iServices.Core.Cnt
             return result;
         }
         */
+
+        bool Accept_SelectCommend(string name)
+        {
+            bool result = false;
+            switch (name)
+            {
+                case "iQID": result = true; break;
+                case "ID": result = true; break;
+                case "iUID": result = true; break;
+                case "Name": result = true; break;
+
+                default: result = false; break;
+            }
+            return result;
+        }
+
 
         bool Accept(string name)
         {
