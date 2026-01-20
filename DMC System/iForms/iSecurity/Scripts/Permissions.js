@@ -5,17 +5,15 @@
 );
 
 function initMainStyle() {
-    Permissions_Qry();
     $("#navbarSupportedContent").attr("data-navbarbg", "skin5");
     $(".left-sidebar").attr("data-sidebarbg", "skin5");
     $(".logo-text").text("Security");
     $(".dt-button").addClass("btn btn-info");
-
 }
 
 
 $("#inputhiddenUser_EmployeeQID").change(function () {
-    let EmployeeQID = JSON.parse($(this).val());
+    let EmployeeQID = $(this).val();
 
     if (faltyValue(EmployeeQID)) {
         $('#AuthorizationModal').modal('show');
@@ -26,7 +24,7 @@ $("#inputhiddenUser_EmployeeQID").change(function () {
     GenrateLangTabs();
 });
 
-//Permissions
+
 function Permissions_Qry() {
     jQuery('#divMessage').remove();
     jQuery('#divShowProgress').remove();
@@ -34,77 +32,87 @@ function Permissions_Qry() {
     var cred;
 
     cred = jQuery('#inputhiddenCredential').val();
-
     cred = JSON.parse(cred);
+
     var arr = [];
     arr.push(cred.h);
     arr.push(cred.m);
     arr.push(cred.u);
 
-
-
+    $("#PermissionsLoad").removeClass("d-none");
 
     var argument = [];
-    let currentUserName = $('#inputUserName').val();//Where
+    let currentUserName = $('#inputUserName').val(); // Where
+    let IsAllowed = $('#selectIsAllowed').val(); // Where
+    let ModuleQID = jQuery('#selectModuleQID').val();
+    let FormQID = jQuery('#selectFormQID').val();
+
+    // التحقق من القيم الافتراضية
+    if (faltyValue(ModuleQID)) ModuleQID = '';
+    if (faltyValue(FormQID)) FormQID = '';
+    if (faltyValue(currentUserName)) currentUserName = '';
+    if (faltyValue(IsAllowed)) IsAllowed = '';
+
+    argument.push(''); // iQID
+    argument.push(ModuleQID); // ModuleQID
+    argument.push(FormQID); // FormQID
+    argument.push(''); // LanguageQID
+
+    let Top = 'Top ' + jQuery('#inputTop').val();
+    argument.push(Top); // Top
+
+    // ✅ إنشاء شرط WHERE جديد للبحث عن التطابق التام
     let where = '';
 
-
-    argument.push(''); //iQID
-    let ModuleQID = jQuery('#selectModuleQID').val();
-    if (faltyValue(ModuleQID))
-        ModuleQID = '';
-    else ModuleQID = jQuery('#selectModuleQID').val();
-
-    argument.push(ModuleQID); //ModuleQID
-
-    let FormQID = jQuery('#selectFormQID').val();
-    if (faltyValue(FormQID))
-        FormQID = '';
-    else FormQID = jQuery('#selectFormQID').val();
-
-    argument.push(FormQID); //FormQID
-    argument.push(''); //LanguageQID
-    let Top = 'Top ' + jQuery('#inputTop').val();
-    argument.push(Top);//Top
-
-    if (!faltyValue(currentUserName)) {
-        where = 'UserName =\'' + currentUserName + '\'';
-
+    if (currentUserName !== '') {
+        where += `UserName = '${currentUserName}'`;
     }
 
-    if (where !== '')
+    if (ModuleQID !== '') {
+        where += (where !== '' ? ' AND ' : '') + `ModuleQID = '${ModuleQID}'`;
+    }
+
+    if (FormQID !== '') {
+        where += (where !== '' ? ' AND ' : '') + `FormQID = '${FormQID}'`;
+    }
+
+    if (IsAllowed !== '') {
+        where += (where !== '' ? ' AND ' : '') + `IsAllow = '${IsAllowed}'`;
+    }
+
+    // إذا لم يكن هناك أي شرط
+    if (where !== '') {
         argument.push(where);
-    else
-        argument.push('');//Where
+    } else {
+        argument.push(''); // Where
+    }
+
     let Keyword = jQuery('#inputSearch').val();
-    argument.push('%' + Keyword);//Keyword
-    argument.push('ORDER BY [ModuleQID_Name],[FormQID_Name] ASC'); //Order
+    argument.push('%' + Keyword); // Keyword
+    argument.push('ORDER BY [ModuleQID_Name],[FormQID_Name] ASC'); // Order
 
     var data = { Credential: arr, Data: argument };
     var datastr = JSON.stringify(data);
 
     var srv = "/iServices/Core/Sys/Permissions.asmx/iSys_Permissions_Sp_Qry";
 
-    $.ajax(
-        {
-            type: "POST",
-            url: srv,
-            data: datastr,
-            contentType: "application/json; charset=utf-8",
-            dataType: "json",
-            //async: "true",
-            //cache: "false",
-            success: function (response) {
-                ShowPermissions(response.d);
-                ShowPermissionsResults(response.d);
-                $("#PermissionsLoad").addClass("d-none");
-            },
-            error: function (response, status, err) {
-                AlertDissmissalText(err, "Danger", "#divPermissions", "before");
-            }
-        });
-
+    $.ajax({
+        type: "POST",
+        url: srv,
+        data: datastr,
+        contentType: "application/json; charset=utf-8",
+        dataType: "json",
+        success: function (response) {
+            ShowPermissions(response.d);
+            ShowPermissionsResults(response.d);
+            $("#PermissionsLoad").addClass("d-none");
+        },
+        error: function (response, status, err) {
+            AlertDissmissalText(err, "Danger", "#divPermissions", "before");
+        }
+    });
 }
+
 function ShowPermissionsResults(result) {
 
 
@@ -181,7 +189,6 @@ function ShowPermissions(result) {
         rowdetails += '<td class="text-nowrap text-center align-middle" scope="row">' + rownumber + '</td>';
 
         rowdetails += '<td class="align-middle text-center" id ="' + iQID + '-MainPK">' + ModuleFormName + '</td>';
-        rowdetails += '<td class="align-middle text-center" id ="' + iQID + '-UserName">' + UserName + '</td>';
         rowdetails += '<td class="align-middle text-center" id ="' + iQID + '-Permission">' + Permission + '</td>';
         if (IsAllow === 'True')
             rowdetails += '<td class="align-middle text-center"><input type="checkbox" id="' + iQID + '-IsAllow" checked disabled=""></td>';
@@ -330,8 +337,7 @@ function ShowNewDevices(result) {
         newrowdetails += '<td class="text-nowrap text-center align-middle" scope="row">' + rownumber + '</td>';
 
         newrowdetails += '<td class="align-middle text-center" id ="' + iQID + '-ModuleForm">' + ModuleQID_Name - FormQID_Name + '</td>';
-        newrowdetails += '<td class="align-middle text-center" id ="' + iQID + '-ModuleForm">' + ModuleQID_Name - FormQID_Name + '</td>';
-        newrowdetails += '<td class="align-middle text-center" id ="' + iQID + '-UserName">' + UserName + '</td>';
+        newrowdetails += '<td class="align-middle text-center" id ="' + iQID + '-Permission">' + Permission + '</td>';
         if (IsAllow === 'True')
             newrowdetails += '<td class="align-middle text-center"><input type="checkbox" id="' + iQID + '-IsAllow" checked disabled=""></td>';
         else
@@ -385,6 +391,7 @@ function UpdateDevicesRow(result) {
     let iLangLanguageQID_Name = row["iLangLanguageQID_Name"];
     let ModuleQID_Name = row["ModuleQID_Name"];
     let iLangModuleQID_Name = row["iLangModuleQID_Name"];
+    let IsActive = row["IsActive"];
 
     //$('#inputhiddenPermissions').val(iQID);
     var UpdRow = jQuery('#' + iQID + '-tr');
@@ -756,3 +763,4 @@ function clearForm() {
     //});
     $("#selectedPermissionOption").remove();
 }
+
