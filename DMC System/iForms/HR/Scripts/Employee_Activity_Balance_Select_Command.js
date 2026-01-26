@@ -308,7 +308,7 @@ function initActivtyCommands(result) {
         AlertDissmissalText(msg, cls, "#SelectActivityQID", "after");
         return;
     }
-
+    let optgroupYears = ''; 
     let Avtivityoption = '';
     let inputDatepart = '';
 

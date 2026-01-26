@@ -1,4 +1,5 @@
-﻿let ArchiveFiles = [];
+﻿
+let ArchiveFiles = [];
 let SeletedFiles = [];
 
 jQuery(window).ready(
@@ -44,25 +45,7 @@ function addNewFile(fileValue) {
     $('#row2').append(newFile);
 }
 
-$('#archiveFiles').on('change', function () {
 
-    $('#row2').html('');
-    $('#addFilesLbl').addClass('d-none');
-    ArchiveFiles = Object.values($("#archiveFiles").get(0).files);
-    let lbl = '';
-    for (let i = 0; i < ArchiveFiles.length; i++) {
-        let file = ArchiveFiles[i];
-        addNewFile(file);
-
-        if (lbl !== '')
-            lbl += ', ';
-
-        lbl += file.name;
-    }
-
-    $('#archiveFilesLbl').html(`${lbl.substring(0, 60)}...`);
-
-});
 
 function removeFile(fileID) {
 

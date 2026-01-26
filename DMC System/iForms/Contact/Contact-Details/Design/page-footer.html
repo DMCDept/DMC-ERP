@@ -17,6 +17,18 @@
 <script src="/iForms/Contact/Scripts/Contact_Skills.selectCommands.js"></script>
 <script src="/iForms/Contact/Scripts/Contact_Social_Links.js"></script>
 
+
+
+
+<script>
+    $('.select2').each(function () {
+        $(this).select2({
+            dropdownParent: $(this).parent(),
+        });
+    });
+</script>
+
+
 <script>
     $('.bs-addContact-modal-lg').on('show.bs.modal', function (e) {
         $('#addContactModal-tabs li:first-child a').tab('show');
