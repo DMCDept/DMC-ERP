@@ -4,495 +4,618 @@
     }
 );
 
-//Qry
-function Transaction_Upload_Qry(Argu) {
-    jQuery('#divMessage').remove();
-    jQuery('#divShowProgress').remove();
-
-
-
-    var cred;
-
-    cred = jQuery('#inputhiddenCredential').val(); 
-
-    cred = JSON.parse(cred);
-    var arr = [];
-    arr.push(cred.h);
-    arr.push(cred.m);
-    arr.push(cred.u);
-
-
-    var argument = [];
-
-    var Argus = Argu.split(',', 2);
-    $('#inputhiddenRegister').val (Argus[0]);
-    $('#inputhiddenTransaction').val (Argus[1]);
-
-    let RegisterQID = Argus[0]
-    let TransactionQID = Argus[1]
-
-    argument.push(RegisterQID);//0
-
-
-    argument.push(TransactionQID);//1
-    argument.push('');//1
-
-    argument.push('');//Top
-    argument.push('');//Where
-    argument.push('');//Keyword
-    argument.push('');//Order
-
-    var data = { Credential: arr, Data: argument };
-    var datastr = JSON.stringify(data);
-    var srv = "/iServices/Core/Pos/Transaction_Upload.asmx/POS_Transaction_Upload_Sp_Qry";
-    $.ajax(
-        {
-            type: "POST",
-            url: srv,
-            data: datastr,
-            contentType: "application/json; charset=utf-8",
-            dataType: "json",
-            //async: "true",
-            //cache: "false",
-            success: function (response) {
-                ViewTransaction_Upload(response.d);
-
-            },
-            error: function (response, status, err) {
-                AlertDissmissalText(err, "Danger", "#divTransaction_Upload", "before");
-            }
-        });
-
-
-}
-
-
-function Transaction_Upload_Insert() {
-    jQuery('#divMessage').remove();
-    jQuery('#divShowProgress').remove();
-
-    var cred;
-
-    cred = jQuery('#inputhiddenCredential').val();
-
-    cred = JSON.parse(cred);
-    var arr = [];
-    arr.push(cred.h);
-    arr.push(cred.m);
-    arr.push(cred.u);
-
-    var RegisterQID = jQuery('#inputhiddenRegister').val();
-    var TransactionQID = jQuery('#inputhiddenTransaction').val();
-
-    var argument = [];
-
-    argument.push(RegisterQID); //iQID 0
-    argument.push(TransactionQID); //iQID 1
-
-    let iSID = jQuery('#inputiSID').val();
-    argument.push(iSID); //2
-
-    let iViD = jQuery('#inputiViD').val();
-    argument.push(iViD); //3
-
-
-
-
-    let DateTimes = jQuery('#inputDateTimes').val();
-    argument.push(DateTimes);//4
-
-    let UploadBy = jQuery('#selectUploadByQID').val();
-    argument.push(UploadBy); //5
-
-    let UPAID = jQuery('#inputUPAID').val();
-    argument.push(UPAID); //6
-
-    //let Contract = jQuery('#inputContract').val();
-    //argument.push(Contract); //7
-
-    let ContractTxt = jQuery('#inputContract option:selected').text(); // النص المعروض للمستخدم
-
-    argument.push(ContractTxt); //7
-
-
-
-    //let DocumentType = jQuery('#inputDocumentType').val();
-    //argument.push(DocumentType); //8
-    let DocumentType = jQuery('#inputDocumentType option:selected').text(); // النص المعروض للمستخدم
-
-    argument.push(DocumentType); 
-
-
-
-    let DeliveryPriceType = jQuery('#inputDeliveryPriceType').val();
-    argument.push(DeliveryPriceType); //9
-
-    let ReconicleNumber = jQuery('#inputReconicleNumber').val();
-    argument.push(ReconicleNumber); //10
-
-    let GPCode = jQuery('#inputGPCode').val();
-    argument.push(GPCode); //11 
-
-    let Notes = jQuery('#textareaNotes').val();
-    argument.push(Notes); //11
-
-
-    var data = { Credential: arr, Data: argument };
-    var datastr = JSON.stringify(data);
-    if (Notes === '') {
-        srv = "/iServices/Core/Pos/Transaction_Upload.asmx/POS_Transaction_Upload_Sp_Ins";
-    }
-    else {
-        srv = "/iServices/Core/Pos/Transaction_Upload.asmx/iPos_Transaction_Upload_Sp_Upd";
-    }
-    $.ajax(
-        {
-            type: "POST",
-            url: srv,
-            data: datastr,
-            contentType: "application/json; charset=utf-8",
-            dataType: "json",
-            //async: "true",
-            //cache: "false",
-            success: function (response) {
-                Transaction_Upload_Qry();
-            },
-            error: function (response, status, err) {
-                AlertDissmissalText(err, "Danger", "#divTransaction_Upload", "before");
-            }
-        }
-    );
-
-}
-
-
-
-//isert or update 
-//view
-function ViewTransaction_Upload(result) {
-    var rows = JSON.parse(result);
-
-    var msg = rows.iMessage;
-    var cls = rows.iClass;
-
-    if (cls !== "Success") {
-        AlertDissmissalText(msg, cls, "#divSkillTypes", "before");
-        return;
-    }
-
-    let stringRow = JSON.stringify(rows.iData[0]);
-    let row = JSON.parse(stringRow);
-
-
-    let RegisterQID = row["RegisterQID"];
-    let TransactionQID = row["TransactionQID"];
-    let SID= row["SID"]
-    let iSID = row["iSID"];
-    let iVID = row["iVID"];
-
-    let DateTime = row["DateTime"];
-    let UploadBy = row["UploadBy"];
-    let UPAID = row["UPAID"];
-    let Contract = row["Contract"];
-    let DocumentType = row["DocumentType"];
-    let ReconicleNumber = row["ReconicleNumber"];
-    let DeliveryPriceType = row["DeliveryPriceType"];
-    let GPCode = row["GPCode"];
-    let Notes = row["Notes"];
-
-    ///var Value = row["Value"];
-
-    $('#inputhiddenRegister').val(RegisterQID);
-    $('#inputhiddenTransaction').val(TransactionQID);
-    $('#inputDateTimes').val(DateTime);
-    if (UploadBy !== '') {
-        jQuery('#optgroupUploadByQIDoption').html('');
-        jQuery('#optgroupUploadByQIDoption').append('<option value="' + UploadByQID + '">' + UploadByQID_Name + '</option>');
-        $('#selectUploadByQID').val(UploadBy);
-    }
-
-
-    $('#inputUPAID').val(UPAID);
-    $('#inputContract').val(Contract);
-    $('#inputDocumentType').val(DocumentType);
-    $('#inputReconicleNumber').val(ReconicleNumber);
-    $('#inputDeliveryPriceType').val(DeliveryPriceType);
-    $('#inputGPCode').val(GPCode);
-    $('#textareaNotes').val(Notes);
-
-
-
-
-
-
-
-}
-
-function Transaction_Upload_delete(iQID) {
-    jQuery('#inputhiddeniQID').val(iQID);
-}
-function Transaction_Upload_Delete_confirm() {
-    jQuery('#divMessage').remove();
-    jQuery('#divShowProgress').remove();
-
-    var cred;
-
-    cred = jQuery('#inputhiddenCredential').val();
-
-    cred = JSON.parse(cred);
-    var arr = [];
-    arr.push(cred.h);
-    arr.push(cred.m);
-    arr.push(cred.u);
-
-    let iQID = $('#inputhiddeniQID').val();
-    var argument = [];
-
-    argument.push(iQID);//iQID     
-    argument.push('');//iDeleteRelatedData
-    argument.push('');//iReference
-
-
-    var data = { Credential: arr, Data: argument };
-    var datastr = JSON.stringify(data);
-
-    var srv = "/iServices/Core/Pos/Transaction_Uploads.asmx/iPos_Transaction_Uploads_Sp_Del";
-
-
-    $.ajax(
-        {
-            type: "POST",
-            url: srv,
-            data: datastr,
-            contentType: "application/json; charset=utf-8",
-            dataType: "json",
-            //async: "true",
-            //cache: "false",
-            success: function (response) {
-                Transaction_Upload_Qry();
-            },
-            error: function (response, status, err) {
-                AlertDissmissalText(err, "Danger", "#divSkills", "before");
-            }
-        });
-}
-
-//clear
-function cleardata() {
-    $('#inputhiddeniQID').val('');
-
-    //basictab    
-    jQuery('#inputiUID').val('');
-    jQuery('#inputName').val('');
-    jQuery('#inputDescription').val('');
-    jQuery('#selectAccountantQID').val('');
-    jQuery('#selectCurrencyQID').val('');
-    $("#checkboxIsActive").prop("checked", false);
-    jQuery('#inputLevels').val('');
-    jQuery('#inputSettings').val('');
-    jQuery('#inputValidator').val('');
-
-
-
-
-    $("#checkboxGenerateUID").prop("checked", false);
-
-    //trackingtab
-    jQuery('#labeliQID').text('');
-    jQuery('#labeliAccountQID').text('');
-    jQuery('#labeliEntry').text('');
-    jQuery('#labeliEntryTime').text('');
-    jQuery('#labeliEntrySystem').text('');
-    jQuery('#labeliEntryDevice').text('');
-    jQuery('#labeliModify').text('');
-    jQuery('#labeliModifyTime').text('');
-    jQuery('#labeliModifySystem').text('');
-    jQuery('#labeliModifyDevice').text('');
-}
-
-//init
+// Init
 function InitTransaction_Upload() {
-
-    var url = "/iServices/Utilities/Encryption.asmx/GetCredential";
-    ShowProgressSmall("#divPreloader");
-    $.ajax(
-        {
-            type: "POST",
-            url: url,
-            //data: data,
-            contentType: "application/json; charset=utf-8",
-            dataType: "json",
-            //async: "true",
-            //cache: "false",
-            success: function (response) {
-                TransactionsQRY();
-            },
-            error: function (response, status, err) {
-                AlertDissmissalText(err, "Danger", "#loginform", "before");
-                jQuery('#divShowProgress').remove();
-            }
-        });
+    TransactionUpload_Qry();
 }
 
-function NewTransaction_Uploads() {
-    $('#FormLbl').text('Insert & Update');
-    cleardata();
-  
-
-}
-
-function TransactionsQRY() {
+// Qry (List)
+function TransactionUpload_Qry() {
     jQuery('#divMessage').remove();
-    jQuery('#divShowProgress').remove();
 
-    var cred;
-    cred = jQuery('#inputhiddenCredential').val();
+    var cred = jQuery('#inputhiddenCredential').val();
+    if (!cred) return;
 
     cred = JSON.parse(cred);
-    var arr = [];
-    arr.push(cred.h);
-    arr.push(cred.m);
-    arr.push(cred.u);
-    let iSID = jQuery('#inputiSID').val();
+    var arr = [cred.h, cred.m, cred.u];
 
     var argument = [];
 
-    argument.push('');//0
-    argument.push('');//1
-    argument.push('');//2
-    argument.push('');//3
-    argument.push('');//4
-    argument.push('');//5
-    argument.push('');//6
-    argument.push('');//7
-    argument.push('');//8
-    argument.push('');//9
-    argument.push('');//10
-    argument.push('');//11
-    argument.push('');//12
-    argument.push('');//13
-    argument.push('');//14
-    argument.push('');//15
-    argument.push('');//16
-    argument.push('');//17
-    argument.push('');//18
-    argument.push('');//Top
-    let where = '[iSID] = \'' + iSID + '\'';
-    //let where = "";
-    //if (iSID && iSID.trim() !== "") {
-    //    where = "[iSID] = '" + iSID + "'";
-    //}
-    argument.push(where);//Where
-    argument.push('');//Keyword
-    argument.push('');//Order
+    // Data[0] → iID (Empty = Grid Mode)
+    argument.push('');
 
-    var data = { Credential: arr, Data: argument };
-    var datastr = JSON.stringify(data);
-    var srv = "/iServices/Core/Pos/Transactions.asmx/POS_Transactions_Sp_Qry";
-    //
-    $.ajax(
-        {
-            type: "POST",
-            url: srv,
-            data: datastr,
-            contentType: "application/json; charset=utf-8",
-            dataType: "json",
-            //async: "true",
-            //cache: "false",
-            success: function (response) {
-                ResultTransactionQRY(response.d);
-            },
-            error: function (response, status, err) {
-                AlertDissmissalText(err, "Danger", "#selectTransactionQID", "after");
-            }
-        });
+    // Data[1] → Reserved
+    argument.push('');
 
-   
+    // Data[2] → Top
+    argument.push(jQuery('#inputTop').val() || '100');
 
+    // Data[3] → Where
+    var searchVal = jQuery('#inputSearch').val();
+    var whereClause = '';
+    if (searchVal && searchVal.trim() !== '') {
+        var val = searchVal.trim();
+        whereClause = "U.iSID LIKE '%" + val + "%'";
+    }
+    argument.push(whereClause);
 
+    // Data[4] → Reserved
+    argument.push('');
+
+    // Data[5] → Order
+    argument.push('U.DateTime DESC');
+
+    var data = {
+        Credential: arr,
+        Data: argument
+    };
+
+    var srv = "/iServices/Core/Pos/Transaction_Upload.asmx/POS_Transaction_Upload_Sp_Qry";
+
+    $.ajax({
+        type: "POST",
+        url: srv,
+        data: JSON.stringify(data),
+        contentType: "application/json; charset=utf-8",
+        dataType: "json",
+        success: function (response) {
+            ShowTransactionUploads(response.d);
+        },
+        error: function (response) {
+            console.log("TransactionUpload_Qry Error:", response);
+        }
+    });
 }
 
-
-function ResultTransactionQRY(result)
-{
-
+// Show Grid
+function ShowTransactionUploads(result) {
     var rows = JSON.parse(result);
-
     var msg = rows.iMessage;
     var cls = rows.iClass;
 
+    jQuery('#tbodyTransactionUpload').html('');
+
+    // Remove HTML Injection Logic - Assumes page-body.html is correct
+
+    jQuery('#divTransactionDetail').hide();
+    jQuery('#divTransactionUpload_Grid').show();
+
     if (cls !== "Success") {
-        AlertDissmissalText(msg, cls, "#div-TransactionData", "before");
         return;
     }
+
+    if (rows.iData && rows.iData.length > 0) {
+        var rownumber = 1;
+        var rowdetails = '';
+
+        for (var c = 0; c < rows.iData.length; ++c) {
+            var row = rows.iData[c];
+
+            // Map Fields from [POS].[Transactions_UPA_V] (View)
+            // User provided mapping:
+            // isid, GroupInvoiceNo, DateTime, ReceiptQID_Name, CashierQID_Name, CustomerQID_Name
+            // Total
+            // [رقم إذن التسليم المسعر], [تاريخ اذن التسليم المسعر], [قيمة اذن التسليم المسعر]
+
+            var iSID = row["isid"] || row["iSID"];
+            var DateVal = row["DateTime"] || row["datetime"] || "";
+            if (DateVal.length > 10) DateVal = DateVal.substring(0, 16).replace("T", " ");
+
+            var Receipt = row["ReceiptQID_Name"] || "";
+            var Cashier = row["CashierQID_Name"] || "";
+            var Customer = row["CustomerQID_Name"] || "Walk-in";
+
+            var Total = parseFloat(row["Total"] || "0").toFixed(2);
+
+            // UPA Info (Arabic Columns)
+            var PermitNo = row["رقم إذن التسليم المسعر"] || "-";
+            var PermitDate = row["تاريخ اذن التسليم المسعر"] || "-";
+            if (PermitDate !== "-" && PermitDate.length > 10) PermitDate = PermitDate.substring(0, 10);
+            var PermitValue = row["قيمة اذن التسليم المسعر"] || "-";
+
+            // Upload Status: If PermitNo exists, we assume it's uploaded/linked
+            var isUploaded = (PermitNo !== "-" && PermitNo !== null && PermitNo !== "");
+            var statusBadge = isUploaded ? '<span class="badge badge-success">Uploaded</span>' : '<span class="badge badge-warning">Pending</span>';
+
+            rowdetails += '<tr>';
+            rowdetails += '<td class="text-center">' + rownumber + '</td>';
+            rowdetails += '<td class="text-center">' + DateVal + '</td>';
+            rowdetails += '<td class="text-center font-weight-bold">' + iSID + '</td>';
+            rowdetails += '<td class="text-center">' + Receipt + '</td>';
+            rowdetails += '<td class="text-center">' + Cashier + '</td>';
+            rowdetails += '<td class="text-center">' + Customer + '</td>';
+            rowdetails += '<td class="text-center">' + Total + '</td>';
+            rowdetails += '<td class="text-center text-info">' + PermitNo + '</td>';
+            rowdetails += '<td class="text-center text-info">' + PermitDate + '</td>';
+            rowdetails += '<td class="text-center text-info">' + PermitValue + '</td>';
+            rowdetails += '<td class="text-center">';
+            rowdetails += statusBadge + ' ';
+            // View uses iSID to fetch specific record details. 
+            // If not found, uses passed params (Total, Date) to start new.
+            // Escape values just in case
+            var sDate = DateVal.replace(/'/g, "\\'");
+            var sTotal = Total;
+
+            rowdetails += '<button type="button" class="btn btn-info btn-sm mr-1" onclick="TransactionUpload_Sel(\'' + iSID + '\', \'' + sTotal + '\', \'' + sDate + '\')"><i class="fas fa-eye"></i> View</button>';
+            rowdetails += '<button type="button" class="btn btn-warning btn-sm" onclick="TransactionUpload_Attach(\'' + iSID + '\')"><i class="fas fa-paperclip"></i> Attach</button>';
+            rowdetails += '</td>';
+            rowdetails += '</tr>';
+
+            rownumber++;
+        }
+        jQuery('#tbodyTransactionUpload').html(rowdetails);
+    } else {
+        jQuery('#tbodyTransactionUpload').html('<tr><td colspan="100" class="text-center p-3">No Data Found</td></tr>');
+    }
+}
+
+// Select Item (Get Details)
+function TransactionUpload_Sel(iSID, Total, TrxDate) {
+    if (!iSID) return;
+
+    var cred = jQuery('#inputhiddenCredential').val();
+    cred = JSON.parse(cred);
+    var arr = [cred.h, cred.m, cred.u];
+
+    // Use dedicated method for full details
+    var data = {
+        Credential: arr,
+        iSID: iSID
+    };
+    var srv = "/iServices/Core/Pos/Transaction_Upload.asmx/GetTransactionDetails";
+
+    $.ajax({
+        type: "POST",
+        url: srv,
+        data: JSON.stringify(data),
+        contentType: "application/json; charset=utf-8",
+        dataType: "json",
+        success: function (response) {
+            var result = response.d;
+            var rows = JSON.parse(result);
+
+            // Check if existing record found
+            if (!rows.iData || rows.iData.length === 0) {
+                // No record found in UPA_Transaction_Uploads.
+                // Create a default object with grid values to start a new Insert.
+                var newRow = {
+                    "iSID": iSID,
+                    "InvoiceAmount": Total || "", // Map Total -> InvoiceAmount
+                    "InvoiceDate": TrxDate || ""  // Map Date -> InvoiceDate (needs formatting check)
+                };
+                // Construct a fake result structure that ViewTransactionUpload expects
+                var fakeResult = JSON.stringify({ iData: [newRow], iClass: "Success", iMessage: "New Record" });
+                ViewTransactionUpload(fakeResult);
+            } else {
+                // Existing record found
+                ViewTransactionUpload(response.d);
+            }
+        },
+        error: function (response) {
+            console.log(response);
+            alert('Error loading details');
+        }
+    });
+}
+
+// View (Populate Modal)
+function ViewTransactionUpload(result) {
+    var rows = JSON.parse(result);
+    if (!rows.iData || rows.iData.length === 0) return;
+
     var row = rows.iData[0];
-    var RegisterQID = row["RegisterQID"];
-    var TransactionQID = row["TransactionQID"];
-    let iVID = row["iVID"];
-    let iSID = row["iSID"];
-    let DateTime = row["DateTime"];
-    let StoreQID_Name = row["StoreQID_Name"];
-    let RegisterQID_Name = row["RegisterQID_Name"];
-    let ReceiptQID_Name = row["ReceiptQID_Name"];
-    let WarehouseQID_Name = row["WarehouseQID_Name"];
-    let CashierQID_Name = row["CashierQID_Name"];
-    let Total = row["Total"];
-    let LocalItemTaxes = row["LocalItemTaxes"];
-    let LocalItemTotal = row["LocalItemTotal"];
-    let BoxType = row["BoxType"];
-    let inputhigherauthority = row["الجهة الادارية العليا"];
-    let inputRecevedauthority = row["الجهة المستلمة"];
-    let inputAuthorityCode = row["كود الجهة المستلمة UPA"];
-    let inputhighLEVEL = row["المستوى الاعلى"];
-    let inputRecevNUMBER = row["رقم إذن التسليم المسعر"];
-    let inputRecevDate = row["تاريخ اذن التسليم المسعر"];
-    let inputStatus = row["الحالة"];
-    let inputhighValue = row["قيمة اذن التسليم المسعر"];
-    let inputCollectionStatus = row["حالة التحصيل"];
-    let iAccountQID = row["iAccountQID"];
-    let Inspected = row["Inspected"];
 
+    // Helper to set value (Supports English Key OR Arabic Key map)
+    var setVal = function (id, val) { $(id).val(val || ""); };
+    // Helper to get from multiple possible keys
+    var getRowVal = function (keys) {
+        for (var i = 0; i < keys.length; i++) {
+            if (row[keys[i]] !== undefined) return row[keys[i]];
+        }
+        return "";
+    };
 
-    ///var Value = row["Value"];
+    $('#FormLbl').text('Edit Transaction Details');
 
-    $('#inputhiddenRegister').val(RegisterQID);
-    $('#inputhiddenTransaction').val(TransactionQID);
-    $('#inputiViD').val(iVID);
-    $('#inputDateTime').val(DateTime);
-    $('#inputStoreName').val(StoreQID_Name);
-    $('#inputRegisterName').val(RegisterQID_Name);
-    $('#inputReceiptName').val(ReceiptQID_Name);
-    $('#inputWarehouseName').val(WarehouseQID_Name);
-    $('#inputCashierName').val(CashierQID_Name);
-    $('#inputTotal').val(Total);
-    $('#inputLocalItemTaxes').val(LocalItemTaxes);
-    $('#inputLocalItemTotal').val(LocalItemTotal);
-    $('#inputBoxType').val(BoxType);
-    $('#inputhigherauthority').val(inputhigherauthority);
-    $('#inputRecevedauthority').val(inputRecevedauthority);
-    $('#inputAuthorityCode').val(inputAuthorityCode);
-    $('#inputhighLEVEL').val(inputhighLEVEL);
-    $('#inputRecevNUMBER').val(inputRecevNUMBER);
-    $('#inputRecevDate').val(inputRecevDate);
-    $('#inputStatus').val(inputStatus);
-    $('#inputhighValue').val(inputhighValue);
-    $('#inputCollectionStatus').val(inputCollectionStatus);
-    $('#inputInspected').val(Inspected);
-    //$('#inputhighValue').val(inputhighValue);
-    //$('#inputhighValue').val(inputhighValue);
-    //$('#inputTransactionValue').text(Value);
-    Transaction_Upload_Qry(RegisterQID + ',' + TransactionQID);
+    // Identifiers
+    setVal('#input_iSID', getRowVal(["iSID", "رقم الفاتورة"]));
+    setVal('#input_GroupInvoiceNo', getRowVal(["GroupInvoiceNo", "رقم الفاتورة المجمعة"]));
+    setVal('#input_ExternalID', getRowVal(["ExternalID", "ID"]));
+    setVal('#input_CompanyName', getRowVal(["CompanyName", "اسم الشركة"]));
+    setVal('#input_CompanyCode_UPA', getRowVal(["CompanyCode_UPA", "كود الشركة (UPA)"]));
+    setVal('#input_ReceiverEntity', getRowVal(["ReceiverEntity", "الجهة المستلمة"]));
+    setVal('#input_ReceiverCode_UPA', getRowVal(["ReceiverCode_UPA", "كود الجهة المستلمة (UPA)"]));
+    setVal('#input_HighLevel', getRowVal(["HighLevel", "المستوى الاعلى"]));
+    setVal('#input_HighAdminEntity', getRowVal(["HighAdminEntity", "الجهة الادارية العليا"]));
 
-    $('#fileUploadContianer').html('');
-    let path = window.location.href.split('/');
-    let _Module = 'iStore' + '-' + path[path.length - 1];
-    let cred = jQuery('#inputhiddenCredential').val().replaceAll('"', "|");
+    setVal('#input_SupplyOrderNo', getRowVal(["SupplyOrderNo", "رقم امر التوريد"]));
+    setVal('#input_SupplyOrderDate', FormatDateInfo(getRowVal(["SupplyOrderDate", "تاريخ أمر التوريد"]), "Date"));
 
-    let uploadIfame = `<iframe src="/iComponents/File_Upload?parmams=ReferenceID:|${iSID}|,ReferenceModule:|${_Module}|,SourceQID1:|${RegisterQID}|,SourceQID2:|${TransactionQID}|,SourceQID3:null,SourceSID:null,SourceID:null,iAccountQID:|${iAccountQID}|&cred=${cred}&ReferenceDate=${Date}"
-                            width="100%" height="300px"
-                        ></iframe>`;
-    $('#fileUploadContianer').append(uploadIfame);
+    setVal('#input_InvoiceAmount', getRowVal(["InvoiceAmount", "قيمة الفاتورة"]));
+    setVal('#input_PricedPermitAmount', getRowVal(["PricedPermitAmount", "قيمة الإذن المسعر"]));
+    setVal('#input_RetainedAmount', getRowVal(["RetainedAmount", "قيمة المحتجز"]));
+    setVal('#input_CurrencyCode', getRowVal(["CurrencyCode", "العمله"]));
+    setVal('#input_AmountEGP', getRowVal(["AmountEGP", "المعادل جم"]));
+    setVal('#input_DeliveryPermitNo', getRowVal(["DeliveryPermitNo", "رقم اذن التسليم المسعر"]));
 
+    setVal('#input_InvoiceDate', FormatDateInfo(getRowVal(["InvoiceDate", "تاريخ الفاتورة"]), "Date"));
+    setVal('#input_ActualDeliveryDate', FormatDateInfo(getRowVal(["ActualDeliveryDate", "تاريخ التسليم الفعلى"]), "Date"));
 
+    setVal('#input_PaymentStatus', getRowVal(["PaymentStatus", "مسدد/غير مسدد"]));
+    setVal('#input_PaymentBatchNo', getRowVal(["PaymentBatchNo", "رقم دفعه السداد"]));
+    setVal('#input_PaymentDate', FormatDateInfo(getRowVal(["PaymentDate", "تاريخ السداد"]), "Date"));
 
+    setVal('#input_LocalOrImported', getRowVal(["LocalOrImported", "محلى/مستورد"]));
+    setVal('#input_TaxableAmount', getRowVal(["TaxableAmount", "خاضع"]));
+    setVal('#input_NonTaxableAmount', getRowVal(["NonTaxableAmount", "غير خاضع"]));
+    setVal('#input_ReturnsAmount', getRowVal(["ReturnsAmount", "مرتجعات"]));
+    setVal('#input_InspectionAddition', getRowVal(["InspectionAddition", "فحص و إضافة"]));
+    setVal('#input_Notes', getRowVal(["Notes", "ملاحظات"]));
+    setVal('#input_DueDate', FormatDateInfo(getRowVal(["DueDate", "الإستحقاق"]), "Date"));
+    setVal('#input_ActualInvoiceReceiveDate', FormatDateInfo(getRowVal(["ActualInvoiceReceiveDate", "تاريخ الاستلام الفعلى للفاتورة الجديده"]), "Date"));
+    setVal('#input_ActualInspectionReceiveDate', FormatDateInfo(getRowVal(["ActualInspectionReceiveDate", "تاريخ الاستلام الفعلى للفحص والاضافة"]), "Date"));
+
+    setVal('#input_UPAInvoiceStatus', getRowVal(["UPAInvoiceStatus", "موقف الفاتورة UPA"]));
+    setVal('#input_CollectorName', getRowVal(["CollectorName", "Collector name"]));
+    setVal('#input_GP', getRowVal(["GP", "GP"]));
+    setVal('#input_FiscalInvoiceDate', FormatDateInfo(getRowVal(["FiscalInvoiceDate", "تاريخ الفاتورة سنة مالية"]), "Date"));
+    setVal('#input_ApprovedBy', getRowVal(["ApprovedBy", "المعتمد"]));
+    setVal('#input_PermitBoxType', getRowVal(["PermitBoxType", "نوع الصندوق بالإذن"]));
+    setVal('#input_InspectionBoxType', getRowVal(["InspectionBoxType", "نوع الصندوق بالفحص"]));
+    setVal('#input_NormalStamps', getRowVal(["NormalStamps", "دمغات عادية"]));
+    setVal('#input_ExtraStamps', getRowVal(["ExtraStamps", "دمغات إضافية"]));
+    setVal('#input_CommercialIndustrialProfit', getRowVal(["CommercialIndustrialProfit", "ارباح تجارية وصناعية"]));
+    setVal('#input_VAT', getRowVal(["VAT", "ضريبة قيمة مضافة"]));
+    setVal('#input_DelayPenalty', getRowVal(["DelayPenalty", "غرامة التأخير"]));
+    setVal('#input_ReturnsClaims', getRowVal(["ReturnsClaims", "المرتجعات ومطالبات"]));
+    setVal('#input_MiscRevenues', getRowVal(["MiscRevenues", "ايرادات متنوعه"]));
+    setVal('#input_NetDeductionFromAdvances', getRowVal(["NetDeductionFromAdvances", "صافى الاستنزال من الدفعات المقدمة"]));
+    setVal('#input_NetTransferredToBank', getRowVal(["NetTransferredToBank", "صافى محول إلى البنك (صرف مباشر)"]));
+
+    // Excel / Text inputs
+    $('#textareaDescription').val(getRowVal(["Notes", "ملاحظات"]));
+
+    // Hide Excel, Show Detail
+    $('#div_ExcelSection').hide();
+    $('#div_DetailedInputs').show();
+
+    $('.bs-addDef-modal-lg').modal('show');
+}
+
+// Wrapper
+function saveOrUpdate() {
+    if ($('#div_ExcelSection').is(':visible')) {
+        var fileInput = document.getElementById('inputGroupFile01');
+        if (fileInput && fileInput.files && fileInput.files.length > 0) {
+            HandleExcelUpload(fileInput);
+        } else {
+            alert("Please select an Excel file.");
+        }
+    } else {
+        SaveManual();
+    }
+}
+
+// Save Single Record (Manual)
+function SaveManual() {
+    var args = [];
+    var val = function (id) { return $('#' + id).val() || ""; };
+
+    // Map 0-46
+    args.push(val('input_iSID')); // 0
+    args.push(val('input_GroupInvoiceNo')); // 1
+    args.push(val('input_ExternalID')); // 2
+    args.push(val('input_CompanyName')); // 3
+    args.push(val('input_CompanyCode_UPA')); // 4
+    args.push(val('input_ReceiverEntity')); // 5
+    args.push(val('input_ReceiverCode_UPA')); // 6
+    args.push(val('input_HighLevel')); // 7
+    args.push(val('input_HighAdminEntity')); // 8
+    args.push(val('input_SupplyOrderNo')); // 9
+    args.push(val('input_SupplyOrderDate')); // 10
+    args.push(val('input_InvoiceAmount')); // 11
+    args.push(val('input_PricedPermitAmount')); // 12
+    args.push(val('input_RetainedAmount')); // 13
+    args.push(val('input_CurrencyCode')); // 14
+    args.push(val('input_AmountEGP')); // 15
+    args.push(val('input_DeliveryPermitNo')); // 16
+    args.push(val('input_InvoiceDate')); // 17
+    args.push(val('input_ActualDeliveryDate')); // 18
+    args.push(val('input_PaymentStatus')); // 19
+    args.push(val('input_PaymentBatchNo')); // 20
+    args.push(val('input_PaymentDate')); // 21
+    args.push(val('input_LocalOrImported')); // 22
+    args.push(val('input_TaxableAmount')); // 23
+    args.push(val('input_NonTaxableAmount')); // 24
+    args.push(val('input_ReturnsAmount')); // 25
+    args.push(val('input_InspectionAddition')); // 26
+    args.push(val('input_Notes')); // 27
+    args.push(val('input_DueDate')); // 28
+    args.push(val('input_ActualInvoiceReceiveDate')); // 29
+    args.push(val('input_ActualInspectionReceiveDate')); // 30
+    args.push(val('input_UPAInvoiceStatus')); // 31
+    args.push(val('input_CollectorName')); // 32
+    args.push(val('input_GP')); // 33
+    args.push(val('input_FiscalInvoiceDate')); // 34
+    args.push(val('input_ApprovedBy')); // 35
+    args.push(val('input_PermitBoxType')); // 36
+    args.push(val('input_InspectionBoxType')); // 37
+    args.push(val('input_NormalStamps')); // 38
+    args.push(val('input_ExtraStamps')); // 39
+    args.push(val('input_CommercialIndustrialProfit')); // 40
+    args.push(val('input_VAT')); // 41
+    args.push(val('input_DelayPenalty')); // 42
+    args.push(val('input_ReturnsClaims')); // 43
+    args.push(val('input_MiscRevenues')); // 44
+    args.push(val('input_NetDeductionFromAdvances')); // 45
+    args.push(val('input_NetTransferredToBank')); // 46
+
+    CallSaveService(args, function () {
+        alert("Saved successfully.");
+        $('.bs-addDef-modal-lg').modal('hide');
+        TransactionUpload_Qry();
+    });
+}
+
+function CallSaveService(args, onSuccess) {
+    var cred = jQuery('#inputhiddenCredential').val();
+    cred = JSON.parse(cred);
+    var arr = [cred.h, cred.m, cred.u];
+
+    var data = { Credential: arr, Data: args };
+    var srv = "/iServices/Core/Pos/Transaction_Upload.asmx/POS_Transaction_Upload_Sp_Ins";
+
+    $.ajax({
+        type: "POST",
+        url: srv,
+        data: JSON.stringify(data),
+        contentType: "application/json; charset=utf-8",
+        dataType: "json",
+        success: function (response) {
+            var r = response.d ? JSON.parse(response.d) : response;
+            if (r.iClass === "Success") {
+                if (onSuccess) onSuccess();
+            } else {
+                alert("Error: " + r.iMessage);
+            }
+        },
+        error: function (e) {
+            console.log(e);
+            alert("System Error.");
+        }
+    });
+}
+
+// Download Excel Template
+function DownloadTemplate() {
+    // Arabic Headers Matching the View/Schema
+    var headers = [
+        "رقم الفاتورة", "رقم الفاتورة المجمعة", "External ID", "اسم الشركة", "كود الشركة",
+        "الجهة المستلمة", "Receiver Code", "المستوي الاعلى", "الجهة الادارية العليا", "رقم امر التوريد",
+        "تاريخ امر التوريد", "الاجمالي", "قيمة الاذن المسعر", "قيمة المحتجز", "العملة",
+        "Amount EGP", "رقم اذن التسليم المسعر", "تاريخ الفاتورة", "تاريخ التسليم", "حالة السداد",
+        "رقم دفعة السداد", "تاريخ السداد", "محلي / مستورد", "خاضع", "غير خاضع",
+        "مرتجعات", "فحص وإضافة", "ملاحظات", "Due Date", "تاريخ الاستلام الفعلى للفاتورة الجديده",
+        "تاريخ الاستلام الفعلى للفحص والاضافة", "موقف الفاتورة UPA", "المحصل", "GP Code", "تاريخ الفاتورة سنة مالية",
+        "Approved By", "نوع الصندوق بالإذن", "نوع الصندوق بالفحص", "دمغات عادية", "دمغات إضافية",
+        "ارباح تجارية وصناعية", "ضريبة قيمة مضافة", "غرامة التأخير", "المرتجعات ومطالبات", "ايرادات متنوعه",
+        "صافى الاستنزال من الدفعات المقدمة", "صافى محول إلى البنك"
+    ];
+
+    var wb = XLSX.utils.book_new();
+    var ws = XLSX.utils.aoa_to_sheet([headers]);
+    XLSX.utils.book_append_sheet(wb, ws, "Template");
+    XLSX.writeFile(wb, "Transaction_Upload_Template.xlsx");
+}
+
+function PrepareExcelUpload() {
+    cleardata();
+    $('#FormLbl').text('Bulk Upload (Excel)');
+    $('#div_ExcelSection').show();
+    $('#div_DetailedInputs').hide();
+}
+
+function cleardata() {
+    $('.form-control').val('');
+}
+
+function FormatDateInfo(Value, Format) {
+    if (Value == "" || Value == null) return "";
+
+    // Check if it's already a clean string like "2026-01-25..."
+    if (typeof Value === 'string' && Value.indexOf("/Date(") === -1) {
+        // Try to parse as standard date
+        var simpleDate = new Date(Value);
+        if (!isNaN(simpleDate.getTime())) {
+            var y = simpleDate.getFullYear();
+            var m = ("0" + (simpleDate.getMonth() + 1)).slice(-2);
+            var d = ("0" + simpleDate.getDate()).slice(-2);
+            if (Format == "Date") return y + "-" + m + "-" + d;
+
+            var h = ("0" + simpleDate.getHours()).slice(-2);
+            var min = ("0" + simpleDate.getMinutes()).slice(-2);
+            var s = ("0" + simpleDate.getSeconds()).slice(-2);
+            return y + "-" + m + "-" + d + " " + h + ":" + min + ":" + s;
+        }
+    }
+
+    // Default ASP.NET AJAX /Date(...)/ handling
+    var dateString = Value.substr(6);
+    var currentTime = new Date(parseInt(dateString));
+    var month = currentTime.getMonth() + 1;
+    var day = currentTime.getDate();
+    var year = currentTime.getFullYear();
+    var hour = currentTime.getHours();
+    var minutes = currentTime.getMinutes();
+    var seconds = currentTime.getSeconds();
+
+    if (month < 10) month = "0" + month;
+    if (day < 10) day = "0" + day;
+    if (hour < 10) hour = "0" + hour;
+    if (minutes < 10) minutes = "0" + minutes;
+    if (seconds < 10) seconds = "0" + seconds;
+
+    if (Format == "Date") return year + "-" + month + "-" + day;
+    return year + "-" + month + "-" + day + " " + hour + ":" + minutes + ":" + seconds;
+}
+
+function NormalizeExcelDate(val) {
+    if (!val) return "";
+    var date;
+    // Check if number (Excel Serial Date)
+    if (typeof val === 'number') {
+        // Excel base date is usually Dec 30 1899 for Mac or something, but usually 25569 offset from Unix Epoch (1970).
+        date = new Date((val - (25569)) * 86400 * 1000);
+    } else {
+        // String or other
+        date = new Date(val);
+    }
+
+    if (isNaN(date.getTime())) return ""; // Invalid
+
+    var y = date.getFullYear();
+    var m = ("0" + (date.getMonth() + 1)).slice(-2);
+    var d = ("0" + date.getDate()).slice(-2);
+    return y + "-" + m + "-" + d;
+}
+
+// Handle Excel
+function HandleExcelUpload(input) {
+    if (input.files && input.files[0]) {
+        var file = input.files[0];
+        var reader = new FileReader();
+        reader.onload = function (e) {
+            var data = e.target.result;
+            var workbook = XLSX.read(data, { type: 'binary' });
+            var firstSheetName = workbook.SheetNames[0];
+            var worksheet = workbook.Sheets[firstSheetName];
+            var json_data = XLSX.utils.sheet_to_json(worksheet, { defval: "" });
+
+            if (json_data && json_data.length > 0) {
+                // DEBUG: Check headers for commonly missed columns
+                var firstRow = json_data[0];
+                var keys = Object.keys(firstRow);
+                var targetKey = "تاريخ الاستلام الفعلى للفاتورة الجديده";
+                if (!keys.includes(targetKey) && !keys.includes("ActualInvoiceReceiveDate")) {
+                    alert("WARNING: Column '" + targetKey + "' NOT FOUND in Excel.\n\nFound Headers:\n" + keys.join("\n"));
+                }
+
+                var total = json_data.length;
+                var processed = 0;
+
+                function processRow(index) {
+                    if (index >= total) {
+                        alert("Upload Complete.");
+                        TransactionUpload_Qry();
+                        return;
+                    }
+                    var row = json_data[index];
+                    var args = [];
+                    // Helper
+                    var get = function (k1, k2) { return row[k1] || row[k2] || ""; };
+
+                    // Map 0-46
+                    var rawID = get("رقم الفاتورة", "iSID");
+                    args.push(rawID ? rawID.toString().trim() : "");
+                    args.push(get("رقم الفاتورة المجمعة", "GroupInvoiceNo"));
+                    args.push(get("External ID", "ExternalID"));
+                    args.push(get("اسم الشركة", "CompanyName"));
+                    args.push(get("كود الشركة", "CompanyCode")); // or CompanyCode_UPA
+                    args.push(get("الجهة المستلمة", "ReceiverEntity"));
+                    args.push(get("Receiver Code", "ReceiverCode"));
+                    args.push(get("المستوي الاعلى", "HighLevel"));
+                    args.push(get("الجهة الادارية العليا", "HighAdminEntity"));
+                    args.push(get("رقم امر التوريد", "SupplyOrderNo"));
+                    args.push(NormalizeExcelDate(get("تاريخ امر التوريد", "SupplyOrderDate")));
+                    args.push(get("الاجمالي", "InvoiceAmount"));
+                    args.push(get("قيمة الاذن المسعر", "PricedPermitAmount"));
+                    args.push(get("قيمة المحتجز", "RetainedAmount"));
+                    args.push(get("العملة", "CurrencyCode"));
+                    args.push(get("Amount EGP", "AmountEGP"));
+                    args.push(get("رقم اذن التسليم المسعر", "DeliveryPermitNo"));
+                    args.push(NormalizeExcelDate(get("تاريخ الفاتورة", "InvoiceDate")));
+                    args.push(NormalizeExcelDate(get("تاريخ التسليم", "ActualDeliveryDate")));
+                    // Payment Status variations
+                    var payStatus = row["حالة السداد"] || row["مسدد/غير مسدد"] || row["مسدد / غير مسدد"] || row["PaymentStatus"] || "";
+                    args.push(payStatus);
+                    args.push(get("رقم دفعة السداد", "PaymentBatchNo"));
+                    args.push(NormalizeExcelDate(get("تاريخ السداد", "PaymentDate")));
+                    args.push(get("محلي / مستورد", "LocalOrImported"));
+                    args.push(get("خاضع", "TaxableAmount"));
+                    args.push(get("غير خاضع", "NonTaxableAmount"));
+                    args.push(get("مرتجعات", "ReturnsAmount"));
+                    args.push(get("فحص وإضافة", "InspectionAddition"));
+                    args.push(get("ملاحظات", "Notes"));
+                    // Try Arabic Header, then English
+                    var dueDate = row["الإستحقاق"] || row["الاستحقاق"] || row["Due Date"] || row["DueDate"];
+                    // Try to normalize as date, if fails (returns ""), use the raw text
+                    args.push(NormalizeExcelDate(dueDate) || dueDate || "");
+                    args.push(NormalizeExcelDate(get("تاريخ الاستلام الفعلى للفاتورة الجديده", "ActualInvoiceReceiveDate")));
+                    args.push(NormalizeExcelDate(get("تاريخ الاستلام الفعلى للفحص والاضافة", "ActualInspectionReceiveDate")));
+                    args.push(get("موقف الفاتورة UPA", "UPAInvoiceStatus"));
+                    args.push(get("المحصل", "CollectorName"));
+                    args.push(get("GP Code", "GP"));
+                    args.push(NormalizeExcelDate(get("تاريخ الفاتورة سنة مالية", "FiscalInvoiceDate")));
+                    args.push(get("Approved By", "ApprovedBy"));
+                    args.push(get("نوع الصندوق بالإذن", "PermitBoxType"));
+                    args.push(get("نوع الصندوق بالفحص", "InspectionBoxType"));
+                    args.push(get("دمغات عادية", "NormalStamps"));
+                    args.push(get("دمغات إضافية", "ExtraStamps"));
+                    args.push(get("ارباح تجارية وصناعية", "CommercialIndustrialProfit"));
+                    args.push(get("ضريبة قيمة مضافة", "VAT"));
+                    args.push(get("غرامة التأخير", "DelayPenalty"));
+                    args.push(get("المرتجعات ومطالبات", "ReturnsClaims"));
+                    args.push(get("ايرادات متنوعه", "MiscRevenues"));
+                    args.push(get("صافى الاستنزال من الدفعات المقدمة", "NetDeductionFromAdvances"));
+                    args.push(get("صافى محول إلى البنك", "NetTransferredToBank"));
+
+                    CallSaveService(args, function () {
+                        processed++;
+                        processRow(index + 1);
+                    });
+                }
+
+                if (confirm("Upload " + total + " records?")) {
+                    processRow(0);
+                }
+            }
+        };
+        reader.readAsBinaryString(file);
+    }
+}
+
+// Attachment Logic
+function TransactionUpload_Attach(iSID) {
+    if (!iSID) return;
+
+    $('#attachModalContainer').html('<div class="text-center p-5"><div class="spinner-border text-primary" role="status"><span class="sr-only">Loading...</span></div></div>');
+    $('#attachModal').modal('show');
+
+    var cred = jQuery('#inputhiddenCredential').val();
+    if (!cred) return;
+
+    // Use POS-Transaction_Uploads as ReferenceModule
+    var ReferenceModule = "POS-Transaction_Uploads";
+
+    // Encode parameters as used in other modules
+    var credParam = cred.replaceAll('"', "|");
+
+    // Construct iframe URL
+    // ReferenceID is iSID (Invoice Number)
+    // SourceQID1-3 are generally system/user context, here we can use null or current user if available
+    var iAccountQID = "00000000-0000-0000-0000-000000000000";
+    try {
+        var credObj = JSON.parse(cred);
+        if (credObj.u && credObj.u.length > 30) iAccountQID = credObj.u;
+    } catch (e) { }
+
+    // SourceQID1-3 and iAccountQID in File_Upload.asmx.cs require valid GUIDs (no safety checks in the backend).
+    var EmptyGuid = "00000000-0000-0000-0000-000000000000";
+    var iframeUrl = "/iComponents/File_Upload?parmams=ReferenceID:|" + iSID + "|,ReferenceModule:|" + ReferenceModule + "|,SourceQID1:|" + EmptyGuid + "|,SourceQID2:|" + EmptyGuid + "|,SourceQID3:|" + EmptyGuid + "|,SourceSID:null,SourceID:null,iAccountQID:|" + iAccountQID + "|&cred=" + credParam;
+
+    var uploadIframe = '<iframe class="embed-responsive-item" src="' + iframeUrl + '" width="100%" height="100%" frameborder="0"></iframe>';
+
+    setTimeout(function () {
+        $('#attachModalContainer').html(uploadIframe);
+    }, 500);
 }

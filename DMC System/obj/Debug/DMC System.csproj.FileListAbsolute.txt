@@ -221,3 +221,208 @@ F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\Publishing\DMC System master (2024-04-29)\
 F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\Publishing\DMC System master (2024-04-29)\DMC System\obj\Debug\DMC System.csproj.CopyComplete
 F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\Publishing\DMC System master (2024-04-29)\DMC System\obj\Debug\DMC System.dll
 F:\Work\DMC\DMC SYSTEM\DMC 2024-04-15\Publishing\DMC System master (2024-04-29)\DMC System\obj\Debug\DMC System.pdb
+D:\lastversion(2026-01-22)\DMC System\obj\Debug\DMC System.csproj.AssemblyReference.cache
+D:\lastversion(2026-01-22)\DMC System\obj\Debug\DMC System.csproj.CoreCompileInputs.cache
+D:\lastversion(2026-01-22)\DMC System\obj\Debug\DMC System.dll
+D:\lastversion(2026-01-22)\DMC System\obj\Debug\DMC System.pdb
+D:\lastversion(2026-01-22)\DMC System\bin\DMC System.dll.config
+D:\lastversion(2026-01-22)\DMC System\bin\DMC System.dll
+D:\lastversion(2026-01-22)\DMC System\bin\DMC System.pdb
+D:\lastversion(2026-01-22)\DMC System\bin\roslyn\csc.exe
+D:\lastversion(2026-01-22)\DMC System\bin\roslyn\csc.exe.config
+D:\lastversion(2026-01-22)\DMC System\bin\roslyn\csc.rsp
+D:\lastversion(2026-01-22)\DMC System\bin\roslyn\csi.exe
+D:\lastversion(2026-01-22)\DMC System\bin\roslyn\csi.exe.config
+D:\lastversion(2026-01-22)\DMC System\bin\roslyn\csi.rsp
+D:\lastversion(2026-01-22)\DMC System\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+D:\lastversion(2026-01-22)\DMC System\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+D:\lastversion(2026-01-22)\DMC System\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+D:\lastversion(2026-01-22)\DMC System\bin\roslyn\Microsoft.CodeAnalysis.dll
+D:\lastversion(2026-01-22)\DMC System\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+D:\lastversion(2026-01-22)\DMC System\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+D:\lastversion(2026-01-22)\DMC System\bin\roslyn\Microsoft.CSharp.Core.targets
+D:\lastversion(2026-01-22)\DMC System\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+D:\lastversion(2026-01-22)\DMC System\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+D:\lastversion(2026-01-22)\DMC System\bin\roslyn\Microsoft.Managed.Core.targets
+D:\lastversion(2026-01-22)\DMC System\bin\roslyn\Microsoft.VisualBasic.Core.targets
+D:\lastversion(2026-01-22)\DMC System\bin\roslyn\System.Buffers.dll
+D:\lastversion(2026-01-22)\DMC System\bin\roslyn\System.Collections.Immutable.dll
+D:\lastversion(2026-01-22)\DMC System\bin\roslyn\System.Memory.dll
+D:\lastversion(2026-01-22)\DMC System\bin\roslyn\System.Numerics.Vectors.dll
+D:\lastversion(2026-01-22)\DMC System\bin\roslyn\System.Reflection.Metadata.dll
+D:\lastversion(2026-01-22)\DMC System\bin\roslyn\System.Runtime.CompilerServices.Unsafe.dll
+D:\lastversion(2026-01-22)\DMC System\bin\roslyn\System.Text.Encoding.CodePages.dll
+D:\lastversion(2026-01-22)\DMC System\bin\roslyn\System.Threading.Tasks.Extensions.dll
+D:\lastversion(2026-01-22)\DMC System\bin\roslyn\vbc.exe
+D:\lastversion(2026-01-22)\DMC System\bin\roslyn\vbc.exe.config
+D:\lastversion(2026-01-22)\DMC System\bin\roslyn\vbc.rsp
+D:\lastversion(2026-01-22)\DMC System\bin\roslyn\VBCSCompiler.exe
+D:\lastversion(2026-01-22)\DMC System\bin\roslyn\VBCSCompiler.exe.config
+D:\lastversion(2026-01-22)\DMC System\bin\BouncyCastle.Cryptography.dll
+D:\lastversion(2026-01-22)\DMC System\bin\ClosedXML.dll
+D:\lastversion(2026-01-22)\DMC System\bin\DocumentFormat.OpenXml.dll
+D:\lastversion(2026-01-22)\DMC System\bin\Enums.NET.dll
+D:\lastversion(2026-01-22)\DMC System\bin\ExcelNumberFormat.dll
+D:\lastversion(2026-01-22)\DMC System\bin\ExtendedNumerics.BigDecimal.dll
+D:\lastversion(2026-01-22)\DMC System\bin\ICSharpCode.SharpZipLib.dll
+D:\lastversion(2026-01-22)\DMC System\bin\MathNet.Numerics.dll
+D:\lastversion(2026-01-22)\DMC System\bin\Microsoft.IO.RecyclableMemoryStream.dll
+D:\lastversion(2026-01-22)\DMC System\bin\Newtonsoft.Json.dll
+D:\lastversion(2026-01-22)\DMC System\bin\NPOI.Core.dll
+D:\lastversion(2026-01-22)\DMC System\bin\NPOI.OOXML.dll
+D:\lastversion(2026-01-22)\DMC System\bin\NPOI.OpenXml4Net.dll
+D:\lastversion(2026-01-22)\DMC System\bin\NPOI.OpenXmlFormats.dll
+D:\lastversion(2026-01-22)\DMC System\bin\SixLabors.Fonts.dll
+D:\lastversion(2026-01-22)\DMC System\bin\SixLabors.ImageSharp.dll
+D:\lastversion(2026-01-22)\DMC System\bin\System.Buffers.dll
+D:\lastversion(2026-01-22)\DMC System\bin\System.IO.Packaging.dll
+D:\lastversion(2026-01-22)\DMC System\bin\System.Memory.dll
+D:\lastversion(2026-01-22)\DMC System\bin\System.Numerics.Vectors.dll
+D:\lastversion(2026-01-22)\DMC System\bin\System.Runtime.CompilerServices.Unsafe.dll
+D:\lastversion(2026-01-22)\DMC System\bin\System.Security.Cryptography.Xml.dll
+D:\lastversion(2026-01-22)\DMC System\bin\System.Text.Encoding.CodePages.dll
+D:\lastversion(2026-01-22)\DMC System\bin\System.Threading.Tasks.Extensions.dll
+D:\lastversion(2026-01-22)\DMC System\bin\ZString.dll
+D:\lastversion(2026-01-22)\DMC System\bin\RestSharp.dll
+D:\lastversion(2026-01-22)\DMC System\bin\BouncyCastle.Crypto.dll
+D:\lastversion(2026-01-22)\DMC System\bin\Microsoft.Bcl.AsyncInterfaces.dll
+D:\lastversion(2026-01-22)\DMC System\bin\System.Text.Json.dll
+D:\lastversion(2026-01-22)\DMC System\bin\System.ValueTuple.dll
+D:\lastversion(2026-01-22)\DMC System\bin\System.Text.Encodings.Web.dll
+D:\lastversion(2026-01-22)\DMC System\bin\BouncyCastle.Cryptography.xml
+D:\lastversion(2026-01-22)\DMC System\bin\ClosedXML.pdb
+D:\lastversion(2026-01-22)\DMC System\bin\ClosedXML.xml
+D:\lastversion(2026-01-22)\DMC System\bin\DocumentFormat.OpenXml.xml
+D:\lastversion(2026-01-22)\DMC System\bin\Enums.NET.pdb
+D:\lastversion(2026-01-22)\DMC System\bin\Enums.NET.xml
+D:\lastversion(2026-01-22)\DMC System\bin\ExcelNumberFormat.xml
+D:\lastversion(2026-01-22)\DMC System\bin\ExtendedNumerics.BigDecimal.xml
+D:\lastversion(2026-01-22)\DMC System\bin\iCore.ETA.pdb
+D:\lastversion(2026-01-22)\DMC System\bin\iCore.ETA.dll.config
+D:\lastversion(2026-01-22)\DMC System\bin\iCore.FxA.pdb
+D:\lastversion(2026-01-22)\DMC System\bin\iCore.HrT.pdb
+D:\lastversion(2026-01-22)\DMC System\bin\iCore.Pos.pdb
+D:\lastversion(2026-01-22)\DMC System\bin\iCore.Prc.pdb
+D:\lastversion(2026-01-22)\DMC System\bin\ICore.Prj.pdb
+D:\lastversion(2026-01-22)\DMC System\bin\iCore.Wrm.pdb
+D:\lastversion(2026-01-22)\DMC System\bin\ICSharpCode.SharpZipLib.pdb
+D:\lastversion(2026-01-22)\DMC System\bin\ICSharpCode.SharpZipLib.xml
+D:\lastversion(2026-01-22)\DMC System\bin\MathNet.Numerics.xml
+D:\lastversion(2026-01-22)\DMC System\bin\Microsoft.IO.RecyclableMemoryStream.xml
+D:\lastversion(2026-01-22)\DMC System\bin\NPOI.Core.pdb
+D:\lastversion(2026-01-22)\DMC System\bin\NPOI.Core.xml
+D:\lastversion(2026-01-22)\DMC System\bin\NPOI.OOXML.pdb
+D:\lastversion(2026-01-22)\DMC System\bin\NPOI.OOXML.xml
+D:\lastversion(2026-01-22)\DMC System\bin\NPOI.OpenXml4Net.pdb
+D:\lastversion(2026-01-22)\DMC System\bin\NPOI.OpenXml4Net.xml
+D:\lastversion(2026-01-22)\DMC System\bin\NPOI.OpenXmlFormats.pdb
+D:\lastversion(2026-01-22)\DMC System\bin\NPOI.OpenXmlFormats.xml
+D:\lastversion(2026-01-22)\DMC System\bin\SixLabors.Fonts.xml
+D:\lastversion(2026-01-22)\DMC System\bin\SixLabors.ImageSharp.xml
+D:\lastversion(2026-01-22)\DMC System\bin\System.Buffers.xml
+D:\lastversion(2026-01-22)\DMC System\bin\System.Memory.xml
+D:\lastversion(2026-01-22)\DMC System\bin\System.Numerics.Vectors.xml
+D:\lastversion(2026-01-22)\DMC System\bin\System.Runtime.CompilerServices.Unsafe.xml
+D:\lastversion(2026-01-22)\DMC System\bin\System.Security.Cryptography.Xml.xml
+D:\lastversion(2026-01-22)\DMC System\bin\System.Text.Encoding.CodePages.xml
+D:\lastversion(2026-01-22)\DMC System\bin\System.Threading.Tasks.Extensions.xml
+D:\lastversion(2026-01-22)\DMC System\bin\ZString.xml
+D:\lastversion(2026-01-22)\DMC System\bin\RestSharp.xml
+D:\lastversion(2026-01-22)\DMC System\bin\Microsoft.Bcl.AsyncInterfaces.xml
+D:\lastversion(2026-01-22)\DMC System\bin\System.Text.Json.xml
+D:\lastversion(2026-01-22)\DMC System\bin\System.ValueTuple.xml
+D:\lastversion(2026-01-22)\DMC System\bin\System.Text.Encodings.Web.xml
+D:\lastversion(2026-01-22)\DMC System\obj\Debug\DMC System.csproj.Up2Date
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\DMC System.dll.config
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\DMC System.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\DMC System.pdb
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\roslyn\csc.exe
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\roslyn\csc.exe.config
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\roslyn\csc.rsp
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\roslyn\csi.exe
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\roslyn\csi.exe.config
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\roslyn\csi.rsp
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\roslyn\Microsoft.CodeAnalysis.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\roslyn\Microsoft.CSharp.Core.targets
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\roslyn\Microsoft.Managed.Core.targets
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\roslyn\Microsoft.VisualBasic.Core.targets
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\roslyn\System.Buffers.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\roslyn\System.Collections.Immutable.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\roslyn\System.Memory.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\roslyn\System.Numerics.Vectors.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\roslyn\System.Reflection.Metadata.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\roslyn\System.Runtime.CompilerServices.Unsafe.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\roslyn\System.Text.Encoding.CodePages.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\roslyn\System.Threading.Tasks.Extensions.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\roslyn\vbc.exe
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\roslyn\vbc.exe.config
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\roslyn\vbc.rsp
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\roslyn\VBCSCompiler.exe
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\roslyn\VBCSCompiler.exe.config
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\BouncyCastle.Cryptography.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\ClosedXML.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\DocumentFormat.OpenXml.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\Enums.NET.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\ExcelNumberFormat.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\ExtendedNumerics.BigDecimal.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\ICSharpCode.SharpZipLib.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\MathNet.Numerics.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\Microsoft.IO.RecyclableMemoryStream.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\Newtonsoft.Json.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\NPOI.Core.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\NPOI.OOXML.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\NPOI.OpenXml4Net.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\NPOI.OpenXmlFormats.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\SixLabors.Fonts.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\SixLabors.ImageSharp.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\System.Buffers.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\System.IO.Packaging.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\System.Memory.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\System.Numerics.Vectors.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\System.Runtime.CompilerServices.Unsafe.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\System.Security.Cryptography.Xml.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\System.Text.Encoding.CodePages.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\System.Threading.Tasks.Extensions.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\ZString.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\BouncyCastle.Cryptography.xml
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\ClosedXML.pdb
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\ClosedXML.xml
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\DocumentFormat.OpenXml.xml
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\Enums.NET.pdb
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\Enums.NET.xml
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\ExcelNumberFormat.xml
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\ExtendedNumerics.BigDecimal.xml
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\ICSharpCode.SharpZipLib.pdb
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\ICSharpCode.SharpZipLib.xml
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\MathNet.Numerics.xml
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\Microsoft.IO.RecyclableMemoryStream.xml
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\NPOI.Core.pdb
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\NPOI.Core.xml
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\NPOI.OOXML.pdb
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\NPOI.OOXML.xml
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\NPOI.OpenXml4Net.pdb
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\NPOI.OpenXml4Net.xml
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\NPOI.OpenXmlFormats.pdb
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\NPOI.OpenXmlFormats.xml
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\SixLabors.Fonts.xml
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\SixLabors.ImageSharp.xml
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\System.Buffers.xml
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\System.Memory.xml
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\System.Numerics.Vectors.xml
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\System.Runtime.CompilerServices.Unsafe.xml
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\System.Security.Cryptography.Xml.xml
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\System.Text.Encoding.CodePages.xml
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\System.Threading.Tasks.Extensions.xml
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\bin\ZString.xml
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\obj\Debug\DMC System.csproj.AssemblyReference.cache
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\obj\Debug\DMC System.csproj.CoreCompileInputs.cache
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\obj\Debug\DMC System.csproj.CopyComplete
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\obj\Debug\DMC System.dll
+D:\DMC Source 2026-01-27\lastversion(2026-01-22)\DMC System\obj\Debug\DMC System.pdb
